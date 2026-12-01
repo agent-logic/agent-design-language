@@ -112,44 +112,54 @@ These rules are mandatory for ADL issue work.
      `github-issue`; PR state = `github-pr`; publication = `publish`; terminal
      delivery = `finish`. Standalone `csdlc-*` v2 owners apply only to explicitly
      authorized rollback or bounded transition remediation.
-   - Route rule: the ChatGPT GitHub connector and raw `gh` are prohibited for
-     covered lifecycle writes except for the audited break-glass transport
-     below. A missing binary, unfamiliar error, timeout, or operator preference
-     is not by itself break-glass authority.
-   - Audited raw-`gh` break-glass transport:
-     - The active typed C-SDLC authority remains the default and final lifecycle authority. This
-       exception is available only for a confirmed, reproducible tooling regression
-       in the applicable typed GitHub owner, recorded in a durable tooling-regression issue
-       with safe reproduction evidence.
-     - The operator must provide explicit operator authorization after seeing
-       the failure, naming the exact repository, issue or pull request, and operation.
-       Authorization for one target or invocation does not authorize another.
-     - Before the write, capture the bound worktree, branch, exact HEAD, typed
-       generation and digest, exact remote pre-state, regression issue, and
-       authorization reference. Reject any identity or topology ambiguity.
-     - Only the canonical argv shapes documented in
-       `docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md` are
-       permitted: issue body comment or edit; pull-request create, body edit,
-       ready, or comment. Exact `--repo` and numeric targets are mandatory where
-       the remote target already exists. No unlisted or reordered flags are
-       permitted.
-     - The denylist includes every merge, issue close, finish, cleanup, deletion, release, administration, secret or variable mutation, workflow mutation or dispatch, force operation, and bulk mutation.
-       Issue creation, `gh api`, aliases, extensions, target aliases, shell
-       expansion, and label, milestone, project, assignee, reviewer, or PR-base
-       mutation are also denied.
-     - Use a mode-0600 body file under the invocation directory, never body text
-       in argv or stdin. Never print, copy, or retain credentials, token values,
-       token-file contents, environment dumps, sensitive bodies, or raw response
-       bodies.
-     - Create an append-only local break-glass receipt under
-       `.git/csdlc-v2/break-glass/` as the three create-only events defined in
-       the coordination policy. Receipt evidence is transport evidence, not
-       lifecycle authority.
-     - After the raw mutation, readiness, review, publication, merge-ready,
-       terminal, and finish claims must not proceed until typed reconciliation
-       has observed the exact remote result, updated or recovered typed state,
-       and produced the immutable successful reconciliation event. If no typed
-       reconciliation route exists, remain blocked on the tooling repair.
+   - GitHub transport: prefer the authenticated native owner when it is usable.
+     Read-only `gh` and connector observations are allowed within the task scope.
+     Explicit operator authorization may also permit ordinary `gh` writes without
+     requiring a tooling regression or a separate regression issue. Native C-SDLC
+     remains the local lifecycle authority; `gh` is transport, not a replacement
+     for native preparation, binding, proof, review, reconciliation or cleanup.
+   - Operator-authorized `gh` transport:
+     - Record the authorization and its bounded repository, target and operation.
+       An existing standing approval applies within its stated scope; do not ask
+       again for each invocation when that authorization already covers it.
+       For creation, pin the exact repository and proposed issue or PR identity
+       before a numeric target exists. Do not widen approval to unrelated work.
+     - Before a write, capture the bound worktree/branch, exact HEAD, base and
+       remote pre-state, current native generation/digest when available, and
+       authorization reference. Record unavailable native state honestly rather
+       than inventing an admission or receipt. Reject ambiguous identity or topology.
+     - Authorized ordinary operations may include issue creation, comment, edit
+       or closure; PR creation, edit, ready, comment, base retarget or merge; and
+       CI/status observation or publication through narrowly scoped `gh api`.
+       Use exact `--repo` and numeric targets where they exist. Command examples
+       and receipt details are in the coordination policy linked below.
+     - Merge only the independently reviewed expected head against the freshly
+       observed base, with required checks/apps and mergeability actually passing.
+       Use an expected-head condition such as `--match-head-commit` where supported.
+       A changed head/base or comparison basis requires refreshed evidence.
+       A CI success status requires retained actual execution evidence for the
+       tested revision and context; never invent, transplant or relabel a passing
+       result to bypass a missing source, test, review or comparison-CI gate.
+     - No force operation, administrative merge bypass, silent permission/security
+       change, credential mutation, destructive bulk action or unrelated repository
+       administration is authorized by ordinary project approval. Issue closure
+       alone does not establish delivery. This policy changes neither sandbox/tool
+       approvals nor source, CI, review, installation or release requirements.
+     - Keep credentials in the approved resolver or command-local authentication
+       environment. Never print, copy into artifacts, commit or expose token values,
+       token-file contents, environment dumps or sensitive request/response bodies.
+       Use a private current-user-owned regular non-symlink body/input file (0600)
+       when a command needs authored content; do not put sensitive bodies in argv.
+     - Retain create-only, append-only intent, result and native-reconciliation
+       events under resolved Git metadata as specified in
+       `docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md`.
+       Transport receipts are evidence of remote effects, not lifecycle authority.
+     - Preserve uncertain effects and the original operation. Do not blindly replay
+       a write. Use authenticated observation and the supported native observe,
+       adopt or recover route for the exact remote result. Before native publication,
+       terminal, finish or clean claims, reconcile the local lifecycle state and
+       refresh invalidated evidence. If reconciliation is unavailable, report that
+       exact native boundary; unrelated source work and read-only checks may continue.
    - Provider credentials, when available, may also be sourced from
      operator-approved files outside the repo under `$HOME/keys/`. Do not scan,
      print, copy, commit, or expose that directory or file contents. Map the
