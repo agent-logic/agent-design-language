@@ -138,3 +138,54 @@ fn partial_literals_and_dynamic_rust_targets_refuse() {
         assert!(!violations("tool.rs", false, source.as_bytes()).is_empty());
     }
 }
+
+#[test]
+fn javascript_syntax_preserves_templates_regex_and_import_aliases() {
+    for source in [
+        r#"console.log(`result: ${value}`);"#,
+        r#"const example = /spawnSync("ruby")/;"#,
+    ] {
+        assert!(violations("tool.mjs", false, source.as_bytes()).is_empty());
+    }
+    assert!(!violations(
+        "tool.mjs",
+        false,
+        br#"import {spawnSync as run} from 'node:child_process'; run('ruby', []);"#
+    )
+    .is_empty());
+}
+
+#[test]
+fn computed_commonjs_and_regex_method_boundaries() {
+    for source in [
+        r#"cp["spawnSync"]("ruby", []);"#,
+        r#"const {spawnSync: run} = require("node:child_process"); run("ruby");"#,
+    ] {
+        assert!(!violations("x.mjs", false, source.as_bytes()).is_empty());
+    }
+    for source in [r#"/pattern/.exec(value);"#, r#"regex.exec(input);"#] {
+        assert!(violations("x.mjs", false, source.as_bytes()).is_empty());
+    }
+}
+
+#[test]
+fn imports_bind_only_child_process_sources() {
+    assert!(!violations(
+        "x.mjs",
+        false,
+        br#"import cp from "node:child_process"; cp.exec("ruby -e 'puts 1'");"#
+    )
+    .is_empty());
+    assert!(violations(
+        "x.mjs",
+        false,
+        br#"import * as regex from "./regex.mjs"; regex.exec(input);"#
+    )
+    .is_empty());
+    assert!(violations(
+        "x.mjs",
+        false,
+        br#"import {exec as match} from "./regex.mjs"; match(input);"#
+    )
+    .is_empty());
+}
