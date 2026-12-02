@@ -64,3 +64,7 @@ all eight planned topics. Candidates below are tracked by issue #745; none is ac
 ## v0.92.2 accepted successors
 
 The issue-911 candidate files above retain their historical Proposed text. The operator-approved successors ADR 0076–0087 are indexed in the [#945 approval packet](../../archives/HISTORICAL_FILES_1395.md#find-and-restore-a-historical-path "Archived: docs/milestones/v0.92.2/adr/issue-945/README.md"). ADR-CF-09 was revised to require both website execution modes in Beta 1; its old CLI-only proposal is not current authority.
+
+## v0.93.2 / v0.93.3 reconciliation
+
+[Issue #1429 proposed decision records and coverage](issue-1429/README.md) retain existing statuses and historical acceptance. This index does not promote the proposed records; unresolved coverage remains explicit.

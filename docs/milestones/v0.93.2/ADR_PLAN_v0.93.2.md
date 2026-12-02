@@ -1,14 +1,34 @@
 > **Current #1416 routing (2026-11-04):** GHB program Sprint 1 is an additional stream (milestone index 6); the existing Beta Sprints 1–5 and release-tail order remain intact. GHB-PREP → GHB-WP00 → GHB-WP01 → GHB-WP02 must finish before TAIL-01 quality acceptance, without blocking unrelated active Beta Sprint 4. Audit/spec work uses current installed Runtime #232; future foundations are explicit gaps, never assumed accepted. See [lossless relocation register](../v0.93.3/REALLOCATION_1416.json) and [three-sprint decision](../v0.93.3/REORGANIZATION_1416.md). Planning is not execution, spend, installed qualification or release authority.
 
-# v0.93.2 Adr Plan
-
-## Metadata
-
-Planning template set: 1.1.0. Target: v0.93.2. Setup issue: ADL #1296. Owner of planning: Planning #12. Product execution owners remain unassigned.
+# v0.93.2 ADR Plan
 
 ## Status
 
-WP-01 #1296 is in progress. Execution is authorized for C-SDLC #296–299 only; other downstream work remains unactivated. No deployment, provider spend, release or Runtime restart is authorized by these documents.
+ADR reconciliation under [ADL #1429](https://github.com/agent-logic/agent-design-language/issues/1429). Documentation audit in progress; no milestone completeness, release or new architectural acceptance is claimed.
+
+## Scope and denominator
+
+[Decision coverage matrix](ADR_COVERAGE_v0.93.2.md) accounts for 38 identities (36 core work packages plus ADL-1275 and CSDLC-304 sidecars). The WBS, execution specifications, actual delivered owner changes and later operator scope revisions are the baseline, not the ADR index alone. Keep historical allocation identities and stopped Sprint 2D unchanged.
+
+## Record ownership
+
+Accepted decisions remain under `docs/adr/`. Proposed companion records and the audit index live in [issue-1429](../../architecture/adr/issue-1429/README.md). Runtime, CodeFriend, security and C-SDLC repositories remain the canonical detailed implementation owners. Use pinned links rather than restoring private source into ADL.
+
+Reuse existing decisions only within their stated scope and status. A covered Proposed record documents a decision boundary without accepting it. A justified no-new-ADR disposition identifies a coordination/proof outcome whose underlying architecture is recorded elsewhere. Missing evidence is an explicit unresolved gap.
+
+## Delivery and review gates
+
+Inspect implementation and delivered PR/review evidence for each substantive family; preserve contrary, failed and pending outcomes. Validate package denominators, local/pinned source links, record headings, portability, supersession and status consistency. Independent documentation/architecture review must resolve actionable findings before publication.
+
+Fourteen explicit unresolved rows remain in the cross-milestone audit: RV-04–08/RV-11, GHB-WP07–12 and ADL-1352/1275. Each needs package-specific selected-decision or justified deferred-selection correspondence before completeness. C-SDLC #423 diagnosed the older package compatibility refusal. Normal preparation and binding succeeded under the qualified successor; original unknown-effect refusal evidence remains preserved. No required missing decision or unsupported no-new-ADR disposition may be hidden by a complete-looking index.
+
+## Approval boundary
+
+ADR documentation is separate from implementation, installed acceptance, cloud/provider authorization and release. Preserve original accepted historical text; a new successor remains Proposed until the authorized decision owner records acceptance. The website-only Beta 1 revision is documented explicitly rather than silently rewriting ADR0084. Current scoped GHB deferrals do not waive original Runtime package requirements.
+
+## Metadata
+
+Planning template set: 1.1.0. Target: v0.93.2. Setup issue: ADL #1296. Owner of planning: Planning #12. Product execution ownership remains with the separately tracked owner issues; original setup metadata does not override current assignments.
 
 ## Decision ownership
 

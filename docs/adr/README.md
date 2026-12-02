@@ -95,3 +95,7 @@ The operator individually accepted the twelve decisions under #945. Original can
 - [0087: ADR-CSDLC-02](0087-csdlc-02.md)
 
 [Approval packet and Beta 1 delivery gates](../archives/HISTORICAL_FILES_1395.md#find-and-restore-a-historical-path "Archived: docs/milestones/v0.92.2/adr/issue-945/README.md").
+
+## v0.93.2 / v0.93.3 reconciliation
+
+[Issue #1429 proposed decision records and coverage](../architecture/adr/issue-1429/README.md) retain existing statuses and historical acceptance. This index does not promote the proposed records; unresolved coverage remains explicit.
