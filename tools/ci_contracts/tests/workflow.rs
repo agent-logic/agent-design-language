@@ -120,13 +120,16 @@ fn public_ci_wiring() {
         "CARGO_TARGET_DIR: ${{ runner.temp }}/public-adl-target",
         "ADL_PUBLIC_ADL_PROOF_ROOT: ${{ runner.temp }}/public-adl-proof",
         "bash tools/public_adl/run_ci.sh",
-        "sys.version_info >= (3, 12)",
         "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
         "path: ${{ runner.temp }}/public-adl-proof/1192/",
         "if-no-files-found: error",
     ] {
         assert!(job.contains(needle), "{needle}");
     }
+    assert!(
+        !job.contains("python3"),
+        "public package job must not require Python"
+    );
     assert!(!workflow.contains("public_adl_validation:${{ needs.public_adl_validation.result }}"));
     assert!(workflow.contains("PUBLIC_RESULT: ${{ needs.public_adl_validation.result }}"));
     let coverage = block(&workflow, "public_adl_coverage");

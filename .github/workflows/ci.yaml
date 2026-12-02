@@ -138,7 +138,6 @@ jobs:
           CARGO_TARGET_DIR: ${{ runner.temp }}/public-adl-target
           ADL_PUBLIC_ADL_PROOF_ROOT: ${{ runner.temp }}/public-adl-proof
         run: |
-          python3 -c 'import sys; assert sys.version_info >= (3, 12), sys.version'
           bash tools/public_adl/run_ci.sh
       - name: Retain public ADL qualification evidence
         if: always()

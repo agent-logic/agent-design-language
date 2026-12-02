@@ -47,6 +47,14 @@ fn main() {
         std::process::exit(2);
     }
     let result = match action.as_str() {
+        "language-guard-package" => adl_ci_contracts::languages::check_package(&root).map(|()| {
+            println!("PASS native unpacked-package language guard");
+            true
+        }),
+        "language-guard" => adl_ci_contracts::languages::check(&root).map(|()| {
+            println!("PASS native language recurrence guard");
+            true
+        }),
         "action-pins" => adl_ci_contracts::actions::check(&root).map(|()| {
             println!("PASS canonical action pins across every workflow");
             true
