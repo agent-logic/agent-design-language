@@ -13,6 +13,8 @@ Status: Proposed documentation; independent review and owner acceptance pending.
 - [GHB versioned data contracts and installed consumer ownership](ghb-versioned-contract-ownership.md)
 - [Public native delivery and retained source custody](public-native-boundary-and-source-custody.md)
 
+- [GHB successor adoption and recursive qualification](ghb-successor-adoption-and-qualification.md)
+
 ## Coverage and evidence
 
 - [v0.93.3 matrix](../../../milestones/v0.93.3/ADR_COVERAGE_v0.93.3.md).
