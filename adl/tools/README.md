@@ -28,7 +28,7 @@ Keep behavioral and milestone narrative in canonical docs, not here.
   validation.
 - Issue execution uses the selected native C-SDLC owner and bound FastWork worktrees.
 - `batched_checks.sh`, `preflight_review.sh`: quality/preflight checks, including the repo-code-review skill contract guard.
-- `check_repo_quality_staleness.py`: focused reviewer-facing docs and tracked-junk audit for the current milestone package and root repo status surfaces.
+- `check_repo_quality_staleness.sh`: focused reviewer-facing docs and tracked-junk audit for the current milestone package and root repo status surfaces.
 - Public coverage uses the Rust producer in `tools/ci_contracts`; see the
   [current CI invocation](../../.github/workflows/ci.yaml). For a manual full
   measurement, set `COVERAGE_OUTPUT` to a fresh directory outside the checkout,
@@ -120,7 +120,7 @@ diff -qr "$CSDLC_SKILL_CONTRACT_ROOT/test-generator" "$CODEX_HOME/skills/test-ge
 # Current public CLI checks: bash tools/public_adl/run_cli_ci.sh
 
 # audit root + milestone reviewer-facing docs for current-milestone staleness
-python3 ./adl/tools/check_repo_quality_staleness.py --milestone v0.93.2
+bash ./adl/tools/check_repo_quality_staleness.sh --milestone v0.93.2
 
 # inspect the public coverage contract and exact-commit proof requirements
 # docs/tooling/COVERAGE_AUTHORITY_AND_RELEASE_PROOF.md

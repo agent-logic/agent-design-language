@@ -2,6 +2,24 @@ use anyhow::{bail, Result};
 use std::path::PathBuf;
 fn main() {
     if let Err(e) = run() {
+        if e.downcast_ref::<adl_public_contracts::pr_stack::Usage>()
+            .is_some()
+        {
+            eprintln!("{e}");
+            std::process::exit(2);
+        }
+        if e.downcast_ref::<adl_public_contracts::records_hygiene::Usage>()
+            .is_some()
+        {
+            eprintln!("{e}");
+            std::process::exit(2);
+        }
+        if e.downcast_ref::<adl_public_contracts::repo_quality::Usage>()
+            .is_some()
+        {
+            eprintln!("{e}");
+            std::process::exit(2);
+        }
         if std::env::args().nth(1).as_deref() == Some("compatibility") {
             eprintln!("adl_event component=compatibility_lockset outcome=refused reason={e}");
             std::process::exit(2);
@@ -24,6 +42,34 @@ fn run() -> Result<()> {
         "sprint-console" | "first-proof-readiness" | "obsmem-handoff"
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
+    }
+    if action == "pr-stack" {
+        if !adl_public_contracts::pr_stack::cli(&a[1..])? {
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
+    if action == "records-hygiene" {
+        if !adl_public_contracts::records_hygiene::cli(&a[1..])? {
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
+    if action == "repo-quality-staleness" {
+        if !adl_public_contracts::repo_quality::cli(&a[1..])? {
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
+    if action == "ghb-spec" {
+        if a.len() != 1 {
+            bail!("usage: ghb-spec");
+        }
+        adl_public_contracts::ghb_spec::check(&adl_public_contracts::root())?;
+        println!(
+            "PASS: GHB1414 proposed specification/profile/links; no runtime conformance claimed"
+        );
+        return Ok(());
     }
     if action == "merge-readiness" {
         if a.len() != 2 {
