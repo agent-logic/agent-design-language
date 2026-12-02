@@ -96,6 +96,12 @@ fn os_sandbox_enforces_read_and_network_denials() {
     assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
     assert_eq!(o.stdout, b"public fixture");
     denied(&["/bin/cat", secret.to_str().unwrap()]);
+    for name in ["python3", "ruby"] {
+        let alias = work.join(name);
+        fs::copy("/usr/bin/true", &alias).unwrap();
+        denied(&[alias.to_str().unwrap()]);
+    }
+
     denied(&["/bin/cat", producer.join("source").to_str().unwrap()]);
     let probe = work.join("network-probe");
     fs::copy(env!("CARGO_BIN_EXE_adl-public-contracts"), &probe).unwrap();
