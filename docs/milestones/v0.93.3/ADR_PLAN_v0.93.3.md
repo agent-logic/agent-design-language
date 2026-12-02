@@ -24,7 +24,7 @@ Reuse existing decisions only within their stated scope and status. A covered Pr
 
 Inspect implementation and delivered PR/review evidence for each substantive family; preserve contrary, failed and pending outcomes. Validate package denominators, local/pinned source links, record headings, portability, supersession and status consistency. Independent documentation/architecture review must resolve actionable findings before publication.
 
-Fourteen explicit unresolved rows remain in the cross-milestone audit: RV-04–08/RV-11, GHB-WP07–12 and ADL-1352/1275. Each needs package-specific selected-decision or justified deferred-selection correspondence before completeness. C-SDLC #423 diagnosed the older package compatibility refusal. Normal preparation and binding succeeded under the qualified successor; original unknown-effect refusal evidence remains preserved. No required missing decision or unsupported no-new-ADR disposition may be hidden by a complete-looking index.
+Sixteen explicit unresolved rows remain in the cross-milestone audit: RV-04–08/RV-11, GHB-WP07–12, CM-02/04 and ADL-1352/1275. Each needs package-specific selected-decision or justified deferred-selection correspondence before completeness. C-SDLC #423 diagnosed the older package compatibility refusal. Normal preparation and binding succeeded under the qualified successor; original unknown-effect refusal evidence remains preserved. No required missing decision or unsupported no-new-ADR disposition may be hidden by a complete-looking index.
 
 ## Approval boundary
 
