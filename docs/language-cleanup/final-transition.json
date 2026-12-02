@@ -1,0 +1,83 @@
+{
+  "schema": "adl.language_cleanup.final_transition.v1",
+  "issue": 1352,
+  "status": "partial_transition_not_full_acceptance",
+  "source_revision": "49345a2f97be592ddaaf54935cbd5486a67722c7",
+  "retired_sources": [
+    {
+      "path": "tools/public_adl/test_schema_distribution.py",
+      "mode": "100644",
+      "blob": "2e3bf150722d2d8ba244de6cd9016396dc426661",
+      "bytes": 3325,
+      "sha256": "1422b4c3d2e5d4a8cbdf02f4c24feefc7152f715222e23f15d9408f8a2a9a6e2",
+      "preservation": {
+        "revision": "49345a2f97be592ddaaf54935cbd5486a67722c7",
+        "path": "tools/public_adl/test_schema_distribution.py"
+      },
+      "replacement": "tools/language_inventory/tests/schema_distribution.rs",
+      "caller": "tools/public_adl/run_package_checks.sh",
+      "proof": "Original four Python cases pass before removal; two native grouped tests preserve schema count/member/ID/byte parity, embedding, JSON references and pinned resource manifests; independent parity review findings closed."
+    },
+    {
+      "path": "tools/validate_ghb_spec_1414.py",
+      "mode": "100644",
+      "blob": "a7cc81eb086dbed2e81835a7edc0c665d3392505",
+      "bytes": 2869,
+      "sha256": "2279ad369e60d2a3e3f11ec196ef1591d1c147a06b229c8f809a96ba4efc256a",
+      "preservation": {
+        "revision": "49345a2f97be592ddaaf54935cbd5486a67722c7",
+        "path": "tools/validate_ghb_spec_1414.py"
+      },
+      "replacement": "tools/public_contracts/src/ghb_spec.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- ghb-spec",
+      "proof": "Original checker PASS; native actual/isolated-copy and profile/provenance/null/link/leak negative fixtures pass; independent parity review has no actionable findings. Proposed packet consistency only, no runtime conformance or architecture acceptance."
+    },
+    {
+      "path": "adl/tools/check_repo_quality_staleness.py",
+      "mode": "100644",
+      "blob": "ca3514f8d0fa010284b641d82fa2edc957704729",
+      "bytes": 8385,
+      "sha256": "b328e676004f22920bd544e35956d75c8a7ca989178f025f7d27826ec4b1f554",
+      "preservation": {
+        "revision": "49345a2f97be592ddaaf54935cbd5486a67722c7",
+        "path": "adl/tools/check_repo_quality_staleness.py"
+      },
+      "replacement": "tools/public_contracts/src/repo_quality.rs",
+      "caller": "adl/tools/check_repo_quality_staleness.sh",
+      "proof": "Original shell suite PASS; native complete shell suite PASS under interpreter denial; focused native diagnostic fixtures PASS; independent parity and usage finding closure. No milestone acceptance claim."
+    },
+    {
+      "path": "adl/tools/skills/records-hygiene/scripts/analyze_records_hygiene.py",
+      "mode": "100755",
+      "blob": "7d9d8785bb6063f855113f127916daaa62748639",
+      "bytes": 5030,
+      "sha256": "38fffb64f397926ada5b3e6df4b51f3464e3b3893bab30fd9a9da52db9091de5",
+      "preservation": {
+        "revision": "49345a2f97be592ddaaf54935cbd5486a67722c7",
+        "path": "adl/tools/skills/records-hygiene/scripts/analyze_records_hygiene.py"
+      },
+      "replacement": "tools/public_contracts/src/records_hygiene.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- records-hygiene",
+      "proof": "Original/native parsed JSON equal except native validation marker; three positive/negative/discovery/CLI groups PASS under interpreter denial; independent analysis and usage parity closure. Analysis only; no edits or lifecycle admission."
+    },
+    {
+      "path": "adl/tools/skills/pr-stack-manager/scripts/analyze_pr_stack.py",
+      "mode": "100755",
+      "blob": "ef2bd328daeca9154ebdb68408b08558e46b5958",
+      "bytes": 5618,
+      "sha256": "d27c67fb4968d0bec3259a32c1d43cd6a84de6e87a84f959bdc2c84f2b4fb8e6",
+      "preservation": {
+        "revision": "49345a2f97be592ddaaf54935cbd5486a67722c7",
+        "path": "adl/tools/skills/pr-stack-manager/scripts/analyze_pr_stack.py"
+      },
+      "replacement": "tools/public_contracts/src/pr_stack.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- pr-stack",
+      "proof": "Typed original/native JSON and blockedexit parity except native validation marker; five positive/negative topology/CLI groups PASS under interpreter denial; independent finding closure. Malformed packet/base/dependency coercion safety corrections are explicit in NATIVE_ANALYSIS_CONTRACTS.md. Plan only, no GitHub or Git writes."
+    }
+  ],
+  "remaining_python_exception_budget": {
+    "maximum_files": 0,
+    "approved_paths": []
+  },
+  "full_tree_and_platform_acceptance": false
+}

@@ -214,7 +214,7 @@ paths under existing retention/access policy. Machine payloads stay on stdout;
 human `adl_event` messages default to stderr. This document does not implement
 new logging, OpenTelemetry or provider correlation.
 
-`python3 tools/validate_ghb_spec_1414.py` checks the public packet vocabulary,
+`cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- ghb-spec` checks the public packet vocabulary,
 profile boundaries, required transition coverage, source pins and relative links;
 `git diff --check` checks hygiene. PVF: deterministic docs/contract lane, small
 local CPU, no Rust build or private checkout. This validates specification

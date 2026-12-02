@@ -1485,7 +1485,7 @@ recommendations as a follow-on issue queue item and avoid scope expansion.
 Deterministic local analyzer:
 
 ```bash
-python3 adl/tools/skills/records-hygiene/scripts/analyze_records_hygiene.py <target>
+cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- records-hygiene <target>
 ```
 
 ## `pr-stack-manager`
@@ -1511,7 +1511,7 @@ Structured schema:
 Deterministic fixture analyzer:
 
 ```bash
-python3 adl/tools/skills/pr-stack-manager/scripts/analyze_pr_stack.py <stack-packet>
+cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- pr-stack <stack-packet>
 ```
 
 ### Typical Handoff
