@@ -5,11 +5,32 @@ use std::collections::BTreeSet;
 fn array<'a>(v: &'a Value, k: &str) -> Result<&'a Vec<Value>> {
     v[k].as_array().with_context(|| format!("missing {k}"))
 }
+pub fn validate_interpreter_denials(report: &Value) -> Result<()> {
+    let probes = array(report, "interpreter_denial_probes")?;
+    ensure!(
+        probes.len() == 2,
+        "exact interpreter denial denominator required"
+    );
+    let mut names = BTreeSet::new();
+    for probe in probes {
+        let name = probe["case"].as_str().context("missing interpreter case")?;
+        ensure!(
+            ["python3", "ruby"].contains(&name) && names.insert(name),
+            "unexpected or duplicate interpreter denial"
+        );
+        ensure!(
+            probe["status"] == "rejected" && probe["exit_code"].as_i64().is_some_and(|n| n > 0),
+            "successful classified interpreter denial required"
+        );
+    }
+    Ok(())
+}
 pub fn validate(report: &Value, proof: &Path, repo: &Path, head: &str) -> Result<Value> {
     ensure!(
         report["schema"] == "adl.public.install-proof.v1" && report["source_revision"] == head,
         "install proof is not bound to current HEAD/schema"
     );
+    validate_interpreter_denials(report)?;
     let consumer = &report["consumer"];
     ensure!(
         consumer["passed"] == true
