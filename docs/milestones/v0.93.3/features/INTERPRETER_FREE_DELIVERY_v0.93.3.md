@@ -1,3 +1,5 @@
+> **Delivery checkpoint — 2026-12-01:** [Current status and evidence](../STATUS_v0.93.3.md). Retained design requirements below are not whole-milestone acceptance.
+
 # v0.93.3 Interpreter-free delivery carryover
 
 ## Metadata
@@ -7,6 +9,10 @@ Planning template set: 1.1.0. Milestone: v0.93.3. Date: 2026-10-30. Setup issue:
 ## Template Rules
 
 First-pass source-grounded plan, not implementation, installed qualification or release approval.
+
+## Current delivery
+
+[ADL #1352](https://github.com/agent-logic/agent-design-language/issues/1352) remains open and is assigned by the operator to Worker #48. The final native guard and supported-platform interpreter-free acceptance remain outstanding; predecessor closure is not final platform proof.
 
 ## Purpose
 

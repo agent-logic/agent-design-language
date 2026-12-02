@@ -19,6 +19,10 @@ is the separate cleanup wave for onboarding, safety, security intake and
 controlled historical-material retention. Its seven children carry the work;
 it is not a new product release or a replacement for the existing sprint plan.
 
+## v0.93.3 delivery checkpoint — 2026-12-01
+
+[v0.93.3 is partially delivered](milestones/v0.93.3/STATUS_v0.93.3.md), with closed Runtime/GHB/governance components and open integrated acceptance. Runtime #302 is owned by Worker #19; ADL #1352 is owned by Worker #48. Migration/recovery #313/#315 and GHB Sprint 2/3 and whole-program acceptance remain open. Sprint 2D remains stopped. This checkpoint does not activate work or approve a release.
+
 ## Current allocation — 2026-11-04
 
 | Milestone | Scope | Planned WPs |

@@ -1,3 +1,5 @@
+> **Delivery checkpoint — 2026-12-01:** [Current status and evidence](../STATUS_v0.93.3.md). Retained design requirements below are not whole-milestone acceptance.
+
 # Successor scheduling notice
 
 The 2026-10-30 #1403 allocation places this source in v0.93.3 only where its current execution graph references it. Other historical source requirements are provenance, not newly activated scope. Historical v0.93.2 labels and sequences below are source context, not current scheduling. Enterprise-security source requirements include full governance integration; Beta 1 subset completion does not prove these consumers.
@@ -6,7 +8,7 @@ The 2026-10-30 #1403 allocation places this source in v0.93.3 only where its cur
 
 ## Status
 
-The #1403 allocation schedules the full Runtime v4 foundation programme in v0.93.3. RV-01 through RV-11 are mandatory release scope. The prior design is not automatically approved: RV-01 must resolve its review findings before implementation admission.
+The #1403 allocation schedules the full Runtime v4 foundation programme in v0.93.3. RV-01 through RV-11 are mandatory release scope. Runtime #292 (RV-01), #294 (RV-02), #298 (RV-03) and #300 (RV-09) are closed in the dated tracker snapshot. RV-10/#302 remains open and is owned by Worker #19. The full RV-01–RV-11 installed acceptance denominator remains unchanged; a subset of closed issues does not establish complete foundation acceptance.
 
 ## Purpose
 
