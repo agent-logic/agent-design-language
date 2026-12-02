@@ -1,6 +1,6 @@
 # Public source coverage
 
-`coverage.py` implements the public coverage producer for ADL #1223. Its selected
+The native `adl-ci-contracts coverage` command implements the public coverage producer for ADL #1223. Its selected
 job is required by the stable `adl-coverage` aggregate; private owner obligations
 remain separate until their retirement is reconciled. Passing its contract tests does not
 establish an instrumented result or permit retirement of private test obligations.
@@ -16,8 +16,8 @@ inventory. LLVM JSON and LCOV remain alongside the combined result.
 Run from a committed checkout with an output directory outside the checkout:
 
 ```sh
-python3 tools/public_adl/coverage.py --mode pull_request --base <base-commit> --output <fresh-output-directory>
-python3 tools/public_adl/coverage.py --mode full --output <fresh-output-directory>
+cargo run --locked --manifest-path tools/ci_contracts/Cargo.toml -- coverage --mode pull_request --base <base-commit> --output <fresh-output-directory>
+cargo run --locked --manifest-path tools/ci_contracts/Cargo.toml -- coverage --mode full --output <fresh-output-directory>
 ```
 
 The existing policy remains 80% changed-file line coverage for PRs, and 90%
@@ -32,7 +32,7 @@ pattern declared by cargo-llvm-cov. Unix exec can discard pending facade counter
 the resulting measurement must be inspected rather than assuming those lines
 were covered. Installed-package sandbox qualification remains a separate proof.
 
-`python3 -B tools/public_adl/test_coverage.py` checks malformed/missing data,
+`cargo test --locked --manifest-path tools/ci_contracts/Cargo.toml --test coverage` checks malformed/missing data,
 zero-line bypasses, duplicate ownership, dependency accounting and the existing
 threshold distinction. This is a deterministic PVF local-contract lane with no
 network, provider, compiler or production mutation.
