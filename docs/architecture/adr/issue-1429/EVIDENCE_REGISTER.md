@@ -50,3 +50,7 @@ Observed through operator-authorized gh on 2026-12-01. These observations establ
 - ADL `ab00bc0a0535864d09693eeda8e00bfad37ef040`: accepted/proposed ADR inventories, both WBS baselines, source retirement and repository ownership contracts.
 
 No broad runtime, cloud, model, package or installed qualification was executed. The absence of a row-level selected decision remains a gap even when the family contract specifies a requirement. Historical accepted ADR source links are not silently rewritten into current private-owner paths.
+
+## Previous-milestone adapter sidecar reconciliation
+
+ADL1275 / [PR1354](https://github.com/agent-logic/agent-design-language/pull/1354): final head `9a4f917d233ea04d2d4fcd816c32148157c38bd3`, merge `8bdfd51f7ac6bef1701019b22b6cba4e7d5095bd`. Full report, original verifier source and13-row contract inventory inspected; all seven actual migrated launchers and descriptors read at their pinned revisions through gh. Launcher bytes match across all seven. The original report's source/review/provenance checks are retained owner observations, not fresh execution by this audit. No-new-ADR rationale and bootstrap limitations are recorded in the ordinary lifecycle companion record.
