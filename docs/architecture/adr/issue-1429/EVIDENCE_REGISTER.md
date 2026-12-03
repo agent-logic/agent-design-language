@@ -66,3 +66,10 @@ Authenticated gh main readback returned `d1f95f1c2ead5b5e54b534f566c9dc313ad517a
 | Exact-base signed contained-tool classification correction | [#336](https://github.com/agent-logic/agent-logic-runtime/pull/336) | `860c13be59f1ca0b8bad05d039e4d0155f9faf7e` | `9876a64da86389d4d95e9164759c262e82ec7e85` |
 
 Review and validation statements in the PRs are retained producer claims; this read-only documentation audit did not rerun them or independently requalify packages. Fresh issue readback still finds Runtime302/313/315/337 and ADL1352 open. The standing and native-generation companion supplements record the inspected choices while preserving all fifteen unresolved rows.
+
+## Open implementation-source observations (not included in delivered count)
+
+- Runtime [PR344 / issue337](https://github.com/agent-logic/agent-logic-runtime/pull/344), observed OPEN at `fbb1cab57152be19e5424a5d9032b4ee2c722f19`: module configuration, component/host construction, durable evidence consumer, submission table and shared-core README inspected. The successor-adoption supplement records selected source boundaries without treating the draft as delivered.
+- Runtime [PR319 / issue313](https://github.com/agent-logic/agent-logic-runtime/pull/319), observed OPEN at `91dafa01bdd337c5e7c66654b89ade88f3b7b7c4`: bounded implementation-design sections, target-publication/recovery decisions and governed designation contract inspected. Partial component evidence and reviewed design do not prove complete or installed migration. Sprint2D remains stopped.
+
+Neither open PR adds to the forty delivered PR identities or closes an unresolved package row. These observations establish selected draft-source choices only; producer qualification and future acceptance remain separate.
