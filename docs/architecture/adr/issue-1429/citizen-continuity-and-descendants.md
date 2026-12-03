@@ -34,7 +34,7 @@ No historical accepted record is replaced. Compare with ADR 0013 and candidates 
 
 ## Validation and approval boundary
 
-Read-only contract and actual CM03 delivery inspection. CM02 same-identity migration and CM04 installed qualification remain unresolved source/decision correspondence; source delivery is not installed acceptance. Existing Proposed/Deferred records retain their statuses. No citizen action, Runtime restart, acceptance decision or release is authorized by this draft.
+Read-only contract and actual CM03 delivery inspection. The later supplements map CM02 selected draft architecture and identify CM04 as qualification-only. Complete installed migration and its qualification remain unproved; source documentation is not installed acceptance. Existing Proposed/Deferred records retain their statuses. No citizen action, Runtime restart, acceptance decision or release is authorized by this draft.
 
 ## Delivered CM03 descendant choices
 

@@ -41,7 +41,7 @@ The [WP04 archive](https://github.com/agent-logic/agent-logic-runtime/blob/f4924
 
 The [WP05 executor](https://github.com/agent-logic/agent-logic-runtime/blob/f49241ef523a139567b584f01d6d07c7590ba841/docs/ghb/EXECUTION_WP05.md) constructs immutable typed candidate bodies and reuses provider/admission/deadline/cancellation/artifact owners. Host-owned reservations precede dispatch; unknown usage retains those charges. A fresh experiment identity cannot reuse a partially populated directory. Capacity remains occupied until dispatched blocking transport completes; caller cancellation is not server cancellation. This typed-data profile does not execute candidate native code or supply OS containment. The six historical local development jobs and later paired evaluator trial retain distinct denominators and do not establish installed activation.
 
-WP07 birthday integration, WP08 activation/rollback, WP09 installed resident integration, WP10 recursive-component scope, WP11 Gate A/B experiments and WP12 final research claims remain unresolved row-level correspondence. Selection/evaluation recommendations alone cannot close those rows.
+WP07 birthday integration, WP08 activation/rollback, WP10 recursive-component scope, WP11 Gate A/B design and WP12 final research claim correspondence remain unresolved. The successor-adoption companion maps WP09 current selected module architecture; its installed integration remains unproved, which alone is not a missing ADR decision. Selection/evaluation recommendations alone cannot close those rows.
 
 ## Existing Birthday activation and remaining GHB bridge
 

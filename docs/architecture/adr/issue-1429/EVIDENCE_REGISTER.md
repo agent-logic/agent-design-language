@@ -65,7 +65,7 @@ Authenticated gh main readback returned `d1f95f1c2ead5b5e54b534f566c9dc313ad517a
 | Complete transport TLS renewal and composed checkpoint lineage | [#332](https://github.com/agent-logic/agent-logic-runtime/pull/332) | `f3019d91f8c14af2ce7b72a6dc02c05662b39148` | `9d09a642bac74de8780a486ea837fbdcb53527c4` |
 | Exact-base signed contained-tool classification correction | [#336](https://github.com/agent-logic/agent-logic-runtime/pull/336) | `860c13be59f1ca0b8bad05d039e4d0155f9faf7e` | `9876a64da86389d4d95e9164759c262e82ec7e85` |
 
-Review and validation statements in the PRs are retained producer claims; this read-only documentation audit did not rerun them or independently requalify packages. Fresh issue readback still finds Runtime302/313/315/337 and ADL1352 open. The standing and native-generation companion supplements record the inspected choices while preserving all fifteen unresolved rows.
+Review and validation statements in the PRs are retained producer claims; this read-only documentation audit did not rerun them or independently requalify packages. Fresh issue readback still finds Runtime302/313/315/337 and ADL1352 open. The standing and native-generation companion supplements record the inspected choices while preserving the then-fifteen unresolved rows; the later focused selected-decision reconciliation below updates three dispositions without claiming execution.
 
 ## Open implementation-source observations (not included in delivered count)
 
