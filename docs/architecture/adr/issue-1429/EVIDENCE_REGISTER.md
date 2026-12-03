@@ -54,3 +54,15 @@ No broad runtime, cloud, model, package or installed qualification was executed.
 ## Previous-milestone adapter sidecar reconciliation
 
 ADL1275 / [PR1354](https://github.com/agent-logic/agent-design-language/pull/1354): final head `9a4f917d233ea04d2d4fcd816c32148157c38bd3`, merge `8bdfd51f7ac6bef1701019b22b6cba4e7d5095bd`. Full report, original verifier source and13-row contract inventory inspected; all seven actual migrated launchers and descriptors read at their pinned revisions through gh. Launcher bytes match across all seven. The original report's source/review/provenance checks are retained owner observations, not fresh execution by this audit. No-new-ADR rationale and bootstrap limitations are recorded in the ordinary lifecycle companion record.
+
+## Resumed audit: later Runtime delivery correspondence (2026-12-02)
+
+Authenticated gh main readback returned `d1f95f1c2ead5b5e54b534f566c9dc313ad517a1`. The original pinned source slices remain immutable; the following additional delivered slices were inspected separately, including their normative documents and typed edge/owner code. No current installed state is inferred from source or PR text.
+
+| Decision slice | Delivered PR | Final source head | Merge |
+| --- | --- | --- | --- |
+| INITIAL authority census, custody and strict continuity edge | [#330](https://github.com/agent-logic/agent-logic-runtime/pull/330) | `45f42a67c8a3deb016d78598613b7956c6fd657f` | `3de1542bb4a6d4bd6c9c84fff36b1558ce183022` |
+| Complete transport TLS renewal and composed checkpoint lineage | [#332](https://github.com/agent-logic/agent-logic-runtime/pull/332) | `f3019d91f8c14af2ce7b72a6dc02c05662b39148` | `9d09a642bac74de8780a486ea837fbdcb53527c4` |
+| Exact-base signed contained-tool classification correction | [#336](https://github.com/agent-logic/agent-logic-runtime/pull/336) | `860c13be59f1ca0b8bad05d039e4d0155f9faf7e` | `9876a64da86389d4d95e9164759c262e82ec7e85` |
+
+Review and validation statements in the PRs are retained producer claims; this read-only documentation audit did not rerun them or independently requalify packages. Fresh issue readback still finds Runtime302/313/315/337 and ADL1352 open. The standing and native-generation companion supplements record the inspected choices while preserving all fifteen unresolved rows.
