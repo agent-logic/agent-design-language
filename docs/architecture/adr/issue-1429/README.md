@@ -1,6 +1,6 @@
 # Milestone decision records — ADL #1429
 
-Status: Proposed documentation; independent review and owner acceptance pending. Existing accepted decisions are reused without rewriting their history.
+Status: Proposed architecture documentation. Exact-candidate independent review is retained through native issue1429; architectural acceptance remains with its decision owners. Existing accepted decisions are reused without rewriting their history.
 
 - [Beta 1 website-only scope and separate operational acceptance](beta1-website-only-successor.md)
 - [Citizen continuity, migration and descendant identity](citizen-continuity-and-descendants.md)
@@ -22,6 +22,9 @@ Status: Proposed documentation; independent review and owner acceptance pending.
 
 The [pinned evidence register](EVIDENCE_REGISTER.md) identifies owner revisions and delivered PR heads/merges. Private gh snapshots retain original observations; no credential or private artifact path is published.
 
+- [Owner revisit register](REVISIT_REGISTER.md).
+- [Historical implementation-source locators](HISTORICAL_SOURCE_LOCATORS.md).
+
 ## Completeness boundary
 
-Independent review identified additional Runtime, GHB and security correspondence gaps; every unresolved matrix row blocks completeness. The initial two-gap estimate is superseded. Final source reconciliation and review remain required. Proposed records are not new accepted architecture.
+The final selected-decision pass dispositions all 76 identities: 43 covered by existing/Proposed records and 33 justified no-new-ADR outcomes. Earlier gap counts mixed missing source decisions with unfinished implementation or qualification; concrete omissions were authored and row-specific source reviews distinguish the remaining execution obligations. Exact-candidate independent review and validation are separate mandatory delivery gates; this index does not grant approval. Proposed records are not new accepted architecture.

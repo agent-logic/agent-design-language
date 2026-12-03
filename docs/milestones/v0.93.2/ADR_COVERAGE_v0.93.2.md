@@ -1,6 +1,6 @@
 # v0.93.2 decision-to-ADR coverage — #1429
 
-Denominator: 38 retained package identities. Proposed documentation can cover a decision without accepting it. Every unresolved_gap blocks completeness. Independent v1 findings have been corrected below; re-review remains pending.
+Denominator: 38 retained package identities. Proposed documentation can cover a decision without accepting it. Every unresolved_gap would block completeness. Current selected-decision omissions were corrected through row-specific source review; final full-scope review is a separate mandatory delivery gate.
 
 | Package | Documentation disposition | Record / rationale | Owner evidence |
 | --- | --- | --- | --- |
@@ -43,10 +43,10 @@ Denominator: 38 retained package identities. Proposed documentation can cover a 
 | ADL-1275 | documented_no_new_adr | [0086 canonical content](../../../docs/adr/0086-csdlc-01.md); [0087 native single writer](../../../docs/adr/0087-csdlc-02.md); [adapter correspondence](../../../docs/architecture/adr/issue-1429/ordinary-lifecycle-evidence-invalidation.md). The thirteen-repository application preserves existing native authority: seven actual pinned launchers/descriptors inspected; six preserved contexts and package/lifecycle provenance independently distinguished in the delivered audit. Discovery creates no authority or parallel state. Bootstrap and cleanup limits remain explicit. | [issue #1275](https://github.com/agent-logic/agent-design-language/issues/1275); [merged PR #1354](https://github.com/agent-logic/agent-design-language/pull/1354) |
 | CSDLC-304 | covered | [ordinary-lifecycle-evidence-invalidation.md](../../../docs/architecture/adr/issue-1429/ordinary-lifecycle-evidence-invalidation.md); [0086-csdlc-01.md](../../../docs/adr/0086-csdlc-01.md); [0087-csdlc-02.md](../../../docs/adr/0087-csdlc-02.md) Explicit proposed decision record covers this package decision family; existing ADR scope and source/installed distinction preserved. Covered means documentation exists, not accepted architecture or delivered package. | [issue](https://github.com/agent-logic/cognitive-sdlc/issues/304); [merged PR #311](https://github.com/agent-logic/cognitive-sdlc/pull/311) |
 
-## Evidence and unresolved gates
+## Evidence and remaining acceptance boundaries
 
 See the [pinned delivery and review evidence register](../../architecture/adr/issue-1429/EVIDENCE_REGISTER.md). Owner source and PR bodies retain their historical checkpoint wording; merge is not architectural acceptance. GitHub formal reviews may be empty when native review evidence is retained elsewhere.
 
-- Every unresolved_gap requires package-specific decision/source correspondence; no index-only closure.
+- No selected-decision row is currently unresolved. Future selections and unfinished evidence obligations remain in the [owner revisit register](../../architecture/adr/issue-1429/REVISIT_REGISTER.md); they are not silently accepted.
 - Native preparation and issue binding succeeded under the qualified successor after #423 diagnosis. Original unknown-effect refusals remain separate retained evidence; no lifecycle state was bypassed.
-- Independent re-review and final source/link reconciliation remain required.
+- Exact-candidate independent review, native proof and publication evidence remain separate delivery gates; documentation does not approve architecture or release.

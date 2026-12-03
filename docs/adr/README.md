@@ -98,4 +98,6 @@ The operator individually accepted the twelve decisions under #945. Original can
 
 ## v0.93.2 / v0.93.3 reconciliation
 
-[Issue #1429 proposed decision records and coverage](../architecture/adr/issue-1429/README.md) retain existing statuses and historical acceptance. This index does not promote the proposed records; unresolved coverage remains explicit.
+[Issue #1429 proposed decision records and coverage](../architecture/adr/issue-1429/README.md) retain existing statuses and historical acceptance. This index does not promote the proposed records. Current selected decisions and justified no-new-ADR outcomes are mapped separately from future owner selections and unexecuted qualification. Retired pre-split source links use [historical source locators](../architecture/adr/issue-1429/HISTORICAL_SOURCE_LOCATORS.md), preserving original acceptance-era objects.
+
+Historical acceptance is not a current operational generation grant. ADR0056 retains the accepted v2-era decision; the later operator-reviewed #505 / [PR591](https://github.com/agent-logic/agent-design-language/pull/591) cutover establishes the subsequent v3 boundary. Use [CURRENT_AUTHORITY](../csdlc-v3/CURRENT_AUTHORITY.md) and the authenticated installed owner package for current lifecycle operations. This routing note changes neither historical ADR status nor supersession evidence.
