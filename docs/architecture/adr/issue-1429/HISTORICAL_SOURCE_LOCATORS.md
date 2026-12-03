@@ -133,4 +133,3 @@ Current owner links are separately pinned navigation aids. They do not claim byt
 - Original Git blob: `ecadac5c2e9e98b55930ebe6567f69fccb3803f7`.
 - Original path: `csdlc-v3/src/storage/semantic/journal_recovery.rs`.
 - Current owner navigation: [cognitive-sdlc / csdlc-v3/src/storage/semantic/journal_recovery.rs](https://github.com/agent-logic/cognitive-sdlc/blob/726ab87898e82bea8aeb2bc1b60a051fe788d1db/csdlc-v3/src/storage/semantic/journal_recovery.rs).
-
