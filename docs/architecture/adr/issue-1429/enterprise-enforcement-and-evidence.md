@@ -39,7 +39,7 @@ Complements accepted ADR 0078’s bounded omission/retention semantics and ADR 0
 
 ## Validation and approval boundary
 
-Read-only source and actual delivered PR inspection, no new security/product execution. The supplement below maps encrypted-message, checkpoint and managed-copy decisions from their distinct owner evidence; the #9 mapping alone does not establish them. Independent documentation/architecture review and owner acceptance of this proposed record remain pending.
+Read-only source and actual delivered PR inspection, no new security/product execution. The supplement below maps encrypted-message, checkpoint and managed-copy decisions from their distinct owner evidence; the #9 mapping alone does not establish them. Exact-candidate independent documentation/architecture review is retained separately through native issue1429. Architectural acceptance of this Proposed record remains with its decision owners.
 
 ## Message, checkpoint, incident and managed-copy correspondence
 
