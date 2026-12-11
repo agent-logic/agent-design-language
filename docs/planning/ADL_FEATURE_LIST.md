@@ -1,6 +1,6 @@
 # ADL Feature List
 
-Updated2026-10-31 by documentation reconciliation #1407. This is the capability overview and planning index for the Agent Logic system, not a claim that the public ADL repository contains private Runtime, CodeFriend or C-SDLC implementation.
+Current routing/status notes updated 2026-12-11 under #1432; original source baseline from 2026-10-31 reconciliation #1407 is preserved. This is the capability overview and planning index for the Agent Logic system, not a claim that the public ADL repository contains private Runtime, CodeFriend or C-SDLC implementation.
 
 ## Scope and source truth
 
@@ -26,10 +26,10 @@ MVP v0.95 is convergence, not universal subsystem completion. Every retained roa
 
 | Milestone | Scope | Planned WPs |
 | --- | --- | --- |
-| [v0.93.2](../milestones/v0.93.2/README.md) | CodeFriend Beta1 and enterprise security | Existing execution graph |
-| [v0.93.3](../milestones/v0.93.3/README.md) | Runtime v4 plus existing #1352 | 15 |
-| [v0.93.4](../milestones/v0.93.4/README.md) | C-SDLC v4 plus eight governance/continuity foundations | 17 |
-| [v0.93.5](../milestones/v0.93.5/README.md) | GHB | 17 |
+| [v0.93.2](../milestones/v0.93.2/README.md) | Existing Beta Sprints 1–5 plus separate GHB program Sprint 1 | 36 |
+| [v0.93.3](../milestones/v0.93.3/README.md) | Runtime v4 foundations, eight standing/continuity prerequisites and GHB program Sprints 2/3 | 38 |
+| [v0.93.4](../milestones/v0.93.4/README.md) | C-SDLC v4 tooling | 9 |
+| [v0.93.5](../milestones/v0.93.5/README.md) | Superseded/vacated GHB schedule; historical feature sources retained | 0 |
 | [v0.93.6](../milestones/v0.93.6/README.md) | Remaining governance/social cognition | 17 |
 | [v0.93.7](../milestones/v0.93.7/README.md) | Affect8/humour4 plus integrated qualification/tail | 25 |
 | [v0.94](../milestones/v0.94/README.md) | Secure execution/trust, signed/queryable trace, reasoning graph and mental time travel | Candidate wave8 |
@@ -48,9 +48,9 @@ CodeFriend v1 portability consumes Beta1's actual onboarding/repository/report/e
 
 ## Full feature inventory
 
-The source-status column is a dated snapshot at the baseline revision, not current qualification. Follow each stable ID in the acceptance crosswalk for current owner, delivery, proof and residuals.
+Implementation labels retain the dated source baseline and its proof limits. Explicit current scope notes and delivery targets follow #1416; they do not establish new qualification. Follow each stable ID in the acceptance crosswalk together with the current roadmap for owner, delivery, proof and residuals.
 
-| ID | Feature | Source status (historical snapshot) | Current delivery home |
+| ID | Feature | Source baseline / current scope notes | Current delivery home |
 | --- | --- | --- | --- |
 | F-001 | Deterministic workflow execution | Implemented | v0.93.3/RV-08 |
 | F-002 | ExecutionPlan runtime | Implemented | v0.93.3/RV-08 |
