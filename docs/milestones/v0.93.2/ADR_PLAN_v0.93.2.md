@@ -4,7 +4,7 @@
 
 ## Status
 
-ADR reconciliation under [ADL #1429](https://github.com/agent-logic/agent-design-language/issues/1429). Documentation audit in progress; no milestone completeness, release or new architectural acceptance is claimed.
+ADR reconciliation under [ADL #1429](https://github.com/agent-logic/agent-design-language/issues/1429). Documentation audit delivered and issue closed; no milestone completeness, release or new architectural acceptance is claimed.
 
 ## Scope and denominator
 

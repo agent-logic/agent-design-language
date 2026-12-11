@@ -241,7 +241,10 @@ replay capability rather than maintaining new native implementations of complete
 experiments. Owner qualification obligations remain separate and unfulfilled by
 this removal. Full transition admission and issue acceptance remain pending.
 
-## Current public release-version check
+## Public release-version check delivery record
+
+The `0.92.1` result below is the historical validation result, not the current
+public source version (`0.93.2`). See the [current release history](../releases/milestones/README.md).
 
 `check_release_version_surfaces.sh` is selected by public CLI validation. Its
 three Python TOML/JSON readers are replaced by native `release-version-source`

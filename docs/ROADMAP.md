@@ -4,13 +4,22 @@ ADL's public repository owns language contracts, schemas and CLI dispatch.
 Product implementations have [separate repository owners](REPOSITORIES.md).
 For installation and a first local run, start with the [quickstart](../README.md).
 
+## Published releases and current development
+
+The latest published engineering milestone is [v0.93.1](https://github.com/agent-logic/agent-design-language/releases/tag/v0.93.1),
+accepted ready to deploy, undeployed. The [release history](releases/milestones/README.md)
+covers v0.92.0 through v0.93.1, including the administrative v0.92.2 record.
+Current development/public CLI source is v0.93.2; it has no published release.
+
 ## Current work
 
 The current delivery plan is [v0.93.2](milestones/v0.93.2/README.md):
 CodeFriend Beta 1, enterprise security, and a separate GHB program Sprint 1 audit/spec/schema stream across the owning repositories.
 Use its [created issue index](milestones/v0.93.2/ISSUES_v0.93.2.md) and
 [execution graph](milestones/v0.93.2/EXECUTION_PLAN_v0.93.2.json) for scope and
-ordering. The [Sprint 2 preparation packet](milestones/v0.93.2/sprint-2-preparation/README.md)
+ordering. Use the [December 11 delivery checkpoint](milestones/v0.93.2/STATUS_v0.93.2.md)
+and [remaining closeout checklist](milestones/v0.93.2/MONDAY_CLOSEOUT_v0.93.2.md)
+for present status. The [Sprint 2 preparation packet](milestones/v0.93.2/sprint-2-preparation/README.md)
 records a newer checkpoint than the opening prose retained in the milestone
 README. Planning pages and prepared cards do not establish delivered features.
 
@@ -38,16 +47,16 @@ it is not a new product release or a replacement for the existing sprint plan.
 
 ## Milestone index
 
-This index was checked on **2026-10-20**. GitHub links show live scope and state;
+Milestones 1–5 were checked on **2026-12-11**. GitHub links show live scope and state;
 tracked summaries retain dated planning and acceptance evidence. Counts are
 omitted deliberately because they change independently of release acceptance.
 
 | Milestone | GitHub state at check | Tracked scope and remaining outcome |
 | --- | --- | --- |
-| [v0.92.1](https://github.com/agent-logic/agent-design-language/milestone/1) | Open | [Summary](archives/HISTORICAL_FILES_1395.md#find-and-restore-a-historical-path "Archived: docs/milestones/v0.92.1/README.md"). Retained Runtime/Observatory backlog includes [#84](https://github.com/agent-logic/agent-design-language/issues/84) and [#251](https://github.com/agent-logic/agent-design-language/issues/251). Resolve their owner/disposition and the [release criteria](archives/HISTORICAL_FILES_1395.md#find-and-restore-a-historical-path "Archived: docs/milestones/v0.92.1/RELEASE_PLAN_v0.92.1.md") before declaring the milestone terminal. Public ADL cleanup does not revive Unity work. |
+| [v0.92.1](https://github.com/agent-logic/agent-design-language/milestone/1) | Closed, three retained backlog issues open | [Summary](archives/HISTORICAL_FILES_1395.md#find-and-restore-a-historical-path "Archived: docs/milestones/v0.92.1/README.md"). Retained Runtime/Observatory backlog includes [#84](https://github.com/agent-logic/agent-design-language/issues/84) and [#251](https://github.com/agent-logic/agent-design-language/issues/251). The [published record](releases/milestones/v0.92.1.md) and historical backlog disposition remain distinct: milestone closure does not close retained backlog issues. Public ADL cleanup does not revive Unity work. |
 | [v0.92.2](https://github.com/agent-logic/agent-design-language/milestone/2) | Closed | [Accepted handoff and explicit limitations](archives/HISTORICAL_FILES_1395.md#find-and-restore-a-historical-path "Archived: docs/milestones/v0.92.2/NEXT_MILESTONE_HANDOFF_v0.92.2.md"). A closed milestone does not erase the retained deferrals. |
 | [v0.93](https://github.com/agent-logic/agent-design-language/milestone/3) | Open, deferred planning | [Historical planning package](milestones/v0.93/README.md). Its original scope was subsequently split; follow the current [v0.93.2 allocation register](milestones/v0.93.2/REALLOCATION_1296.json) rather than treating the original candidate list as an active delivery commitment. Remaining scope needs explicit allocation and owner acceptance. |
-| [v0.93.1](https://github.com/agent-logic/agent-design-language/milestone/4) | Open | [Dated status](milestones/v0.93.1/README.md) and [publication candidate](milestones/v0.93.1/publication-1236/RELEASE_NOTES_CANDIDATE.md). Zero open issues at the checked milestone snapshot is not final release acceptance: the retained candidate remains an unapproved draft with final lockset, document/reviewer and launch acceptance limits. Reconcile those records with the successor scope before closure. |
+| [v0.93.1](https://github.com/agent-logic/agent-design-language/milestone/4) | Closed | [Published engineering milestone record](releases/milestones/v0.93.1.md): accepted ready to deploy, undeployed. The older draft candidate remains historical evidence, not current publication status. No live Beta 1 launch is inferred. |
 | [v0.93.2](https://github.com/agent-logic/agent-design-language/milestone/5) | Open | [Current plan](milestones/v0.93.2/README.md), [five sprint umbrellas](milestones/v0.93.2/ISSUES_v0.93.2.md), and [release criteria](milestones/v0.93.2/RELEASE_PLAN_v0.93.2.md). Integration, qualification, review and authorized launch remain distinct outcomes. |
 
 No milestone was closed or issue reassigned by this documentation change.
