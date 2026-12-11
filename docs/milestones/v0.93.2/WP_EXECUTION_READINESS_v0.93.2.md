@@ -39,7 +39,7 @@ These four existing issues are included in v0.93.2 without duplication. The open
 
 ## Independent CI work
 
-[CI-205 / C-SDLC #205](https://github.com/agent-logic/cognitive-sdlc/issues/205) must also complete in v0.93.2. It is an independent Sprint 3 track, not part of or dependent on lifecycle simplification #296–299. It covers CI across code and non-paper documentation repositories; papers remain excluded. The milestone quality gate requires its completion. Its existing v0.93.1 title and unassigned GitHub milestone await metadata reconciliation. No execution is started.
+[CI-205 / C-SDLC #205](https://github.com/agent-logic/cognitive-sdlc/issues/205) is closed as of December 11, 2026. This independent Sprint 3 track covers code and non-paper documentation repositories, excludes papers and remains separate from #296–299. Reuse its accepted evidence at the milestone quality gate; see the [dated checkpoint](STATUS_v0.93.2.md). Opening-era unassigned metadata is not a current implementation blocker.
 
 ## Approved sidecars
 
