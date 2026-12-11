@@ -159,7 +159,7 @@ The source-status column is a dated snapshot at the baseline revision, not curre
 | F-107 | First true Gödel-agent birthday | Planned | v0.93.5/GHB-WP00..GHB-WP12 |
 | F-108 | Opening repository split | Planned; operator-selected v0.93.1 opening phase | Delivered source allocation/history #1223 and repository map |
 | F-109 | Runtime v4 CSM plugin system | Required v0.93.2 outcome; not implemented by planning | v0.93.3/RV-01..RV-11 |
-| F-110 | CodeFriend launch after qualified Beta 1 | Required v0.93.1 release outcome; audience/environment/limits resolved before launch | v0.93.2/CF-B1-01..05,CF-92 |
+| F-110 | CodeFriend launch after qualified Beta 1 | Launch carried from v0.93.1 into v0.93.2; audience/environment/limits resolved before launch. The published v0.93.1 record remains ready to deploy, undeployed | v0.93.2/CF-B1-01..05,CF-92 |
 | F-111 | CodeFriend versioned artifact templates and style guides | Required v0.93.1; operator confirmed | v0.93.2/CF-B1-01..05,CF-92 |
 | F-112 | Citizen reproduction and migration | Required v0.93.2; operator confirmed | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
 | F-113 | Constitutional citizenship, rights/duties, and governance review | Planned | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
