@@ -157,6 +157,20 @@
       "replacement": "tools/public_contracts/src/bridge_proof.rs",
       "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- csm-gateway-proof SUMMARY.json",
       "proof": "Two focused positive/governance/redaction/malformed fixture groups PASS, including interpreter-denial execution; independent obligation review found no actionable findings. Positive integer and typed-list requirements, strict UTF-8, and numeric-character account-hash rejection are explicit fail-closed narrowings. Offline retained proof audit only; no AWS or Runtime execution."
+    },
+    {
+      "path": "adl/tools/select_validation_lanes.py",
+      "mode": "100755",
+      "blob": "310945ca1fdab4129ac182bc889680f634217e66",
+      "bytes": 23739,
+      "sha256": "78c86a1532b34142b8ff94f4628e33dd3ab58d8e10c76a47bd910839e4680d52",
+      "preservation": {
+        "revision": "784df7a42bb427f0f0df8a41829b96ffbe9904de",
+        "path": "adl/tools/select_validation_lanes.py"
+      },
+      "replacement": "tools/public_contracts/src/validation_selector.rs",
+      "caller": "adl/tools/select_validation_lanes.sh",
+      "proof": "Eight focused native groups and wrapper help PASS under interpreter denial. Six original/native JSON and text parity groups PASS including all2359 tracked paths. Independent review closed malformed-selector, regex class, pinned-shell, exit-code, eager-validation and compiled-pattern-cache findings. Unsupported class operators and invalid UTF-8 Git names explicitly refuse; no current lane execution or full platform acceptance claimed."
     }
   ],
   "remaining_python_exception_budget": {

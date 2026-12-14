@@ -52,7 +52,11 @@ pub fn normalized(manifest: &Value, entry: &Value) -> Result<Value> {
             .context("entry must be an object")?
             .clone(),
     );
-    merged.insert("path_selectors".into(), json!(selectors(entry)?));
+    let patterns = selectors(entry)?;
+    for pattern in patterns {
+        compile_selector(pattern.as_str().context("selector must be a string")?)?;
+    }
+    merged.insert("path_selectors".into(), json!(patterns));
     let value = Value::Object(merged);
     for key in METADATA {
         ensure!(
@@ -140,67 +144,67 @@ pub fn load_manifest(path: &Path) -> Result<Value> {
 /// Python fnmatch-style selectors: `*` crosses slash boundaries and matching is
 /// anchored. Newlines in Git paths remain part of the literal selected path.
 pub fn matches(path: &str, hints: &[Value]) -> Result<bool> {
+    let mut matched = false;
     for hint in hints {
         let hint = hint.as_str().context("selector must be a string")?;
-        if path == hint {
-            return Ok(true);
-        }
-        let chars: Vec<_> = hint.chars().collect();
-        let mut i = 0;
-        let mut pattern = "(?s)^".to_owned();
-        while i < chars.len() {
-            match chars[i] {
-                '*' => pattern.push_str(".*"),
-                '?' => pattern.push('.'),
-                '[' => {
-                    let start = i;
-                    let mut end = i + 1;
-                    if end < chars.len() && chars[end] == '!' {
-                        end += 1;
-                    }
-                    if end < chars.len() && chars[end] == ']' {
-                        end += 1;
-                    }
-                    while end < chars.len() && chars[end] != ']' {
-                        end += 1;
-                    }
-                    if end == chars.len() {
-                        pattern.push_str("\\[");
-                    } else {
-                        let class: String = chars[start + 1..end].iter().collect();
-                        ensure!(
-                            !["&&", "~~", "--", "||"].iter().any(|op| class.contains(op)),
-                            "selector character class requires explicit classification"
-                        );
-                        pattern.push('[');
-                        let mut j = start + 1;
-                        if chars[j] == '!' {
-                            pattern.push('^');
-                            j += 1;
-                        } else if chars[j] == '^' {
-                            pattern.push('\\');
-                        }
-                        for c in &chars[j..end] {
-                            if *c == '\\' {
-                                pattern.push_str("\\\\");
-                            } else {
-                                pattern.push(*c);
-                            }
-                        }
-                        pattern.push(']');
-                        i = end;
-                    }
-                }
-                c => pattern.push_str(&regex::escape(&c.to_string())),
-            }
-            i += 1;
-        }
-        pattern.push('$');
-        if regex::Regex::new(&pattern)?.is_match(path) {
-            return Ok(true);
-        }
+        let pattern = compile_selector(hint)?;
+        matched |= path == hint || pattern.is_match(path);
     }
-    Ok(false)
+    Ok(matched)
+}
+fn compile_selector(hint: &str) -> Result<regex::Regex> {
+    let chars: Vec<_> = hint.chars().collect();
+    let mut i = 0;
+    let mut pattern = "(?s)^".to_owned();
+    while i < chars.len() {
+        match chars[i] {
+            '*' => pattern.push_str(".*"),
+            '?' => pattern.push('.'),
+            '[' => {
+                let start = i;
+                let mut end = i + 1;
+                if end < chars.len() && chars[end] == '!' {
+                    end += 1;
+                }
+                if end < chars.len() && chars[end] == ']' {
+                    end += 1;
+                }
+                while end < chars.len() && chars[end] != ']' {
+                    end += 1;
+                }
+                if end == chars.len() {
+                    pattern.push_str("\\[");
+                } else {
+                    let class: String = chars[start + 1..end].iter().collect();
+                    ensure!(
+                        !["&&", "~~", "--", "||"].iter().any(|op| class.contains(op)),
+                        "selector character class requires explicit classification"
+                    );
+                    pattern.push('[');
+                    let mut j = start + 1;
+                    if chars[j] == '!' {
+                        pattern.push('^');
+                        j += 1;
+                    } else if chars[j] == '^' {
+                        pattern.push('\\');
+                    }
+                    for c in &chars[j..end] {
+                        if *c == '\\' {
+                            pattern.push_str("\\\\");
+                        } else {
+                            pattern.push(*c);
+                        }
+                    }
+                    pattern.push(']');
+                    i = end;
+                }
+            }
+            c => pattern.push_str(&regex::escape(&c.to_string())),
+        }
+        i += 1;
+    }
+    pattern.push('$');
+    Ok(regex::Regex::new(&pattern)?)
 }
 fn entry(
     manifest: &Value,
@@ -259,6 +263,30 @@ pub fn select(
     paths: &[String],
 ) -> Result<Plan> {
     validate_manifest(manifest)?;
+    let mut compiled = BTreeMap::new();
+    for source in manifest["lanes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .chain(manifest["special_surfaces"].as_object().unwrap().values())
+    {
+        for pattern in selectors(source)? {
+            let pattern = pattern.as_str().context("selector must be a string")?;
+            if !compiled.contains_key(pattern) {
+                compiled.insert(pattern.to_owned(), compile_selector(pattern)?);
+            }
+        }
+    }
+    let matches = |path: &str, hints: &[Value]| -> Result<bool> {
+        for hint in hints {
+            let hint = hint.as_str().context("selector must be a string")?;
+            let pattern = compiled.get(hint).context("selector not compiled")?;
+            if path == hint || pattern.is_match(path) {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    };
     let mut selected = BTreeMap::<String, Value>::new();
     let mut order = Vec::new();
     for path in paths {

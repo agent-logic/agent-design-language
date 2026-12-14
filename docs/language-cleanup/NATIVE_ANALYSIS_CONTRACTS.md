@@ -31,10 +31,10 @@ promoted to success. Final source retirement is recorded separately in
 `final-transition.json`; this document does not grant retirement or a Python
 exception.
 
-## Validation selector candidate
+## Validation selector
 
-The native `validation-selector` remains a candidate while the Python selector
-and its callers are retained. It preserves public manifest selection and deferred
+The native `validation-selector`, exposed by `adl/tools/select_validation_lanes.sh`,
+preserves public manifest selection and deferred
 obligations; a selected plan is not validation proof. Execution requires `--run`
 and uses `/bin/sh`, with command output kept separate from JSON plan output.
 
