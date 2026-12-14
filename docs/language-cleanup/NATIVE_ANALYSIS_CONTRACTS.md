@@ -170,3 +170,19 @@ The old `test_validation_manager.sh` currently fails immediately because its
 full suite and the separate remote-consumer shell suite are not claimed passed;
 their inline-interpreter migration and supported-platform proof remain pending.
 Retired private selector topology is not restored by this public port.
+
+## Skill frontmatter syntax and safety
+
+`adl/tools/validate_skill_frontmatter.sh` uses the native YAML event parser.
+Raw duplicate scalar keys refuse at every mapping, including nested mappings.
+Aliases and custom/class tags refuse; quoted text, comments and block scalars
+remain inert. Thirty-five original Ruby pass/fail cases match; three focused
+native groups pass under interpreter denial. The tracked pr-run skill passes
+both validators. This checks metadata only and never executes skill content.
+
+Native validation bounds the complete file to 1 MiB and nesting to 128 before
+recursive parsing. Tag directives and unquoted date/symbol-like scalar forms
+conservatively refuse; quote intended strings. Explicit float tags support
+decimal/exponent and YAML dot infinity/NaN forms; unsupported exotic numeric
+forms refuse. Duplicate keys inside complex mapping keys are also checked.
+These stricter boundaries are not a claim of complete Psych language parity.
