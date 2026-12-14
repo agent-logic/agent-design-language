@@ -2,6 +2,13 @@ use std::path::PathBuf;
 fn main() {
     let mut args = std::env::args().skip(1);
     let action = args.next().unwrap_or_default();
+    if action == "skill-frontmatter" {
+        if let Err(error) = adl_ci_contracts::frontmatter::cli(&args.collect::<Vec<_>>()) {
+            eprintln!("validate_skill_frontmatter.sh: {error}");
+            std::process::exit(1);
+        }
+        return;
+    }
     if action == "ci" {
         if let Err(e) = adl_ci_contracts::ci::cli(&args.collect::<Vec<_>>()) {
             eprintln!("{e}");

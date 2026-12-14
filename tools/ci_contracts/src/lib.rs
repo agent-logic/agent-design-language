@@ -300,3 +300,5 @@ pub fn aggregation_contract(root: &Path) -> Result<(), String> {
     }
     Ok(())
 }
+
+pub mod frontmatter;

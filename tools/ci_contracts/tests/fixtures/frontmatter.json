@@ -1,0 +1,180 @@
+{
+  "scope": "Synthetic pre-port Ruby validator pass/fail migration oracle; native stricter boundaries are explicitly tested separately.",
+  "cases": [
+    {
+      "name": "ordinary",
+      "text": "---\nname: fixture\ndescription: Native proof\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "nested",
+      "text": "---\nmetadata:\n  owner: adl\n  lanes: [docs, source]\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "duplicate",
+      "text": "---\nname: one\nname: two\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "nested_duplicate",
+      "text": "---\nmetadata:\n  owner: one\n  owner: two\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "flow_duplicate",
+      "text": "---\nmetadata: {owner: one, owner: two}\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "quoted_duplicate",
+      "text": "---\n\"name\": one\nname: two\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "alias",
+      "text": "---\nname: &n fixture\ndescription: *n\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "anchor_without_alias",
+      "text": "---\nname: &n fixture\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "quoted_alias",
+      "text": "---\nname: \"*n &n !ruby/object\"\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "comment_alias",
+      "text": "---\nname: fixture # *n !ruby/object\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "block_scalar",
+      "text": "---\ndescription: |\n  *n !ruby/object\n  name: text\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "date",
+      "text": "---\ndate: 2026-12-14\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "quoted_date",
+      "text": "---\ndate: \"2026-12-14\"\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "timestamp",
+      "text": "---\ndate: 2026-12-14T10:20:30Z\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "symbol",
+      "text": "---\nname: :fixture\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "quoted_symbol",
+      "text": "---\nname: \":fixture\"\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "object_tag",
+      "text": "---\nname: !ruby/object:Object {}\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "invalid",
+      "text": "---\nname: [unterminated\n\n---\n# Body\n",
+      "original_pass": false
+    },
+    {
+      "name": "empty",
+      "text": "---\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "comment_only",
+      "text": "---\n# nothing\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "null",
+      "text": "---\n~\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "sequence",
+      "text": "---\n- one\n- two\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "safe_scalars",
+      "text": "---\nyes: true\ncount: 1\nratio: 1.5\nnothing: null\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "repeated_sequence_maps",
+      "text": "---\nrows:\n  - name: first\n  - name: second\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "complex_key",
+      "text": "---\n? [a, b]\n: value\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "str_tag",
+      "text": "---\nname: !!str fixture\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "int_tag",
+      "text": "---\ncount: !!int 5\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "invalid_int_tag",
+      "text": "---\ncount: !!int nope\n\n---\n# Body\n",
+      "original_pass": true
+    },
+    {
+      "name": "invalid_float_tag",
+      "text": "---\nvalue: !!float abc\n---\n",
+      "original_pass": false
+    },
+    {
+      "name": "invalid_float_tag_dots",
+      "text": "---\nvalue: !!float 1.2.3\n---\n",
+      "original_pass": false
+    },
+    {
+      "name": "float_tag",
+      "text": "---\nvalue: !!float 1.25\n---\n",
+      "original_pass": true
+    },
+    {
+      "name": "float_inf",
+      "text": "---\nvalue: !!float .inf\n---\n",
+      "original_pass": true
+    },
+    {
+      "name": "float_nan",
+      "text": "---\nvalue: !!float .nan\n---\n",
+      "original_pass": true
+    },
+    {
+      "name": "float_exponent",
+      "text": "---\nvalue: !!float 1.2e+3\n---\n",
+      "original_pass": true
+    },
+    {
+      "name": "float_underscores",
+      "text": "---\nvalue: !!float 1_234.5\n---\n",
+      "original_pass": true
+    }
+  ]
+}

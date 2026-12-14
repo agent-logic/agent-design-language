@@ -385,6 +385,19 @@
       },
       "replacement": "tools/public_contracts/tests/first_proof.rs",
       "disposition": "Shell entry point retained; original exact tracked reproduction and missing-classification assertion ported with native timing/evidence/tamper regressions."
+    },
+    {
+      "path": "adl/tools/validate_skill_frontmatter.sh",
+      "mode": "100644",
+      "blob": "5e577a219bf5fba6d15bf0fb16bbc29d482ccf8f",
+      "bytes": 1344,
+      "sha256": "fb090ed767cbf58d11fad831eb933ab701ac294932179ea0ea42740c78e427fc",
+      "preservation": {
+        "revision": "07dafc8619e1459092e7159051c2e43c490c3454",
+        "path": "adl/tools/validate_skill_frontmatter.sh"
+      },
+      "replacement": "tools/ci_contracts/src/frontmatter.rs",
+      "disposition": "Shell entry point retained; executable Ruby removed. Thirty-five original Ruby pass/fail oracle cases match native YAML validation; three focused groups pass under interpreter denial; tracked pr-run SKILL.md passes original/native. Independent explicit-float finding fixed and closed. Native bounds: 1 MiB file,128 nesting; custom tags/tag directives and date/symbol-like unquoted scalar forms conservatively refuse; explicit floats support decimal/exponent and YAML dot infinity/NaN forms. Historical text and quoted/comment/block-scalar tags are not executed."
     }
   ]
 }
