@@ -77,3 +77,15 @@ links retain the non-recursive behavior of the former scanner.
 `--check` reports blockers without writing the generated report. `--report-out`
 selects an alternate generated-report path. Historical references remain visible
 as evidence and are never executed or reclassified as current workflow authority.
+
+## Retained demo-proof coverage
+
+`adl/tools/validate_v092_demo_proof_coverage.sh` checks the historical #308
+tables, predecessor metadata and retained artifact references. It does not run
+the commands written in those historical tables. Universal newlines are
+normalized before predecessor section boundaries are checked. Parent-directory
+artifact paths are explicitly refused rather than accepted as retained evidence.
+
+The test entry point runs isolated metadata regressions and then audits the real
+retained packet. Missing real evidence remains a failing gate; synthetic fixture
+success cannot substitute for that packet or establish current qualification.

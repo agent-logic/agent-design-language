@@ -31,8 +31,17 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "demo-proof-coverage" {
+        return adl_public_contracts::demo_coverage::cli(&a[1..]);
+    }
     if action == "command-scan" {
-        match adl_public_contracts::command_scan::cli(&a[1..]) {Ok(code)=>std::process::exit(code),Err(error)=>{eprintln!("command-scan: {error:#}");std::process::exit(2);}}
+        match adl_public_contracts::command_scan::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("command-scan: {error:#}");
+                std::process::exit(2);
+            }
+        }
     }
     if action == "ccc-v0" {
         if let Err(error) = adl_public_contracts::ccc::cli(&a[1..]) {
@@ -45,7 +54,9 @@ fn run() -> Result<()> {
         return adl_public_contracts::gcp_diagram::cli(&a[1..]);
     }
     if action == "csm-gateway-proof" {
-        if a.len()!=2 { bail!("usage: csm-gateway-proof SUMMARY.json"); }
+        if a.len() != 2 {
+            bail!("usage: csm-gateway-proof SUMMARY.json");
+        }
         adl_public_contracts::bridge_proof::audit(std::path::Path::new(&a[1]))?;
         println!("PASS validate_v0917_csm_api_gateway_bridge_proof");
         return Ok(());

@@ -221,7 +221,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/validate_v0913_quality_gate_review_surfaces.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- csm-gateway-proof SUMMARY.json` | tool surface | historical audit | Offline retained Gateway summary, policy, route and redaction checks; no AWS or Runtime execution. |
 | `adl/tools/validate_v0922_runtime_qualification.py` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
-| `adl/tools/validate_v092_demo_proof_coverage.py` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
+| `adl/tools/validate_v092_demo_proof_coverage.sh` | tool surface | historical audit | Native retained #308 metadata/reference checks; missing retained evidence refuses. |
 | `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- durable-history-parent` | tool surface | historical audit | Retained terminal-cache ancestry and historical fixture markers only; no current Runtime or lifecycle acceptance. |
 | `adl/tools/validate_v092_runtime_guardian_lifecycle.sh` | tool surface | historical evidence | Historical Runtime source-tree route retired by #1223; invocation fails before execution. Original assertions are preserved in Git and retirement custody, not qualified as passing. |
 | `adl/tools/validate_v0932_planning.test.mjs` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |

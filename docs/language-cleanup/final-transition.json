@@ -213,6 +213,20 @@
       "replacement": "tools/public_contracts/src/command_scan.rs",
       "caller": "adl/tools/generate_active_command_reference_scan.sh",
       "proof": "Original shell gate PASS before port; six native clause/classification/CLI/symlink/Unicode/long-prefix groups and migrated shell gate PASS under interpreter denial. Full-tree report76findings matches original bytes except generation-command migration. Independent findings closed; explicit symlinked roots refuse. Non-backtracking regex engine removes observed limit failure; no whole-scanner complexity or platform acceptance claim."
+    },
+    {
+      "path": "adl/tools/validate_v092_demo_proof_coverage.py",
+      "mode": "100755",
+      "blob": "37985a5300f26139a308c4dddeae914806cdf4c8",
+      "bytes": 15237,
+      "sha256": "6f770e30886f3c92e04e0ebb001e112d44de6d1bb3dd6a88bd805ef6d9ed4a72",
+      "preservation": {
+        "revision": "404d755187f44ef4364157be8fb63a6870360dfd",
+        "path": "adl/tools/validate_v092_demo_proof_coverage.py"
+      },
+      "replacement": "tools/public_contracts/src/demo_coverage.rs",
+      "caller": "adl/tools/validate_v092_demo_proof_coverage.sh",
+      "proof": "Five isolated metadata/negative/CRLF groups PASS under interpreter denial; original/native decisions equal on ten synthetic fixtures. Independent CRLF section finding closed. Original and native current-real audits both refuse missing retained .csdlc/evidence/308/exact-base-revisions.txt; migrated full gate exits1 after fixture tests, preserving that blocker. ParentDir artifact paths explicitly refuse. No historical qualification or full platform acceptance claimed."
     }
   ],
   "remaining_python_exception_budget": {
@@ -233,6 +247,19 @@
       },
       "replacement": "tools/public_contracts/tests/ccc.rs",
       "disposition": "Shell entry point retained; inline Python assertions replaced with native fixture/report/negative/CLI tests."
+    },
+    {
+      "path": "adl/tools/test_v092_demo_proof_coverage.sh",
+      "mode": "100755",
+      "blob": "19b7efb884c87678aa1f15baa83ae9d9da4151bc",
+      "bytes": 12515,
+      "sha256": "fee8894ec3f0a414017bc935a4d3db43778326f8c48c92c535beb5e3a95e6252",
+      "preservation": {
+        "revision": "404d755187f44ef4364157be8fb63a6870360dfd",
+        "path": "adl/tools/test_v092_demo_proof_coverage.sh"
+      },
+      "replacement": "tools/public_contracts/tests/demo_coverage.rs",
+      "disposition": "Inline Python mutation fixtures replaced with isolated native metadata regressions. Shell entry point retains the real retained-packet audit and refuses missing evidence."
     }
   ]
 }

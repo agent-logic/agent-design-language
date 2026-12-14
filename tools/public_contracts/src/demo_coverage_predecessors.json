@@ -1,0 +1,34 @@
+{
+  "#256": {
+    "repository": "agent-logic/agent-design-language",
+    "pull_request": "427",
+    "canonical_generation": "22",
+    "canonical_digest": "f96cf1052c911a104f2a8a228cf83ffb345990ca2160b0b70032f002ba5bc671",
+    "merge_sha": "fb4c853bdb9cb140059d2a28af02d70bd36a27a4",
+    "retained_evidence_ref": ".csdlc/evidence/308/predecessors/256-derived-terminal.json"
+  },
+  "#340": {
+    "repository": "agent-logic/agent-design-language",
+    "pull_request": "430",
+    "canonical_generation": "39",
+    "canonical_digest": "b59cd71fa9399f166366e42b84503b78e7dfce46f93096f116f2c613f5cc3bd8",
+    "merge_sha": "aa36a828793366f92d0d9e16247bd3fb1cce7878",
+    "retained_evidence_ref": ".csdlc/evidence/308/predecessors/340-derived-terminal.json"
+  },
+  "#341": {
+    "repository": "agent-logic/agent-design-language",
+    "pull_request": "442",
+    "canonical_generation": "2",
+    "canonical_digest": "31d3e54f171dbd164ef1de1bc4504110e0de1f3de44c206eb667770c4dad1141",
+    "merge_sha": "0b5aadebd7cff653c2500106d4a4055f1b9b8818",
+    "retained_evidence_ref": ".csdlc/evidence/308/predecessors/341-derived-terminal.json"
+  },
+  "#5839": {
+    "repository": "danielbaustin/agent-design-language",
+    "pull_request": "289",
+    "canonical_generation": "38",
+    "canonical_digest": "93a28ce3d40b0eb0444c1c7d011401856db489075da1cbf6221f45a74546fa7e",
+    "merge_sha": "7f88697ce82215188af941e15cf02a6220c9ad63",
+    "retained_evidence_ref": ".csdlc/evidence/308/predecessors/5839-derived-terminal.json"
+  }
+}
