@@ -325,6 +325,20 @@
       "replacement": "tools/public_contracts/src/validation_inventory.rs",
       "caller": "bash adl/tools/validation_inventory.sh",
       "proof": "Original/native full-tree JSON and Markdown byte parity before retirement; five focused native groups pass under interpreter denial, including Python Unicode lexical predicates and greedy fence backtracking. Independent parity review findings closed. Declaration metadata only; retired private Runtime suite remains unavailable, no owner/platform acceptance."
+    },
+    {
+      "path": "adl/tools/validation_manager.py",
+      "mode": "100644",
+      "blob": "471906c960091190c0972e9478d294dd203affcd",
+      "bytes": 55640,
+      "sha256": "776d7684c75d3da10bbc80bfaa572e7f22530a15f967e9a98015faf8c5f28265",
+      "preservation": {
+        "revision": "19707e066cc1dc9ac38c831073e3801b3ae126f9",
+        "path": "adl/tools/validation_manager.py"
+      },
+      "replacement": "tools/public_contracts/src/validation_manager.rs",
+      "caller": "bash adl/tools/validation_manager.sh",
+      "proof": "Twelve synthetic original planning snapshots match full profiles, all six platform-routing choices and remote selection. Twelve actual CLI scenarios match original JSON and text bytes. Five native groups pass under interpreter denial, covering local success/failure/stream logs and nonlocal refusal. Independent findings closed. Original shell suite fails on stale docs_diff_check versus current public_docs and remains a limitation; its inline assertions and remote consumer proofs are not claimed passed. Native log identity replaces Python version; malformed guardrail collections explicitly refuse; empty runs retain a zero-packet manifest."
     }
   ],
   "remaining_python_exception_budget": {
