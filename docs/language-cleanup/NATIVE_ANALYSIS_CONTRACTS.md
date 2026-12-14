@@ -119,3 +119,22 @@ The CLI always uses compiled production pins. Synthetic fixture pins are used
 only by isolated library tests and cannot establish actual owner evidence or
 release authority. Missing real manifests/evidence remain blocked; the public
 synthetic fixture README identifies the original test constructor and scope.
+
+## Revision validation inventory
+
+`adl/tools/revision_validation_inventory.sh` retains collect/verify/compare
+operations, the configuration-free default-feature Rust 1.92.0 profile,
+immutable Git identity and transcript-derived counts. Collection freezes source
+permissions before commands, validates actual and forward-composed symlink
+targets, verifies Git blobs before and after measurement, and retains partial
+logs on failure. Only libtest/rustdoc listing is requested; test bodies are not
+run. Recorded local measurements do not establish authenticated execution,
+behavioral reduction, Runtime qualification or release authority.
+
+New collections identify the native collector source hash. Verification also
+recognizes the exact legacy collector SHA256
+`450debce0d1b24ee75a99e81378fbe5b91f823544b00e2dc0c8b25cee9b12ca7`
+used by both retained #899 inventories. Their bytes and collector identity remain
+historical; native verification does not relabel them as new measurements.
+Transcript aliases outside the inventory directory refuse. Stream ingestion
+retains universal-newline normalization, and negative job counts refuse.

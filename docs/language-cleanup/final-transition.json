@@ -283,6 +283,34 @@
       "replacement": "tools/public_contracts/tests/runtime_qualification.rs",
       "caller": "adl/tools/test_validate_v0922_runtime_qualification.sh",
       "proof": "Original13offline tests PASS before port. Eight native positive/negative/substitution/partial-failure groups PASS under interpreter denial; synthetic positive result equals original validator result. Independent parity review no actionable findings. CLI uses compiled production pins; fixture inputs and alternate pins explicitly synthetic. Current original/native real audits both blocked complete0/excluded0/missing5/release_authorizedfalse because retained qualification manifest is absent. ParentDir and duplicate wanted/regular-file member paths refuse. No provider execution, owner-evidence restoration, current qualification or release acceptance."
+    },
+    {
+      "path": "adl/tools/revision_validation_inventory.py",
+      "mode": "100644",
+      "blob": "6f9789e3df2f8659be71312315b65b708ab57a54",
+      "bytes": 20065,
+      "sha256": "450debce0d1b24ee75a99e81378fbe5b91f823544b00e2dc0c8b25cee9b12ca7",
+      "preservation": {
+        "revision": "23bc05a041ff8c5a67c91d96bacd46b3a5e19624",
+        "path": "adl/tools/revision_validation_inventory.py"
+      },
+      "replacement": "tools/public_contracts/src/revision_inventory.rs",
+      "caller": "adl/tools/revision_validation_inventory.sh",
+      "proof": "Original21regressions PASS before port. Ten native identity/transcript/feature/environment/CLI/snapshot/newline groups PASS under interpreter denial. Independent read-only and composed-symlink findings closed before collection. Native verification of both exact retained899 inventories and byte-identical original/native comparison PASS under denial. Tiny no-dependency original/native collections agree on derived report, with distinct preserved collector hashes and test_bodies_run0; final native collection under denial used one private job/target. Legacy reports retain exact450deb... collector identity. No historical private-owner code build, current full-project/platform/Runtime/release acceptance."
+    },
+    {
+      "path": "adl/tools/test_revision_validation_inventory.py",
+      "mode": "100644",
+      "blob": "8c73d14ef43a287f313a313698a46e42105060c4",
+      "bytes": 8683,
+      "sha256": "baf4313e430b9ec220336878e041910752c84d94f46cbf77e1a2e3b1bed0d5fa",
+      "preservation": {
+        "revision": "23bc05a041ff8c5a67c91d96bacd46b3a5e19624",
+        "path": "adl/tools/test_revision_validation_inventory.py"
+      },
+      "replacement": "tools/public_contracts/tests/revision_inventory.rs",
+      "caller": "adl/tools/test_revision_validation_inventory.sh",
+      "proof": "Original21regressions PASS before port. Ten native identity/transcript/feature/environment/CLI/snapshot/newline groups PASS under interpreter denial. Independent read-only and composed-symlink findings closed before collection. Native verification of both exact retained899 inventories and byte-identical original/native comparison PASS under denial. Tiny no-dependency original/native collections agree on derived report, with distinct preserved collector hashes and test_bodies_run0; final native collection under denial used one private job/target. Legacy reports retain exact450deb... collector identity. No historical private-owner code build, current full-project/platform/Runtime/release acceptance."
     }
   ],
   "remaining_python_exception_budget": {
