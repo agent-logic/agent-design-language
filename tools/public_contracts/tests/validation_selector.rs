@@ -62,6 +62,11 @@ fn malformed_truthy_selectors_do_not_fall_back_to_hints() {
 fn ambiguous_character_classes_refuse_before_selection() {
     for pattern in ["[a&&b]", "[a~~b]", "[a--b]", "[a||b]"] {
         assert!(matches("a", &[json!(pattern)]).is_err());
+        assert!(matches(pattern, &[json!(pattern)]).is_err());
+        assert!(matches("a", &[json!("*"), json!(pattern)]).is_err());
+        let mut bad = manifest();
+        bad["lanes"][0]["path_selectors"] = json!([pattern]);
+        assert!(validate_manifest(&bad).is_err());
     }
 }
 #[test]
@@ -121,4 +126,60 @@ fn opt_in_run_uses_pinned_shell_and_keeps_json_clean() {
     assert_eq!(plan["run_status"], "passed");
     assert_eq!(plan["lanes"]["probe"]["run_status"], "passed");
     assert!(String::from_utf8_lossy(&out.stderr).contains("native-output"));
+}
+
+#[test]
+fn git_observation_retains_rename_endpoints_and_nul_framed_names() {
+    use adl_public_contracts::validation_selector::changed_git;
+    use std::{fs, process::Command};
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path();
+    let git = |args: &[&str]| {
+        let out = Command::new("git")
+            .arg("-C")
+            .arg(root)
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        String::from_utf8(out.stdout).unwrap().trim().to_owned()
+    };
+    git(&["init", "-q"]);
+    fs::write(root.join("old.txt"), "same bytes\n").unwrap();
+    git(&["add", "."]);
+    git(&[
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-qm",
+        "base",
+    ]);
+    let base = git(&["rev-parse", "HEAD"]);
+    fs::rename(root.join("old.txt"), root.join("new\nname.txt")).unwrap();
+    git(&["add", "-A"]);
+    git(&[
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-qm",
+        "rename",
+    ]);
+    assert_eq!(
+        changed_git(root, &base, "HEAD", false).unwrap(),
+        vec!["new\nname.txt", "old.txt"]
+    );
+    fs::write(root.join("untracked\tname"), "x").unwrap();
+    assert_eq!(
+        changed_git(root, "HEAD", "HEAD", true).unwrap(),
+        vec!["untracked\tname"]
+    );
+    assert!(changed_git(root, "missing-ref", "HEAD", false).is_err());
 }
