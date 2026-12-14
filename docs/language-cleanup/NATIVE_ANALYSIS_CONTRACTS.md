@@ -63,3 +63,17 @@ Python integer coercion and substring membership are refused. Payload bytes must
 be valid UTF-8, and account hashes composed entirely of numeric Unicode
 characters are rejected. These are explicit fail-closed input restrictions.
 Passing this audit does not establish current deployment or Runtime acceptance.
+
+## Active command reference scanner
+
+`adl/tools/generate_active_command_reference_scan.sh` retains the reference
+families and active/historical/unknown classification rules as declarative data.
+The native matcher uses a non-backtracking regex engine and explicit guards for
+the fixed boundary vocabulary. This removes the observed backtracking-limit
+failure; it is not a whole-scanner runtime complexity claim. Explicit symlinked
+include roots refuse instead of being silently omitted. Descendant directory
+links retain the non-recursive behavior of the former scanner.
+
+`--check` reports blockers without writing the generated report. `--report-out`
+selects an alternate generated-report path. Historical references remain visible
+as evidence and are never executed or reclassified as current workflow authority.

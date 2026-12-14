@@ -2,6 +2,7 @@ pub mod adapter_evidence;
 pub mod archive;
 pub mod bridge_proof;
 pub mod codefriend;
+pub mod command_scan;
 pub mod ccc;
 pub mod compatibility;
 pub mod distribution;
