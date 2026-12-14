@@ -31,6 +31,9 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "first-proof-generate" || action == "first-proof-validate" {
+        return adl_public_contracts::first_proof::cli(&a[1..], action == "first-proof-validate");
+    }
     if action == "demo-proof-coverage" {
         return adl_public_contracts::demo_coverage::cli(&a[1..]);
     }

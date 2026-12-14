@@ -89,3 +89,19 @@ artifact paths are explicitly refused rather than accepted as retained evidence.
 The test entry point runs isolated metadata regressions and then audits the real
 retained packet. Missing real evidence remains a failing gate; synthetic fixture
 success cannot substitute for that packet or establish current qualification.
+
+## Retained first-proof demo
+
+`adl/tools/demo_v0913_first_proof_demo.sh` and
+`adl/tools/validate_first_proof_demo_packet.sh` reproduce and audit the retained
+WP-09 packet. The historical generator command inside its metadata remains
+unchanged text; it is never executed. Explicit JSON field-order data preserves
+the historical output bytes without changing global JSON serialization behavior.
+
+Inputs require RFC3339 timestamps with explicit offsets, string identities and
+references, integer issue/PR numbers, ordered work-package timestamps and a
+positive sequential measurement. Naive local timestamps and invalid windows
+refuse. Elapsed bounds use parsed instants, correcting lexical ordering that
+could incorrectly classify a mixed-offset 26-hour wave as a five-minute success.
+The unchanged tracked UTC snapshot reproduces byte for byte. This is retained
+history reproduction, not new lifecycle, Runtime or five-minute acceptance.

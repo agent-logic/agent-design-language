@@ -227,6 +227,34 @@
       "replacement": "tools/public_contracts/src/demo_coverage.rs",
       "caller": "adl/tools/validate_v092_demo_proof_coverage.sh",
       "proof": "Five isolated metadata/negative/CRLF groups PASS under interpreter denial; original/native decisions equal on ten synthetic fixtures. Independent CRLF section finding closed. Original and native current-real audits both refuse missing retained .csdlc/evidence/308/exact-base-revisions.txt; migrated full gate exits1 after fixture tests, preserving that blocker. ParentDir artifact paths explicitly refuse. No historical qualification or full platform acceptance claimed."
+    },
+    {
+      "path": "adl/tools/demo_v0913_first_proof_demo.py",
+      "mode": "100644",
+      "blob": "d5729eca9d4c5218627dae6a785d513acbb33e34",
+      "bytes": 22093,
+      "sha256": "0849e2d8d888e346682988b2011e7a2e89f0a1ff39243ed8ccf46f19b7d52641",
+      "preservation": {
+        "revision": "98f5b2bd8c450918d3c0e376e52c77cd381ba389",
+        "path": "adl/tools/demo_v0913_first_proof_demo.py"
+      },
+      "replacement": "tools/public_contracts/src/first_proof.rs",
+      "caller": "adl/tools/demo_v0913_first_proof_demo.sh",
+      "proof": "Original first-proof shell suite PASS before port. Six native tracked-byte reproduction/tamper/evidence/timestamp/template groups, generation and validation entry points PASS under interpreter denial. Both generated files equal unchanged historical tracked bytes. Independent review no actionable findings. Explicit RFC3339/typed-input/ordered-positive-window restrictions; parsed-instant elapsed bounds correct mixed-offset false-five-minute behavior. Historical command metadata remains inert text. No new lifecycle, Runtime or five-minute acceptance."
+    },
+    {
+      "path": "adl/tools/validate_first_proof_demo_packet.py",
+      "mode": "100644",
+      "blob": "79561dfb83798d915d9836c79ed8b14363168f64",
+      "bytes": 7756,
+      "sha256": "543904e299af641b84f3d8ac0bb1d59cbcd8e5228b23390f26672574a34cf642",
+      "preservation": {
+        "revision": "98f5b2bd8c450918d3c0e376e52c77cd381ba389",
+        "path": "adl/tools/validate_first_proof_demo_packet.py"
+      },
+      "replacement": "tools/public_contracts/src/first_proof.rs",
+      "caller": "adl/tools/validate_first_proof_demo_packet.sh",
+      "proof": "Original first-proof shell suite PASS before port. Six native tracked-byte reproduction/tamper/evidence/timestamp/template groups, generation and validation entry points PASS under interpreter denial. Both generated files equal unchanged historical tracked bytes. Independent review no actionable findings. Explicit RFC3339/typed-input/ordered-positive-window restrictions; parsed-instant elapsed bounds correct mixed-offset false-five-minute behavior. Historical command metadata remains inert text. No new lifecycle, Runtime or five-minute acceptance."
     }
   ],
   "remaining_python_exception_budget": {
@@ -260,6 +288,19 @@
       },
       "replacement": "tools/public_contracts/tests/demo_coverage.rs",
       "disposition": "Inline Python mutation fixtures replaced with isolated native metadata regressions. Shell entry point retains the real retained-packet audit and refuses missing evidence."
+    },
+    {
+      "path": "adl/tools/test_first_proof_demo_packet.sh",
+      "mode": "100644",
+      "blob": "9da8fa36c927c569304d185c87e6bc2055014549",
+      "bytes": 1578,
+      "sha256": "ae92ba52c3e8aa13018218a720e9d155a374ed0dd218a96716a75bcb696308b2",
+      "preservation": {
+        "revision": "98f5b2bd8c450918d3c0e376e52c77cd381ba389",
+        "path": "adl/tools/test_first_proof_demo_packet.sh"
+      },
+      "replacement": "tools/public_contracts/tests/first_proof.rs",
+      "disposition": "Shell entry point retained; original exact tracked reproduction and missing-classification assertion ported with native timing/evidence/tamper regressions."
     }
   ]
 }
