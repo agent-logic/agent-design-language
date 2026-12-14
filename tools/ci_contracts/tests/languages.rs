@@ -262,3 +262,106 @@ fn shell_stdin_find_and_generated_payload_boundaries_refuse() {
         assert!(v.is_empty(), "{source}: {v:?}")
     }
 }
+#[test]
+fn node_inline_and_stdin_javascript_execution_boundaries() {
+    for source in [
+  r#"node -e "require('child_process').spawnSync('python3',['-c','print(1)'])""#,
+  r#"node --eval="require('child_process').execFileSync('/tmp/path space/python3',['-c','print(1)'])""#,
+  "node -e \"$PAYLOAD\"",
+  "printf opaque | node -",
+  "node - <<'JS'\nrequire('child_process').spawnSync('ruby',['-e','puts 1']);\nJS\n",
+  "node --input-type=module <<'JS'\nimport {spawnSync} from 'node:child_process'; spawnSync('python3',[]);\nJS\n",
+ ] {assert!(!violations("fixture.sh",false,source.as_bytes()).is_empty(),"{source}")}
+    for source in [
+        "node -e \"console.log('python3 is a historical example')\"",
+        "node - <<'JS'\nconsole.log('ruby is historical text');\nJS\n",
+        "node --version",
+    ] {
+        let v = violations("fixture.sh", false, source.as_bytes());
+        assert!(v.is_empty(), "{source}: {v:?}")
+    }
+}
+#[test]
+fn javascript_eval_function_and_aliases_inspect_code_but_not_ordinary_strings() {
+    for source in [
+        r#"eval("require('child_process').spawnSync('python3',[])");"#,
+        r#"globalThis['eval']("require('child_process').spawnSync('ruby',[])");"#,
+        r#"(0, eval)("require('child_process').spawnSync('ruby',[])");"#,
+        r#"new Function("require('child_process').spawnSync('python3',[])")();"#,
+        r#"const evaluate=eval; evaluate("require('child_process').spawnSync('python3',[])");"#,
+        r#"let e;if (flag) e=eval;else e=Function; e("require('child_process').spawnSync('python3',[])","return 1");"#,
+        "eval(payload);",
+        "new Function(payload);",
+    ] {
+        assert!(
+            !violations("fixture.js", false, source.as_bytes()).is_empty(),
+            "{source}"
+        )
+    }
+    for source in [
+        r#"const historical="eval('ruby old.rb')";"#,
+        r#"eval("console.log('python3 was retired')");"#,
+        r#"const history={eval(value){return value}}; history.eval("python3 is historical");"#,
+        "eval(); Function(); eval(123);",
+    ] {
+        let v = violations("fixture.js", false, source.as_bytes());
+        assert!(v.is_empty(), "{source}: {v:?}")
+    }
+}
+#[test]
+fn interpreter_versions_wrappers_and_space_containing_paths_refuse() {
+    for (path, source) in [
+        ("hidden.md", "#!/usr/bin/env -S 'ruby3.3 -w'\nputs 1\n"),
+        ("hidden.md", "#!/usr/bin/python3.14t\nprint(1)\n"),
+        (
+            "fixture.rs",
+            r#"fn main(){Command::new("/tmp/path space/python3");}"#,
+        ),
+        ("fixture.js", r#"spawnSync('/tmp/path space/python3',[]);"#),
+        ("fixture.sh", "pip3 install package"),
+        ("fixture.sh", "gem build package.gemspec"),
+    ] {
+        assert!(
+            !violations(path, false, source.as_bytes()).is_empty(),
+            "{path}: {source}"
+        )
+    }
+}
+#[test]
+fn attached_node_options_and_evaluator_method_dispatch_refuse() {
+    for source in [
+        r#"node -e"require('child_process').spawnSync('python3',[])""#,
+        r#"node -p"require('child_process').spawnSync('ruby',[])""#,
+        r#"node -pe"require('child_process').spawnSync('ruby',[])""#,
+        r#"node -pe "require('child_process').spawnSync('ruby',[])""#,
+        r#"node -ep "require('child_process').spawnSync('python3',[])""#,
+        r#"node -e 'console.log(1)' -e "require('child_process').spawnSync('ruby',[])""#,
+        "node --import=data:text/javascript,opaque -e 'console.log(1)'",
+        "printf opaque | node -i -e 'console.log(1)'",
+    ] {
+        assert!(
+            !violations("fixture.sh", false, source.as_bytes()).is_empty(),
+            "{source}"
+        )
+    }
+    for source in [
+        r#"eval.call(null,"require('child_process').spawnSync('python3',[])");"#,
+        r#"eval.apply(null,["require('child_process').spawnSync('ruby',[])"]);"#,
+        r#"Function.call(null,"require('child_process').spawnSync('python3',[])")();"#,
+        r#"const e=eval; const bound=e.bind(null,payload);bound();"#,
+        r#"const call=eval.call;call.call(eval,null,payload);"#,
+        r#"eval.call.call(eval,null,payload);"#,
+    ] {
+        assert!(
+            !violations("fixture.js", false, source.as_bytes()).is_empty(),
+            "{source}"
+        )
+    }
+    for source in [
+        r#"node -e"console.log('python3 is history')""#,
+        r#"node -e 'console.log(1)' -- -e 'ruby is ordinary argv text'"#,
+    ] {
+        let v = violations("fixture.sh", false, source.as_bytes());
+        assert!(v.is_empty(), "{source}: {v:?}")
+    }
+}

@@ -55,17 +55,19 @@ fn basename(program: &str) -> String {
         .to_owned()
 }
 fn interpreter(program: &str) -> bool {
-    static NAME: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-        regex::Regex::new(r"^(?:pythonw?(?:[0-9]+(?:\.[0-9]+)*t?)?|pypy[0-9.]*|j?ruby[0-9.]*)$")
-            .unwrap()
-    });
-    NAME.is_match(&basename(program))
+    crate::languages::interpreter_program(program)
 }
+
 fn shell(name: &str) -> bool {
     ["sh", "bash", "dash", "zsh", "ksh"].contains(&name)
 }
+#[derive(Clone, Copy)]
+enum Input {
+    Shell,
+    JavaScript,
+}
 struct Program {
-    stdin_shell: bool,
+    stdin: Option<Input>,
 }
 fn argv(node: Node<'_>, bytes: &[u8]) -> Vec<Option<String>> {
     let mut out = vec![node
@@ -93,6 +95,120 @@ fn inspect_argv(args: &[Option<String>], depth: usize, out: &mut Vec<String>) ->
         return None;
     }
     let rest = &args[1..];
+    if ["node", "nodejs"].contains(&name.as_str()) {
+        let mut i = 0;
+        let mut inline = false;
+        let mut interactive = false;
+        while i < rest.len() {
+            let Some(arg) = &rest[i] else {
+                out.push("dynamic Node execution arguments require review".into());
+                return None;
+            };
+            if ["--version", "-v", "--help", "-h"].contains(&arg.as_str()) {
+                return Some(Program { stdin: None });
+            }
+            if ["-i", "--interactive"].contains(&arg.as_str()) {
+                interactive = true;
+                i += 1;
+                continue;
+            }
+            if arg == "--" {
+                return Some(Program {
+                    stdin: if interactive
+                        || (!inline
+                            && (rest.get(i + 1).is_none()
+                                || rest.get(i + 1).and_then(Option::as_deref) == Some("-")))
+                    {
+                        Some(Input::JavaScript)
+                    } else {
+                        None
+                    },
+                });
+            }
+            if arg == "-" {
+                return Some(Program {
+                    stdin: if interactive || !inline {
+                        Some(Input::JavaScript)
+                    } else {
+                        None
+                    },
+                });
+            }
+            let attached = arg
+                .strip_prefix("--eval=")
+                .or_else(|| arg.strip_prefix("--print="))
+                .or_else(|| {
+                    if ["-pe", "-ep", "-e", "-p"].contains(&arg.as_str()) {
+                        return None;
+                    }
+                    for prefix in ["-pe", "-ep", "-e", "-p"] {
+                        if let Some(value) = arg.strip_prefix(prefix).filter(|v| !v.is_empty()) {
+                            return Some(value);
+                        }
+                    }
+                    None
+                });
+            if let Some(source) = attached {
+                out.extend(crate::language_js::inspect(source));
+                inline = true;
+                i += 1;
+                continue;
+            }
+            if ["-e", "--eval", "-p", "--print", "-pe", "-ep"].contains(&arg.as_str()) {
+                if let Some(Some(source)) = rest.get(i + 1) {
+                    out.extend(crate::language_js::inspect(source));
+                } else {
+                    out.push("dynamic Node code payload requires review".into());
+                }
+                inline = true;
+                i += 2;
+                continue;
+            }
+            if ["--require", "-r", "--loader", "--import"].contains(&arg.as_str())
+                || ["--require=", "-r", "--loader=", "--import="]
+                    .iter()
+                    .any(|prefix| arg.starts_with(prefix))
+            {
+                out.push("Node preload or loader payload requires review".into());
+                if ["--require", "-r", "--loader", "--import"].contains(&arg.as_str()) {
+                    i += 1;
+                }
+                i += 1;
+                continue;
+            }
+            if arg == "--input-type" {
+                i += 1;
+                if rest.get(i).is_none_or(|v| v.is_none()) {
+                    out.push("dynamic Node input-type option requires review".into());
+                    return None;
+                }
+            } else if arg.starts_with("--input-type=")
+                || [
+                    "--no-warnings",
+                    "--trace-warnings",
+                    "--enable-source-maps",
+                    "--check",
+                    "-c",
+                ]
+                .contains(&arg.as_str())
+            {
+            } else if arg.starts_with('-') {
+                out.push("Node execution option requires review".into());
+            } else {
+                return Some(Program {
+                    stdin: interactive.then_some(Input::JavaScript),
+                });
+            }
+            i += 1;
+        }
+        return Some(Program {
+            stdin: if interactive || !inline {
+                Some(Input::JavaScript)
+            } else {
+                None
+            },
+        });
+    }
     if name == "alias" {
         for arg in rest {
             match arg {
@@ -178,13 +294,16 @@ fn inspect_argv(args: &[Option<String>], depth: usize, out: &mut Vec<String>) ->
                 return None;
             };
             if arg == "-" {
-                return Some(Program { stdin_shell: true });
+                return Some(Program {
+                    stdin: Some(Input::Shell),
+                });
             }
             if arg == "--" {
                 return Some(Program {
-                    stdin_shell: stdin_mode
+                    stdin: (stdin_mode
                         || i + 1 == rest.len()
-                        || rest.get(i + 1).and_then(Option::as_deref) == Some("-"),
+                        || rest.get(i + 1).and_then(Option::as_deref) == Some("-"))
+                    .then_some(Input::Shell),
                 });
             }
             if arg.starts_with('-') && arg != "-" {
@@ -197,7 +316,7 @@ fn inspect_argv(args: &[Option<String>], depth: usize, out: &mut Vec<String>) ->
                     } else {
                         out.push("dynamic shell command payload requires review".into())
                     }
-                    return Some(Program { stdin_shell: false });
+                    return Some(Program { stdin: None });
                 }
                 if ["--rcfile", "--init-file", "-o", "-O"].contains(&arg.as_str()) {
                     i += 1;
@@ -210,10 +329,12 @@ fn inspect_argv(args: &[Option<String>], depth: usize, out: &mut Vec<String>) ->
                 continue;
             }
             return Some(Program {
-                stdin_shell: stdin_mode,
+                stdin: stdin_mode.then_some(Input::Shell),
             });
         }
-        return Some(Program { stdin_shell: true });
+        return Some(Program {
+            stdin: Some(Input::Shell),
+        });
     }
     if [
         "env", "exec", "command", "builtin", "nohup", "sudo", "timeout", "nice", "stdbuf", "xargs",
@@ -384,7 +505,7 @@ fn inspect_argv(args: &[Option<String>], depth: usize, out: &mut Vec<String>) ->
         }
         return None;
     }
-    Some(Program { stdin_shell: false })
+    Some(Program { stdin: None })
 }
 fn quoted_heredoc(node: Node<'_>, bytes: &[u8]) -> bool {
     let mut cursor = node.walk();
@@ -422,9 +543,11 @@ fn inspect_at(source: &str, depth: usize) -> Vec<String> {
             continue;
         }
         if node.kind() == "heredoc_body" {
-            if raw(node, bytes).lines().next().is_some_and(|line| {
-                line.starts_with("#!") && line.split_whitespace().any(|word| interpreter(word))
-            }) {
+            if raw(node, bytes)
+                .lines()
+                .next()
+                .is_some_and(crate::languages::interpreter_header)
+            {
                 out.push("embedded interpreter shebang payload".into());
             }
         }
@@ -434,7 +557,7 @@ fn inspect_at(source: &str, depth: usize) -> Vec<String> {
         }
         if node.kind() == "command" {
             if let Some(program) = inspect_argv(&argv(node, bytes), depth, &mut out) {
-                if program.stdin_shell {
+                if let Some(input) = program.stdin {
                     let mut parent = node.parent();
                     let mut boundary = false;
                     while let Some(p) = parent {
@@ -451,7 +574,12 @@ fn inspect_at(source: &str, depth: usize) -> Vec<String> {
                                         .named_children(&mut h)
                                         .find(|n| n.kind() == "heredoc_body");
                                     if let Some(body) = body {
-                                        out.extend(inspect_at(raw(body, bytes), depth + 1));
+                                        out.extend(match input {
+                                            Input::Shell => inspect_at(raw(body, bytes), depth + 1),
+                                            Input::JavaScript => {
+                                                crate::language_js::inspect(raw(body, bytes))
+                                            }
+                                        });
                                         boundary = false;
                                         break;
                                     }

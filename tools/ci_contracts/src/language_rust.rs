@@ -8,17 +8,10 @@ fn literal(expr: &Expr) -> Option<String> {
         _ => None,
     }
 }
-fn interpreter(value: &str) -> bool {
-    let name = value
-        .rsplit(['/', '\\'])
-        .next()
-        .unwrap_or(value)
-        .trim_end_matches(".exe");
-    matches!(name, "ruby" | "jruby" | "pypy" | "pypy3")
-        || name
-            .strip_prefix("python")
-            .is_some_and(|v| v.is_empty() || v.chars().all(|c| c.is_ascii_digit() || c == '.'))
+fn interpreter(program: &str) -> bool {
+    crate::languages::interpreter_program(program)
 }
+
 fn command(expr: &Expr) -> Option<String> {
     match expr {
         Expr::Call(call) => {

@@ -1,6 +1,24 @@
 //! Native recurrence tripwire. Lexical evidence is a refusal, never platform proof.
 use regex::Regex;
 use std::{fs, path::Path, process::Command};
+pub(crate) fn interpreter_program(program: &str) -> bool {
+    let name = program
+        .rsplit(['/', '\\'])
+        .next()
+        .unwrap_or(program)
+        .to_ascii_lowercase();
+    let name = name.strip_suffix(".exe").unwrap_or(&name);
+    static NAME: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+        Regex::new(r"^(?:pythonw?(?:-?[0-9]+(?:\.[0-9]+)*t?)?|pypy[0-9.]*|j?ruby(?:-?[0-9]+(?:\.[0-9]+)*)?|pip[0-9.]*|pipenv|poetry|ipython[0-9.]*|jupyter|gem|bundle|bundler|irb)$").unwrap()
+    });
+    NAME.is_match(name)
+}
+pub(crate) fn interpreter_header(line: &str) -> bool {
+    static TOKEN: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+        Regex::new(r#"(?i)(?:^|[/\s"'])(?:pythonw?(?:-?[0-9]+(?:\.[0-9]+)*t?)?|pypy[0-9.]*|j?ruby(?:-?[0-9]+(?:\.[0-9]+)*)?|pip[0-9.]*|pipenv|poetry|ipython[0-9.]*|jupyter|gem|bundle|bundler|irb)(?:\.exe)?(?:$|[\s"']|\\[nr])"#).unwrap()
+    });
+    line.starts_with("#!") && TOKEN.is_match(line)
+}
 /// Detect executable language entrypoints without interpreting documentary prose.
 pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
     let mut out = Vec::new();
@@ -9,12 +27,7 @@ pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
         out.push("unapproved interpreter source".into());
     }
     let text = String::from_utf8_lossy(bytes);
-    let interpreter = Regex::new(r#"(?i)(?:^|[/\s\"'])?(?:python(?:[23](?:\.[0-9]+)*)?|ruby|jruby|pypy[23]?)(?:\.exe)?(?:$|[\s\"';)])"#).unwrap();
-    if text
-        .lines()
-        .next()
-        .is_some_and(|s| s.starts_with("#!") && interpreter.is_match(s))
-    {
+    if text.lines().next().is_some_and(interpreter_header) {
         out.push("interpreter shebang".into());
     }
     // Markdown and data records do not execute merely by naming an interpreter.

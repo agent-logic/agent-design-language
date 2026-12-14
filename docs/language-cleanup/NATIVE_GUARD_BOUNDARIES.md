@@ -20,7 +20,7 @@ A known shell consumes its heredoc as executable source; a quoted heredoc passed
 to a data writer remains data. Unquoted command substitutions still execute and
 are inspected. First-line interpreter shebang payloads are separately refused.
 
-The focused suite has 13 native groups and passes under interpreter denial.
+The focused suite has 17 native groups and passes under interpreter denial.
 Independent findings concerning shell stdin modes and dynamic/static find
 execution operands were fixed and regression-covered. Nesting/source bounds
 refuse rather than silently omitting inspection. These are representative
@@ -33,3 +33,24 @@ Those matches included inert test text; they were not all proven executable
 launches. No final acceptance was inferred. Remaining work includes actual source
 obligations, bounded native callback classification, embedded evaluation
 boundaries, maintained-package reconciliation and exact-head platform proof.
+
+Node inline (`-e`/`--eval`, print, attached and repeated short options) and
+stdin/heredoc JavaScript payloads are inspected as JavaScript. Positional data
+after `--` is not code. Interactive stdin remains a source boundary even when
+inline code is also present. Preload/import/loader boundaries and unsupported
+Node execution options refuse pending classification.
+
+Known global eval/Function calls and simple aliases inspect literal source;
+unknown bodies refuse. Mixed evaluator aliases preserve every possible source
+argument position. Known evaluator call/apply/bind methods and escaped method
+references explicitly require review. Ordinary strings and unrelated object
+methods remain inert. JavaScript inspection bounds source to 8 MiB, syntax depth
+to 256, nodes to 500,000, embedded evaluation to 16 and alias closure to 16 passes;
+exceeding a bound refuses. This is not whole-program JavaScript equivalence.
+
+A shared basename matcher covers interpreter versions, free-threaded Python,
+known interpreter-dependent launchers and executable paths containing spaces.
+Independent findings concerning attached/exact Node options and evaluator-method
+dispatch were fixed and regression-covered. Full argv-chain normalization for
+Rust/JavaScript wrappers and workflow execution-field classification still need
+reconciliation; no full-tree or platform acceptance is claimed here.
