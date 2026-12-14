@@ -152,3 +152,21 @@ before retirement. Lexical counts are not executed test cases.
 retired Runtime inventory test remains an unavailable tombstone; nonempty private
 slow-proof-family configuration still refuses after #1223. External source aliases
 refuse, and glob patterns retain the native selector supported-subset boundary.
+
+## Public validation manager
+
+`adl/tools/validation_manager.sh` retains public profile planning, behavior/DAG
+metadata, guardrail escalation, platform advice, explicit Nessus selection and
+local action logs. Twelve synthetic original snapshots cover profiles and every
+platform choice; twelve actual CLI scenarios match original JSON/text bytes.
+Five focused native groups pass under interpreter denial. Non-local platform
+routing refuses execution; advice and executable availability grant no launch
+authority. Native logs identify their collector instead of a Python version.
+Malformed guardrail containers/collections explicitly refuse, and empty runs
+write a zero-packet manifest. Boolean flags reject attached values.
+
+The old `test_validation_manager.sh` currently fails immediately because its
+`docs_diff_check` expectation predates the public `public_docs` default. That
+full suite and the separate remote-consumer shell suite are not claimed passed;
+their inline-interpreter migration and supported-platform proof remain pending.
+Retired private selector topology is not restored by this public port.

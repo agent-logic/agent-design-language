@@ -98,6 +98,15 @@ fn run() -> Result<()> {
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
     }
+    if action == "validation-manager" {
+        match adl_public_contracts::validation_manager::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("validation_manager: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
     if action == "validation-selector" {
         match adl_public_contracts::validation_selector::cli(&a[1..]) {
             Ok(code) => std::process::exit(code),
