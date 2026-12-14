@@ -129,6 +129,34 @@
       "replacement": "tools/public_contracts/src/repo_review_fixture.rs",
       "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- repo-review-fixture",
       "proof": "Original protocol health PASS; three native source-behavior/JSON-health/negative/generation-pin groups PASS under interpreter denial; independent behavior and generation-disposition review closed. Distinct native fixture identity; no executor added, directly-exploitable claim corrected, old Python scores never relabeled."
+    },
+    {
+      "path": "adl/tools/validate_v092_durable_history_parent_integration.py",
+      "mode": "100644",
+      "blob": "2ccc19071757819525014003320df124b77a3e84",
+      "bytes": 5768,
+      "sha256": "3cf84eeadbc5d0326c569714538c2d4c8628f9afa67587740ae70c0af10d199e",
+      "preservation": {
+        "revision": "7fe7b1318aa7f50d58c6cd38a7681b75049cbbe0",
+        "path": "adl/tools/validate_v092_durable_history_parent_integration.py"
+      },
+      "replacement": "tools/public_contracts/src/durable_history.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- durable-history-parent",
+      "proof": "Three focused isolated Git/JSON fixture groups PASS; parsed original/native positive output equal; independent parity review no actionable findings. ASCII hex digest validation is an explicit fail-closed narrowing. Historical cache ancestry and fixture markers only; no current Runtime or lifecycle acceptance."
+    },
+    {
+      "path": "adl/tools/validate_v0917_csm_api_gateway_bridge_proof.py",
+      "mode": "100755",
+      "blob": "52acb09fd03e3c0019cd96b81c237fca812942af",
+      "bytes": 11633,
+      "sha256": "f1a726b5130c1f1a37fe290d61ea752878a6eb9c375b25121126b37364a5a1a1",
+      "preservation": {
+        "revision": "7fe7b1318aa7f50d58c6cd38a7681b75049cbbe0",
+        "path": "adl/tools/validate_v0917_csm_api_gateway_bridge_proof.py"
+      },
+      "replacement": "tools/public_contracts/src/bridge_proof.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- csm-gateway-proof SUMMARY.json",
+      "proof": "Two focused positive/governance/redaction/malformed fixture groups PASS, including interpreter-denial execution; independent obligation review found no actionable findings. Positive integer and typed-list requirements, strict UTF-8, and numeric-character account-hash rejection are explicit fail-closed narrowings. Offline retained proof audit only; no AWS or Runtime execution."
     }
   ],
   "remaining_python_exception_budget": {

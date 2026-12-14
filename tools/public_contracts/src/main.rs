@@ -31,6 +31,15 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "csm-gateway-proof" {
+        if a.len()!=2 { bail!("usage: csm-gateway-proof SUMMARY.json"); }
+        adl_public_contracts::bridge_proof::audit(std::path::Path::new(&a[1]))?;
+        println!("PASS validate_v0917_csm_api_gateway_bridge_proof");
+        return Ok(());
+    }
+    if action == "durable-history-parent" {
+        std::process::exit(adl_public_contracts::durable_history::cli(&a[1..]));
+    }
     if matches!(
         action,
         "evidence-bundle" | "transition-dag" | "csdlc-demo-proof-contract"
