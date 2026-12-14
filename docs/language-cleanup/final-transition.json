@@ -540,6 +540,19 @@
       },
       "replacement": "tools/public_contracts/src/merge_gate_data.rs",
       "disposition": "Inline JSON helpers replaced natively; unused Python json_escape removed. Credential resolution and curl transport unchanged.31 offline original/native comparisons preserve report stdout/status, exact branch selection and semantic apply/rollback payloads; JSON object key order may sort. Complete rule/check collection validation refuses malformed members before payload emission; CR/LF self links refuse. Original unchanged fake-curl/fake-token integration suite and five native groups pass under interpreter denial; independent refusal finding fixed/closed. No live GitHub settings changed."
+    },
+    {
+      "path": "adl/tools/test_card_prompt.sh",
+      "mode": "100755",
+      "blob": "6298caef19e7823a8f408445180d671b48474bf5",
+      "bytes": 1173,
+      "sha256": "30ff02275ca89ea9a553e05da9deb070f3515fd987195c7b66dae93c52c54833",
+      "preservation": {
+        "revision": "003c89a4f7335f9d34d38a0b1ec603c0108a17e3",
+        "path": "adl/tools/test_card_prompt.sh"
+      },
+      "replacement": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- prompt-schemas --active-registry",
+      "disposition": "Inline registry assertions reuse existing native active-registry validation: active status, matching versions, exact six kinds and existing template/schema paths, plus schema content checks. Both sunset-wrapper/editor absence guards and historical non-equivalence wording retained. Original/native shell stdout byte-identical; shell and three existing native groups pass under interpreter denial. Independent coverage review confirms old assertion coverage; no lifecycle equivalence or owner authority claimed."
     }
   ]
 }
