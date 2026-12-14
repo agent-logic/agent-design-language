@@ -98,6 +98,15 @@ fn run() -> Result<()> {
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
     }
+    if action == "polis-status-env" {
+        match adl_public_contracts::polis_status::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("polis_status: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
     if action == "arxiv-workflow" {
         match adl_public_contracts::arxiv_workflow::cli(&a[1..]) {
             Ok(code) => std::process::exit(code),

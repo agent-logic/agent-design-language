@@ -200,7 +200,7 @@ file aliases and I/O failures refuse, and thresholds use signed 64-bit integers.
 ## Retained manuscript workflow review packet
 
 `adl/tools/demo_v0891_arxiv_manuscript_workflow.sh` reproduces the fixed D9
-packet from15 readable JSON/Markdown resources. All output bytes and messages
+packet from 15 readable JSON/Markdown resources. All output bytes and messages
 match the original generator, allowing only the caller-selected output path in
 the status message. Per-resource hashes are retained in transition custody.
 The packet remains `proving_packet_only`, writer-not-runnable and not-submitted.
@@ -211,3 +211,13 @@ privacy and output-refusal assertions and pass under interpreter denial. The
 native audit additionally requires exact packet bytes and repository-contained
 source references; changed resources, missing references and external aliases
 refuse. Existing output files/directories and dangling aliases are preserved.
+
+## Local host-status JSON
+
+`adl/tools/polis_status_for_ssm.sh` retains its local shell host/OS/Git and
+agent-file detection and uses the native encoder for exactly eight exported
+fields, schema and current UTC. Field order, Python ASCII/Unicode/DEL escaping
+and exact `true` boolean semantics are retained. Actual output matches bytes
+with only the generated timestamp normalized. Non-UTF8 metadata refuses. The
+helper performs no SSM or AWS operation; two status and six shared first-proof
+encoder groups pass. The source entry point uses the public Rust toolchain.
