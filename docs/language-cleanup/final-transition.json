@@ -171,11 +171,54 @@
       "replacement": "tools/public_contracts/src/validation_selector.rs",
       "caller": "adl/tools/select_validation_lanes.sh",
       "proof": "Eight focused native groups and wrapper help PASS under interpreter denial. Six original/native JSON and text parity groups PASS including all2359 tracked paths. Independent review closed malformed-selector, regex class, pinned-shell, exit-code, eager-validation and compiled-pattern-cache findings. Unsupported class operators and invalid UTF-8 Git names explicitly refuse; no current lane execution or full platform acceptance claimed."
+    },
+    {
+      "path": "docs/planning/codefriend-persistent-environments/gcp/draw_architecture.py",
+      "mode": "100644",
+      "blob": "812286cc6411858a107fdcca0405d7408b50b261",
+      "bytes": 4884,
+      "sha256": "eb0d3726c200c6964cc7f7857ceb4c4302b6650cc07f835e7d957347bccce7ab",
+      "preservation": {
+        "revision": "af189e054702c97ac0da9f8a053fd05c786003c0",
+        "path": "docs/planning/codefriend-persistent-environments/gcp/draw_architecture.py"
+      },
+      "replacement": "tools/public_contracts/src/gcp_diagram.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- gcp-diagram",
+      "proof": "Exact pinned official archive rendering matches original and checked-in SVG bytes; parsed provenance equals original. Two ZIP/inventory/CLI fixture groups and actual render PASS under interpreter denial. Independent findings closed. Static readable layout and exact13-icon/hash provenance required; native /usr/bin/unzip on macOS/Linux. No deployment or broad platform acceptance."
+    },
+    {
+      "path": "adl/tools/compute_ccc_v0.py",
+      "mode": "100644",
+      "blob": "84a395739d2f1884d20651208ed8b9c7fb85b271",
+      "bytes": 14520,
+      "sha256": "1c5b23edb5f98add4c18c83192aa14981bb30c2ac3576f5075e19e25a52b516d",
+      "preservation": {
+        "revision": "af189e054702c97ac0da9f8a053fd05c786003c0",
+        "path": "adl/tools/compute_ccc_v0.py"
+      },
+      "replacement": "tools/public_contracts/src/ccc.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- ccc-v0",
+      "proof": "Original instrumentation shell suite PASS before port. Four native fixture/report/CLI/negative/template groups and shell entry point PASS under interpreter denial. Actual original/native report JSON equal; Markdown differs only generator attribution. Independent findings closed. String identity fields, no Boolean counters and maximum counter1000000000000 are explicit fail-closed input restrictions."
     }
   ],
   "remaining_python_exception_budget": {
     "maximum_files": 0,
     "approved_paths": []
   },
-  "full_tree_and_platform_acceptance": false
+  "full_tree_and_platform_acceptance": false,
+  "retired_inline_sources": [
+    {
+      "path": "adl/tools/test_ccc_v0_instrumentation.sh",
+      "mode": "100644",
+      "blob": "a009bbe2c9ece2bb1299e1efbca0c9710a9dd989",
+      "bytes": 3240,
+      "sha256": "3f4046421e6a8bac2d73404709c52b2e0b14ace4ba3efba9502a84b1ba2cb103",
+      "preservation": {
+        "revision": "af189e054702c97ac0da9f8a053fd05c786003c0",
+        "path": "adl/tools/test_ccc_v0_instrumentation.sh"
+      },
+      "replacement": "tools/public_contracts/tests/ccc.rs",
+      "disposition": "Shell entry point retained; inline Python assertions replaced with native fixture/report/negative/CLI tests."
+    }
+  ]
 }
