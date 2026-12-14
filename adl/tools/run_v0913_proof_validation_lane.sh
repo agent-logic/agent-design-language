@@ -78,7 +78,7 @@ run_check first_proof_readiness_contract \
   bash "$ROOT_DIR/adl/tools/test_first_proof_readiness_packet.sh"
 
 run_check first_proof_demo_packet \
-  python3 "$ROOT_DIR/adl/tools/validate_first_proof_demo_packet.py" \
+  bash "$ROOT_DIR/adl/tools/validate_first_proof_demo_packet.sh" \
   "$ROOT_DIR/docs/milestones/v0.91.3/review/first_proof_demo"
 run_check first_proof_demo_contract \
   bash "$ROOT_DIR/adl/tools/test_first_proof_demo_packet.sh"

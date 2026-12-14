@@ -1,0 +1,92 @@
+{
+  "": [
+    "schema_version",
+    "transition_id",
+    "milestone_version",
+    "demo_name",
+    "demo_command",
+    "source_scope",
+    "timing_metrics",
+    "coordination_metrics",
+    "governance_metrics",
+    "evidence_quality",
+    "supporting_truth_checks",
+    "memory_metrics",
+    "classification",
+    "per_work_package",
+    "tracked_refs",
+    "non_claims"
+  ],
+  "/source_scope": [
+    "start_wp",
+    "end_wp",
+    "issue_count",
+    "pr_count"
+  ],
+  "/timing_metrics": [
+    "baseline_sequential_estimate_minutes",
+    "actual_transition_elapsed_minutes",
+    "review_ready_minutes",
+    "aggregate_pr_cycle_minutes",
+    "overlap_reduction_minutes",
+    "realized_serial_fraction_upper_bound",
+    "realized_parallelizable_fraction_lower_bound"
+  ],
+  "/coordination_metrics": [
+    "serial_node_count",
+    "parallel_shard_count",
+    "synchronization_barrier_count",
+    "replan_count",
+    "cross_shard_conflict_count"
+  ],
+  "/governance_metrics": [
+    "unresolved_findings_at_pr_open",
+    "unresolved_findings_at_merge",
+    "validation_gaps",
+    "stale_card_detections",
+    "closeout_truth_corrections",
+    "local_only_durable_record_detections"
+  ],
+  "/evidence_quality": [
+    "evidence_bundle_completeness",
+    "trace_signed_ready_status",
+    "artifact_path_portability",
+    "review_synthesis_completeness"
+  ],
+  "/supporting_truth_checks": [
+    "merge_gate_outcome",
+    "merge_gate_decision",
+    "merge_gate_pr_state",
+    "merge_gate_checks_success",
+    "merge_gate_zero_open_findings",
+    "readiness_outcome",
+    "obsmem_source_pr_state",
+    "obsmem_integration_state",
+    "obsmem_closeout_state",
+    "evidence_bundle_primary_disposition_present",
+    "evidence_bundle_residual_disposition_present"
+  ],
+  "/memory_metrics": [
+    "srp_findings_ingested_shape",
+    "sor_outcome_truth_ingested_shape",
+    "trace_evidence_refs_ingested_shape",
+    "future_agent_recovery_usefulness"
+  ],
+  "/classification": [
+    "csdlc_first_proof",
+    "literal_five_minute_target",
+    "governance_preservation",
+    "evidence_memory_chain"
+  ],
+  "/per_work_package/*": [
+    "wp",
+    "issue_number",
+    "pr_number",
+    "issue_created_at",
+    "pr_created_at",
+    "pr_merged_at",
+    "issue_to_pr_minutes",
+    "pr_cycle_minutes",
+    "issue_to_merge_minutes"
+  ]
+}

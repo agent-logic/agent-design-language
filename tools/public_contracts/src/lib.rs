@@ -9,6 +9,7 @@ pub mod demo_coverage;
 pub mod distribution;
 pub mod document_packets;
 pub mod durable_history;
+pub mod first_proof;
 pub mod gcp_diagram;
 pub mod ghb_contract;
 pub mod ghb_distribution;
