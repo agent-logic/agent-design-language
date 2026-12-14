@@ -18,7 +18,7 @@ The bootstrap check requires Git and Python 3.9 or later, with no third-party
 packages:
 
 ```sh
-python3 tools/check_repository.py
+rustc --edition=2021 tools/check_repository.rs -o .git/check-repository && .git/check-repository
 git diff --check
 ```
 

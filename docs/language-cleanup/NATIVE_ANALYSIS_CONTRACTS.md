@@ -30,3 +30,16 @@ on stdout. Ordinary file/JSON failures remain errors; no partial output is
 promoted to success. Final source retirement is recorded separately in
 `final-transition.json`; this document does not grant retirement or a Python
 exception.
+
+## Validation selector candidate
+
+The native `validation-selector` remains a candidate while the Python selector
+and its callers are retained. It preserves public manifest selection and deferred
+obligations; a selected plan is not validation proof. Execution requires `--run`
+and uses `/bin/sh`, with command output kept separate from JSON plan output.
+
+Truthy malformed `path_selectors` are errors rather than a request to fall back
+to hints. Character classes containing `&&`, `~~`, `--` or `||` are explicitly
+refused before selection because Rust regex set syntax differs from Python
+fnmatch syntax. This is a restricted supported pattern subset, not a claim of
+full fnmatch parity. Manifest, Git-reference and CLI usage refusals exit 2.

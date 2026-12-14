@@ -14,7 +14,7 @@
     "privacy_mode": "internal"
   },
   "run_context": {
-    "fixture_id": "repo-review-v0.90.1-baseline-01",
+    "fixture_id": "repo-review-v0.93.3-native-1352",
     "test_family": "review_aptitude",
     "task_contract": "bounded fixture review protocol in demos/fixtures/aptitude_atlas_repo_review/fixture_definition.md"
   }

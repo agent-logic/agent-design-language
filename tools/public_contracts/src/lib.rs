@@ -22,12 +22,14 @@ pub mod quality_surfaces;
 pub mod records_hygiene;
 pub mod release_version;
 pub mod repo_quality;
+pub mod repo_review_fixture;
 pub mod retained_packets;
 pub mod runtime_owner;
 pub mod session;
 pub mod tool_registry;
 pub mod transpiler;
 pub mod uts_install;
+pub mod validation_selector;
 pub mod warm_cache;
 // Native public consumer contracts. Synthetic owner fixtures never imply qualification.
 use anyhow::{bail, Context, Result};

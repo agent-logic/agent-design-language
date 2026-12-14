@@ -39,7 +39,7 @@ controls.
 Because this is the first bounded prototype, execution is manual and evidence-first:
 
 ```bash
-python3 demos/fixtures/aptitude_atlas_repo_review/validation_protocol.py
+cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- repo-review-fixture
 ```
 
 No live providers are required for phase-one preparation. The protocol is also
@@ -53,7 +53,7 @@ valid without provider APIs.
 - `demos/fixtures/aptitude_atlas_repo_review/run_manifest_template.json`
 - `demos/fixtures/aptitude_atlas_repo_review/scorecard_template.json`
 - `demos/fixtures/aptitude_atlas_repo_review/final_report_template.md`
-- `demos/fixtures/aptitude_atlas_repo_review/target_repo_validator.py`
+- `demos/fixtures/aptitude_atlas_repo_review/target_repo_validator.rs`
 - `demos/fixtures/aptitude_atlas_repo_review/target_repo_readme.md`
 - `demos/fixtures/aptitude_atlas_repo_review/target_repo_deployment.md`
 
@@ -73,10 +73,7 @@ valid without provider APIs.
 ## Validation
 
 ```bash
-python3 -m json.tool demos/fixtures/aptitude_atlas_repo_review/subject_manifest_template.json
-python3 -m json.tool demos/fixtures/aptitude_atlas_repo_review/test_manifest_template.json
-python3 -m json.tool demos/fixtures/aptitude_atlas_repo_review/run_manifest_template.json
-python3 -m json.tool demos/fixtures/aptitude_atlas_repo_review/scorecard_template.json
+cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- repo-review-fixture
 ```
 
 Optional checks for source alignment:
@@ -98,3 +95,7 @@ rg -n "subject_id|test_family|overall_band|confidence" demos/fixtures/aptitude_a
 Current expected proof state: `non_proving` (manual protocol, deterministic
 template surface, no production provider orchestration).
 
+
+Current execution uses the distinct native #1352 fixture generation pinned in
+`native_generation.json`. Earlier Python subject scores remain historical and
+require fresh evaluation; the fixture constructs a string and never executes it.

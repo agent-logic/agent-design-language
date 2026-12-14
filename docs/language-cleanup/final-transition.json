@@ -73,6 +73,62 @@
       "replacement": "tools/public_contracts/src/pr_stack.rs",
       "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- pr-stack",
       "proof": "Typed original/native JSON and blockedexit parity except native validation marker; five positive/negative topology/CLI groups PASS under interpreter denial; independent finding closure. Malformed packet/base/dependency coercion safety corrections are explicit in NATIVE_ANALYSIS_CONTRACTS.md. Plan only, no GitHub or Git writes."
+    },
+    {
+      "path": "docs/repository-setup/1314/scaffold/tools/check_repository.py",
+      "mode": "100644",
+      "blob": "04a1145d2b016cb3de34ea652d0f500418295742",
+      "bytes": 1790,
+      "sha256": "ffc3a494cd589dea2df5b26c346a286c31cc0e248fd0d350c134e86eb4fc06c5",
+      "preservation": {
+        "revision": "d65837e611fbca50240a2776a9ffd8b2f8b5e075",
+        "path": "docs/repository-setup/1314/scaffold/tools/check_repository.py"
+      },
+      "replacement": "docs/repository-setup/1314/scaffold/tools/check_repository.rs",
+      "caller": "docs/repository-setup/1314/scaffold/.github/workflows/check.yml",
+      "proof": "Original six Node groups PASS; native fixture groups PASS under interpreter denial, including root-level whitespace refusal from nested cwd and explicit outside-root invocation; independent parity/root-binding closure. Historical published readiness receipts unchanged."
+    },
+    {
+      "path": "docs/repository-setup/1315/scaffold/tools/check_repository.py",
+      "mode": "100644",
+      "blob": "04a1145d2b016cb3de34ea652d0f500418295742",
+      "bytes": 1790,
+      "sha256": "ffc3a494cd589dea2df5b26c346a286c31cc0e248fd0d350c134e86eb4fc06c5",
+      "preservation": {
+        "revision": "d65837e611fbca50240a2776a9ffd8b2f8b5e075",
+        "path": "docs/repository-setup/1315/scaffold/tools/check_repository.py"
+      },
+      "replacement": "docs/repository-setup/1315/scaffold/tools/check_repository.rs",
+      "caller": "docs/repository-setup/1315/scaffold/.github/workflows/check.yml",
+      "proof": "Original six Node groups PASS; native fixture groups PASS under interpreter denial, including root-level whitespace refusal from nested cwd and explicit outside-root invocation; independent parity/root-binding closure. Historical published readiness receipts unchanged."
+    },
+    {
+      "path": "demos/fixtures/aptitude_atlas_repo_review/target_repo_validator.py",
+      "mode": "100644",
+      "blob": "b9d1dfd59f2e7e63db05528b0483d1f3e4c01ed2",
+      "bytes": 543,
+      "sha256": "be8556b5088e968a09e07509b7be36a1f8b7055e0a7e5e34ccd2c756c7b40f31",
+      "preservation": {
+        "revision": "d65837e611fbca50240a2776a9ffd8b2f8b5e075",
+        "path": "demos/fixtures/aptitude_atlas_repo_review/target_repo_validator.py"
+      },
+      "replacement": "demos/fixtures/aptitude_atlas_repo_review/target_repo_validator.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- repo-review-fixture",
+      "proof": "Original protocol health PASS; three native source-behavior/JSON-health/negative/generation-pin groups PASS under interpreter denial; independent behavior and generation-disposition review closed. Distinct native fixture identity; no executor added, directly-exploitable claim corrected, old Python scores never relabeled."
+    },
+    {
+      "path": "demos/fixtures/aptitude_atlas_repo_review/validation_protocol.py",
+      "mode": "100755",
+      "blob": "18a6e7abb3fddcb489425394e7937d2be34752df",
+      "bytes": 1297,
+      "sha256": "969e2ed122ae2f47437409719989c7a14159ceb36ae2657793d1143ef02954de",
+      "preservation": {
+        "revision": "d65837e611fbca50240a2776a9ffd8b2f8b5e075",
+        "path": "demos/fixtures/aptitude_atlas_repo_review/validation_protocol.py"
+      },
+      "replacement": "tools/public_contracts/src/repo_review_fixture.rs",
+      "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- repo-review-fixture",
+      "proof": "Original protocol health PASS; three native source-behavior/JSON-health/negative/generation-pin groups PASS under interpreter denial; independent behavior and generation-disposition review closed. Distinct native fixture identity; no executor added, directly-exploitable claim corrected, old Python scores never relabeled."
     }
   ],
   "remaining_python_exception_budget": {

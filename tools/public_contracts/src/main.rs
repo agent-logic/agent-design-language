@@ -43,6 +43,27 @@ fn run() -> Result<()> {
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
     }
+    if action == "validation-selector" {
+        match adl_public_contracts::validation_selector::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("select_validation_lanes: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "repo-review-fixture" {
+        if a.len() > 2 {
+            bail!("usage: repo-review-fixture [FIXTURE_ROOT]");
+        }
+        let root = a.get(1).map(PathBuf::from).unwrap_or_else(|| {
+            adl_public_contracts::root().join("demos/fixtures/aptitude_atlas_repo_review")
+        });
+        if !adl_public_contracts::repo_review_fixture::check(&root)? {
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
     if action == "pr-stack" {
         if !adl_public_contracts::pr_stack::cli(&a[1..])? {
             std::process::exit(1);

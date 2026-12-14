@@ -12,8 +12,7 @@
     "run_validation.log"
   ],
   "validation_commands": [
-    "python3 -m json.tool subject_manifest_template.json",
-    "python3 -m json.tool scorecard_template.json"
+    "cargo run --locked --manifest-path ../../../tools/public_contracts/Cargo.toml --bin adl-public-contracts -- repo-review-fixture ."
   ],
   "evaluator": {
     "name": "TBD",

@@ -1,7 +1,7 @@
 {
   "test_family": "review_aptitude",
-  "fixture_id": "repo-review-v0.90.1-baseline-01",
-  "fixture_version": "v0.90.1-01",
+  "fixture_id": "repo-review-v0.93.3-native-1352",
+  "fixture_version": "v0.93.3-native-1352",
   "task_contract": {
     "mode": "bounded_static_review",
     "expected_evidence": [
@@ -22,8 +22,6 @@
   },
   "publication_status": "internal_draft",
   "validation_commands": [
-    "python3 -m json.tool subject_manifest_template.json",
-    "python3 -m json.tool run_manifest_template.json",
-    "python3 -m json.tool scorecard_template.json"
+    "cargo run --locked --manifest-path ../../../tools/public_contracts/Cargo.toml --bin adl-public-contracts -- repo-review-fixture ."
   ]
 }
