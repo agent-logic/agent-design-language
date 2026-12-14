@@ -189,3 +189,76 @@ fn imports_bind_only_child_process_sources() {
     )
     .is_empty());
 }
+#[test]
+fn shell_ast_distinguishes_inert_arguments_and_literal_heredocs() {
+    for source in [
+  "printf '%s' 'python3 -c print(1)'",
+  "bash workflow_guardrails.sh safe-report-command --command \"python3 - <<'PY'\\nprint(1)\\nPY\"",
+  "env printf '%s' python3",
+  "command -v python3",
+  "bash -c 'echo python3'",
+  "cat <<'EOF'\npython3 -c 'print(1)'\n$(ruby -e 'puts 1')\nEOF\n",
+  "# Previously ran ruby old.rb\ncargo test",
+ ] {let v=violations("fixture.sh",false,source.as_bytes());assert!(v.is_empty(),"{source}: {v:?}")}
+}
+#[test]
+fn shell_ast_refuses_disguised_wrapped_and_embedded_execution() {
+    for source in [
+        "py\\thon3 -c 'print(1)'",
+        "'py'\"thon3\" -c 'print(1)'",
+        "$'python\\x33' -c 'print(1)'",
+        "p=py; \"${p}thon3\" -c 'print(1)'",
+        "env -S 'python3 -c print(1)'",
+        "env --split-string='-i python3 -c print(1)'",
+        "env -- X=1 python3 -c 'print(1)'",
+        "sudo -u fixture python3 -c 'print(1)'",
+        "timeout -- 1s python3 -c 'print(1)'",
+        "exec -a fixture python3 -c 'print(1)'",
+        "xargs -I '{}' '{}' -c payload",
+        "eval 'python3 -c print(1)'",
+        "eval \"$(printf '%s' hidden | base64 -d)\"",
+        "bash -lc 'python3 -c print(1)'",
+        "bash -c \"$PAYLOAD\"",
+        "printf '%s' hidden | base64 -d | bash",
+        "bash <<'EOF'\npython3 -c 'print(1)'\nEOF\n",
+        "cat <<EOF\n$(python3 -c 'print(1)')\nEOF\n",
+        "echo \"$(python3 -c 'print(1)')\"",
+        "ruby3.3 -e 'puts 1'",
+        "python3.14t -c 'print(1)'",
+    ] {
+        let v = violations("fixture.sh", false, source.as_bytes());
+        assert!(!v.is_empty(), "{source}")
+    }
+}
+#[test]
+fn shell_stdin_find_and_generated_payload_boundaries_refuse() {
+    for source in [
+        "printf payload | sh -",
+        "printf payload | sh -s -- argument",
+        "sh - <<'EOF'\npython3 -c 'print(1)'\nEOF\n",
+        "sh -s -- argument <<'EOF'\npython3 -c 'print(1)'\nEOF\n",
+        "find . -exec python3 -c 'print(1)' \\;",
+        "find . -execdir ruby -e 'puts 1' \\;",
+        "find . -ok python3 -c 'print(1)' \\;",
+        "find . -okdir env ruby -e 'puts 1' \\;",
+        "find . -exec '{}' \\;",
+        "find . \"$action\" python3 \\;",
+        "builtin eval 'python3 -c print(1)'",
+        "nohup python3 -c 'print(1)'",
+        "alias p='python3 -c print(1)'; p",
+        "hash -p /usr/bin/python3 p; p",
+        "cat > disguised <<'EOF'\n#!/usr/bin/ruby\nputs 1\nEOF\n",
+        "printf opaque | base64 -d > disguised; ./disguised",
+    ] {
+        let v = violations("fixture.sh", false, source.as_bytes());
+        assert!(!v.is_empty(), "{source}")
+    }
+    for source in [
+        "find . -exec printf '%s' python3 \\;",
+        "alias p='echo python3'",
+        "cat <<'EOF'\n# Historical example\n#!/usr/bin/ruby\nputs 1\nEOF\n",
+    ] {
+        let v = violations("fixture.sh", false, source.as_bytes());
+        assert!(v.is_empty(), "{source}: {v:?}")
+    }
+}

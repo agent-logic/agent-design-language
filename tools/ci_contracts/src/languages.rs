@@ -37,6 +37,16 @@ pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
         out.extend(crate::language_js::inspect(&text));
         return out;
     }
+    let shell_shebang = text.lines().next().is_some_and(|line| {
+        line.starts_with("#!")
+            && Regex::new(r"(?:^|[/\s])(?:sh|bash|dash|zsh|ksh)(?:$|\s)")
+                .unwrap()
+                .is_match(line)
+    });
+    if [".sh", ".bash", ".zsh"].iter().any(|e| lower.ends_with(e)) || shell_shebang {
+        out.extend(crate::language_shell::inspect(&text));
+        return out;
+    }
     let launch = Regex::new(r#"(?i)(?:Command\s*::\s*new|(?:exec|spawn|execFile)(?:Sync)?\s*\()\s*\(?\s*["'](?:[^"']*/)?(?:python[0-9.]*|ruby|jruby|pypy[23]?)(?:\.exe)?["']"#).unwrap();
     let shell = Regex::new(r#"(?im)(?:^|[;&|`$()]|\brun:\s*|\b(?:env|exec|sudo|command|timeout|xargs)\s+)(?:\s|["'])*(?:/[^\s"']*/)?(?:python[0-9.]*|ruby|jruby|pypy[23]?)(?:\.exe)?(?:\s|$|["'])"#).unwrap();
     let shell_source = executable

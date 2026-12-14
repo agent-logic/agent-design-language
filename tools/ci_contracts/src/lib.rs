@@ -3,6 +3,7 @@ pub mod ci;
 pub mod coverage;
 mod language_js;
 mod language_rust;
+mod language_shell;
 pub mod languages;
 pub mod planning;
 use regex::Regex;
