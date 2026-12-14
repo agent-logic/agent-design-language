@@ -1,0 +1,138 @@
+{
+  "active_path_prefixes": [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "adl/src/",
+    "docs/tooling/",
+    "docs/templates/",
+    "adl/tools/skills/",
+    "adl/tools/",
+    "docs/planning/",
+    ".adl/v0.91.5/tasks/",
+    ".adl/v0.91.5/bodies/"
+  ],
+  "historical_path_prefixes": [
+    "docs/milestones/",
+    "docs/planning/PR_CONTROL_PLANE_DECRUFT_COMPATIBILITY_CUT_PLAN.md",
+    "docs/milestones/v0.91.5/review/",
+    "docs/milestones/v0.91.5/release/",
+    "docs/milestones/v0.91.4/",
+    "docs/milestones/v0.91.3/",
+    "docs/milestones/v0.91.2/",
+    "docs/milestones/v0.91.1/",
+    "docs/milestones/v0.91.0/",
+    "docs/milestones/v0.90"
+  ],
+  "unknown_path_prefixes": [
+    ".adl/cards/",
+    "docs/milestones/v0.91.5/",
+    "adl/tools/"
+  ],
+  "skip_path_substrings": [
+    "/target/",
+    "/.git/",
+    "/node_modules/"
+  ],
+  "excluded_rel_paths": [
+    "adl/tools/codex_pr.sh",
+    "adl/tools/codexw.sh",
+    "adl/tools/generate_active_command_reference_scan.py",
+    "adl/tools/test_batched_checks_no_codexpr_usage_banner.sh",
+    "adl/tools/test_check_issue_metadata_parity.sh",
+    "adl/tools/test_check_milestone_closed_issue_sor_truth.sh",
+    "adl/tools/test_cli_owner_command_guidance.sh",
+    "adl/tools/test_cli_wrapper_migration_contract.sh",
+    "adl/tools/test_closeout_completed_issue_wave.sh",
+    "adl/tools/test_generate_active_command_reference_scan.sh",
+    "docs/milestones/v0.91.5/ACTIVE_COMMAND_REFERENCE_SCAN_3735.md",
+    "docs/tooling/ACTIVE_COMMAND_REFERENCE_SCAN.md",
+    "docs/tooling/csdlc-prompt-editor/editor_model.js"
+  ],
+  "historical_exact_paths": [
+    "docs/tooling/ADL_OCTOCRAB_MIGRATION_REVIEW.md",
+    "docs/tooling/BUILD_ACTION_LOGS.md",
+    "docs/tooling/PROMPT_CARD_VALUES_IMPORT_ROUND_TRIP_v0.91.5.md",
+    "docs/tooling/PROMPT_TEMPLATE_VALUES_RENDERER_PLAN_v0.91.5.md",
+    "docs/tooling/active-card-lifecycle-migration-readiness-v0.91.2.md",
+    "docs/tooling/examples/workflow-state/good_output_record.md"
+  ],
+  "include_roots": [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "adl/src",
+    "docs/tooling",
+    "docs/templates",
+    "adl/tools/skills",
+    "docs/planning",
+    "docs/milestones/v0.91.5",
+    ".adl/v0.91.5/tasks",
+    ".adl/v0.91.5/bodies",
+    ".adl/cards",
+    "adl/tools"
+  ],
+  "families": [
+    {
+      "key": "sunset_pr_sh",
+      "label": "sunset `adl/tools/pr.sh` wrapper",
+      "preferred_owner": "C-SDLC v3 owner documentation: agent-logic/cognitive-sdlc; installed operator manual",
+      "required_action": "forbid if active or unknown; preserve only if historical",
+      "pattern": "(?<![\\w/-])(?:bash\\s+)?(?:\\./)?adl/tools/pr\\.sh\\s+(?:create|init|start|run|doctor|ready|preflight|finish|closeout|issue|shepherd|janitor|pr-inventory|project-doctor)\\b|(?<![\\w/-])bash\\s+\\\"?\\$ROOT_DIR/adl/tools/pr\\.sh\\\"?\\s+(?:create|init|start|run|doctor|ready|preflight|finish|closeout|issue|shepherd|janitor|pr-inventory|project-doctor)\\b"
+    },
+    {
+      "key": "direct_adl_pr",
+      "label": "direct `adl pr ...` issue-mode commands",
+      "preferred_owner": "C-SDLC v3 owner documentation: agent-logic/cognitive-sdlc; installed operator manual",
+      "required_action": "forbid if active; preserve if historical; route if unknown",
+      "pattern": "(?<![\\w/-])adl pr (?:create|init|doctor|ready|preflight|run|finish|closeout)\\b"
+    },
+    {
+      "key": "runtime_through_pr",
+      "label": "`adl pr run <adl.yaml>` runtime-through-PR",
+      "preferred_owner": "Runtime owner documentation: agent-logic/agent-logic-runtime; installed operator manual",
+      "required_action": "migrate if active; preserve if historical; route if unknown",
+      "pattern": "(?<![\\w/-])adl pr run\\s+[^`\\s]+\\.adl\\.ya?ml\\b|(?<![\\w/-])adl pr run\\s+[^`\\s]+\\.ya?ml\\b"
+    },
+    {
+      "key": "legacy_prompt_template",
+      "label": "sunset tooling prompt-template route",
+      "preferred_owner": "C-SDLC v3 owner documentation: agent-logic/cognitive-sdlc; installed operator manual",
+      "required_action": "forbid if active or unknown; preserve only if historical",
+      "pattern": "(?<![\\w/-])(?:adl|adl-csdlc) tooling prompt-template\\b"
+    },
+    {
+      "key": "deleted_prompt_wrappers",
+      "label": "deleted prompt/review shell wrapper",
+      "preferred_owner": "C-SDLC v3 owner documentation: agent-logic/cognitive-sdlc; installed operator manual",
+      "required_action": "forbid if active or unknown; preserve only if historical",
+      "pattern": "(?<![\\w/-])(?:bash\\s+[\\\"']?(?:\\$ROOT_DIR/)?(?:\\./)?adl/tools/(?:prompt_template|validate_structured_prompt|card_prompt|lint_prompt_spec|review_card_surface)\\.sh|[\\\"']?\\$[A-Z_]+/adl/tools/(?:prompt_template|validate_structured_prompt|card_prompt|lint_prompt_spec|review_card_surface)\\.sh|(?:\\./)?adl/tools/(?:prompt_template|validate_structured_prompt|card_prompt|lint_prompt_spec|review_card_surface)\\.sh\\s+--|[A-Z_]+=[\\\"'][^\\n\\\"']*adl/tools/(?:prompt_template|validate_structured_prompt|card_prompt|lint_prompt_spec|review_card_surface)\\.sh)"
+    },
+    {
+      "key": "sunset_workflow_conductor",
+      "label": "sunset workflow-conductor route",
+      "preferred_owner": "C-SDLC v3 owner documentation: agent-logic/cognitive-sdlc; installed operator manual",
+      "required_action": "forbid if active or unknown; preserve only if historical",
+      "pattern": "(?:workflow-conductor|workflow_conductor|route_workflow\\.py)\\b"
+    },
+    {
+      "key": "retired_closeout_helpers",
+      "label": "retired closeout/milestone helper",
+      "preferred_owner": "C-SDLC v3 owner documentation: agent-logic/cognitive-sdlc; installed operator manual",
+      "required_action": "forbid if active or unknown; preserve only if historical",
+      "pattern": "(?<!test_)(?:closeout_completed_issue_wave|check_milestone_closed_issue_sor_truth|check_issue_metadata_parity)\\.sh\\b"
+    },
+    {
+      "key": "legacy_codex_pr",
+      "label": "retired `codex_pr.sh` / `codexw.sh` wrappers",
+      "preferred_owner": "C-SDLC v3 owner documentation: agent-logic/cognitive-sdlc; installed operator manual",
+      "required_action": "migrate if active; preserve if historical; route if unknown",
+      "pattern": "(?<![\\w/-])(?:adl/tools/)?codex_pr\\.sh\\s+\\S+|(?<![\\w/-])(?:adl/tools/)?codexw\\.sh\\s+\\S+"
+    },
+    {
+      "key": "csdlc_issue_run",
+      "label": "`adl-csdlc issue run <issue>`",
+      "preferred_owner": "C-SDLC v3 owner documentation: agent-logic/cognitive-sdlc; installed operator manual",
+      "required_action": "forbid if active; preserve if historical; route if unknown",
+      "pattern": "(?<![\\w/-])adl-csdlc issue run\\b"
+    }
+  ]
+}

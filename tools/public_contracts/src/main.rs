@@ -31,6 +31,9 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "command-scan" {
+        match adl_public_contracts::command_scan::cli(&a[1..]) {Ok(code)=>std::process::exit(code),Err(error)=>{eprintln!("command-scan: {error:#}");std::process::exit(2);}}
+    }
     if action == "ccc-v0" {
         if let Err(error) = adl_public_contracts::ccc::cli(&a[1..]) {
             eprintln!("ERROR: {error:#}");

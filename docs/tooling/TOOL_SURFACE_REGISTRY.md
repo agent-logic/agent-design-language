@@ -81,7 +81,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/ensure_final_merge_gate.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/fill_planning_template.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/fixtures` | tool surface | internal helper | Directory containing bounded helper assets, scripts, or proof inputs. |
-| `adl/tools/generate_active_command_reference_scan.py` | tool surface | internal helper | Python helper or generator used by a bounded tooling surface. |
+| `adl/tools/generate_active_command_reference_scan.sh` | tool surface | internal helper | Native legacy-reference classification and check-only gate; historical strings are not executed. |
 | `adl/tools/generate_tool_surface_registry.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/install_adl_operational_skills.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/install_csdlc_man_pages.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |

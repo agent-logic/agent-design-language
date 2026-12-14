@@ -199,6 +199,20 @@
       "replacement": "tools/public_contracts/src/ccc.rs",
       "caller": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- ccc-v0",
       "proof": "Original instrumentation shell suite PASS before port. Four native fixture/report/CLI/negative/template groups and shell entry point PASS under interpreter denial. Actual original/native report JSON equal; Markdown differs only generator attribution. Independent findings closed. String identity fields, no Boolean counters and maximum counter1000000000000 are explicit fail-closed input restrictions."
+    },
+    {
+      "path": "adl/tools/generate_active_command_reference_scan.py",
+      "mode": "100644",
+      "blob": "4293def09641fabe5fdf2e91bf08e8dddbd01ecc",
+      "bytes": 20575,
+      "sha256": "b6a20100387d1d62b095e26177249114a0112b713aac7f7b2c179afe733f1550",
+      "preservation": {
+        "revision": "93e3c52e73e483c33fef0414f2070c9c3e81808f",
+        "path": "adl/tools/generate_active_command_reference_scan.py"
+      },
+      "replacement": "tools/public_contracts/src/command_scan.rs",
+      "caller": "adl/tools/generate_active_command_reference_scan.sh",
+      "proof": "Original shell gate PASS before port; six native clause/classification/CLI/symlink/Unicode/long-prefix groups and migrated shell gate PASS under interpreter denial. Full-tree report76findings matches original bytes except generation-command migration. Independent findings closed; explicit symlinked roots refuse. Non-backtracking regex engine removes observed limit failure; no whole-scanner complexity or platform acceptance claim."
     }
   ],
   "remaining_python_exception_budget": {
