@@ -282,11 +282,11 @@ pub fn render(metrics: &Value) -> Result<String> {
     ensure!(error.is_none(), "unknown report placeholder");
     Ok(result)
 }
-fn json_scalar(v: &Value) -> Result<String> {
+pub(crate) fn json_scalar(v: &Value) -> Result<String> {
     let encoded = serde_json::to_string(v)?;
     let mut result = String::new();
     for c in encoded.chars() {
-        if c.is_ascii() {
+        if c.is_ascii() && c != '\u{7f}' {
             result.push(c);
         } else {
             let mut buffer = [0; 2];

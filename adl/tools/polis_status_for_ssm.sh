@@ -37,21 +37,4 @@ export GIT_BRANCH="$branch"
 export GIT_COMMIT_SHORT="$commit"
 export SSM_AGENT_INSTALLED="$ssm_agent_installed"
 
-python3 - <<'PY2'
-import json
-import os
-
-payload = {
-    "schema_version": "adl.local_polis_status.v1",
-    "generated_at_utc": os.popen("date -u +%Y-%m-%dT%H:%M:%SZ").read().strip(),
-    "host_label": os.environ["HOST_LABEL"],
-    "os_name": os.environ["OS_NAME"],
-    "os_version": os.environ["OS_VERSION"],
-    "repo_name": os.environ["REPO_NAME"],
-    "repo_present": os.environ["REPO_PRESENT"] == "true",
-    "git_branch": os.environ["GIT_BRANCH"],
-    "git_commit_short": os.environ["GIT_COMMIT_SHORT"],
-    "ssm_agent_installed": os.environ["SSM_AGENT_INSTALLED"] == "true",
-}
-print(json.dumps(payload, indent=2))
-PY2
+exec cargo run --locked --quiet --manifest-path "$derived_repo_root/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- polis-status-env
