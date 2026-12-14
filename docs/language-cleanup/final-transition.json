@@ -255,6 +255,34 @@
       "replacement": "tools/public_contracts/src/first_proof.rs",
       "caller": "adl/tools/validate_first_proof_demo_packet.sh",
       "proof": "Original first-proof shell suite PASS before port. Six native tracked-byte reproduction/tamper/evidence/timestamp/template groups, generation and validation entry points PASS under interpreter denial. Both generated files equal unchanged historical tracked bytes. Independent review no actionable findings. Explicit RFC3339/typed-input/ordered-positive-window restrictions; parsed-instant elapsed bounds correct mixed-offset false-five-minute behavior. Historical command metadata remains inert text. No new lifecycle, Runtime or five-minute acceptance."
+    },
+    {
+      "path": "adl/tools/validate_v0922_runtime_qualification.py",
+      "mode": "100644",
+      "blob": "025bdfc55d9deeea407858a98405b6e1126095e9",
+      "bytes": 32073,
+      "sha256": "07fde21e8872daa82029d42a0adb81d38f5dd79396fe9b5a562e5f96647fbe98",
+      "preservation": {
+        "revision": "dbe98441fcabe1195807cffb98c091003af3a1bb",
+        "path": "adl/tools/validate_v0922_runtime_qualification.py"
+      },
+      "replacement": "tools/public_contracts/src/runtime_qualification.rs",
+      "caller": "adl/tools/validate_v0922_runtime_qualification.sh",
+      "proof": "Original13offline tests PASS before port. Eight native positive/negative/substitution/partial-failure groups PASS under interpreter denial; synthetic positive result equals original validator result. Independent parity review no actionable findings. CLI uses compiled production pins; fixture inputs and alternate pins explicitly synthetic. Current original/native real audits both blocked complete0/excluded0/missing5/release_authorizedfalse because retained qualification manifest is absent. ParentDir and duplicate wanted/regular-file member paths refuse. No provider execution, owner-evidence restoration, current qualification or release acceptance."
+    },
+    {
+      "path": "adl/tools/test_validate_v0922_runtime_qualification.py",
+      "mode": "100644",
+      "blob": "63629c8b88773c008ec58d7ecbc391758bbe6576",
+      "bytes": 25199,
+      "sha256": "6d05740888f7a066edb00adeac0430b9b41e744cd5ae557a8460d658a8dba66e",
+      "preservation": {
+        "revision": "dbe98441fcabe1195807cffb98c091003af3a1bb",
+        "path": "adl/tools/test_validate_v0922_runtime_qualification.py"
+      },
+      "replacement": "tools/public_contracts/tests/runtime_qualification.rs",
+      "caller": "adl/tools/test_validate_v0922_runtime_qualification.sh",
+      "proof": "Original13offline tests PASS before port. Eight native positive/negative/substitution/partial-failure groups PASS under interpreter denial; synthetic positive result equals original validator result. Independent parity review no actionable findings. CLI uses compiled production pins; fixture inputs and alternate pins explicitly synthetic. Current original/native real audits both blocked complete0/excluded0/missing5/release_authorizedfalse because retained qualification manifest is absent. ParentDir and duplicate wanted/regular-file member paths refuse. No provider execution, owner-evidence restoration, current qualification or release acceptance."
     }
   ],
   "remaining_python_exception_budget": {

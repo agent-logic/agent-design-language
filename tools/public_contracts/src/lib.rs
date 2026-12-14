@@ -32,6 +32,7 @@ pub mod repo_quality;
 pub mod repo_review_fixture;
 pub mod retained_packets;
 pub mod runtime_owner;
+pub mod runtime_qualification;
 pub mod session;
 pub mod tool_registry;
 pub mod transpiler;

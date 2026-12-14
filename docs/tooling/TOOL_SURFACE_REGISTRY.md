@@ -192,7 +192,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/test_transition_dag_packet.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_use_case_writer_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_v092_demo_proof_coverage.sh` | tool surface | internal helper | Focused regression or contract test helper. |
-| `adl/tools/test_validate_v0922_runtime_qualification.py` | tool surface | internal helper | Focused regression or contract test helper. |
+| `adl/tools/test_validate_v0922_runtime_qualification.sh` | tool surface | internal helper | Native synthetic five-row admission contract regressions; no Runtime execution. |
 | `adl/tools/test_validation_inventory.sh` | tool surface | historical evidence | Historical Runtime source-tree route retired by #1223; invocation fails before execution. Original assertions are preserved in Git and retirement custody, not qualified as passing. |
 | `adl/tools/test_validation_manager.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_workflow_guardrails.sh` | tool surface | internal helper | Focused regression or contract test helper. |
@@ -220,7 +220,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/validate_transition_dag_packet.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/validate_v0913_quality_gate_review_surfaces.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- csm-gateway-proof SUMMARY.json` | tool surface | historical audit | Offline retained Gateway summary, policy, route and redaction checks; no AWS or Runtime execution. |
-| `adl/tools/validate_v0922_runtime_qualification.py` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
+| `adl/tools/validate_v0922_runtime_qualification.sh` | tool surface | historical audit | Offline retained five-row evidence admission with fixed producer/review/archive pins and no release authority. |
 | `adl/tools/validate_v092_demo_proof_coverage.sh` | tool surface | historical audit | Native retained #308 metadata/reference checks; missing retained evidence refuses. |
 | `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- durable-history-parent` | tool surface | historical audit | Retained terminal-cache ancestry and historical fixture markers only; no current Runtime or lifecycle acceptance. |
 | `adl/tools/validate_v092_runtime_guardian_lifecycle.sh` | tool surface | historical evidence | Historical Runtime source-tree route retired by #1223; invocation fails before execution. Original assertions are preserved in Git and retirement custody, not qualified as passing. |

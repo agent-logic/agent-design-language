@@ -105,3 +105,17 @@ refuse. Elapsed bounds use parsed instants, correcting lexical ordering that
 could incorrectly classify a mixed-offset 26-hour wave as a five-minute success.
 The unchanged tracked UTC snapshot reproduces byte for byte. This is retained
 history reproduction, not new lifecycle, Runtime or five-minute acceptance.
+
+## Retained Runtime qualification audit
+
+`adl/tools/validate_v0922_runtime_qualification.sh` retains the five-criterion
+denominator, compiled producer/review/archive pins, protected evidence checks,
+scenario cross-links and partial-failure row accounting. It reads allowlisted
+archive members in memory and never extracts or executes them. Parent-directory
+evidence paths, duplicate wanted paths and duplicate regular-file archive members
+explicitly refuse. Selected symbolic links cannot substitute for regular files.
+
+The CLI always uses compiled production pins. Synthetic fixture pins are used
+only by isolated library tests and cannot establish actual owner evidence or
+release authority. Missing real manifests/evidence remain blocked; the public
+synthetic fixture README identifies the original test constructor and scope.
