@@ -226,7 +226,7 @@ encoder groups pass. The source entry point uses the public Rust toolchain.
 
 `adl/tools/ensure_final_merge_gate.sh` retains credential resolution and curl
 transport while native helpers read responses, select exact branch rulesets,
-construct payloads and render compliance reports.31 offline original/native
+construct payloads and render compliance reports. 31 offline original/native
 comparisons preserve report bytes/status and payload JSON values; payload
 object key order may sort. Existing unrelated rules, integration IDs, branch
 conditions and bypass actors remain intact. Malformed rule/check collection
@@ -235,3 +235,12 @@ members refuse before emission; self links with CR/LF refuse.
 The unchanged fake-curl/fake-token integration suite and five native groups
 pass under interpreter denial. These tests make no live GitHub connection and
 change no repository settings. The port grants no new apply/rollback authority.
+
+## Retained card-prompt absence and registry guards
+
+`adl/tools/test_card_prompt.sh` reuses the existing native active-registry
+validator for its former inline assertions. Both sunset-wrapper/editor absence
+guards and historical non-equivalence wording remain intact. Shell stdout is
+unchanged; the shell check and three existing native schema groups pass under
+interpreter denial. Public schema consistency does not establish native edit,
+validation, lifecycle equivalence or private owner qualification.
