@@ -38,6 +38,7 @@ pub mod session;
 pub mod tool_registry;
 pub mod transpiler;
 pub mod uts_install;
+pub mod validation_inventory;
 pub mod validation_selector;
 pub mod warm_cache;
 // Native public consumer contracts. Synthetic owner fixtures never imply qualification.

@@ -138,3 +138,17 @@ used by both retained #899 inventories. Their bytes and collector identity remai
 historical; native verification does not relabel them as new measurements.
 Transcript aliases outside the inventory directory refuse. Stream ingestion
 retains universal-newline normalization, and negative job counts refuse.
+
+## Public validation inventory
+
+`adl/tools/validation_inventory.sh` retains sorted surface/category/owner metadata,
+feature inventory, lexical marker counts, unknown and partial classifications,
+and JSON/Markdown output. Five focused native groups include Python whitespace
+and word-boundary semantics, greedy fence fallback, ownership priority and
+NUL-framed Git paths. Current-tree JSON and Markdown match the original bytes
+before retirement. Lexical counts are not executed test cases.
+
+`test_public_validation_inventory.sh` checks this public contract. The distinct
+retired Runtime inventory test remains an unavailable tombstone; nonempty private
+slow-proof-family configuration still refuses after #1223. External source aliases
+refuse, and glob patterns retain the native selector supported-subset boundary.

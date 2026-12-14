@@ -57,12 +57,16 @@
         "public_validation_inventory"
       ],
       "path_selectors": [
-        "adl/tools/validation_inventory.py",
-        "adl/tools/validation_inventory.sh"
+        "tools/public_contracts/src/validation_inventory*",
+        "tools/public_contracts/tests/validation_inventory.rs",
+        "adl/tools/validation_inventory.sh",
+        "adl/tools/test_public_validation_inventory.sh"
       ],
       "path_hints": [
-        "adl/tools/validation_inventory.py",
-        "adl/tools/validation_inventory.sh"
+        "tools/public_contracts/src/validation_inventory*",
+        "tools/public_contracts/tests/validation_inventory.rs",
+        "adl/tools/validation_inventory.sh",
+        "adl/tools/test_public_validation_inventory.sh"
       ],
       "command": "bash adl/tools/validation_inventory.sh --format json",
       "run_command": "bash adl/tools/validation_inventory.sh --format json",
