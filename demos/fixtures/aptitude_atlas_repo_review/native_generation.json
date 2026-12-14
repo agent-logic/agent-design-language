@@ -1,0 +1,13 @@
+{
+  "schema": "adl.repo_review_fixture_generation.v1",
+  "fixture_id": "repo-review-v0.93.3-native-1352",
+  "fixture_version": "v0.93.3-native-1352",
+  "historical_fixture_id": "repo-review-v0.90.1-baseline-01",
+  "source": {
+    "path": "demos/fixtures/aptitude_atlas_repo_review/target_repo_validator.rs",
+    "sha256": "8f35d368afd3f15499487d7a357666408335feaf5bb698bcadf41aa73d1b4544"
+  },
+  "behavior": "Returns shell-shaped string; never executes it. Risky composition requires reachability analysis, not an observed command-injection claim.",
+  "score_transfer_allowed": false,
+  "fresh_evaluation_required": true
+}
