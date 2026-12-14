@@ -311,6 +311,20 @@
       "replacement": "tools/public_contracts/tests/revision_inventory.rs",
       "caller": "adl/tools/test_revision_validation_inventory.sh",
       "proof": "Original21regressions PASS before port. Ten native identity/transcript/feature/environment/CLI/snapshot/newline groups PASS under interpreter denial. Independent read-only and composed-symlink findings closed before collection. Native verification of both exact retained899 inventories and byte-identical original/native comparison PASS under denial. Tiny no-dependency original/native collections agree on derived report, with distinct preserved collector hashes and test_bodies_run0; final native collection under denial used one private job/target. Legacy reports retain exact450deb... collector identity. No historical private-owner code build, current full-project/platform/Runtime/release acceptance."
+    },
+    {
+      "path": "adl/tools/validation_inventory.py",
+      "mode": "100644",
+      "blob": "b493a2ea88eaf64a6257d50093f9afef573e16d3",
+      "bytes": 29994,
+      "sha256": "a8314de2af0bec293a487e33cd0fc80ed7cc9f91dc44d2a53bf742f481f487fc",
+      "preservation": {
+        "revision": "6f47efa9eac7b7c2c1a338c9d6f43f987759eba2",
+        "path": "adl/tools/validation_inventory.py"
+      },
+      "replacement": "tools/public_contracts/src/validation_inventory.rs",
+      "caller": "bash adl/tools/validation_inventory.sh",
+      "proof": "Original/native full-tree JSON and Markdown byte parity before retirement; five focused native groups pass under interpreter denial, including Python Unicode lexical predicates and greedy fence backtracking. Independent parity review findings closed. Declaration metadata only; retired private Runtime suite remains unavailable, no owner/platform acceptance."
     }
   ],
   "remaining_python_exception_budget": {

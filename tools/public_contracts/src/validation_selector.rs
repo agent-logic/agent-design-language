@@ -152,7 +152,7 @@ pub fn matches(path: &str, hints: &[Value]) -> Result<bool> {
     }
     Ok(matched)
 }
-fn compile_selector(hint: &str) -> Result<regex::Regex> {
+pub(crate) fn compile_selector(hint: &str) -> Result<regex::Regex> {
     let chars: Vec<_> = hint.chars().collect();
     let mut i = 0;
     let mut pattern = "(?s)^".to_owned();
