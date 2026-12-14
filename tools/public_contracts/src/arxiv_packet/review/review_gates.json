@@ -1,0 +1,35 @@
+{
+  "schema_version": "adl.v0891.arxiv_manuscript_workflow.review_gates.v1",
+  "gates": [
+    {
+      "gate_id": "source_packets_complete",
+      "status": "pass",
+      "evidence": "source_packets/source_packet_manifest.json"
+    },
+    {
+      "gate_id": "role_order_declared",
+      "status": "pass",
+      "evidence": "writer_skill_packet/writer_skill_status.json"
+    },
+    {
+      "gate_id": "claim_boundaries_declared",
+      "status": "pass",
+      "evidence": "review/claim_boundaries.md"
+    },
+    {
+      "gate_id": "wp08_writer_contract_defined",
+      "status": "pass",
+      "evidence": "writer_skill_packet/workflow_contract.md"
+    },
+    {
+      "gate_id": "wp13_manuscript_packet",
+      "status": "pass",
+      "evidence": "manuscript_status/three_paper_status.json"
+    },
+    {
+      "gate_id": "arxiv_submission",
+      "status": "not_in_scope",
+      "evidence": "review-ready packets are not final arXiv submissions"
+    }
+  ]
+}

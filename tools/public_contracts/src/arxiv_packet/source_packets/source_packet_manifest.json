@@ -1,0 +1,40 @@
+{
+  "schema_version": "adl.v0891.arxiv_manuscript_workflow.source_packet_manifest.v1",
+  "packet_count": 3,
+  "privacy_boundary": "repository_relative_public_sources_only",
+  "packets": [
+    {
+      "paper_id": "what_is_adl",
+      "title": "What Is ADL?",
+      "packet_ref": "source_packets/what_is_adl_source_packet.md",
+      "source_refs": [
+        "README.md",
+        "docs/planning/ADL_FEATURE_LIST.md",
+        "docs/milestones/v0.89.1/README.md",
+        "docs/architecture/TRACE_SYSTEM_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "paper_id": "godel_agents_and_adl",
+      "title": "Gödel Agents and ADL",
+      "packet_ref": "source_packets/godel_agents_and_adl_source_packet.md",
+      "source_refs": [
+        "docs/adr/0008-godel-stage-loop-v08.md",
+        "demos/v0.85/adaptive_godel_loop_demo.md",
+        "demos/v0.85/godel_hypothesis_engine_demo.md",
+        "docs/explainers/GODEL_AGENTS.md"
+      ]
+    },
+    {
+      "paper_id": "cognitive_spacetime_manifold",
+      "title": "Cognitive Spacetime Manifold",
+      "packet_ref": "source_packets/cognitive_spacetime_manifold_source_packet.md",
+      "source_refs": [
+        "docs/architecture/TRACE_SYSTEM_ARCHITECTURE.md",
+        "docs/adr/0010-chronosense-substrate.md",
+        "docs/milestones/v0.88/features/ADL_COST_MODEL.md",
+        "docs/milestones/v0.89.1/FEATURE_DOCS_v0.89.1.md"
+      ]
+    }
+  ]
+}

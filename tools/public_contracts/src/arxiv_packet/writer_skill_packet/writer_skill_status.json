@@ -1,0 +1,42 @@
+{
+  "schema_version": "adl.v0891.arxiv_manuscript_workflow.writer_skill_status.v1",
+  "skill_name": "arxiv-paper-writer",
+  "dependency_issue": "#1929",
+  "skill_status": "wp08_contract_defined_packet_only",
+  "runnable_in_this_demo": false,
+  "execution_truth": "WP-08 issue #1929 defines the bounded arxiv-paper-writer contract; D9 demonstrates the WP-13 manuscript workflow packet without claiming final arXiv submission.",
+  "allowed_claim": "The packet proves role order, source packet shape, claim discipline, WP-08 contract alignment, and three-paper status tracking.",
+  "forbidden_claims": [
+    "final arXiv submission happened",
+    "the three papers are submission-ready",
+    "a private writer transcript is required to inspect the result",
+    "the D9 packet executed a complete manuscript drafting run"
+  ],
+  "role_order": [
+    {
+      "order": 1,
+      "role": "source_curator",
+      "responsibility": "select bounded repository sources and reject private notes or hidden chat state"
+    },
+    {
+      "order": 2,
+      "role": "outline_architect",
+      "responsibility": "map each paper to a stable section order and review path"
+    },
+    {
+      "order": 3,
+      "role": "manuscript_drafter",
+      "responsibility": "prepare review-ready manuscript packets after the writer skill lands"
+    },
+    {
+      "order": 4,
+      "role": "claim_auditor",
+      "responsibility": "separate repo-supported claims from roadmap, theory, and future work"
+    },
+    {
+      "order": 5,
+      "role": "review_coordinator",
+      "responsibility": "record gates, known gaps, and post-milestone submission cleanup"
+    }
+  ]
+}
