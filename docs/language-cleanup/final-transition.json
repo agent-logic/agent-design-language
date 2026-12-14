@@ -527,6 +527,19 @@
       },
       "replacement": "tools/public_contracts/src/polis_status.rs",
       "disposition": "Host detection remains shell; inline Python JSON serializer replaced natively. Exactly eight exported fields plus schema/current UTC; no SSM/AWS connection. Actual output byte parity with generated timestamp normalized, Unicode/control/DEL escaping and strict true-string booleans covered; independent review and shared DEL fix closure confirmed. Non-UTF8 environment metadata explicitly refuses. Two native status groups and six existing first-proof shared-encoder groups pass."
+    },
+    {
+      "path": "adl/tools/ensure_final_merge_gate.sh",
+      "mode": "100755",
+      "blob": "256708a9a3ecd3c301fd9112c879d50b86452123",
+      "bytes": 9687,
+      "sha256": "c8c6e7a17db17c775bd3179700d9bddf8dfbf4b49e6cbf8992f112af66358363",
+      "preservation": {
+        "revision": "f2275291ac084c3f4c2ef797a952b2e8a41a076e",
+        "path": "adl/tools/ensure_final_merge_gate.sh"
+      },
+      "replacement": "tools/public_contracts/src/merge_gate_data.rs",
+      "disposition": "Inline JSON helpers replaced natively; unused Python json_escape removed. Credential resolution and curl transport unchanged.31 offline original/native comparisons preserve report stdout/status, exact branch selection and semantic apply/rollback payloads; JSON object key order may sort. Complete rule/check collection validation refuses malformed members before payload emission; CR/LF self links refuse. Original unchanged fake-curl/fake-token integration suite and five native groups pass under interpreter denial; independent refusal finding fixed/closed. No live GitHub settings changed."
     }
   ]
 }

@@ -98,6 +98,15 @@ fn run() -> Result<()> {
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
     }
+    if action == "final-merge-gate-data" {
+        match adl_public_contracts::merge_gate_data::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("final_merge_gate_data: {error:#}");
+                std::process::exit(1);
+            }
+        }
+    }
     if action == "polis-status-env" {
         match adl_public_contracts::polis_status::cli(&a[1..]) {
             Ok(code) => std::process::exit(code),
