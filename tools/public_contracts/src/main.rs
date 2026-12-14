@@ -31,6 +31,16 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "ccc-v0" {
+        if let Err(error) = adl_public_contracts::ccc::cli(&a[1..]) {
+            eprintln!("ERROR: {error:#}");
+            std::process::exit(2);
+        }
+        return Ok(());
+    }
+    if action == "gcp-diagram" {
+        return adl_public_contracts::gcp_diagram::cli(&a[1..]);
+    }
     if action == "csm-gateway-proof" {
         if a.len()!=2 { bail!("usage: csm-gateway-proof SUMMARY.json"); }
         adl_public_contracts::bridge_proof::audit(std::path::Path::new(&a[1]))?;
