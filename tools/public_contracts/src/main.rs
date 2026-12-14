@@ -98,6 +98,15 @@ fn run() -> Result<()> {
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
     }
+    if action == "arxiv-workflow" {
+        match adl_public_contracts::arxiv_workflow::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("arxiv_manuscript_workflow: {error:#}");
+                std::process::exit(1);
+            }
+        }
+    }
     if action == "report-large-rust-modules" {
         match adl_public_contracts::module_sizes::cli(&a[1..]) {
             Ok(code) => std::process::exit(code),

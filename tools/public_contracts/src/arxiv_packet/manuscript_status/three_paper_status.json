@@ -1,0 +1,46 @@
+{
+  "schema_version": "adl.v0891.arxiv_manuscript_workflow.three_paper_status.v1",
+  "demo_id": "D9",
+  "writer_skill_status": "wp08_contract_defined_packet_only",
+  "submission_status": "not_submitted",
+  "review_ready_meaning": "source and status packets are ready for reviewer inspection; final arXiv submission remains out of scope",
+  "papers": [
+    {
+      "paper_id": "what_is_adl",
+      "title": "What Is ADL?",
+      "packet_status": "review_packet_ready",
+      "draft_status": "review_packet_ready_submission_deferred",
+      "source_packet_ref": "source_packets/what_is_adl_source_packet.md",
+      "manuscript_status_ref": "manuscript_status/what_is_adl_status.md",
+      "known_gaps": [
+        "needs final terminology pass after v0.89.1 release truth settles",
+        "must keep current-feature claims separated from roadmap claims"
+      ]
+    },
+    {
+      "paper_id": "godel_agents_and_adl",
+      "title": "Gödel Agents and ADL",
+      "packet_status": "review_packet_ready",
+      "draft_status": "review_packet_ready_submission_deferred",
+      "source_packet_ref": "source_packets/godel_agents_and_adl_source_packet.md",
+      "manuscript_status_ref": "manuscript_status/godel_agents_and_adl_status.md",
+      "known_gaps": [
+        "needs updated examples from the latest convergence artifacts",
+        "public design documents are not proof of execution in the separate Runtime owner",
+        "must avoid claiming autonomous recursive self-modification"
+      ]
+    },
+    {
+      "paper_id": "cognitive_spacetime_manifold",
+      "title": "Cognitive Spacetime Manifold",
+      "packet_status": "review_packet_ready",
+      "draft_status": "review_packet_ready_submission_deferred",
+      "source_packet_ref": "source_packets/cognitive_spacetime_manifold_source_packet.md",
+      "manuscript_status_ref": "manuscript_status/cognitive_spacetime_manifold_status.md",
+      "known_gaps": [
+        "must clearly mark speculative theory versus shipped runtime behavior",
+        "should defer full identity claims to the later identity substrate milestone"
+      ]
+    }
+  ]
+}

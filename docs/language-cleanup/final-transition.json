@@ -411,6 +411,109 @@
       },
       "replacement": "tools/public_contracts/src/module_sizes.rs",
       "disposition": "Read-only shell entry point retained; inline Python replaced with native universal-newline line counts, sorting, lexical-path dedup, thresholds and table/TSV formatting. Six original/native scenarios byte-identical, including Unicode/overlap/exact .rs filename. Three focused native groups pass under interpreter denial. Independent .rs finding fixed/closed. Explicit scan-root aliases supported, descendant directory aliases skipped; external file aliases and I/O errors explicitly refuse. Signed64-bit threshold bounds; report is not a CI size gate."
+    },
+    {
+      "path": "adl/tools/demo_v0891_arxiv_manuscript_workflow.sh",
+      "mode": "100755",
+      "blob": "fac2277a9e440852318d493b72dd3f0a19883898",
+      "bytes": 15445,
+      "sha256": "c01ff3de5c4b07746db239cb17408d6bb3bfcbc91a989de1d33448542e2d7138",
+      "preservation": {
+        "revision": "79e0d0e8aaa89096ec9a44306daaaf39df660778",
+        "path": "adl/tools/demo_v0891_arxiv_manuscript_workflow.sh"
+      },
+      "replacement": "tools/public_contracts/src/arxiv_workflow.rs",
+      "disposition": "Fixed15-file review packet reproduced byte for byte from readable JSON/Markdown resources; output messages match modulo explicit output directory. Native create-only output and source-contained audit preserve original claims. No drafting, skill execution or submission.",
+      "generated_resources": [
+        {
+          "path": "README.md",
+          "bytes": 641,
+          "sha256": "fc6e1658155dfd440b4ff40ef9259c3ad88adc2054164c8f5ae4217da7d2a837"
+        },
+        {
+          "path": "demo_manifest.json",
+          "bytes": 1354,
+          "sha256": "72851b305642dd4092c576d28f275f26e2d89e525d764c27ed9d10d73ffb60df"
+        },
+        {
+          "path": "manuscript_status/cognitive_spacetime_manifold_status.md",
+          "bytes": 776,
+          "sha256": "2e448b355d055142d5f38e3779356f0aa0abf1971af72c0ea8e81d3bdfef53d2"
+        },
+        {
+          "path": "manuscript_status/godel_agents_and_adl_status.md",
+          "bytes": 819,
+          "sha256": "5dc547a584a99c20d4bdb8f80b4184f2a807c89aa5925ca26848a8dff127ab64"
+        },
+        {
+          "path": "manuscript_status/three_paper_status.json",
+          "bytes": 2106,
+          "sha256": "4952a3a5bbdfa38de9327648dec39f95eb484633477b1c361561ea9dfad0734d"
+        },
+        {
+          "path": "manuscript_status/what_is_adl_status.md",
+          "bytes": 726,
+          "sha256": "cecb0cd61e045a2fe726979252ffdf279f041d06b06d35a8b6a39e3c6f7d28bc"
+        },
+        {
+          "path": "review/claim_boundaries.md",
+          "bytes": 599,
+          "sha256": "1b6c8a33974e89d99e0d3c0b966d3b2ca60e42715ac37d8f5cafc6b75450abf6"
+        },
+        {
+          "path": "review/review_gates.json",
+          "bytes": 955,
+          "sha256": "266464995c4639cb6b24f120227a0b567b338a54f8006ba8521f363c29087d8a"
+        },
+        {
+          "path": "review/reviewer_brief.md",
+          "bytes": 574,
+          "sha256": "012e2ade4f9207c00e36d60a97399f3968fbcd8d9f122aa63408c5a967b1978d"
+        },
+        {
+          "path": "source_packets/cognitive_spacetime_manifold_source_packet.md",
+          "bytes": 956,
+          "sha256": "6c8596041bd068d627999263c789b297f1179a3d1497403d2645c7d808cc00f5"
+        },
+        {
+          "path": "source_packets/godel_agents_and_adl_source_packet.md",
+          "bytes": 962,
+          "sha256": "c0653d7ad438ee9763deff48905ef84b515aafc8916a8be36216fb4f40aeceb3"
+        },
+        {
+          "path": "source_packets/source_packet_manifest.json",
+          "bytes": 1386,
+          "sha256": "e501c38df73b9b0fa9488c9ed495744ee710be22277e41905a114e66d0eb2088"
+        },
+        {
+          "path": "source_packets/what_is_adl_source_packet.md",
+          "bytes": 787,
+          "sha256": "ba7231cf87330c1cc510c2b5ea2e824dac5aa452d326285cdb16da6c876d4135"
+        },
+        {
+          "path": "writer_skill_packet/workflow_contract.md",
+          "bytes": 922,
+          "sha256": "73656b9a27a123403d789335d7f71d4fa9f5589f9cd1d0d54985dd5ce95175e6"
+        },
+        {
+          "path": "writer_skill_packet/writer_skill_status.json",
+          "bytes": 1640,
+          "sha256": "2b9cae5cbd2773c1d4731519308dfb5851a01db16fa1892cbcff7f4a089cfe61"
+        }
+      ]
+    },
+    {
+      "path": "adl/tools/test_demo_v0891_arxiv_manuscript_workflow.sh",
+      "mode": "100755",
+      "blob": "db814fa7904ea417dcb8a63fd1525545c6e61436",
+      "bytes": 4304,
+      "sha256": "656d81fd98a71324f83c5762878ea53ce8c1d94303789cd813767647e2809d0a",
+      "preservation": {
+        "revision": "79e0d0e8aaa89096ec9a44306daaaf39df660778",
+        "path": "adl/tools/test_demo_v0891_arxiv_manuscript_workflow.sh"
+      },
+      "replacement": "tools/public_contracts/tests/arxiv_workflow.rs",
+      "disposition": "All original field/role/title/review/source-presence/privacy and existing/dangling output assertions ported. Four focused native groups pass under interpreter denial, including actual public references, tamper/missing/external-source alias refusal and CLI behavior. Independent review no actionable findings."
     }
   ]
 }

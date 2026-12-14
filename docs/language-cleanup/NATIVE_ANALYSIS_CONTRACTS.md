@@ -196,3 +196,18 @@ bytes; three focused native groups pass under interpreter denial. This report
 is a review aid, not a build/test or CI size gate. Explicit scan-root directory
 aliases work; descendant directory aliases are not traversed, external source
 file aliases and I/O failures refuse, and thresholds use signed 64-bit integers.
+
+## Retained manuscript workflow review packet
+
+`adl/tools/demo_v0891_arxiv_manuscript_workflow.sh` reproduces the fixed D9
+packet from15 readable JSON/Markdown resources. All output bytes and messages
+match the original generator, allowing only the caller-selected output path in
+the status message. Per-resource hashes are retained in transition custody.
+The packet remains `proving_packet_only`, writer-not-runnable and not-submitted.
+It neither drafts papers nor executes a writer skill or submits to arXiv.
+
+Four native groups retain the original role/title/claim/review/source-presence,
+privacy and output-refusal assertions and pass under interpreter denial. The
+native audit additionally requires exact packet bytes and repository-contained
+source references; changed resources, missing references and external aliases
+refuse. Existing output files/directories and dangling aliases are preserved.
