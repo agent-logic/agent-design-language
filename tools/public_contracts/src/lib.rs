@@ -1,8 +1,10 @@
 pub mod adapter_evidence;
 pub mod archive;
+pub mod bridge_proof;
 pub mod codefriend;
 pub mod compatibility;
 pub mod distribution;
+pub mod durable_history;
 pub mod document_packets;
 pub mod ghb_contract;
 pub mod ghb_distribution;

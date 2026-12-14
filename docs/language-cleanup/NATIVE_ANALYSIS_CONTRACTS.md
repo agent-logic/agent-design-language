@@ -43,3 +43,23 @@ to hints. Character classes containing `&&`, `~~`, `--` or `||` are explicitly
 refused before selection because Rust regex set syntax differs from Python
 fnmatch syntax. This is a restricted supported pattern subset, not a claim of
 full fnmatch parity. Manifest, Git-reference and CLI usage refusals exit 2.
+
+## Durable-history audit
+
+`durable-history-parent [--root REPOSITORY]` audits the retained #276–#278
+terminal-cache ancestry and the historical integration fixture markers. Its JSON
+retains the historical-only proof boundary. It does not execute Runtime tests or
+establish lifecycle authority. Digests require exactly 64 ASCII hexadecimal
+characters, an explicit fail-closed narrowing of Python's permissive integer
+parser. Failed audits return JSON with exit 1; CLI usage errors exit 2.
+
+## Retained Gateway proof audit
+
+`csm-gateway-proof SUMMARY.json` checks the retained #5039 summary and sibling
+redacted payload without contacting AWS. Required routes, probes, governance,
+authorization outcomes, observability and loopback policy remain checked. Counts
+require positive JSON integers and membership fields require arrays; implicit
+Python integer coercion and substring membership are refused. Payload bytes must
+be valid UTF-8, and account hashes composed entirely of numeric Unicode
+characters are rejected. These are explicit fail-closed input restrictions.
+Passing this audit does not establish current deployment or Runtime acceptance.
