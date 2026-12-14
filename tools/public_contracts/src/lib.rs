@@ -31,6 +31,7 @@ pub mod release_version;
 pub mod repo_quality;
 pub mod repo_review_fixture;
 pub mod retained_packets;
+pub mod revision_inventory;
 pub mod runtime_owner;
 pub mod runtime_qualification;
 pub mod session;

@@ -31,6 +31,15 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "revision-inventory" {
+        match adl_public_contracts::revision_inventory::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("revision_validation_inventory: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
     if action == "runtime-qualification" {
         std::process::exit(adl_public_contracts::runtime_qualification::cli(&a[1..])?);
     }
