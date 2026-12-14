@@ -98,6 +98,15 @@ fn run() -> Result<()> {
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
     }
+    if action == "report-large-rust-modules" {
+        match adl_public_contracts::module_sizes::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("report_large_rust_modules: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
     if action == "validation-manager" {
         match adl_public_contracts::validation_manager::cli(&a[1..]) {
             Ok(code) => std::process::exit(code),

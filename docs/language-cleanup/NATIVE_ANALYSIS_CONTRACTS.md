@@ -186,3 +186,13 @@ conservatively refuse; quote intended strings. Explicit float tags support
 decimal/exponent and YAML dot infinity/NaN forms; unsupported exotic numeric
 forms refuse. Duplicate keys inside complex mapping keys are also checked.
 These stricter boundaries are not a claim of complete Psych language parity.
+
+## Rust module size report
+
+`adl/tools/report_large_rust_modules.sh` retains universal-newline line counts,
+threshold classification, lexical-path deduplication, sorting and table/TSV
+formatting, including a file named `.rs`. Six original/native scenarios match
+bytes; three focused native groups pass under interpreter denial. This report
+is a review aid, not a build/test or CI size gate. Explicit scan-root directory
+aliases work; descendant directory aliases are not traversed, external source
+file aliases and I/O failures refuse, and thresholds use signed 64-bit integers.

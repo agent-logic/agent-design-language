@@ -398,6 +398,19 @@
       },
       "replacement": "tools/ci_contracts/src/frontmatter.rs",
       "disposition": "Shell entry point retained; executable Ruby removed. Thirty-five original Ruby pass/fail oracle cases match native YAML validation; three focused groups pass under interpreter denial; tracked pr-run SKILL.md passes original/native. Independent explicit-float finding fixed and closed. Native bounds: 1 MiB file,128 nesting; custom tags/tag directives and date/symbol-like unquoted scalar forms conservatively refuse; explicit floats support decimal/exponent and YAML dot infinity/NaN forms. Historical text and quoted/comment/block-scalar tags are not executed."
+    },
+    {
+      "path": "adl/tools/report_large_rust_modules.sh",
+      "mode": "100755",
+      "blob": "00bf353e4ffdcc71652762373022203c46f9968d",
+      "bytes": 3417,
+      "sha256": "9921da2cb0fd020669990d195cb42f1013e1131fb225bbc1736ae6f2a6c23bcc",
+      "preservation": {
+        "revision": "2a9d6e34ba514dd3a15835bd2828eb0919e95254",
+        "path": "adl/tools/report_large_rust_modules.sh"
+      },
+      "replacement": "tools/public_contracts/src/module_sizes.rs",
+      "disposition": "Read-only shell entry point retained; inline Python replaced with native universal-newline line counts, sorting, lexical-path dedup, thresholds and table/TSV formatting. Six original/native scenarios byte-identical, including Unicode/overlap/exact .rs filename. Three focused native groups pass under interpreter denial. Independent .rs finding fixed/closed. Explicit scan-root aliases supported, descendant directory aliases skipped; external file aliases and I/O errors explicitly refuse. Signed64-bit threshold bounds; report is not a CI size gate."
     }
   ]
 }
