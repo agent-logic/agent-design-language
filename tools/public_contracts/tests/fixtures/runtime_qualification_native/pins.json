@@ -1,0 +1,176 @@
+{
+  "criteria": {
+    "RUST-01-ac-4": [
+      "Validation-impact change is measured exactly",
+      "26638cbc6ff9b7650cdc449c920ff3a194d408d260d27747357862cb74f86848",
+      499,
+      899
+    ],
+    "DRT-B-ac-2": [
+      "Six distinct residents complete assigned UTS work",
+      "ef452af05a9f7ebd3502782bbf7f0a35734cea3384b277bb22bd21846aafde45",
+      507,
+      900
+    ],
+    "DRT-B-ac-3": [
+      "Dehydrate and restore preserve exact population",
+      "08234e4893ec01ee2fa8ab3821644680b4a1215e5a79dddd7d2a242070204164",
+      507,
+      900
+    ],
+    "DRT-C-ac-2": [
+      "Identity provider and transport failures fail closed",
+      "0d0b0aa211933ac965683f99c99cbd24bd494e4872326fd215cbfea3a8656509",
+      508,
+      901
+    ],
+    "DRT-C-ac-3": [
+      "Observatory evidence is authentic",
+      "f40b83c223efb28a663d3d4bef347effa9b8b009bd6980178f2203853fbc55f9",
+      508,
+      852
+    ]
+  },
+  "producers": {
+    "852": [
+      963,
+      "a00a3d2286afe5b4b315517874a8b0b9939ed0c9"
+    ],
+    "899": [
+      961,
+      "713776d7dd481b8f7ea06a1a20478be9ef3ae278"
+    ],
+    "900": [
+      973,
+      "2e406b75fbefd4a825dc2700bf5ae4dd668d1f77"
+    ],
+    "901": [
+      974,
+      "3fb8606a438dcc6e7c112eaaaad01cb1fa6012cc"
+    ]
+  },
+  "canonical_source_revision": "af5f8036ab7a0619751ab55fa9bd4891f377cd9d",
+  "expected_scenarios": {
+    "RUST-01-ac-4": [
+      "baseline_inventory",
+      "candidate_inventory",
+      "exact_delta"
+    ],
+    "DRT-B-ac-2": [
+      "six_distinct_roles",
+      "six_distinct_workload_views",
+      "twelve_workload_effects"
+    ],
+    "DRT-B-ac-3": [
+      "dehydrate_six",
+      "restore_six",
+      "continuation_verified",
+      "seven_tamper_denials"
+    ],
+    "DRT-C-ac-2": [
+      "provider_loss",
+      "provider_timeout",
+      "provider_recovery",
+      "session_interruption"
+    ],
+    "DRT-C-ac-3": [
+      "dispatch_failure_event",
+      "authenticated_wss",
+      "correlation_and_redaction"
+    ]
+  },
+  "expected_profiles": {
+    "RUST-01-ac-4": "two-revision deterministic Rust test inventory",
+    "DRT-B-ac-2": "local Ollama six-resident governed UTS continuity run",
+    "DRT-B-ac-3": "local Ollama six-resident governed UTS continuity run",
+    "DRT-C-ac-2": "registered Runtime v3 local provider recovery qualification",
+    "DRT-C-ac-3": "local Runtime ingress and authenticated WSS regression"
+  },
+  "inventory_profile": {
+    "environment": "configuration_free_allowlist_v1",
+    "features": "default",
+    "manifest": "adl/Cargo.toml",
+    "package": "adl",
+    "selection": "tests",
+    "test_bodies": "not_run",
+    "toolchain": "1.92.0"
+  },
+  "expected_inventory_archives": {
+    "baseline": {
+      "path": "inventory/baseline.tar.gz",
+      "sha256": "86df654de70e25126957cb5bf51a26c5ddade141fd477a640e8ffd4046061d87",
+      "inventory_sha256": "abe74e434cc04e30f0ebc752ddeeb67a78da41f477f22529522a5906315243ba",
+      "file_count": 2
+    },
+    "candidate": {
+      "path": "inventory/candidate.tar.gz",
+      "sha256": "3c71ad151f43050d0a5f493aa9fef1f1835d010263d5c9216364490084f78734",
+      "inventory_sha256": "abac4dac21648a2c171684031289b7470f5cd6e285b38cc2dfca30af30e2765a",
+      "file_count": 2
+    }
+  },
+  "expected_runtime_archive": {
+    "path": ".csdlc/evidence/902/retained/qual-runtime-852-execution.tar.gz",
+    "sha256": "47c242a2bb78db53a0a06a8216c50e171e4079ee65c2f93699b78df13684d6da"
+  },
+  "expected_artifacts": {
+    "899": {
+      "producer": "859e0d4d6adb8de4bc9c9d27f07dea01f62f68fcbebef8b5a93cc52456764167",
+      "review": "1dbdee8b6f446c479187be675c273bf90906e95c6f0c42a71bcc9cc20cd60060",
+      "review_evidence": "285ad181f3eb1fef6e23d8746a246173996f9078494ea9c5d019d5dd4fd2e47e",
+      "receipt_evidence_digest": "285ad181f3eb1fef6e23d8746a246173996f9078494ea9c5d019d5dd4fd2e47e"
+    },
+    "900": {
+      "producer": "2f59974e3caa391d91ac170a12c33ccf824d6ea0a97c36429fd147c8ed62c801",
+      "review": "6ce83496d2abd81b895906b071c8667622f7a29d93dce32b3f67ddeb37b14a9c",
+      "review_evidence": "26e2ac0d4f450955ebd84b5110856d1b2e5ce547befa8ef87a49ed78b9a0375b",
+      "receipt_evidence_digest": "26e2ac0d4f450955ebd84b5110856d1b2e5ce547befa8ef87a49ed78b9a0375b",
+      "archive": "fe864e44b20a98258a6e69faad99324f6a5b1965b5de0d657e1214a11ec35a08"
+    },
+    "901": {
+      "producer": "f5137acf63b0a08dcec13a0a65fbe48bcb8b0b9b731e6342c73403eed7353b58",
+      "review": "107b972e6c14c8d7b6a8175313a27729dd9faf945373e80b9cbdcaf79a7815bf",
+      "review_evidence": "452659cac832d5fe328e1fe2a14684f91c2a1d8f68ab7d0c73a974f70110f36b",
+      "receipt_evidence_digest": "452659cac832d5fe328e1fe2a14684f91c2a1d8f68ab7d0c73a974f70110f36b",
+      "archive": "2210eb5d5a1dce0ad45724c3d780b281bc28e07e93d7c3795a19871f8c751b9c"
+    },
+    "852": {
+      "producer": "3fb74bda616c5b7076d5f82995ef8e682985b8c41cefe55f347bc8e5c7481ca3",
+      "review": "3d22cbbbb77b416f377e6a3678402e7c3ba17ed5ed773db7cba0cf13f914241b",
+      "review_evidence": "dca7548be8969b1161ab95c0216f46060e079a0e9c0fd57cf96d4808756efa8d",
+      "receipt_evidence_digest": "dca7548be8969b1161ab95c0216f46060e079a0e9c0fd57cf96d4808756efa8d"
+    }
+  },
+  "expected_members": {
+    "900": {
+      "x/qualification-receipt.json": "25a1f7a6cef1699611f6b5ca2738601c22b221ef2c4cccedaffd39c61a0b107f",
+      "x/continuity-negatives/summary.json": "63789e34988d39142540d2c32c0f31e9372f3ef3ab86f0bab7621df9cd75bb79",
+      "x/continuity-uts/dehydration.json": "c1b6156f1aa9490679ae80ea68023c648c6a21abafaa8bdd315ff1ca991f8ec5",
+      "x/continuity-uts/restore.json": "c1b6156f1aa9490679ae80ea68023c648c6a21abafaa8bdd315ff1ca991f8ec5",
+      "x/runtime-state/restore-receipt.json": "c1b6156f1aa9490679ae80ea68023c648c6a21abafaa8bdd315ff1ca991f8ec5",
+      "x/uts-state.json": "3a15a2f03e73845f8094a5fedb2f5722a01d747cea7e90ecbe17dd8bc372a7dd"
+    },
+    "901": {
+      "x/runtime-observations.json": "7ab582eba75ea0f1d1f0d885dc5311267a3d4aa3d26820fc46dee2f011302f4e",
+      "x/checkpoint.json": "a149ab7a57a98900aea113465001b0152cf9d58591dedf33bb0d40f140bf95a4",
+      "x/proxy-requests.json": "4c6f0dd73aa7d37941eb84f98070095b0a101dbf75436285fc8ded1220d7982a",
+      "x/receipt.json": "f743235d4b98adfce7f70170183ea11180f5183d40f707c9486dfca1b7296949",
+      "x/live-run-09/execution-observations.json": "9c0440f9acd875c0f5ef67ff0c61fe74c143dadef99842e8523221925475e0fb",
+      "x/live-run-09/timeout-request.json": "34a80f09a0816c09553fcd2ea34bb62132849a3e4b4b6dfaabcea7830f72a84f",
+      "x/live-run-09/timeout-result.json": "5ef4168e1cb7b515f1b91c36ac14ea89ec0ec1825983a6b34fadbb06b3447193"
+    }
+  },
+  "expected_risks": [
+    "Historical consumers #522 and #833 remain closed historical records; these five rows do not newly prove all 19 original findings.",
+    "Five cloud-control gaps and two execution-proof gaps remain separate from this five-row qualification mapping.",
+    "Protected #900/#901/#852 raw evidence must remain locally accessible and digest-identical for admission.",
+    "This qualification grants no release approval."
+  ],
+  "criterion_order": [
+    "RUST-01-ac-4",
+    "DRT-B-ac-2",
+    "DRT-B-ac-3",
+    "DRT-C-ac-2",
+    "DRT-C-ac-3"
+  ]
+}
