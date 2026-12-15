@@ -20,7 +20,7 @@ A known shell consumes its heredoc as executable source; a quoted heredoc passed
 to a data writer remains data. Unquoted command substitutions still execute and
 are inspected. First-line interpreter shebang payloads are separately refused.
 
-The focused suite has 24 native groups and passes under interpreter denial.
+The focused suite has 25 native groups and passes under interpreter denial.
 Independent findings concerning shell stdin modes and dynamic/static find
 execution operands were fixed and regression-covered. Nesting/source bounds
 refuse rather than silently omitting inspection. These are representative
@@ -59,6 +59,18 @@ nested commands in argument expressions. JavaScript exec/execSync shell strings
 are distinguished from spawn/execFile vectors, including import/CommonJS aliases.
 Shell-enabled or unresolved Node process options and unclassified interpreter
 stdin require review.
+
+Rust import/type aliases retain known Command constructor identity, including
+grouped and qualified-self constructors and parenthesized alias types. Known
+constructor references escaping into callable values require classification;
+the guard does not assume their later arguments are safe. Alias collection is
+conservative across scopes: shadowing can require review and never grants an
+exemption. Unrelated File aliases, comments and historical strings remain inert.
+Direct local/assignment/struct-field stores of known process builders require
+classification, while terminal execution results remain data, including chained
+unwrap/error propagation. Aggregate escape, macro expansion and general name
+resolution remain classification obligations; these fixtures do not establish
+their acceptance. This is bounded syntax analysis, not general Rust equivalence.
 
 Workflow YAML is parsed by execution field: job/step run payloads are inspected
 under known Bash/sh/zsh shells, including inherited defaults. Documentary name,
