@@ -395,3 +395,22 @@ executor before creating or launching a remote script, using a synthetic plan
 producer. No remote job ran. Pre-toolchain resource, summary, timeout and artifact
 Python inside the remote execution path remains unresolved; this partial port
 does not establish runner or supported-platform acceptance.
+
+## Staged native remote-log redactor
+
+The metadata helper now provides `nessus-lane-data redact-text`, a pure
+stdin/stdout transformation. It does not traverse files, publish logs or launch
+the remote runner. The original remote Python redaction caller remains in place;
+switching it still requires a qualified native Linux helper and bootstrap route.
+
+The retained transformation at revision
+`cfc7d4d2fc705d60fc7944f0fd9a81e6a2a093ad` in
+`adl/tools/run_nessus_remote_validation.sh` supplies the comparison oracle.
+Forty-four representative original/native byte comparisons pass, including
+lossy UTF-8, universal newlines, POSIX basenames, ordered substitutions, Unicode
+word/space/case differences and overlapping candidates. Initial Unicode
+mismatches and the independent overlap finding were corrected and their failed
+evidence retained. Eight native groups pass under interpreter denial, strict
+Clippy passes, and independent review closed the bounded findings. This is
+staged component proof, not completed caller migration, universal Unicode
+equivalence or remote/platform qualification.
