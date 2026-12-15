@@ -42,6 +42,11 @@ pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
     if !source {
         return out;
     }
+    if lower.contains(".github/workflows/") && (lower.ends_with(".yml") || lower.ends_with(".yaml"))
+    {
+        out.extend(crate::language_workflow::inspect(&text));
+        return out;
+    }
     if lower.ends_with(".rs") {
         out.extend(crate::language_rust::inspect(&text));
         return out;
