@@ -339,6 +339,19 @@
       "replacement": "tools/public_contracts/src/validation_manager.rs",
       "caller": "bash adl/tools/validation_manager.sh",
       "proof": "Twelve synthetic original planning snapshots match full profiles, all six platform-routing choices and remote selection. Twelve actual CLI scenarios match original JSON and text bytes. Five native groups pass under interpreter denial, covering local success/failure/stream logs and nonlocal refusal. Independent findings closed. Original shell suite fails on stale docs_diff_check versus current public_docs and remains a limitation; its inline assertions and remote consumer proofs are not claimed passed. Native log identity replaces Python version; malformed guardrail collections explicitly refuse; empty runs retain a zero-packet manifest."
+    },
+    {
+      "path": "adl/tools/test_batched_checks_no_codexpr_usage_banner.sh",
+      "mode": "100755",
+      "blob": "44f714c082b855ebbe797a944082ba8a3ea1d468",
+      "bytes": 2723,
+      "sha256": "ac48f5195796fcc3e9a9c820fb37cc821fd4b44ff8a291d8e686d2b5bc29f70d",
+      "preservation": {
+        "revision": "a81e0e282a",
+        "path": "adl/tools/test_batched_checks_no_codexpr_usage_banner.sh"
+      },
+      "replacement": "adl/tools/test_batched_checks_no_codexpr_usage_banner.sh",
+      "disposition": "Literal ASCII shell-path discovery/stub writing uses native shell text tools instead of inline Python. Every original retired-wrapper absence/source/output non-use assertion retained. Original and replacement pass; replacement passes under interpreter denial. Independent review clean. Synthetic batched-check fixture only; no lifecycle or platform acceptance."
     }
   ],
   "remaining_python_exception_budget": {

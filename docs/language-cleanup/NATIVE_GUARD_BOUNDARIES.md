@@ -20,7 +20,7 @@ A known shell consumes its heredoc as executable source; a quoted heredoc passed
 to a data writer remains data. Unquoted command substitutions still execute and
 are inspected. First-line interpreter shebang payloads are separately refused.
 
-The focused suite has 20 native groups and passes under interpreter denial.
+The focused suite has 22 native groups and passes under interpreter denial.
 Independent findings concerning shell stdin modes and dynamic/static find
 execution operands were fixed and regression-covered. Nesting/source bounds
 refuse rather than silently omitting inspection. These are representative
@@ -58,5 +58,12 @@ Rust argument reset and grouped receivers are modeled, including independent
 nested commands in argument expressions. JavaScript exec/execSync shell strings
 are distinguished from spawn/execFile vectors, including import/CommonJS aliases.
 Shell-enabled or unresolved Node process options and unclassified interpreter
-stdin require review. Workflow execution-field classification still needs
-reconciliation; no full-tree or platform acceptance is claimed here.
+stdin require review.
+
+Workflow YAML is parsed by execution field: job/step run payloads are inspected
+under known Bash/sh/zsh shells, including inherited defaults. Documentary name,
+env and with scalars remain data. Unsupported/dynamic shells, unknown runner
+defaults, reusable workflows, container/service images, and known Python/Ruby
+setup actions require review. Malformed jobs/steps refuse. The classifier does
+not establish transitive safety of arbitrary external actions or PowerShell/cmd
+semantics. No full-tree or platform acceptance is claimed here.

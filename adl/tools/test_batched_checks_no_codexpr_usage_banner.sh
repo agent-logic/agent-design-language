@@ -42,21 +42,15 @@ fi
 exit 0
 SH
 
-python3 - "$BATCHED_SRC" "$repo" <<'PY'
-from pathlib import Path
-import re
-import sys
-
-source = Path(sys.argv[1]).read_text()
-repo = Path(sys.argv[2])
-for rel in sorted(set(re.findall(r'adl/tools/([A-Za-z0-9_.-]+\.sh)', source))):
-    if rel in {"batched_checks.sh", "pr.sh"}:
-        continue
-    target = repo / "adl" / "tools" / rel
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text("#!/usr/bin/env bash\nexit 0\n")
-    target.chmod(0o755)
-PY
+# The contract only discovers literal ASCII shell paths. Extract the same
+# restricted names directly; generated fixtures remain owned by this temp repo.
+while IFS= read -r relative; do
+  case "$relative" in
+    adl/tools/batched_checks.sh|adl/tools/pr.sh) continue ;;
+  esac
+  printf '#!/usr/bin/env bash\nexit 0\n' > "$repo/$relative"
+  chmod 0755 "$repo/$relative"
+done < <(LC_ALL=C grep -Eo 'adl/tools/[A-Za-z0-9_.-]+\.sh' "$BATCHED_SRC" | LC_ALL=C sort -u || true)
 mkdir -p "$repo/tools/public_adl"
 cp "$ROOT_DIR/tools/public_adl/run_package_checks.sh" "$repo/tools/public_adl/run_package_checks.sh"
 cat > "$repo/tools/public_adl/run_cli_ci.sh" <<'SH'

@@ -454,3 +454,61 @@ fn process_shell_options_and_unclassified_stdin_refuse() {
     )
     .is_empty());
 }
+
+#[test]
+fn workflow_execution_fields_distinguish_documentary_yaml() {
+    let prefix = "name: Historical python3 usage\nenv:\n  OLD_COMMAND: python3 old.py\njobs:\n  proof:\n    runs-on: ubuntu-latest\n    steps:\n";
+    for step in [
+        "      - name: ruby example\n        run: echo python3\n",
+        "      - uses: actions/checkout@pinned\n        with:\n          historical: python3\n",
+        "      - run: |\n          cat <<'DATA'\n          python3 old.py\n          DATA\n",
+    ] {
+        let source = format!("{prefix}{step}");
+        assert!(
+            violations(".github/workflows/ci.yml", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+    for step in [
+        "      - run: |\n          echo ok\n          python3 tool.py\n",
+        "      - run: ruby tool.rb\n",
+        "      - uses: actions/setup-python@pinned\n",
+        "      - run: print(1)\n        shell: python\n",
+        "      - run: echo ok\n        shell: '${{ matrix.shell }}'\n",
+        "      - run: echo ok\n        shell: pwsh\n",
+    ] {
+        assert!(!violations(
+            ".github/workflows/ci.yml",
+            false,
+            format!("{prefix}{step}").as_bytes()
+        )
+        .is_empty());
+    }
+    for source in [
+        "jobs: {p: {runs-on: windows-latest, steps: [{run: echo ok}]}}",
+        "jobs: {p: {uses: './.github/workflows/other.yml'}}",
+        "jobs: {p: {runs-on: ubuntu-latest, container: python:3, steps: [{run: echo ok}]}}",
+        "jobs: {p: {runs-on: ubuntu-latest, defaults: {run: {shell: python}}, steps: [{run: echo ok}]}}",
+    ] {
+        assert!(!violations(".github/workflows/ci.yaml", false, source.as_bytes()).is_empty(), "{source}");
+    }
+    assert!(violations("docs/history.yaml", false, b"command: python3 old.py").is_empty());
+}
+
+#[test]
+fn workflow_malformed_steps_refuse() {
+    for step in [
+        "null",
+        "'python3 x'",
+        "[]",
+        "{}",
+        "{name: data}",
+        "{run: echo, uses: owner/action@pin}",
+    ] {
+        let source = format!("jobs: {{p: {{runs-on: ubuntu-latest, steps: [{step}]}}}}");
+        assert!(
+            !violations(".github/workflows/ci.yml", false, source.as_bytes()).is_empty(),
+            "{step}"
+        );
+    }
+}
