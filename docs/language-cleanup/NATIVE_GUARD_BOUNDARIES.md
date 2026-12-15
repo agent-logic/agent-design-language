@@ -20,7 +20,7 @@ A known shell consumes its heredoc as executable source; a quoted heredoc passed
 to a data writer remains data. Unquoted command substitutions still execute and
 are inspected. First-line interpreter shebang payloads are separately refused.
 
-The focused suite has 25 native groups and passes under interpreter denial.
+The focused suite has 26 native groups and passes under interpreter denial.
 Independent findings concerning shell stdin modes and dynamic/static find
 execution operands were fixed and regression-covered. Nesting/source bounds
 refuse rather than silently omitting inspection. These are representative
@@ -66,11 +66,15 @@ constructor references escaping into callable values require classification;
 the guard does not assume their later arguments are safe. Alias collection is
 conservative across scopes: shadowing can require review and never grants an
 exemption. Unrelated File aliases, comments and historical strings remain inert.
-Direct local/assignment/struct-field stores of known process builders require
-classification, while terminal execution results remain data, including chained
-unwrap/error propagation. Aggregate escape, macro expansion and general name
-resolution remain classification obligations; these fixtures do not establish
-their acceptance. This is bounded syntax analysis, not general Rust equivalence.
+Known builder escapes through local/assignment/struct-field stores, aggregate
+wrappers, function arguments, block tails, returns, closures and match arms
+require classification. Field/index projection bases and index expressions do
+not erase that boundary. Terminal execution results remain data, including
+chained unwrap/error propagation and aggregate projections. Independent review
+closed the projection-base bypass; all 26 groups and strict Clippy passed.
+Macro expansion and general name resolution remain classification obligations;
+these fixtures do not establish their acceptance. This is bounded syntax
+analysis, not general Rust equivalence.
 
 Workflow YAML is parsed by execution field: job/step run payloads are inspected
 under known Bash/sh/zsh shells, including inherited defaults. Documentary name,

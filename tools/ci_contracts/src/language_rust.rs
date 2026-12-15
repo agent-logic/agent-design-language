@@ -124,9 +124,50 @@ impl Guard<'_> {
                 _ => false,
             }
         }
-        if !terminal(expr) && command(expr, self.types).is_some() {
+        if terminal(expr) {
+            return;
+        }
+        if command(expr, self.types).is_some() {
             self.findings
                 .push("stored Rust process builder requires classification".into());
+            return;
+        }
+        // Aggregate/wrapper syntax does not erase a builder's escape boundary.
+        // This is conservative refusal, not name resolution of the wrapper.
+        match expr {
+            Expr::Paren(v) => self.stored_builder(&v.expr),
+            Expr::Group(v) => self.stored_builder(&v.expr),
+            Expr::Reference(v) => self.stored_builder(&v.expr),
+            Expr::Try(v) => self.stored_builder(&v.expr),
+            Expr::Await(v) => self.stored_builder(&v.base),
+            Expr::Cast(v) => self.stored_builder(&v.expr),
+            Expr::Field(v) => self.stored_builder(&v.base),
+            Expr::Index(v) => {
+                self.stored_builder(&v.expr);
+                self.stored_builder(&v.index);
+            }
+            Expr::Array(v) => {
+                for value in &v.elems {
+                    self.stored_builder(value);
+                }
+            }
+            Expr::Tuple(v) => {
+                for value in &v.elems {
+                    self.stored_builder(value);
+                }
+            }
+            Expr::Call(v) => {
+                for value in &v.args {
+                    self.stored_builder(value);
+                }
+            }
+            Expr::MethodCall(v) => {
+                self.stored_builder(&v.receiver);
+                for value in &v.args {
+                    self.stored_builder(value);
+                }
+            }
+            _ => {}
         }
     }
     // Visit argument expressions even when a complete receiver chain was classified:
@@ -151,6 +192,26 @@ impl Guard<'_> {
     }
 }
 impl<'ast> Visit<'ast> for Guard<'_> {
+    fn visit_block(&mut self, block: &'ast syn::Block) {
+        if let Some(syn::Stmt::Expr(expr, None)) = block.stmts.last() {
+            self.stored_builder(expr);
+        }
+        syn::visit::visit_block(self, block);
+    }
+    fn visit_expr_return(&mut self, expr: &'ast syn::ExprReturn) {
+        if let Some(value) = &expr.expr {
+            self.stored_builder(value);
+        }
+        syn::visit::visit_expr_return(self, expr);
+    }
+    fn visit_expr_closure(&mut self, expr: &'ast syn::ExprClosure) {
+        self.stored_builder(&expr.body);
+        syn::visit::visit_expr_closure(self, expr);
+    }
+    fn visit_arm(&mut self, arm: &'ast syn::Arm) {
+        self.stored_builder(&arm.body);
+        syn::visit::visit_arm(self, arm);
+    }
     fn visit_local(&mut self, local: &'ast syn::Local) {
         if let Some(init) = &local.init {
             self.stored_builder(&init.expr);
@@ -173,6 +234,9 @@ impl<'ast> Visit<'ast> for Guard<'_> {
                 self.visit_expr(arg);
             }
         } else {
+            for arg in &call.args {
+                self.stored_builder(arg);
+            }
             syn::visit::visit_expr_call(self, call);
         }
     }
@@ -190,6 +254,9 @@ impl<'ast> Visit<'ast> for Guard<'_> {
                 .extend(crate::language_shell::inspect_process(&args));
             self.chain_arguments(&expr);
         } else {
+            for arg in &call.args {
+                self.stored_builder(arg);
+            }
             syn::visit::visit_expr_method_call(self, call);
         }
     }
