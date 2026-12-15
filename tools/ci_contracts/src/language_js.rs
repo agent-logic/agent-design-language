@@ -33,6 +33,33 @@ fn literal(node: Node<'_>, bytes: &[u8]) -> Option<String> {
 fn text<'a>(n: Node<'_>, b: &'a [u8]) -> &'a str {
     n.utf8_text(b).unwrap_or("")
 }
+fn process_options(node: Node<'_>, bytes: &[u8], findings: &mut Vec<String>) {
+    if node.kind() != "object" {
+        findings.push("dynamic JavaScript process options require review".into());
+        return;
+    }
+    let mut cursor = node.walk();
+    for property in node.named_children(&mut cursor) {
+        if property.kind() == "comment" {
+            continue;
+        }
+        let key = property.child_by_field_name("key");
+        let name = key.and_then(|n| match n.kind() {
+            "property_identifier" => Some(text(n, bytes).to_owned()),
+            "string" => literal(n, bytes),
+            _ => None,
+        });
+        if name.is_none() || name.as_deref() == Some("shell") {
+            if name.as_deref() != Some("shell")
+                || !property
+                    .child_by_field_name("value")
+                    .is_some_and(|v| v.kind() == "false")
+            {
+                findings.push("JavaScript process shell/options boundary requires review".into());
+            }
+        }
+    }
+}
 fn evaluator(node: Node<'_>, bytes: &[u8], known: &BTreeMap<String, u8>) -> Option<u8> {
     match node.kind() {
         "identifier" => known.get(text(node, bytes)).copied(),
@@ -186,6 +213,7 @@ fn inspect_node(
     node: Node<'_>,
     bytes: &[u8],
     names: &BTreeSet<String>,
+    shell_names: &BTreeSet<String>,
     findings: &mut Vec<String>,
     namespaces: &BTreeSet<String>,
     evaluators: &BTreeMap<String, u8>,
@@ -292,46 +320,27 @@ fn inspect_node(
             if names.contains(name) && !regex_exec {
                 let first = args.named_child(0);
                 if let Some(program) = first.and_then(|n| literal(n, bytes)) {
-                    if crate::languages::interpreter_program(&program)
-                        || !crate::languages::violations("process.sh", false, program.as_bytes())
-                            .is_empty()
-                    {
-                        findings.push("JavaScript interpreter subprocess".into());
-                    }
-                    if ["env", "sudo", "sh", "bash", "zsh"]
-                        .contains(&program.rsplit('/').next().unwrap_or(&program))
-                    {
+                    if shell_names.contains(name) {
+                        findings.extend(crate::language_shell::inspect(&program));
+                    } else {
+                        let mut argv = vec![Some(program)];
                         if let Some(array) = args.named_child(1) {
                             if array.kind() == "array" {
                                 let mut cursor = array.walk();
-                                for arg in array.named_children(&mut cursor) {
-                                    match literal(arg, bytes) {
-                                        Some(s) => {
-                                            if !crate::languages::violations(
-                                                "process.sh",
-                                                false,
-                                                s.as_bytes(),
-                                            )
-                                            .is_empty()
-                                            {
-                                                findings.push(
-                                                    "JavaScript wrapped interpreter subprocess"
-                                                        .into(),
-                                                );
-                                            }
-                                        }
-                                        None => findings.push(
-                                            "dynamic JavaScript wrapper arguments require review"
-                                                .into(),
-                                        ),
-                                    }
+                                argv.extend(
+                                    array.named_children(&mut cursor).map(|n| literal(n, bytes)),
+                                );
+                                if let Some(options) = args.named_child(2) {
+                                    process_options(options, bytes, findings);
                                 }
                             } else {
-                                findings.push(
-                                    "dynamic JavaScript wrapper arguments require review".into(),
-                                );
+                                process_options(array, bytes, findings);
+                                if array.kind() != "object" {
+                                    argv.push(None);
+                                }
                             }
                         }
+                        findings.extend(crate::language_shell::inspect_process(&argv));
                     }
                 } else {
                     findings.push("dynamic JavaScript process target requires review".into());
@@ -342,7 +351,14 @@ fn inspect_node(
     let mut cursor = node.walk();
     for child in node.named_children(&mut cursor) {
         inspect_node(
-            child, bytes, names, findings, namespaces, evaluators, embedded,
+            child,
+            bytes,
+            names,
+            shell_names,
+            findings,
+            namespaces,
+            evaluators,
+            embedded,
         );
     }
 }
@@ -396,10 +412,19 @@ fn inspect_at(source: &str, embedded: usize) -> Vec<String> {
         &mut names,
         &mut namespaces,
     );
+    let mut shell_names = BTreeSet::from(["exec".into(), "execSync".into()]);
+    aliases(tree.root_node(), source.as_bytes(), &mut shell_names);
+    bindings(
+        tree.root_node(),
+        source.as_bytes(),
+        &mut shell_names,
+        &mut BTreeSet::new(),
+    );
     inspect_node(
         tree.root_node(),
         source.as_bytes(),
         &names,
+        &shell_names,
         &mut findings,
         &namespaces,
         &evaluators,

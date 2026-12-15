@@ -365,3 +365,92 @@ fn attached_node_options_and_evaluator_method_dispatch_refuse() {
         assert!(v.is_empty(), "{source}: {v:?}")
     }
 }
+
+#[test]
+fn rust_process_argv_preserves_execution_positions_and_nested_calls() {
+    for source in [
+        r#"fn main() { Command::new("sh").args(["-c", "echo", "python3"]).status(); }"#,
+        r#"fn main() { Command::new("env").arg("echo").arg("python3").status(); }"#,
+        r#"fn main() { Command::new("node").args(["-e", "console.log('python3')"]); }"#,
+    ] {
+        assert!(
+            violations("tool.rs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+    for source in [
+        r#"fn main() { Command::new("sh").arg("-c").arg(payload).status(); }"#,
+        r#"fn main() { Command::new("env").args(&["sh", "-c", "python3 x"]); }"#,
+        r#"fn main() { Command::new("node").args(["-e", "require('child_process').execSync('ruby x')"]); }"#,
+        r#"fn main() { Command::new("echo").arg(Command::new("ruby").output()); }"#,
+    ] {
+        assert!(
+            !violations("tool.rs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+}
+
+#[test]
+fn process_argv_grouping_reset_and_javascript_api_kinds() {
+    for source in [
+        r#"fn main() { (Command::new("env")).arg("ruby").status(); }"#,
+        r#"fn main() { Command::new("env").arg("echo").args_clear().arg("python3").status(); }"#,
+    ] {
+        assert!(
+            !violations("tool.rs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+    for source in [
+        r#"spawnSync('sh', ['-c', 'echo', 'python3']);"#,
+        r#"spawnSync('env', ['echo', 'python3']);"#,
+        r#"execFileSync('/a path/native tool', ['python3']);"#,
+        r#"import {execSync as run} from 'node:child_process'; run('echo python3');"#,
+    ] {
+        assert!(
+            violations("tool.mjs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+    for source in [
+        r#"spawnSync('node', ['-e', "require('child_process').execSync('ruby x')"]);"#,
+        r#"spawnSync('sh', ['-c', payload]);"#,
+        r#"import {execSync as run} from 'node:child_process'; run('echo ok; python3 x');"#,
+        r#"const {execSync: run} = require('child_process'); run('ruby x');"#,
+    ] {
+        assert!(
+            !violations("tool.mjs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+}
+
+#[test]
+fn process_shell_options_and_unclassified_stdin_refuse() {
+    for source in [
+        "spawnSync('python3 -V', {shell: true});",
+        "execFileSync('echo; ruby x', [], {shell: '/bin/sh'});",
+        "spawnSync('native', [], options);",
+        "spawnSync('native', {...options});",
+        "spawnSync('native', {[name]: false});",
+        "spawnSync('sh', []);",
+    ] {
+        assert!(
+            !violations("tool.mjs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+    assert!(violations(
+        "tool.mjs",
+        false,
+        b"spawnSync('echo', ['python3'], {shell:false, encoding:'utf8'});"
+    )
+    .is_empty());
+    assert!(!violations(
+        "tool.rs",
+        false,
+        br#"fn main() { Command::new("sh").spawn(); }"#
+    )
+    .is_empty());
+}

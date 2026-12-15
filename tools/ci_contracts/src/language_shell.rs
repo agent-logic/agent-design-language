@@ -616,3 +616,12 @@ fn inspect_at(source: &str, depth: usize) -> Vec<String> {
 pub fn inspect(source: &str) -> Vec<String> {
     inspect_at(source, 0)
 }
+
+/// Classify a process argv without interpreting ordinary arguments as shell code.
+pub(crate) fn inspect_process(args: &[Option<String>]) -> Vec<String> {
+    let mut out = Vec::new();
+    if inspect_argv(args, 0, &mut out).is_some_and(|p| p.stdin.is_some()) {
+        out.push("process interpreter stdin requires review".into());
+    }
+    out
+}
