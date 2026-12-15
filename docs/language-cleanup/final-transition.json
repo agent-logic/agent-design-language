@@ -696,6 +696,19 @@
       },
       "replacement": "tools/public_contracts/src/demo_server.rs",
       "disposition": "Python http.server replaced by a bounded Rust localhost server for the six advertised HTML/CSS/JS assets. Existing print-path/print-url and linked asset bytes preserved; deliberate narrowing excludes LAN binding, repository directory listing and arbitrary repo files. Five native groups pass under interpreter denial, including exact six asset bytes, HEAD/query/redirect, path/alias/method/header limits and absolute slow-header deadline. Both actual wrapper startup flows under denial served three byte-exact assets each, then owned processes were intentionally terminated and reaped. Independent resource-bound finding fixed and caller closure confirmed. Local component proof only; no browser/model/provider work or full Python HTTP/platform equivalence claimed."
+    },
+    {
+      "path": "adl/tools/run_nessus_remote_validation.sh",
+      "mode": "100644",
+      "blob": "6571dc0ad3c2b16fb53f8b57ab3fdf2ca484bd33",
+      "bytes": 43619,
+      "sha256": "9755e91933aaff0a7f5b56649bcb54a99fcb01bb2202c0865be11925f9b7a6c4",
+      "preservation": {
+        "revision": "0a3a07cb52551f24cc60faf19c908bb78e308df3",
+        "path": "adl/tools/run_nessus_remote_validation.sh"
+      },
+      "replacement": "tools/public_contracts/src/nessus_lane_data.rs",
+      "disposition": "Partial local-only port: eight portable-plan JSON field extractions use native helper.32 original-expression/native stdout comparisons match across quotes,Unicode,newlines,null/missing cancellation. Five native groups pass under OS interpreter denial; actual production wrapper consumes native fields then intentionally refuses an invalid executor before remote-script creation or launch. Strict Clippy passes. Resource fields require positive integers; invalid field types conservatively refuse. Remote pre-toolchain/summary/timeout/artifact interpreter code remains unresolved; no remote execution or full runner/platform acceptance claimed."
     }
   ]
 }

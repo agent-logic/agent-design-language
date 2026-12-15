@@ -3,6 +3,13 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
+# Local metadata only. Remote pre-toolchain execution remains a separate port.
+portable_plan_field() {
+  printf '%s' "$PORTABLE_PLAN" | cargo run --locked --quiet \
+    --manifest-path "$ROOT_DIR/tools/public_contracts/Cargo.toml" \
+    --bin adl-public-contracts -- nessus-lane-data portable-field "$1"
+}
+
 usage() {
   cat <<'EOF'
 Usage:
@@ -173,14 +180,14 @@ if [[ -n "$PORTABLE_REQUEST" ]]; then
     echo "run_nessus_remote_validation: portable request was rejected" >&2
     exit 2
   }
-  COMMAND_STRING="$(printf '%s' "$PORTABLE_PLAN" | python3 -c 'import json,sys; print(json.load(sys.stdin)["shell_command"])')"
-  GIT_REF="$(printf '%s' "$PORTABLE_PLAN" | python3 -c 'import json,sys; print(json.load(sys.stdin)["source_ref"])')"
-  PORTABLE_EXPECTED_REVISION="$(printf '%s' "$PORTABLE_PLAN" | python3 -c 'import json,sys; print(json.load(sys.stdin)["revision"])')"
-  PORTABLE_CPU_CORES="$(printf '%s' "$PORTABLE_PLAN" | python3 -c 'import json,sys; print(json.load(sys.stdin)["resource_budget"]["cpu_cores"])')"
-  PORTABLE_MEMORY_MIB="$(printf '%s' "$PORTABLE_PLAN" | python3 -c 'import json,sys; print(json.load(sys.stdin)["resource_budget"]["memory_mib"])')"
-  PORTABLE_TIMEOUT_SECONDS="$(printf '%s' "$PORTABLE_PLAN" | python3 -c 'import json,sys; print(json.load(sys.stdin)["resource_budget"]["timeout_seconds"])')"
-  PORTABLE_CANCELLATION_FILE="$(printf '%s' "$PORTABLE_PLAN" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("cancellation_file") or "")')"
-  PORTABLE_FALLBACK="$(printf '%s' "$PORTABLE_PLAN" | python3 -c 'import json,sys; print(json.load(sys.stdin)["fallback"])')"
+  COMMAND_STRING="$(portable_plan_field shell_command)"
+  GIT_REF="$(portable_plan_field source_ref)"
+  PORTABLE_EXPECTED_REVISION="$(portable_plan_field revision)"
+  PORTABLE_CPU_CORES="$(portable_plan_field cpu_cores)"
+  PORTABLE_MEMORY_MIB="$(portable_plan_field memory_mib)"
+  PORTABLE_TIMEOUT_SECONDS="$(portable_plan_field timeout_seconds)"
+  PORTABLE_CANCELLATION_FILE="$(portable_plan_field cancellation_file)"
+  PORTABLE_FALLBACK="$(portable_plan_field fallback)"
 fi
 
 if [[ -z "$COMMAND_STRING" ]]; then
