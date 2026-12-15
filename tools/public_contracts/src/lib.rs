@@ -171,3 +171,5 @@ pub mod merge_gate_data;
 pub mod module_navigability;
 
 pub mod quality_gate_status;
+
+pub mod demo_server;

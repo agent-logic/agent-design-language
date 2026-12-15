@@ -212,6 +212,15 @@ fn run() -> Result<()> {
         println!("merge_readiness_packet: PASS root={}", a[1]);
         return Ok(());
     }
+    if action == "demo-static-server" {
+        match adl_public_contracts::demo_server::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("demo_static_server: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
     if action == "quality-gate-status" {
         match adl_public_contracts::quality_gate_status::cli(&a[1..]) {
             Ok(code) => std::process::exit(code),
