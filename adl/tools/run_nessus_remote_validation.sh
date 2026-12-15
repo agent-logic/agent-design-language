@@ -951,7 +951,17 @@ with open(destination, "w", encoding="utf-8") as handle:
 PY
 }
 
-STARTED_UNIX_MS="$(python3 -c 'import time; print(time.time_ns() // 1000000)')"
+# Resolve once from this source checkout. The cached executable is a data helper,
+# not an installed lifecycle owner; no PATH or interpreter fallback is selected.
+BUILT_NATIVE_HELPER="$(cargo run --locked --quiet --jobs 1 \
+  --manifest-path "$ROOT_DIR/tools/public_contracts/Cargo.toml" \
+  --bin adl-public-contracts -- nessus-lane-data self-executable "$ROOT_DIR")"
+LOCAL_NATIVE_HELPER="$TMP_DIR/native-data-helper"
+cp "$BUILT_NATIVE_HELPER" "$LOCAL_NATIVE_HELPER"
+chmod 700 "$LOCAL_NATIVE_HELPER"
+cmp -s "$BUILT_NATIVE_HELPER" "$LOCAL_NATIVE_HELPER"
+"$LOCAL_NATIVE_HELPER" nessus-lane-data self-executable "$ROOT_DIR" >/dev/null
+STARTED_UNIX_MS="$("$LOCAL_NATIVE_HELPER" nessus-lane-data unix-ms)"
 signal_remote_stop() {
   local reason="$1"
   local marker="$REMOTE_RUN_ROOT/${reason}.request"
@@ -981,7 +991,7 @@ while kill -0 "$TRANSPORT_PID" 2>/dev/null; do
     break
   fi
   if [[ -n "$PORTABLE_TIMEOUT_SECONDS" ]] && \
-    (( $(python3 -c 'import time; print(time.time_ns() // 1000000)') - STARTED_UNIX_MS >= PORTABLE_TIMEOUT_SECONDS * 1000 )); then
+    (( $("$LOCAL_NATIVE_HELPER" nessus-lane-data unix-ms) - STARTED_UNIX_MS >= PORTABLE_TIMEOUT_SECONDS * 1000 )); then
     CONTROL_EXIT=124
     signal_remote_stop timeout || true
     break
@@ -1004,7 +1014,7 @@ set -e
 if [[ -n "$CONTROL_EXIT" ]]; then
   RUN_EXIT="$CONTROL_EXIT"
 fi
-FINISHED_UNIX_MS="$(python3 -c 'import time; print(time.time_ns() // 1000000)')"
+FINISHED_UNIX_MS="$("$LOCAL_NATIVE_HELPER" nessus-lane-data unix-ms)"
 
 SUMMARY_FETCH_OK=true
 if [[ -n "$LOCAL_ARTIFACT_DIR" ]]; then
@@ -1172,13 +1182,7 @@ PY
   "$PORTABLE_RUNNER" canonical-result "$PORTABLE_REQUEST" "$PORTABLE_EXECUTION" "$PORTABLE_ARTIFACT_ROOT" >"$PORTABLE_RESULT"
   cat "$PORTABLE_RESULT"
 else
-  python3 - <<'PY' "$LOCAL_SUMMARY_PATH"
-import json
-import sys
-
-summary = json.load(open(sys.argv[1], encoding="utf-8"))
-print(json.dumps(summary, indent=2, sort_keys=True))
-PY
+  "$LOCAL_NATIVE_HELPER" nessus-lane-data format-summary "$LOCAL_SUMMARY_PATH"
 fi
 
 if [[ "$RUN_EXIT" -ne 0 ]]; then

@@ -244,7 +244,7 @@ pub fn apply_payload(payload: &Value, mode_name: &str) -> Result<Value> {
         json!({"name":text(payload,"name")?.context("ruleset name missing")?,"target":payload.get("target").unwrap_or(&json!("branch")),"enforcement":payload.get("enforcement").unwrap_or(&json!("active")),"conditions":conditions,"rules":rules,"bypass_actors":bypass}),
     )
 }
-fn ascii_json(v: &Value, pretty: bool) -> Result<String> {
+pub(crate) fn ascii_json(v: &Value, pretty: bool) -> Result<String> {
     let source = if pretty {
         serde_json::to_string_pretty(v)?
     } else {
