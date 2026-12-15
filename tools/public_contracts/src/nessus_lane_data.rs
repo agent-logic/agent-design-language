@@ -233,6 +233,17 @@ pub fn rewrite(command: &str, changed: &Path) -> Result<String> {
 }
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action, root] if action == "self-executable" => {
+            ensure!(crate::root().canonicalize()? == Path::new(root).canonicalize()?, "native data helper belongs to a different source checkout");
+            println!("{}", std::env::current_exe()?.canonicalize()?.to_str().context("native data helper path is not UTF-8")?);
+        }
+        [action] if action == "unix-ms" => {
+            println!("{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).context("clock precedes Unix epoch")?.as_millis());
+        }
+        [action, path] if action == "format-summary" => {
+            let value: Value = serde_json::from_slice(&fs::read(path)?)?;
+            println!("{}", crate::merge_gate_data::ascii_json(&value, true)?);
+        }
         [action, path, fields @ ..] if action == "write-summary" => {
             crate::nessus_summary::write_summary(Path::new(path), fields)?;
         }
@@ -256,7 +267,7 @@ pub fn cli(args: &[String]) -> Result<()> {
             println!("{}", rewrite(command, Path::new(path))?)
         }
         _ => anyhow::bail!(
-            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS"
+            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
         ),
     }
     Ok(())

@@ -443,3 +443,21 @@ performance counter. Fourteen staged helper groups pass under interpreter
 denial and strict Clippy; independent review found no actionable findings in
 the bounded port. The original summary caller remains unswitched and the Linux
 bootstrap/intake and full remote integration obligations remain open.
+
+## Local Nessus controller clocks and summary display
+
+Three local wall-clock reads and the final non-portable summary display now use
+the native helper. A source build resolves it once with one Cargo job and checks
+its compiled checkout against the caller. The controller copies it into owned
+scratch, sets mode 0700, compares bytes and checks the copy before using it.
+An active run therefore does not depend on disposable build-cache contents.
+This selects a development data helper, not an installed lifecycle owner.
+
+Three native groups verify checkout refusal, Unix-millisecond units, sorted
+ASCII JSON display and the actual local controller with fake SSH. The fixture
+discards remote script bytes and deletes only its own disposable build-helper
+copy; the controller still finishes its clock/display path. The three groups
+and existing helper/encoder groups pass under interpreter denial and strict
+Clippy; independent review found no actionable findings. No remote script ran.
+Transport-failure and portable-result Python paths and remote bootstrap remain
+unqualified; the source-build route requires Rust/Cargo locally.
