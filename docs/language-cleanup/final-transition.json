@@ -352,6 +352,19 @@
       },
       "replacement": "adl/tools/test_batched_checks_no_codexpr_usage_banner.sh",
       "disposition": "Literal ASCII shell-path discovery/stub writing uses native shell text tools instead of inline Python. Every original retired-wrapper absence/source/output non-use assertion retained. Original and replacement pass; replacement passes under interpreter denial. Independent review clean. Synthetic batched-check fixture only; no lifecycle or platform acceptance."
+    },
+    {
+      "path": "adl/tools/test_pvf_ci_release_policy.sh",
+      "mode": "100755",
+      "blob": "da2b96bde3b50cdc35aded9d5bf75db38665ff96",
+      "bytes": 3316,
+      "sha256": "25ed4c12e40cb0d0e097e491af989898295b899c6ab931cb2ee0fd3fef1ac960",
+      "preservation": {
+        "revision": "9137cecb757fc91950b651e4521f1aaf12f455a3",
+        "path": "adl/tools/test_pvf_ci_release_policy.sh"
+      },
+      "replacement": "tools/public_contracts/src/pvf_runner.rs",
+      "disposition": "All15 original inline Python report assertions ported natively; shell status/stdout guards unchanged. Original and replacement three bounded fixture scenarios pass with byte-identical stdout; replacement passes under interpreter denial. Focused validator rejects15 single-field corruptions plus4 malformed report shapes. Independent review clean. Synthetic policy-fixture behavior only; no release or platform acceptance."
     }
   ],
   "remaining_python_exception_budget": {

@@ -239,12 +239,52 @@ pub fn report(plan: &str, state: &Path, manifest: &str, mode: &str, status: &str
         json!({"schema_version":"adl.pvf_run.v1","manifest_path":manifest,"mode":mode,"aggregate_status":status,"lanes":lanes}),
     )
 }
+/// Audit the retained three-report policy fixture; this grants no release truth.
+pub fn policy_reports(reports: &[Value; 3]) -> Result<()> {
+    let lanes = [
+        "docs_only_pr",
+        "docs_only_reuse_candidate",
+        "runtime_pr_fast",
+        "authoritative_release_gate",
+    ];
+    let expected = [
+        ["passed", "passed", "reused", "skipped", "skipped"],
+        [
+            "release_gate_required",
+            "skipped",
+            "skipped",
+            "passed",
+            "release_gate_required",
+        ],
+        ["passed", "passed", "reused", "skipped", "passed"],
+    ];
+    for (index, (report, expected)) in reports.iter().zip(expected).enumerate() {
+        ensure!(
+            report["aggregate_status"].as_str() == Some(expected[0]),
+            "policy report {index}: aggregate mismatch"
+        );
+        for (lane, status) in lanes.iter().zip(&expected[1..]) {
+            ensure!(
+                report["lanes"][lane]["status"].as_str() == Some(*status),
+                "policy report {index}: lane {lane} mismatch"
+            );
+        }
+    }
+    Ok(())
+}
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action,docs,runtime,release] if action=="policy-reports" => {
+            policy_reports(&[
+                serde_json::from_slice(&fs::read(docs)?)?,
+                serde_json::from_slice(&fs::read(runtime)?)?,
+                serde_json::from_slice(&fs::read(release)?)?,
+            ])?;
+        }
         [action,input,output] if action=="plan"=>fs::write(output,plan(&fs::read_to_string(input)?)?)?,
         [action,changed,hints] if action=="match"=>println!("{}",matches(&fs::read_to_string(changed)?,&serde_json::from_str(hints)?)?),
         [action,plan_path,state,manifest,mode,status,output] if action=="report"=>fs::write(output,format!("{}\n",serde_json::to_string_pretty(&report(&fs::read_to_string(plan_path)?,Path::new(state),manifest,mode,status)?)?))?,
-        _=>anyhow::bail!("usage: pvf-data plan INPUT OUTPUT | match CHANGED HINTS_JSON | report PLAN STATE MANIFEST MODE STATUS OUTPUT"),
+        _=>anyhow::bail!("usage: pvf-data plan INPUT OUTPUT | match CHANGED HINTS_JSON | report PLAN STATE MANIFEST MODE STATUS OUTPUT | policy-reports DOCS RUNTIME RELEASE"),
     }
     Ok(())
 }

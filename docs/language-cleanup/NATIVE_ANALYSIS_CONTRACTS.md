@@ -290,3 +290,10 @@ Both actual launchers started under the denial policy on owned ephemeral ports,
 served their three assets byte for byte, then their owned processes were reaped
 after intentional termination. No browser, model or provider was run. This is
 local component proof and does not establish other supported-platform acceptance.
+
+The retained PVF CI/release policy fixture validates its three reports through
+`pvf-data policy-reports DOCS RUNTIME RELEASE`. All fifteen aggregate/lane status
+assertions and shell status/stdout guards remain. Original/native fixture output
+is byte-identical; native execution passes under interpreter denial. Fifteen
+individual field corruptions and four malformed report shapes refuse. This is
+synthetic policy-fixture proof, not native lifecycle or release qualification.

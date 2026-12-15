@@ -47,33 +47,7 @@ if [ "$release_status" -ne 0 ]; then
   exit 1
 fi
 
-python3 - <<'PY' "$docs_report" "$runtime_report" "$release_report"
-import json
-import sys
-from pathlib import Path
-
-docs = json.loads(Path(sys.argv[1]).read_text())
-runtime = json.loads(Path(sys.argv[2]).read_text())
-release = json.loads(Path(sys.argv[3]).read_text())
-
-assert docs["aggregate_status"] == "passed"
-assert docs["lanes"]["docs_only_pr"]["status"] == "passed"
-assert docs["lanes"]["docs_only_reuse_candidate"]["status"] == "reused"
-assert docs["lanes"]["runtime_pr_fast"]["status"] == "skipped"
-assert docs["lanes"]["authoritative_release_gate"]["status"] == "skipped"
-
-assert runtime["aggregate_status"] == "release_gate_required"
-assert runtime["lanes"]["docs_only_pr"]["status"] == "skipped"
-assert runtime["lanes"]["docs_only_reuse_candidate"]["status"] == "skipped"
-assert runtime["lanes"]["runtime_pr_fast"]["status"] == "passed"
-assert runtime["lanes"]["authoritative_release_gate"]["status"] == "release_gate_required"
-
-assert release["aggregate_status"] == "passed"
-assert release["lanes"]["docs_only_pr"]["status"] == "passed"
-assert release["lanes"]["docs_only_reuse_candidate"]["status"] == "reused"
-assert release["lanes"]["runtime_pr_fast"]["status"] == "skipped"
-assert release["lanes"]["authoritative_release_gate"]["status"] == "passed"
-PY
+cargo run --locked --quiet --manifest-path "$ROOT_DIR/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- pvf-data policy-reports "$docs_report" "$runtime_report" "$release_report"
 
 grep -q "aggregate_status=passed" "$tmpdir/docs.stdout"
 grep -q "aggregate_status=release_gate_required" "$tmpdir/runtime.stdout"
