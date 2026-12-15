@@ -69,6 +69,47 @@ fn rust_launch_ast_distinguishes_inert_examples() {
 }
 
 #[test]
+fn rust_command_aliases_and_constructor_reference_escapes_cannot_hide_launches() {
+    for source in [
+        r#"use std::process::Command as Exec; fn main() { Exec::new("ruby"); }"#,
+        r#"use std::{process::{Command as Exec}}; fn main() { Exec::new("env").args(["python3", "x"]); }"#,
+        r#"type Exec = std::process::Command; fn main() { Exec::new("ruby"); }"#,
+        r#"type Later = Exec; use std::process::Command as Exec; fn main() { Later::new("sh").args(["-c", "python3 x"]); }"#,
+        r#"fn main() { let make = Command::new; make("ruby"); }"#,
+        r#"use std::process::Command as Exec; fn main() { let make = Exec::new; make("ruby"); }"#,
+        r#"fn main() { callback(std::process::Command::new); }"#,
+        r#"fn main() { (Command::new)("ruby"); }"#,
+        r#"fn main() { <std::process::Command>::new("ruby"); }"#,
+        r#"type Exec = (std::process::Command); fn main() { <Exec>::new("ruby"); }"#,
+        r#"type Exec = std::process::Command; fn main() { callback(<Exec>::new); }"#,
+        r#"fn main() { let mut cmd = Command::new("env"); cmd.arg("ruby").status(); }"#,
+        r#"fn main() { let mut cmd; cmd = Command::new("env"); cmd.arg("ruby").status(); }"#,
+        r#"fn main() { let value = Holder { cmd: Command::new("env") }; value.cmd.arg("ruby").status(); }"#,
+    ] {
+        assert!(
+            !violations("fixture.rs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+    for source in [
+        r#"use std::process::Command as Exec; fn main() { Exec::new("echo").args(["ruby", "python3"]); }"#,
+        r#"type Later = Exec; type Exec = std::process::Command; fn main() { Later::new("echo"); }"#,
+        r#"use std::fs::File as Exec; fn main() { Exec::open("python3"); let make = File::open; }"#,
+        r#"type Exec = std::fs::File; fn main() { Exec::open("ruby"); }"#,
+        r#"type Exec = (std::process::Command); fn main() { <Exec>::new("echo").arg("ruby"); }"#,
+        r#"fn main() { let status = Command::new("echo").arg("ruby").status(); }"#,
+        r#"fn main() { let status = Command::new("echo").status().unwrap(); }"#,
+        r#"fn main() { let output = Command::new("echo").output()?; }"#,
+        r##"fn main() { let history = r#"use std::process::Command as Exec; Exec::new("ruby")"#; }"##,
+        r#"// type Exec = Command; Exec::new("ruby")
+        fn main() {}"#,
+    ] {
+        let found = violations("fixture.rs", false, source.as_bytes());
+        assert!(found.is_empty(), "{source}: {found:?}");
+    }
+}
+
+#[test]
 fn unpacked_package_members_and_opaque_payloads() {
     use adl_ci_contracts::languages::check_package;
     use std::fs;
