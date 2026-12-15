@@ -1,6 +1,131 @@
 use adl_public_contracts::nessus_lane_data::{portable_field, rewrite, selected};
 use serde_json::json;
 use std::fs;
+#[cfg(unix)]
+#[test]
+fn staged_log_publication_keeps_file_bytes_exclusions_and_destination_modes() {
+    use adl_public_contracts::nessus_lane_data::publish_logs;
+    use std::os::unix::fs::PermissionsExt;
+    let tmp = tempfile::tempdir().unwrap();
+    let source = tmp.path().join("source");
+    let dest = tmp.path().join("dest");
+    fs::create_dir(&source).unwrap();
+    fs::create_dir(&dest).unwrap();
+    fs::write(source.join("visible.bin"), [0, 255, 10]).unwrap();
+    fs::set_permissions(
+        source.join("visible.bin"),
+        fs::Permissions::from_mode(0o700),
+    )
+    .unwrap();
+    fs::write(source.join(".hidden"), "hidden").unwrap();
+    fs::write(source.join("existing"), "new bytes").unwrap();
+    fs::write(dest.join("existing"), "old bytes").unwrap();
+    fs::set_permissions(dest.join("existing"), fs::Permissions::from_mode(0o640)).unwrap();
+    fs::write(dest.join("untouched"), "keep").unwrap();
+    fs::create_dir(source.join("nested")).unwrap();
+    fs::write(source.join("nested/ignored"), "nested").unwrap();
+    for name in ["runner.pid", "cancel.request", "timeout.request"] {
+        fs::write(source.join(name), "control").unwrap();
+    }
+    assert_eq!(publish_logs(&source, &dest).unwrap(), 3);
+    assert_eq!(fs::read(dest.join("visible.bin")).unwrap(), [0, 255, 10]);
+    assert_eq!(fs::read_to_string(dest.join(".hidden")).unwrap(), "hidden");
+    assert_eq!(
+        fs::read_to_string(dest.join("existing")).unwrap(),
+        "new bytes"
+    );
+    assert_eq!(fs::read_to_string(dest.join("untouched")).unwrap(), "keep");
+    assert_eq!(
+        fs::metadata(dest.join("existing"))
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o777,
+        0o640
+    );
+    assert_eq!(
+        fs::metadata(dest.join("visible.bin"))
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o111,
+        0
+    );
+    for name in ["runner.pid", "cancel.request", "timeout.request", "nested"] {
+        assert!(!dest.join(name).exists());
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn staged_log_publication_refuses_links_and_aliases_before_copying() {
+    use adl_public_contracts::nessus_lane_data::publish_logs;
+    use std::os::unix::fs::symlink;
+    let tmp = tempfile::tempdir().unwrap();
+    let source = tmp.path().join("source");
+    let dest = tmp.path().join("dest");
+    fs::create_dir(&source).unwrap();
+    fs::create_dir(&dest).unwrap();
+    fs::write(source.join("ordinary"), "source bytes").unwrap();
+    let outside = tmp.path().join("outside");
+    fs::write(&outside, "outside bytes").unwrap();
+    symlink(&outside, source.join("linked")).unwrap();
+    assert!(publish_logs(&source, &dest).is_err());
+    assert_eq!(fs::read_dir(&dest).unwrap().count(), 0);
+    fs::remove_file(source.join("linked")).unwrap();
+    symlink(&outside, dest.join("ordinary")).unwrap();
+    assert!(publish_logs(&source, &dest).is_err());
+    assert_eq!(fs::read_to_string(&outside).unwrap(), "outside bytes");
+    fs::remove_file(dest.join("ordinary")).unwrap();
+    fs::hard_link(source.join("ordinary"), dest.join("ordinary")).unwrap();
+    assert!(publish_logs(&source, &dest).is_err());
+    assert!(publish_logs(&source, &source).is_err());
+    assert_eq!(
+        fs::read_to_string(source.join("ordinary")).unwrap(),
+        "source bytes"
+    );
+    fs::remove_file(dest.join("ordinary")).unwrap();
+    fs::write(source.join("second"), "second source").unwrap();
+    fs::hard_link(source.join("second"), dest.join("ordinary")).unwrap();
+    assert!(publish_logs(&source, &dest).is_err());
+    assert_eq!(
+        fs::read_to_string(source.join("second")).unwrap(),
+        "second source"
+    );
+    fs::remove_file(dest.join("ordinary")).unwrap();
+    fs::write(dest.join("ordinary"), "destination bytes").unwrap();
+    fs::hard_link(dest.join("ordinary"), dest.join("second")).unwrap();
+    assert!(publish_logs(&source, &dest).is_err());
+    assert_eq!(
+        fs::read_to_string(dest.join("ordinary")).unwrap(),
+        "destination bytes"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn staged_log_publication_cli_does_not_emit_log_contents() {
+    use std::process::Command;
+    let tmp = tempfile::tempdir().unwrap();
+    let source = tmp.path().join("source");
+    let dest = tmp.path().join("dest");
+    fs::create_dir(&source).unwrap();
+    fs::create_dir(&dest).unwrap();
+    fs::write(source.join("log"), "fixture bytes").unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
+        .args(["nessus-lane-data", "publish-logs"])
+        .arg(&source)
+        .arg(&dest)
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    assert!(output.stdout.is_empty());
+    assert!(output.stderr.is_empty());
+    assert_eq!(
+        fs::read_to_string(dest.join("log")).unwrap(),
+        "fixture bytes"
+    );
+}
 #[test]
 fn remote_redaction_text_preserves_order_basename_and_newline_semantics() {
     use adl_public_contracts::nessus_lane_data::redact_text;

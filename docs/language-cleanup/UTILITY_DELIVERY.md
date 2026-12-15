@@ -414,3 +414,15 @@ evidence retained. Eight native groups pass under interpreter denial, strict
 Clippy passes, and independent review closed the bounded findings. This is
 staged component proof, not completed caller migration, universal Unicode
 equivalence or remote/platform qualification.
+
+The staged Unix `nessus-lane-data publish-logs SOURCE DESTINATION` helper also
+preserves the original immediate-file copy contract: hidden files are included,
+subdirectories and the three process/cancellation markers are excluded, existing
+destination modes remain and new files use default creation permissions. Six
+original/native comparisons match file bytes, modes and untouched entries.
+It streams file data and emits no log contents. Under the required exclusive,
+nonconcurrent directory ownership, linked roots/inputs, multiply linked outputs
+and cross-name source/output aliases explicitly refuse before writes. Independent
+review closed the cross-name hardlink finding. Eleven helper groups now pass
+under interpreter denial and strict Clippy. The original remote copy caller is
+still unswitched; qualified Linux bootstrap/intake remains required.

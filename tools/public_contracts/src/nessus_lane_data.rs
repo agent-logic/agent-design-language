@@ -93,6 +93,83 @@ pub fn redact_text(bytes: &[u8]) -> String {
     }
     text
 }
+
+/// Staged successor to the retained one-directory log copy; no remote effects.
+#[cfg(unix)]
+pub fn publish_logs(source: &Path, destination: &Path) -> Result<usize> {
+    use std::collections::BTreeSet;
+    use std::os::unix::fs::MetadataExt;
+    for root in [source, destination] {
+        let metadata = fs::symlink_metadata(root)?;
+        ensure!(
+            metadata.is_dir() && !metadata.file_type().is_symlink(),
+            "log root must be a real directory"
+        );
+    }
+    ensure!(
+        source.canonicalize()? != destination.canonicalize()?,
+        "source and destination log roots must differ"
+    );
+    let mut files = Vec::new();
+    let mut source_ids = BTreeSet::new();
+    let mut destination_ids = Vec::new();
+    for entry in fs::read_dir(source)? {
+        let entry = entry?;
+        let name = entry.file_name();
+        let metadata = fs::symlink_metadata(entry.path())?;
+        if metadata.is_file() {
+            source_ids.insert((metadata.dev(), metadata.ino()));
+        }
+        if ["runner.pid", "cancel.request", "timeout.request"]
+            .iter()
+            .any(|v| name == *v)
+        {
+            continue;
+        }
+        ensure!(
+            !metadata.file_type().is_symlink(),
+            "linked log input requires review"
+        );
+        if !metadata.is_file() {
+            continue;
+        }
+        let output = destination.join(name);
+        match fs::symlink_metadata(&output) {
+            Ok(existing) => {
+                ensure!(
+                    existing.is_file() && !existing.file_type().is_symlink(),
+                    "log destination must be an ordinary file"
+                );
+                ensure!(
+                    existing.nlink() == 1,
+                    "hardlinked log destination requires review"
+                );
+                destination_ids.push((existing.dev(), existing.ino()));
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+        files.push((entry.path(), output));
+    }
+    let mut seen_destinations = BTreeSet::new();
+    for identity in destination_ids {
+        ensure!(
+            !source_ids.contains(&identity) && seen_destinations.insert(identity),
+            "log destination aliases another input or output"
+        );
+    }
+    for (input, output) in &files {
+        // copyfile preserves existing destination mode and uses default creation
+        // permissions for new files; fs::copy would copy source permissions.
+        std::io::copy(&mut fs::File::open(input)?, &mut fs::File::create(output)?)?;
+    }
+    Ok(files.len())
+}
+
+#[cfg(not(unix))]
+pub fn publish_logs(_source: &Path, _destination: &Path) -> Result<usize> {
+    anyhow::bail!("native remote log publishing requires Unix")
+}
 pub fn portable_field(plan: &Value, field: &str) -> Result<String> {
     match field {
         "shell_command" | "source_ref" | "revision" | "fallback" => Ok(plan[field]
@@ -151,6 +228,9 @@ pub fn rewrite(command: &str, changed: &Path) -> Result<String> {
 }
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action, source, destination] if action == "publish-logs" => {
+            publish_logs(Path::new(source), Path::new(destination))?;
+        }
         [action] if action == "redact-text" => {
             let mut bytes = Vec::new();
             std::io::stdin().read_to_end(&mut bytes)?;
@@ -168,7 +248,7 @@ pub fn cli(args: &[String]) -> Result<()> {
             println!("{}", rewrite(command, Path::new(path))?)
         }
         _ => anyhow::bail!(
-            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES"
+            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION"
         ),
     }
     Ok(())
