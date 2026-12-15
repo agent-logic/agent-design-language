@@ -88,17 +88,4 @@ Important boundaries:
 - later Sprint 4 docs review, internal review, remediation, next-milestone planning, and release work still gate final milestone closeout
 EOF
 
-python3 - "$MANIFEST" "$INSPECT_ONLY" <<'PY'
-import json
-import sys
-
-manifest_path, inspect_only = sys.argv[1], sys.argv[2]
-manifest = json.load(open(manifest_path, encoding="utf-8"))
-checks = manifest.get("checks", {})
-failed = sorted(key for key, value in checks.items() if value.get("status") == "FAIL")
-if failed:
-    print("quality gate failed checks: " + ", ".join(failed), file=sys.stderr)
-    print(f"quality gate manifest preserved at {manifest_path}", file=sys.stderr)
-    if inspect_only != "1":
-        raise SystemExit(1)
-PY
+cargo run --locked --quiet --manifest-path "$ROOT_DIR/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- quality-gate-status "$MANIFEST" "$INSPECT_ONLY"

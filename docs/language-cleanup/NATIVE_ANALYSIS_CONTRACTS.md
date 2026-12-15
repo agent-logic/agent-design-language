@@ -253,4 +253,20 @@ scenarios match bytes. Python positive, zero and negative top-slice semantics,
 hidden `.rs` files and Unicode widths are retained. Three native navigability
 groups preserve every original actual-source assertion; the shared collector
 three groups also pass under interpreter denial. Native alias/I/O refusal and
-signed64-bit numeric bounds apply. These signals do not decide refactor safety.
+signed 64-bit numeric bounds apply. These signals do not decide refactor safety.
+
+## Quality walkthrough failure propagation
+
+`adl/tools/demo_v0913_quality_gate.sh` uses native failure-status handling.
+Twelve original/native comparisons retain sorted diagnostics, inspect-only
+behavior and exit propagation. Four native groups pass under interpreter denial;
+the filtered generator success fixture uses explicit synthetic validators and
+does not qualify the retained historical source packet. Actual doc-only forced
+failure, inspect-only FAIL retention, relative logs and README boundaries remain
+covered. Absence of a FAIL row is not qualification of a missing check.
+
+The actual four-check gate still exits1 on the existing Card Lifecycle
+Integration route mismatch. `test_demo_v0913_quality_gate.sh` runs native groups,
+then that unchanged real gate; failures propagate and retain their manifest and
+logs. The accepted historical-refusal test and packet bytes remain unchanged.
+No historical route or lifecycle qualification is inferred from synthetic proof.
