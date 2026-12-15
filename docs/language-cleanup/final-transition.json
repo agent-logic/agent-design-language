@@ -365,6 +365,19 @@
       },
       "replacement": "tools/public_contracts/src/pvf_runner.rs",
       "disposition": "All15 original inline Python report assertions ported natively; shell status/stdout guards unchanged. Original and replacement three bounded fixture scenarios pass with byte-identical stdout; replacement passes under interpreter denial. Focused validator rejects15 single-field corruptions plus4 malformed report shapes. Independent review clean. Synthetic policy-fixture behavior only; no release or platform acceptance."
+    },
+    {
+      "path": "adl/tools/run_validation_manager_nessus_lane.sh",
+      "mode": "100755",
+      "blob": "e9d95807cfbac5050489f67bbefa9d9a585a6918",
+      "bytes": 5038,
+      "sha256": "fae630ed8b215252ea4a549aeaab6f60afda0a23ca3c1620480214a093b74826",
+      "preservation": {
+        "revision": "aaf030d6157ac486f8d3155047585e07ba8a8190",
+        "path": "adl/tools/run_validation_manager_nessus_lane.sh"
+      },
+      "replacement": "tools/public_contracts/src/nessus_lane_data.rs",
+      "disposition": "Both inline Python metadata helpers ported natively: selected local command cardinality and changed-file transfer command construction. 34 original/native stdout and pass/refusal comparisons match across quoting/repetition/Unicode/empty+binary data. Three native groups and actual current wrapper planning PASS under interpreter denial. Nonstring command values and malformed arrays conservatively refuse. Independent review clean. No --run, remote executor, provider, model or cloud operation performed; historical fake-remote integration remains Python-dependent and unverified."
     }
   ],
   "remaining_python_exception_budget": {
