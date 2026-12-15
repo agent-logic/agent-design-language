@@ -125,6 +125,15 @@ fn run() -> Result<()> {
             }
         }
     }
+    if action == "report-module-navigability" {
+        match adl_public_contracts::module_navigability::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("report_module_navigability: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
     if action == "report-large-rust-modules" {
         match adl_public_contracts::module_sizes::cli(&a[1..]) {
             Ok(code) => std::process::exit(code),

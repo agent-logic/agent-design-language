@@ -11,7 +11,7 @@ pub struct Row {
     pub lines: usize,
     pub level: &'static str,
 }
-fn normalized(path: &Path) -> PathBuf {
+pub(crate) fn normalized(path: &Path) -> PathBuf {
     let result: PathBuf = path
         .components()
         .filter(|c| !matches!(c, Component::CurDir))
@@ -60,14 +60,7 @@ fn walk(
     }
     Ok(())
 }
-pub fn report(
-    roots: &[PathBuf],
-    watch: i64,
-    review: i64,
-    rationale: i64,
-    tsv: bool,
-) -> Result<String> {
-    use std::fmt::Write;
+pub(crate) fn collect_files(roots: &[PathBuf]) -> Result<Vec<(PathBuf, usize)>> {
     for root in roots {
         ensure!(
             root.is_dir(),
@@ -92,6 +85,22 @@ pub fn report(
             .replace("\r\n", "\n")
             .replace('\r', "\n");
         let lines = text.lines().count();
+        rows.push((path, lines));
+    }
+    Ok(rows)
+}
+pub fn report(
+    roots: &[PathBuf],
+    watch: i64,
+    review: i64,
+    rationale: i64,
+    tsv: bool,
+) -> Result<String> {
+    use std::fmt::Write;
+    let files = collect_files(roots)?;
+    let roots = roots.iter().map(|p| normalized(p)).collect::<Vec<_>>();
+    let mut rows = vec![];
+    for (path, lines) in files {
         if (lines as i128) < watch as i128 {
             continue;
         }

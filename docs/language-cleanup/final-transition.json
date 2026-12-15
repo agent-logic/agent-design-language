@@ -553,6 +553,32 @@
       },
       "replacement": "cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- prompt-schemas --active-registry",
       "disposition": "Inline registry assertions reuse existing native active-registry validation: active status, matching versions, exact six kinds and existing template/schema paths, plus schema content checks. Both sunset-wrapper/editor absence guards and historical non-equivalence wording retained. Original/native shell stdout byte-identical; shell and three existing native groups pass under interpreter denial. Independent coverage review confirms old assertion coverage; no lifecycle equivalence or owner authority claimed."
+    },
+    {
+      "path": "adl/tools/report_module_navigability.sh",
+      "mode": "100755",
+      "blob": "7b3d6058dc76a9467ea755db66fa233d10269a16",
+      "bytes": 3921,
+      "sha256": "344aabe545ca64d2663a86685ac2fb29b59dd9fadefde0ba9f6dac1bc4091148",
+      "preservation": {
+        "revision": "5973a3d35ec17a9c57132e894c18e67a9975121b",
+        "path": "adl/tools/report_module_navigability.sh"
+      },
+      "replacement": "tools/public_contracts/src/module_navigability.rs",
+      "disposition": "Inline Python replaced natively; six original/native report scenarios byte-identical, including hidden .rs/Unicode, cluster ties and positive/zero/negative top slicing. Three native navigability groups plus three shared collector groups pass under interpreter denial. Every original actual-source assertion retained; independent review no actionable findings. Read-only metadata, not refactor safety or platform acceptance. Native conservative alias/I/O rules and signed64-bit numeric bound retained."
+    },
+    {
+      "path": "adl/tools/test_module_navigability_report.sh",
+      "mode": "100755",
+      "blob": "09cd48cb415b3ea268ed12ddd8d63e964ef4bce3",
+      "bytes": 1241,
+      "sha256": "2b72bdf6f5279aa313203ed68cc49efdfe37f667d407caa6a0c28a997931e559",
+      "preservation": {
+        "revision": "5973a3d35ec17a9c57132e894c18e67a9975121b",
+        "path": "adl/tools/test_module_navigability_report.sh"
+      },
+      "replacement": "tools/public_contracts/tests/module_navigability.rs",
+      "disposition": "Inline Python replaced natively; six original/native report scenarios byte-identical, including hidden .rs/Unicode, cluster ties and positive/zero/negative top slicing. Three native navigability groups plus three shared collector groups pass under interpreter denial. Every original actual-source assertion retained; independent review no actionable findings. Read-only metadata, not refactor safety or platform acceptance. Native conservative alias/I/O rules and signed64-bit numeric bound retained."
     }
   ]
 }
