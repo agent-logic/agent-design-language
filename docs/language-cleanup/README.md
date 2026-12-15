@@ -149,7 +149,9 @@ interpreter-denial checks. It establishes local CLI/package/installed-consumer
 results for that revision only. It does not qualify later heads, the entire
 source tree, external owner interfaces or the remaining supported CI/platform
 matrix. The Python exception budget remains zero; unresolved ownership,
-execution classification and platform evidence remain acceptance blockers.
+execution classification and platform evidence remain acceptance blockers. The
+full-tree guard is now required in public CI and the normal CLI/package scripts;
+its unresolved findings block those current entrypoints before downstream work.
 
 ## Workflow boundary
 

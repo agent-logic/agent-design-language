@@ -75,3 +75,16 @@ grouped calls use the same reference resolver. Dynamic process properties and
 call/apply/bind method dispatch require review. Foreign-module and documentary
 strings remain inert. This covers bounded known aliases, not arbitrary higher-
 order JavaScript execution or uninspected module dependency behavior.
+
+The Ubuntu tooling job requires the fixture suite followed by the full-tree
+`language-guard`, with no conditional or continue-on-error waiver. Both normal
+public CLI and five-package scripts invoke the same guard before metadata,
+schema or package work. Four workflow groups and four public helper groups pass
+under interpreter denial; fake-Cargo regressions retain the schema-distribution
+step and all fifteen package commands and prove a guard refusal stops both
+entrypoints before toolchain/build work.
+
+The actual entrypoints currently refuse the unresolved tree with exit 2. This
+is enforced blocking, not a green CI or downstream build/install result. The
+older exact-head macOS component packet predates this full-tree gate and must
+not be treated as current candidate acceptance.

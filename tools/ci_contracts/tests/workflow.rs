@@ -234,3 +234,26 @@ fn codecov_reuses_public_reports_with_scoped_authentication() {
         }
     }
 }
+
+#[test]
+fn recurrence_guard_is_a_required_workflow_step() {
+    let workflow: serde_yaml::Value =
+        serde_yaml::from_str(&read(".github/workflows/ci.yaml")).unwrap();
+    let job = &workflow["jobs"]["adl_tooling_contracts"];
+    assert_eq!(
+        job["if"].as_str(),
+        Some("needs.adl_path_policy.outputs.ci_contracts_required == 'true'")
+    );
+    let steps = job["steps"].as_sequence().unwrap();
+    let guards = steps
+        .iter()
+        .filter(|s| s["name"].as_str() == Some("Native executable-language recurrence guard"))
+        .collect::<Vec<_>>();
+    assert_eq!(guards.len(), 1);
+    let guard = guards[0];
+    assert!(guard["if"].is_null());
+    assert!(
+        guard["continue-on-error"].is_null() || guard["continue-on-error"].as_bool() == Some(false)
+    );
+    assert_eq!(guard["run"].as_str().unwrap().trim(), "cargo test --locked --manifest-path tools/ci_contracts/Cargo.toml --test languages\ncargo run --locked --quiet --manifest-path tools/ci_contracts/Cargo.toml -- language-guard");
+}
