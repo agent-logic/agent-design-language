@@ -212,6 +212,15 @@ fn run() -> Result<()> {
         println!("merge_readiness_packet: PASS root={}", a[1]);
         return Ok(());
     }
+    if action == "quality-gate-status" {
+        match adl_public_contracts::quality_gate_status::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("quality_gate_status: {error:#}");
+                std::process::exit(1);
+            }
+        }
+    }
     if action == "quality-review-surfaces" {
         if a.len() != 3 {
             bail!("usage: quality-review-surfaces <repo-root> <surface>");

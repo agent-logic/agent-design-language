@@ -169,3 +169,5 @@ pub mod polis_status;
 pub mod merge_gate_data;
 
 pub mod module_navigability;
+
+pub mod quality_gate_status;

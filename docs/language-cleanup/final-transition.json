@@ -579,6 +579,32 @@
       },
       "replacement": "tools/public_contracts/tests/module_navigability.rs",
       "disposition": "Inline Python replaced natively; six original/native report scenarios byte-identical, including hidden .rs/Unicode, cluster ties and positive/zero/negative top slicing. Three native navigability groups plus three shared collector groups pass under interpreter denial. Every original actual-source assertion retained; independent review no actionable findings. Read-only metadata, not refactor safety or platform acceptance. Native conservative alias/I/O rules and signed64-bit numeric bound retained."
+    },
+    {
+      "path": "adl/tools/demo_v0913_quality_gate.sh",
+      "mode": "100755",
+      "blob": "34bebd14a48e0f71e658e4760a702dc2e31b4b40",
+      "bytes": 5521,
+      "sha256": "869ee686ec00fbcc815881ef03b3e52c138d36c8b8a78372c5e0ed3078eec24b",
+      "preservation": {
+        "revision": "8c87dd32b033f526bcf2a497ab72b13c9c990ddf",
+        "path": "adl/tools/demo_v0913_quality_gate.sh"
+      },
+      "replacement": "tools/public_contracts/src/quality_gate_status.rs",
+      "disposition": "Inline Python status/assertions ported natively;12 original/native status+diagnostic comparisons match. Four native groups PASS under interpreter denial, including actual doc-only forced failure/inspect/portable logs and explicitly synthetic validator-success generator shape. Original actual four-check historical gate remains exit1 on retained Card Lifecycle Integration map mismatch; test entry preserves this refusal and its report/log, does not claim four-check acceptance. Existing accepted quality_surfaces refusal test and historical packet bytes unchanged. Independent review and caller closure confirmed."
+    },
+    {
+      "path": "adl/tools/test_demo_v0913_quality_gate.sh",
+      "mode": "100755",
+      "blob": "dc323edb8dbd22ca8a51f2a29746838aa2f3958c",
+      "bytes": 4411,
+      "sha256": "3808b32896591a767ef067b7eb10529bd8fe53a3780ad8a0ac81a705ed5bc9e4",
+      "preservation": {
+        "revision": "8c87dd32b033f526bcf2a497ab72b13c9c990ddf",
+        "path": "adl/tools/test_demo_v0913_quality_gate.sh"
+      },
+      "replacement": "tools/public_contracts/tests/quality_gate_status.rs",
+      "disposition": "Inline Python status/assertions ported natively;12 original/native status+diagnostic comparisons match. Four native groups PASS under interpreter denial, including actual doc-only forced failure/inspect/portable logs and explicitly synthetic validator-success generator shape. Original actual four-check historical gate remains exit1 on retained Card Lifecycle Integration map mismatch; test entry preserves this refusal and its report/log, does not claim four-check acceptance. Existing accepted quality_surfaces refusal test and historical packet bytes unchanged. Independent review and caller closure confirmed."
     }
   ]
 }
