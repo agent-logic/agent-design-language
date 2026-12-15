@@ -54,6 +54,28 @@ pub mod dispatch;
 pub fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
+/// Public validator source context; this does not admit lifecycle authority.
+/// The prefix is parsed before local options so option values remain data.
+pub(crate) fn repository_context(args: &[String]) -> Result<(PathBuf, &[String])> {
+    let (path, remaining) = if args.first().is_some_and(|a| a == "--repo-root") {
+        let value = args.get(1).context("--repo-root requires a directory")?;
+        anyhow::ensure!(
+            !value.is_empty() && !value.starts_with("--"),
+            "--repo-root requires a directory"
+        );
+        (PathBuf::from(value), &args[2..])
+    } else if let Some(value) = args.first().and_then(|a| a.strip_prefix("--repo-root=")) {
+        anyhow::ensure!(!value.is_empty(), "--repo-root requires a directory");
+        (PathBuf::from(value), &args[1..])
+    } else {
+        (root(), args)
+    };
+    let path = path
+        .canonicalize()
+        .context("repository context unavailable")?;
+    anyhow::ensure!(path.is_dir(), "repository context must be a directory");
+    Ok((path, remaining))
+}
 pub fn env() -> BTreeMap<String, String> {
     std::env::vars()
         .filter(|(k, _)| !k.starts_with("ADL_"))
@@ -175,3 +197,42 @@ pub mod quality_gate_status;
 pub mod demo_server;
 pub mod nessus_lane_data;
 pub mod worktree_issue_states;
+
+#[cfg(test)]
+mod repository_context_tests {
+    use super::*;
+    #[test]
+    fn explicit_context_preserves_option_values_and_refuses_missing_directories() {
+        let dir = tempfile::tempdir().unwrap();
+        let selected = dir.path().join("source with space=field");
+        fs::create_dir(&selected).unwrap();
+        let args = vec![
+            "--repo-root".into(),
+            selected.to_string_lossy().into_owned(),
+            "--changed-files".into(),
+            "--repo-root".into(),
+            "--json".into(),
+        ];
+        let (root, remaining) = repository_context(&args).unwrap();
+        assert_eq!(root, selected.canonicalize().unwrap());
+        assert_eq!(remaining, &args[2..]);
+        let attached = vec![
+            format!("--repo-root={}", selected.display()),
+            "--json".into(),
+        ];
+        assert_eq!(repository_context(&attached).unwrap().1, &attached[1..]);
+        for bad in [
+            vec!["--repo-root".into()],
+            vec!["--repo-root".into(), "--run".into()],
+            vec!["--repo-root=".into()],
+        ] {
+            assert!(repository_context(&bad).is_err());
+        }
+        let file = dir.path().join("file");
+        fs::write(&file, []).unwrap();
+        assert!(
+            repository_context(&["--repo-root".into(), file.to_string_lossy().into_owned()])
+                .is_err()
+        );
+    }
+}
