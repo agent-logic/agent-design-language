@@ -147,6 +147,37 @@ fn rust_builder_aggregate_and_return_escapes_require_classification() {
 }
 
 #[test]
+fn rust_macro_process_tokens_require_review_but_literal_history_is_inert() {
+    for source in [
+        r#"macro_rules! run {()=>{Command::new("ruby").status()}} fn main(){run!();}"#,
+        r#"use std::process::Command as Exec; fn main(){unknown!((Exec::new("ruby")));}"#,
+        r#"type r#Exec = std::process::Command; fn main(){unknown!({r#Exec::new("ruby")});}"#,
+        r#"fn main(){unknown!(use std::process::Command as Exec; Exec::new("ruby"));}"#,
+        r#"fn main(){unknown!(Command::new);}"#,
+        r#"fn main(){stringify!(Command::new("ruby"));}"#,
+        r#"macro_rules! stringify {($x:expr)=>{$x}} fn main(){stringify!(Command::new("ruby"));}"#,
+        r#"fn main(){unknown!(Command::new("echo"));}"#,
+        r#"fn main(){r#Command::r#new("env").r#arg("ruby").status();}"#,
+    ] {
+        assert!(
+            !violations("fixture.rs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+    for source in [
+        r#"fn main(){println!("Command::new(\"ruby\")");}"#,
+        r##"fn main(){unknown!(r#"Command::new("ruby")"#);}"##,
+        r#"fn main(){assert_eq!("Command", "Command"); /* Command::new("ruby") */}"#,
+        r#"fn main(){unknown!(File::open("ruby"));}"#,
+        r#"use std::fs::File as Exec; fn main(){unknown!(Exec::open("ruby"));}"#,
+        r#"fn main(){r#Command::r#new("echo").r#arg("ruby").status();}"#,
+    ] {
+        let found = violations("fixture.rs", false, source.as_bytes());
+        assert!(found.is_empty(), "{source}: {found:?}");
+    }
+}
+
+#[test]
 fn unpacked_package_members_and_opaque_payloads() {
     use adl_ci_contracts::languages::check_package;
     use std::fs;
