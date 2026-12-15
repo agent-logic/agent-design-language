@@ -2,7 +2,10 @@
 
 [REGISTRY.json](REGISTRY.json) maps v0.92.0 onward to exact source, package version,
 accepted engineering outcome and release identity. Older releases remain in the
-legacy repository. v0.93, v0.93.2 and v0.93.3 remain active or planned.
+legacy repository. **Latest published milestone: [v0.93.1](https://github.com/agent-logic/agent-design-language/releases/tag/v0.93.1)**
+(ready to deploy, undeployed). **Current development: v0.93.2**, not a published
+release. v0.93 remains deferred planning; v0.93.3 is successor work with its own
+dated component evidence.
 
 | Milestone | Accepted boundary | Record |
 | --- | --- | --- |
@@ -17,8 +20,17 @@ no historical ancestry needs to return to an ordinary clone. Notes disclose the
 meaning of GitHub's automatic source archives. Attached record/notes/checksums
 make the historical evidence and published record independently identifiable.
 
-The four operator-accepted backlog issues #84, #251, #269 and #1226 stay unchanged.
-#1352 remains open in v0.93.3. Their presence does not imply completed work.
+The historical operator backlog disposition names #84, #251, #269 and #1226.
+This refresh reassigns or closes none of them. #1352 remains separately tracked
+in v0.93.3; no completion is inferred from this release index.
+
+## Current documentation checkpoint
+
+The [December 11 documentation audit](DOCUMENTATION_AUDIT_1432.md) covers current
+release/version references across the tracked text-document inventory. The
+[current v0.93.2 status](../../milestones/v0.93.2/STATUS_v0.93.2.md) and
+[Monday closeout checklist](../../milestones/v0.93.2/MONDAY_CLOSEOUT_v0.93.2.md)
+identify remaining work without changing release acceptance.
 
 ## Closing routine
 

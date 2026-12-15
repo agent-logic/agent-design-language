@@ -1,5 +1,9 @@
 # ADL Planning Docs
 
+Current development is [v0.93.2](../milestones/v0.93.2/STATUS_v0.93.2.md);
+[published release records](../releases/milestones/README.md) run through v0.93.1.
+The successor allocation below does not mean those future milestones are released.
+
 This directory contains tracked, cross-milestone planning documents that should
 survive individual milestone closeout.
 

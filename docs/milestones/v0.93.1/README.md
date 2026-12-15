@@ -1,5 +1,10 @@
 # v0.93.1 — CodeFriend Beta 1 launch
 
+> **Published milestone checkpoint — 2026-12-11:** [v0.93.1 release record](https://github.com/agent-logic/agent-design-language/releases/tag/v0.93.1)
+> is published and the milestone is closed. Acceptance is **ready to deploy, undeployed**;
+> no binary/registry release or live Beta 1 launch is claimed. The original
+> planning/candidate text below remains historical. [Exact source and acceptance](../../releases/milestones/v0.93.1.md).
+
 > Historical index: the original milestone text below retains its source-time
 > scope and status. Relocated links now lead to verified archive lookup, with
 > original paths retained in link titles; they do not imply current commands or

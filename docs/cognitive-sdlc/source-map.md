@@ -2,7 +2,9 @@
 
 ## Status
 
-Tracked source map for `#3120`.
+Historical source map for `#3120` and the v0.91.3/v0.91.4 planning period.
+Current implementation belongs to the [Cognitive-SDLC owner](../REPOSITORIES.md);
+use the [current roadmap](../ROADMAP.md) and [native authority](../csdlc-v3/CURRENT_AUTHORITY.md).
 
 ## Purpose
 
@@ -12,7 +14,7 @@ C-SDLC documentation home.
 ## Supersession Rule
 
 The files in `docs/cognitive-sdlc/` are the canonical public/auditable C-SDLC
-documentation set for current `v0.91.3` and `v0.91.4` planning.
+documentation set for the original `v0.91.3` and `v0.91.4` planning.
 
 The local `.adl/docs/TBD/cognitive-sdlc/` notes remain drafting history and
 provenance. They are not the canonical source for current milestone execution.

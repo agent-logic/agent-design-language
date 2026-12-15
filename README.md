@@ -14,6 +14,10 @@ Cognitive-SDLC ownership.
 [![coverage](https://codecov.io/gh/agent-logic/agent-design-language/graph/badge.svg?branch=main)](https://app.codecov.io/gh/agent-logic/agent-design-language/tree/main)
 ![Milestone](https://img.shields.io/badge/milestone-v0.93.2%20active%20development-blue)
 
+Latest published milestone: **[v0.93.1 — ready to deploy, undeployed](https://github.com/agent-logic/agent-design-language/releases/tag/v0.93.1)**.
+Current development and public CLI source version: **v0.93.2**.
+See the [release history](docs/releases/milestones/README.md) for exact source and acceptance boundaries.
+
 Homepage: [agent-logic.ai](https://agent-logic.ai)
 
 ![ADL deterministic cognitive architecture overview](docs/assets/ADL-overview.png)
@@ -187,12 +191,14 @@ by itself declare the milestone complete or authorize a product launch.
 
 ### v0.93.1 - Repository Split And Delivery Evidence
 
-The retained milestone records cover the repository split and cross-repository
-delivery work. Its publication candidate is dated evidence, not proof that every
-current product has been qualified or deployed.
+The published engineering milestone accepts the repository split and retained
+cross-repository delivery evidence at the **ready-to-deploy, undeployed** boundary.
+It is the latest published milestone record; it is not a Beta 1 launch or a
+new binary/registry release.
 
 - [Overview](docs/milestones/v0.93.1/README.md)
-- [Publication candidate](docs/milestones/v0.93.1/publication-1236/RELEASE_NOTES_CANDIDATE.md)
+- [Published release](https://github.com/agent-logic/agent-design-language/releases/tag/v0.93.1)
+- [Accepted milestone record](docs/releases/milestones/v0.93.1.md)
 
 ### v0.93 - Deferred Planning Baseline
 
@@ -226,6 +232,7 @@ maintainer access and contributor continuity.
 
 ## Project Status
 
+- Latest published milestone: [v0.93.1](https://github.com/agent-logic/agent-design-language/releases/tag/v0.93.1) (ready to deploy, undeployed).
 - Current delivery plan: [v0.93.2](docs/milestones/v0.93.2/README.md).
 - Public `adl` package version: `0.93.2`, as declared in [adl/Cargo.toml](adl/Cargo.toml).
 - Primary implementation language: Rust.

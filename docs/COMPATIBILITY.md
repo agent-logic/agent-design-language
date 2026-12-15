@@ -1,5 +1,10 @@
 # Versions and compatibility
 
+Current public CLI source is `adl` 0.93.2. Published milestone history runs
+through [v0.93.1](releases/milestones/v0.93.1.md), whose historical package version
+was 0.92.1 and whose acceptance was ready to deploy, undeployed. Package, schema
+and cross-repository milestone versions remain independent.
+
 Version numbers name different contracts. A milestone, package, wire schema and
 installed product can have different versions without contradicting one another.
 

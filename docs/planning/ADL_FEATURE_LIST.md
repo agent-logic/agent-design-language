@@ -1,12 +1,14 @@
 # ADL Feature List
 
-Updated2026-10-31 by documentation reconciliation #1407. This is the capability overview and planning index for the Agent Logic system, not a claim that the public ADL repository contains private Runtime, CodeFriend or C-SDLC implementation.
+Current routing/status notes updated 2026-12-11 under #1432; original source baseline from 2026-10-31 reconciliation #1407 is preserved. This is the capability overview and planning index for the Agent Logic system, not a claim that the public ADL repository contains private Runtime, CodeFriend or C-SDLC implementation.
 
 ## Scope and source truth
 
-Public ADL owns language/contracts, schemas and CLI dispatch. [Repository owners](../REPOSITORIES.md) build and qualify their own products. The [roadmap](../ROADMAP.md) and [approved allocation](../milestones/v0.93.3/REORGANIZATION_1405.md) govern current placement. Historical milestone/review results remain dated evidence; source presence, schema checks and CI do not establish installed product acceptance or release authorization.
+Public ADL owns language/contracts, schemas and CLI dispatch. [Repository owners](../REPOSITORIES.md) build and qualify their own products. The [roadmap](../ROADMAP.md) and [approved allocation](../milestones/v0.93.3/REORGANIZATION_1416.md) govern current placement. Historical milestone/review results remain dated evidence; source presence, schema checks and CI do not establish installed product acceptance or release authorization.
 
-The complete feature denominator is retained in the [127-row acceptance crosswalk](v095-reconciliation/FEATURE_CROSSWALK_1407.md) and [exact original baseline](v095-reconciliation/FEATURE_BASELINE_1407.json). Every original name, status, proof reference and target survives; the current crosswalk qualifies stale placement and completion claims. No feature or adverse-case acceptance is removed by this update.
+The complete feature denominator is retained in the [127-row acceptance crosswalk](v095-reconciliation/FEATURE_CROSSWALK_1407.md) and [exact original baseline](v095-reconciliation/FEATURE_BASELINE_1407.json). Every original name, status, proof reference and target survives; the current crosswalk qualifies stale placement and completion claims. No feature or adverse-case acceptance is removed by this update. Current target
+labels below follow #1416; the original #1407 baseline remains unchanged and
+does not make a vacated successor milestone a current delivery target.
 
 ## Completion model
 
@@ -24,10 +26,10 @@ MVP v0.95 is convergence, not universal subsystem completion. Every retained roa
 
 | Milestone | Scope | Planned WPs |
 | --- | --- | --- |
-| [v0.93.2](../milestones/v0.93.2/README.md) | CodeFriend Beta1 and enterprise security | Existing execution graph |
-| [v0.93.3](../milestones/v0.93.3/README.md) | Runtime v4 plus existing #1352 | 15 |
-| [v0.93.4](../milestones/v0.93.4/README.md) | C-SDLC v4 plus eight governance/continuity foundations | 17 |
-| [v0.93.5](../milestones/v0.93.5/README.md) | GHB | 17 |
+| [v0.93.2](../milestones/v0.93.2/README.md) | Existing Beta Sprints 1–5 plus separate GHB program Sprint 1 | 36 |
+| [v0.93.3](../milestones/v0.93.3/README.md) | Runtime v4 foundations, eight standing/continuity prerequisites and GHB program Sprints 2/3 | 38 |
+| [v0.93.4](../milestones/v0.93.4/README.md) | C-SDLC v4 tooling | 9 |
+| [v0.93.5](../milestones/v0.93.5/README.md) | Superseded/vacated GHB schedule; historical feature sources retained | 0 |
 | [v0.93.6](../milestones/v0.93.6/README.md) | Remaining governance/social cognition | 17 |
 | [v0.93.7](../milestones/v0.93.7/README.md) | Affect8/humour4 plus integrated qualification/tail | 25 |
 | [v0.94](../milestones/v0.94/README.md) | Secure execution/trust, signed/queryable trace, reasoning graph and mental time travel | Candidate wave8 |
@@ -46,9 +48,9 @@ CodeFriend v1 portability consumes Beta1's actual onboarding/repository/report/e
 
 ## Full feature inventory
 
-The source-status column is a dated snapshot at the baseline revision, not current qualification. Follow each stable ID in the acceptance crosswalk for current owner, delivery, proof and residuals.
+Implementation labels retain the dated source baseline and its proof limits. Explicit current scope notes and delivery targets follow #1416; they do not establish new qualification. Follow each stable ID in the acceptance crosswalk together with the current roadmap for owner, delivery, proof and residuals.
 
-| ID | Feature | Source status (historical snapshot) | Current delivery home |
+| ID | Feature | Source baseline / current scope notes | Current delivery home |
 | --- | --- | --- | --- |
 | F-001 | Deterministic workflow execution | Implemented | v0.93.3/RV-08 |
 | F-002 | ExecutionPlan runtime | Implemented | v0.93.3/RV-08 |
@@ -67,14 +69,14 @@ The source-status column is a dated snapshot at the baseline revision, not curre
 | F-015 | Task-bundle workflow | Implemented baseline | v0.93.4/CS4-01..CS4-06 |
 | F-016 | Agency, cognitive loop, and cognitive stack | Implemented baseline | v0.93.3/RV-08 |
 | F-017 | Fast/slow thinking and cognitive arbitration | Implemented baseline | v0.93.7/AF-01..08,HU-01..04 |
-| F-018 | Bounded Godel loop | Implemented baseline | v0.93.5/GHB-WP00..GHB-WP12 |
-| F-019 | Godel agents and Godel-Hadamard-Bayes algorithm | Partially implemented | v0.93.5/GHB-WP00..GHB-WP12 |
+| F-018 | Bounded Godel loop | Implemented baseline | v0.93.2/GHB-PREP,GHB-WP00..02; v0.93.3/GHB-WP03..12 |
+| F-019 | Godel agents and Godel-Hadamard-Bayes algorithm | Partially implemented | v0.93.2/GHB-PREP,GHB-WP00..02; v0.93.3/GHB-WP03..12 |
 | F-020 | ObsMem indexing, retrieval, and evidence-aware ranking | Implemented baseline | v0.93.3/RV-08 |
-| F-021 | Shared ObsMem foundation | Implemented baseline | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
+| F-021 | Shared ObsMem foundation | Implemented baseline | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
 | F-022 | Trace validation, trace review, and trace-to-memory ingestion | Implemented baseline | v0.94/WP-02..WP-05 |
 | F-023 | Bounded cognitive path | Implemented baseline | v0.93.7/AF-01..08,HU-01..04 |
 | F-024 | Freedom Gate baseline | Implemented baseline | v0.93.3/RV-08 |
-| F-025 | Freedom Gate v2 | Implemented baseline | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
+| F-025 | Freedom Gate v2 | Implemented baseline | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
 | F-026 | Trace substrate | Implemented baseline | v0.94/WP-02..WP-05 |
 | F-027 | Operational skills substrate | Implemented baseline | v0.93.3/RV-08 |
 | F-028 | Runtime environment and lifecycle completion | Implemented baseline | v0.93.3/RV-08 |
@@ -82,15 +84,15 @@ The source-status column is a dated snapshot at the baseline revision, not curre
 | F-030 | Local runtime resilience and Shepherd preservation | Implemented baseline | v0.93.3/RV-08 |
 | F-031 | Chronosense / temporal substrate | Implemented baseline | v0.93.3/RV-08 |
 | F-032 | Temporal query, retrieval, identity semantics, and continuity hooks | Implemented baseline | v0.93.3/RV-08 |
-| F-033 | Commitments, deadlines, and bounded temporal causality | Implemented baseline | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
+| F-033 | Commitments, deadlines, and bounded temporal causality | Implemented baseline | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
 | F-034 | Cost model, accounting primitives, and bounded economics hooks | Implemented baseline | v0.94.1/WP-02..WP-06 (existing bounded economics preserved) |
 | F-035 | PHI-style integration metrics | Implemented baseline | v0.93.3/RV-08 |
 | F-036 | Instinct and bounded agency | Implemented baseline | v0.93.7/AF-01..08,HU-01..04 |
 | F-037 | Paper Sonata public-facing proof surface | Implemented baseline | v0.95/WP-07 |
 | F-038 | Deep-agents comparative proof | Implemented baseline | v0.95/WP-07 |
 | F-039 | AEE 1.0 convergence | Implemented baseline; subsystem closure explicitly pulled forward | v0.93.3/RV-08 |
-| F-040 | Decision, action, and skill-governance surfaces | Implemented baseline | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
-| F-041 | Delegation, refusal, and coordination contracts | Implemented baseline | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
+| F-040 | Decision, action, and skill-governance surfaces | Implemented baseline | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
+| F-041 | Delegation, refusal, and coordination contracts | Implemented baseline | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
 | F-042 | Provider-extension packaging and safe extension boundaries | Implemented baseline | v0.93.2/WP-S1..WP-S6 |
 | F-043 | Security, posture, and trust-under-adversary package | Implemented baseline | v0.93.2/WP-S1..WP-S6 |
 | F-044 | Adversarial runtime, exploit/replay, and self-attack band | Implemented baseline | v0.93.2/WP-S1..WP-S6 |
@@ -124,7 +126,7 @@ The source-status column is a dated snapshot at the baseline revision, not curre
 | F-072 | Runtime/polis architecture alignment | Implemented baseline | v0.93.3/RV-08 |
 | F-073 | Agent lifecycle state model | Implemented baseline | v0.93.3/RV-08 |
 | F-074 | CSM Observatory active agent runtime | Implemented baseline | v0.93.3/RV-08 |
-| F-075 | Citizen standing and citizen state follow-on | Implemented baseline | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
+| F-075 | Citizen standing and citizen state follow-on | Implemented baseline | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
 | F-076 | Memory, Theory of Mind, capability testing, intelligence metrics, governed learning, and ANRM/Gemma | Implemented baseline | v0.95/WP-03 (mixed row also v0.93.6 governance) |
 | F-077 | ACIP hardening and local encryption boundary | Implemented baseline | v0.93.2/WP-S1..WP-S6 |
 | F-078 | A2A adapter boundary | Implemented baseline | v0.93.3/RV-08 |
@@ -156,15 +158,15 @@ The source-status column is a dated snapshot at the baseline revision, not curre
 | F-104 | Identity, stable name, and continuity substrate | Planned | v0.93.3/RV-08 |
 | F-105 | Memory grounding, capability envelope, and birth witnesses/receipt | Production composition implemented | v0.93.3/RV-08 |
 | F-106 | Memory Palace navigable context topology | Implemented Runtime-kernel production-authority slice | v0.93.3/RV-08 |
-| F-107 | First true Gödel-agent birthday | Planned | v0.93.5/GHB-WP00..GHB-WP12 |
-| F-108 | Opening repository split | Planned; operator-selected v0.93.1 opening phase | Delivered source allocation/history #1223 and repository map |
-| F-109 | Runtime v4 CSM plugin system | Required v0.93.2 outcome; not implemented by planning | v0.93.3/RV-01..RV-11 |
-| F-110 | CodeFriend launch after qualified Beta 1 | Required v0.93.1 release outcome; audience/environment/limits resolved before launch | v0.93.2/CF-B1-01..05,CF-92 |
-| F-111 | CodeFriend versioned artifact templates and style guides | Required v0.93.1; operator confirmed | v0.93.2/CF-B1-01..05,CF-92 |
-| F-112 | Citizen reproduction and migration | Required v0.93.2; operator confirmed | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
-| F-113 | Constitutional citizenship, rights/duties, and governance review | Planned | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
+| F-107 | First true Gödel-agent birthday | Planned | v0.93.2/GHB-PREP,GHB-WP00..02; v0.93.3/GHB-WP03..12 |
+| F-108 | Opening repository split | Delivered source split/allocation; qualification remains owner-scoped | Delivered source allocation/history #1223 and repository map |
+| F-109 | Runtime v4 CSM plugin system | Foundations assigned to v0.93.3; component delivery and integrated acceptance remain distinct | v0.93.3/RV-01..RV-11 |
+| F-110 | CodeFriend launch after qualified Beta 1 | Launch carried from v0.93.1 into v0.93.2; audience/environment/limits resolved before launch. The published v0.93.1 record remains ready to deploy, undeployed | v0.93.2/CF-B1-01..05,CF-92 |
+| F-111 | CodeFriend versioned artifact templates and style guides | Retained required templates; integrated Beta 1 acceptance in v0.93.2 | v0.93.2/CF-B1-01..05,CF-92 |
+| F-112 | Citizen reproduction and migration | Retained requirement; continuity/standing allocation is v0.93.3 | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
+| F-113 | Constitutional citizenship, rights/duties, and governance review | Planned | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
 | F-114 | Bounded Theory of Mind, relationship, reputation, and shared social memory boundary | Planned | v0.93.6/GOV-06..16,DEMO-GOV |
-| F-115 | Delegation, upstream delegation, IAM, standing transition, and challenge/appeal governance | Planned | v0.93.4/GOV-01..03,GOV-11,CM-01..04; v0.93.6/GOV-04..16 as applicable |
+| F-115 | Delegation, upstream delegation, IAM, standing transition, and challenge/appeal governance | Planned | v0.93.3/GOV-01..03,GOV-11,CM-01..04; v0.93.6/remaining governance as applicable |
 | F-116 | Guilds and collective organization | MVP-scoped planned governance surface | v0.93.6/GOV-06..16,DEMO-GOV |
 | F-117 | Enterprise security for the ADL polis | Planned | v0.93.2/WP-S1..WP-S6 |
 | F-118 | Secure execution, policy, identity/auth, isolation, and provider-trust convergence | Planned | v0.94/WP-02..WP-05 |
