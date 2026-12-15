@@ -21,10 +21,26 @@ fn tracked_fixture_report_parity_and_determinism() {
             "`adl-public-contracts ccc-v0`",
         );
     assert_eq!(markdown(&actual).unwrap(), expected);
-    let again=report(&root.join("demos/fixtures/ccc_v0")).unwrap();
-    assert_eq!(serde_json::to_vec_pretty(&actual).unwrap(),serde_json::to_vec_pretty(&again).unwrap());
-    assert_eq!(markdown(&actual).unwrap().as_bytes(),markdown(&again).unwrap().as_bytes());
-    for forbidden in ["is a moral worth score","is an absolute intelligence score","is a pricing score","is a productivity ranking"] {assert!(!markdown(&actual).unwrap().to_lowercase().contains(forbidden));}
+    let again = report(&root.join("demos/fixtures/ccc_v0")).unwrap();
+    assert_eq!(
+        serde_json::to_vec_pretty(&actual).unwrap(),
+        serde_json::to_vec_pretty(&again).unwrap()
+    );
+    assert_eq!(
+        markdown(&actual).unwrap().as_bytes(),
+        markdown(&again).unwrap().as_bytes()
+    );
+    for forbidden in [
+        "is a moral worth score",
+        "is an absolute intelligence score",
+        "is a pricing score",
+        "is a productivity ranking",
+    ] {
+        assert!(!markdown(&actual)
+            .unwrap()
+            .to_lowercase()
+            .contains(forbidden));
+    }
     assert_eq!(actual, report(&root.join("demos/fixtures/ccc_v0")).unwrap());
 }
 fn fixture() -> Value {
@@ -86,24 +102,23 @@ fn cli_help_equal_options_and_input_refusals() {
         vec!["--fixtures-dir"],
         vec!["--fixtures-dir=missing-ccc-fixtures"],
     ] {
-        assert_eq!(
-            Command::new(binary)
-                .arg("ccc-v0")
-                .args(args)
-                .output()
-                .unwrap()
-                .status
-                .code(),
-            Some(2)
-        );
+        let rejected = Command::new(binary)
+            .arg("ccc-v0")
+            .args(args)
+            .output()
+            .unwrap()
+            .status
+            .code();
+        assert_eq!(rejected, Some(2));
     }
     for flag in ["--help", "-h"] {
-        assert!(Command::new(binary)
+        let help_status = Command::new(binary)
             .args(["ccc-v0", flag])
             .output()
             .unwrap()
             .status
-            .success());
+            .success();
+        assert!(help_status);
     }
     let out = Command::new(binary)
         .args(["ccc-v0", "--fixtures-dir"])

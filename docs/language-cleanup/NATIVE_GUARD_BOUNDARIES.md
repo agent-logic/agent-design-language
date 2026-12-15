@@ -88,6 +88,12 @@ all 27 integration groups pass under interpreter denial and strict Clippy.
 Procedural expansion, synthesized names, generated includes and general name
 resolution remain unresolved; no whole-program or platform proof is inferred.
 
+Sixteen eager process launches in native regression tests now use ordinary Rust
+statements before their assertions. Argument vectors, working directories,
+ordering, expected codes and all assertions remain unchanged. This exposes
+execution to AST inspection rather than exempting opaque macro tokens. Dynamic
+targets still require classification; no native callback waiver is introduced.
+
 Workflow YAML is parsed by execution field: job/step run payloads are inspected
 under known Bash/sh/zsh shells, including inherited defaults. Documentary name,
 env and with scalars remain data. Unsupported/dynamic shells, unknown runner

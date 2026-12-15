@@ -10,13 +10,14 @@ fn archive(root: &Path, name: &str, data: &[u8]) -> std::path::PathBuf {
     let member = root.join(name);
     fs::write(&member, data).unwrap();
     let archive = root.join(format!("{name}.zip"));
-    assert!(Command::new("/usr/bin/zip")
+    let archive_status = Command::new("/usr/bin/zip")
         .args(["-q", "-j"])
         .arg(&archive)
         .arg(&member)
         .status()
         .unwrap()
-        .success());
+        .success();
+    assert!(archive_status);
     archive
 }
 #[test]
@@ -90,11 +91,12 @@ fn cli_preserves_help_and_usage_status() {
         assert_eq!(out.status.code(), Some(2));
     }
     for flag in ["-h", "--help"] {
-        assert!(Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
+        let help_status = Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
             .args(["gcp-diagram", flag])
             .output()
             .unwrap()
             .status
-            .success());
+            .success();
+        assert!(help_status);
     }
 }

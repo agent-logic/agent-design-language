@@ -161,13 +161,11 @@ fn cli_report_exit_codes_and_unicode_encoding() {
     let value: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(value["branch"], "Gödel");
     assert!(String::from_utf8_lossy(&out.stdout).contains("G\\u00f6del"));
-    assert_eq!(
-        Command::new(binary)
-            .args(["final-merge-gate-data", "unknown"])
-            .output()
-            .unwrap()
-            .status
-            .code(),
-        Some(1)
-    );
+    let rejected = Command::new(binary)
+        .args(["final-merge-gate-data", "unknown"])
+        .output()
+        .unwrap()
+        .status
+        .code();
+    assert_eq!(rejected, Some(1));
 }

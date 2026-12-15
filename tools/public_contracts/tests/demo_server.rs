@@ -217,16 +217,14 @@ fn existing_print_shortcuts_and_cli_refusals_do_not_start_servers() {
         vec!["--root", "missing"],
         vec!["--port"],
     ] {
-        assert_eq!(
-            Command::new(binary)
-                .arg("demo-static-server")
-                .args(args)
-                .output()
-                .unwrap()
-                .status
-                .code(),
-            Some(2)
-        );
+        let rejected = Command::new(binary)
+            .arg("demo-static-server")
+            .args(args)
+            .output()
+            .unwrap()
+            .status
+            .code();
+        assert_eq!(rejected, Some(2));
     }
 }
 #[test]

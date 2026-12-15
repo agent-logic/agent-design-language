@@ -71,13 +71,14 @@ fn cli_check_never_updates_report_and_unknown_references_block() {
         "The workflow-conductor route is retired.\n",
     )
     .unwrap();
-    assert!(Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
+    let accepted = Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
         .args(["command-scan", "--check", "--fixture-root"])
         .arg(temp.path())
         .output()
         .unwrap()
         .status
-        .success());
+        .success();
+    assert!(accepted);
 }
 
 #[cfg(unix)]

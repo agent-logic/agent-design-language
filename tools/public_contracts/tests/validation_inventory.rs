@@ -186,13 +186,14 @@ fn git_paths_are_nul_framed_instead_of_quoted_or_split() {
         "#[test]\nfn fixture(){}\n",
     );
     for args in [vec!["init", "-q"], vec!["add", "."]] {
-        assert!(Command::new("git")
+        let git_status = Command::new("git")
             .arg("-C")
             .arg(tmp.path())
             .args(args)
             .status()
             .unwrap()
-            .success());
+            .success();
+        assert!(git_status);
     }
     assert_eq!(
         git_files(tmp.path()).unwrap(),
