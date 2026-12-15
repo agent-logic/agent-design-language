@@ -11,7 +11,11 @@ trap 'rm -rf "$tmpdir"' EXIT
 
 repo="$tmpdir/repo"
 managed_root="$tmpdir/managed"
-mkdir -p "$repo/adl/tools" "$managed_root"
+mkdir -p "$repo/adl/tools" "$repo/tools" "$managed_root"
+# Preserve isolated checkout behavior with its native public helper sources.
+mkdir -p "$repo/tools/public_contracts"
+cp "$ROOT_DIR/tools/public_contracts/Cargo.toml" "$ROOT_DIR/tools/public_contracts/Cargo.lock" "$repo/tools/public_contracts/"
+cp -R "$ROOT_DIR/tools/public_contracts/src" "$repo/tools/public_contracts/src"
 cp "$DOCTOR_SRC" "$repo/adl/tools/worktree_doctor.sh"
 cp "$PRUNE_SRC" "$repo/adl/tools/worktree_prune.sh"
 chmod +x "$repo/adl/tools/worktree_doctor.sh" "$repo/adl/tools/worktree_prune.sh"
