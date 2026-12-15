@@ -1,22 +1,51 @@
 # Changelog
 
 All notable project-level changes are summarized here by milestone/release.
+Current development is v0.93.2; published records run through v0.93.1. Earlier
+sections preserve their source-time status and are not statements of today’s
+latest release. The [release registry](docs/releases/milestones/README.md) distinguishes
+software publication, administrative records and engineering acceptance.
 
-## v0.92.2 (External-review preparation; not a release)
+## v0.93.2 (Current development; not published)
 
-The [milestone package](docs/archives/HISTORICAL_FILES_1395.md#find-and-restore-a-historical-path "Archived: docs/milestones/v0.92.2/README.md") records merged
-implementation and internal-review remediation. The #916 assessment is accepted
-for handoff, with product qualification still `not_proven`. The approved #922
-successor split places remaining Beta 1 launch work in v0.93.1, including repairs
-#1148/#1149 before independent qualification #1150. External review and release
-approval remain separate pending decisions. Podcast sidecar #671/#1169 completed
-its authorized Apple/Spotify launch through PR #1174.
+The current public `adl` source/package version is `0.93.2`. The milestone is
+open: Beta 1 integration, installed qualification, authorized launch and the
+review/release tail remain separate gates. Tooling simplification and enterprise
+security have closed component issues; closure alone does not prove their
+integrated product acceptance.
+
+- [Current milestone and delivery checkpoint](docs/milestones/v0.93.2/STATUS_v0.93.2.md)
+- [Remaining closeout work](docs/milestones/v0.93.2/MONDAY_CLOSEOUT_v0.93.2.md)
+
+## v0.93.1 (Published engineering milestone; ready to deploy, undeployed)
+
+[Published October 28, 2026](https://github.com/agent-logic/agent-design-language/releases/tag/v0.93.1). This retrospective
+record preserves the accepted split/delivery evidence and the original historical
+package version `0.92.1`. Its tag identifies a compact reconciliation record;
+it does not publish a new executable package or establish a live Beta 1 launch.
+See the [exact source and evidence mapping](docs/releases/milestones/v0.93.1.md).
+
+## v0.92.2 (Published administrative milestone record; qualification deferred)
+
+[Published administrative prerelease record](https://github.com/agent-logic/agent-design-language/releases/tag/v0.92.2).
+The explicit closure retains the failed external-review attempt and deferred
+product qualification. The historical package version is `0.92.1`; this is not a
+qualified software release. The successor split assigns remaining Beta 1 work
+to later milestones. [Record and limitations](docs/releases/milestones/v0.92.2.md).
+
+## v0.92.1 (Published software release)
+
+[Published September 11, 2026](https://github.com/agent-logic/agent-design-language/releases/tag/v0.92.1).
+The original source/release identity and later compact-history mapping are
+preserved. This older software release is distinct from the later engineering
+and administrative milestone records. [Exact record](docs/releases/milestones/v0.92.1.md).
 
 ## v0.92 (Completed engineering milestone)
 
 Status: Completed. The canonical package and retained proof live under
-`docs/milestones/v0.92/`. External publication remains a separate operator
-decision.
+`docs/milestones/v0.92/`. The [historical engineering record](docs/releases/milestones/v0.92.0.md) is
+published; its exact source and acceptance boundary remain distinct from a new
+package build or product deployment.
 
 Delivered state:
 - Runtime, continuity, identity, memory-grounding, capability, witness, and

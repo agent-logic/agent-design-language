@@ -11,6 +11,8 @@ and a CLI that dispatches product execution to separately installed owners.
 - [Fork, test and submit a PR](../CONTRIBUTING.md#external-contributors)
 - [Version compatibility and support boundaries](COMPATIBILITY.md)
 - [Build entrypoints and measurement](PUBLIC_BUILD.md)
+- [Published release history through v0.93.1](releases/milestones/README.md)
+- [Current v0.93.2 delivery status](milestones/v0.93.2/STATUS_v0.93.2.md)
 - [Roadmap and current milestones](ROADMAP.md)
 - [Code of Conduct](../CODE_OF_CONDUCT.md) and private conduct reporting
 - [Security reporting](../SECURITY.md)

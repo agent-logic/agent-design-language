@@ -2,6 +2,10 @@
 
 # v0.93.2 feature map
 
+Current delivery, closed component inputs and remaining acceptance are recorded in
+the [December 11 checkpoint](../STATUS_v0.93.2.md). Feature/scheduling sources below
+retain their original requirements and are not current release receipts.
+
 [CodeFriend Beta 1 and enterprise security](CODEFRIEND_BETA1_v0.93.2.md) covers the active product/security outcomes. Other files are forwarding records preserving prior contracts.
 
 [Execution specifications](../WP_EXECUTION_SPECIFICATIONS_v0.93.2.yaml) define current scheduling, outcome and proof. No product execution is authorized.

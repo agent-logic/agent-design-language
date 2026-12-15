@@ -4,11 +4,11 @@
 
 ## Metadata
 
-Planning template set: 1.1.0. Target: v0.93.2. Setup issue: ADL #1296. Owner of planning: Planning #12. Product execution owners remain unassigned.
+Planning template set: 1.1.0. Target: v0.93.2. Setup issue: ADL #1296. Owner of planning: Planning #12. Product execution follows the owning repositories and the [dated delivery checkpoint](STATUS_v0.93.2.md).
 
 ## Status
 
-WP-01 #1296 is in progress. Execution is authorized for C-SDLC #296–299 only; other downstream work remains unactivated. No deployment, provider spend, release or Runtime restart is authorized by these documents.
+Opening and initial lifecycle work are closed; Beta 1 integration/qualification, GHB normative specification and milestone review/release gates remain open. See the [December 11 delivery checkpoint](STATUS_v0.93.2.md) for actual issue observations. No deployment, provider spend, release or Runtime restart is authorized by these documents.
 
 ## WBS Summary
 
@@ -72,7 +72,7 @@ No omitted identity, duplicate routing or unaccepted dependency.
 
 ## Approved sidecars
 
-The operator explicitly included these two existing issues in v0.93.2. They remain outside the 36 core work packages and numbered sprint counts; total tracked scope is 38 identities. Reuse both issues without duplication. Implementation remains unactivated; inclusion in the plan is not a completion claim. Record each sidecar disposition at milestone review.
+The operator explicitly included these two existing issues in v0.93.2. They remain outside the 36 core work packages and numbered sprint counts; total tracked scope is 38 identities. Reuse both issues without duplication. Current sidecar disposition is recorded in the [dated checkpoint](STATUS_v0.93.2.md); inclusion in this original plan is not a completion claim. Record each sidecar disposition at milestone review.
 
 - [ADL-1275](https://github.com/agent-logic/agent-design-language/issues/1275): Reconcile post-split repository adapters and native lifecycle admission.
 - [CSDLC-304](https://github.com/agent-logic/cognitive-sdlc/issues/304): Preserve C-SDLC installation identity across filesystem remounts.

@@ -4,11 +4,11 @@
 
 ## Metadata
 
-Planning template set: 1.1.0. Target: v0.93.2. Setup issue: ADL #1296. Owner of planning: Planning #12. Product execution owners remain unassigned.
+Planning template set: 1.1.0. Target: v0.93.2. Setup issue: ADL #1296. Owner of planning: Planning #12. Product execution follows the owning repositories and the [dated delivery checkpoint](STATUS_v0.93.2.md).
 
 ## Status
 
-WP-01 #1296 is in progress. Execution is authorized for C-SDLC #296–299 only; other downstream work remains unactivated. No deployment, provider spend, release or Runtime restart is authorized by these documents.
+Opening and initial lifecycle work are closed; Beta 1 integration/qualification, GHB normative specification and milestone review/release gates remain open. See the [December 11 delivery checkpoint](STATUS_v0.93.2.md) for actual issue observations. No deployment, provider spend, release or Runtime restart is authorized by these documents.
 
 ## Opening prerequisites
 
@@ -28,7 +28,7 @@ CF-B1-01 must measure actual gaps before downstream issue seeding. CodeFriend #9
 
 ## Existing C-SDLC improvements
 
-These four existing issues are included in v0.93.2 without duplication. The operator approved the plan and proceeding with C-SDLC #296–299 first. Other work remains unactivated.
+These four existing issues are included in v0.93.2 without duplication. The opening decision selected C-SDLC #296–299 first; those issues are now closed. Current delivery and remaining acceptance are recorded in the [dated checkpoint](STATUS_v0.93.2.md).
 
 - [C-SDLC #296](https://github.com/agent-logic/cognitive-sdlc/issues/296): Use one editable issue source and remove projection-drift gates — planned Sprint 1.
 - [C-SDLC #297](https://github.com/agent-logic/cognitive-sdlc/issues/297): Preserve proof and review across metadata-only edits — planned Sprint 1.
@@ -39,11 +39,11 @@ These four existing issues are included in v0.93.2 without duplication. The oper
 
 ## Independent CI work
 
-[CI-205 / C-SDLC #205](https://github.com/agent-logic/cognitive-sdlc/issues/205) must also complete in v0.93.2. It is an independent Sprint 3 track, not part of or dependent on lifecycle simplification #296–299. It covers CI across code and non-paper documentation repositories; papers remain excluded. The milestone quality gate requires its completion. Its existing v0.93.1 title and unassigned GitHub milestone await metadata reconciliation. No execution is started.
+[CI-205 / C-SDLC #205](https://github.com/agent-logic/cognitive-sdlc/issues/205) is closed as of December 11, 2026. This independent Sprint 3 track covers code and non-paper documentation repositories, excludes papers and remains separate from #296–299. Reuse its accepted evidence at the milestone quality gate; see the [dated checkpoint](STATUS_v0.93.2.md). Opening-era unassigned metadata is not a current implementation blocker.
 
 ## Approved sidecars
 
-The operator explicitly included these two existing issues in v0.93.2. They remain outside the 31 core work packages and numbered sprint counts; total tracked scope is 33 identities. Reuse both issues without duplication. Implementation remains unactivated; inclusion in the plan is not a completion claim. Record each sidecar disposition at milestone review.
+The operator explicitly included these two existing issues in v0.93.2. They remain outside the 31 core work packages and numbered sprint counts; total tracked scope is 33 identities. Reuse both issues without duplication. Current sidecar disposition is recorded in the [dated checkpoint](STATUS_v0.93.2.md); inclusion in this original plan is not a completion claim. Record each sidecar disposition at milestone review.
 
 - [ADL-1275](https://github.com/agent-logic/agent-design-language/issues/1275): Reconcile post-split repository adapters and native lifecycle admission.
 - [CSDLC-304](https://github.com/agent-logic/cognitive-sdlc/issues/304): Preserve C-SDLC installation identity across filesystem remounts.

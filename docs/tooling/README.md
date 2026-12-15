@@ -187,8 +187,8 @@ must not expose them as executable control-plane routes.
 
 ## Historical status snapshot
 
-- Current closure milestone: **v0.87**
-- Next active milestone: **v0.87.1**
+- Closure milestone at this historical snapshot: **v0.87**
+- Next milestone at this historical snapshot: **v0.87.1**
 - Role of this directory: tooling/reference entrypoint for prompt, reviewer, editor, and maintenance surfaces
 
 ## Runtime Operator Surface

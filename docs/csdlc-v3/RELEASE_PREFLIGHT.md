@@ -1,5 +1,11 @@
 # Native release candidate preflight
 
+> Historical v0.92.1/#856 preflight contract. Its package family, paths and
+> source commands below retain their original scope; they are not current
+> installation instructions. Use the [authenticated owner and paired manual](CURRENT_AUTHORITY.md)
+> and the [published release registry](../releases/milestones/README.md).
+> Current development is v0.93.2; this record creates no release authority.
+
 Issue #856 repairs the v0.92.1 version mismatch and the ceremony script's
 retired v2 fallback. The release package family is now 0.92.1, including the
 inherited ADL workspace packages and retained v2 compatibility owner.
