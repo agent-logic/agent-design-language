@@ -1,11 +1,14 @@
 # Remaining utility migration (#1351)
 
-Status: **operator-requested merge checkpoint; full cleanup remains incomplete**.
-The operator requested delivery of the current work before deciding whether to
-continue. This checkpoint leaves 27 tracked Python files, 180 shell scripts,
-zero Ruby files and zero tracked `.csdlc` files. #1351 closes with this checkpoint by explicit operator decision. Remaining
-utility and inline-interpreter dispositions are carried under #1352, pending
-the operator's decision after viewing the merged language statistics.
+Status: **#1351 checkpoint merged; authorized #1352 continuation remains incomplete**.
+[PR #1363](https://github.com/agent-logic/agent-design-language/pull/1363)
+merged at `2583612b9794de97761a3772b70e515c79271950` and closed #1351.
+That checkpoint had 27 tracked Python files, 180 shell scripts, zero Ruby files
+and zero tracked `.csdlc` files; those are checkpoint counts, not current totals.
+Its accepted disposition explicitly transferred unfinished Python and embedded
+interpreter callers to #1352. The continuation is authorized and documented in
+[the native analysis contracts](NATIVE_ANALYSIS_CONTRACTS.md) and
+[guard boundaries](NATIVE_GUARD_BOUNDARIES.md).
 This is not an interpreter-free acceptance claim. Focused slice checks and
 independent reviews are recorded below. The committed source-retirement guard
 passed; final exact-head native proof, review and CI remain delivery gates.
@@ -30,7 +33,8 @@ ambiguity is rejected rather than silently overwritten.
 `utility-dispositions.json` retains exact Git mode/blob/SHA256 custody for each
 completed removal. No source payload is archived or embedded. Original #1275
 reports remain unchanged. Remaining utilities, callers, final guard overlays,
-independent review and CI are still required before this issue is delivered.
+independent review and CI are still required for #1352 completion; they were not
+accepted as complete by #1351's checkpoint closure.
 
 ## Completed source slice: dependency cache warming
 
@@ -197,12 +201,20 @@ No browser execution or gameplay acceptance is inferred from these checks.
 ## Dependency integration: merged historical retirement
 
 #1347 merged through PR #1360 at `d1f3626762f7c222f38dba048319b47c802ad7ac`.
-The utility branch incorporates that delivery. Its historical preservation test
-now pins this reachable merged snapshot: the pre-merge `7a0b018b` commit is not
-an ancestor after squash merging. The exact original-source custody and current
-HEAD absence checks remain unchanged. This corrects the merge-topology assumption
+At that checkpoint, the utility branch incorporated the delivery. Its historical
+preservation test pinned the merged snapshot instead of the pre-merge `7a0b018b`
+commit after squash merging. Exact original-source custody and then-current HEAD
+absence checks remained unchanged. This corrected the merge-topology assumption
 without weakening preservation or requiring an abandoned PR commit to remain
-fetchable. Full #1351 transition overlays and acceptance remain pending.
+fetchable at that delivery. The later compact public baseline has a different
+ancestry boundary: accepted commit
+`10bcd84eef6b58275b70d689b0f8dfaf1a6cf8d3` selects the portable inventory contract
+in public CI instead of requiring historical objects. This does not rewrite the
+original custody snapshots or assert their ancestry in the compact baseline.
+The retained historical test still describes that earlier ancestry; it is not
+the compact-baseline public CI gate.
+#1351's checkpoint is closed; full interpreter-free acceptance and remaining
+disposition reconciliation belong to #1352.
 
 ## Completed source slice: retained PVF manifest validation
 
