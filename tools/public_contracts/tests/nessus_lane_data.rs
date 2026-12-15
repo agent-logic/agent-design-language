@@ -2,6 +2,97 @@ use adl_public_contracts::nessus_lane_data::{portable_field, rewrite, selected};
 use serde_json::json;
 use std::fs;
 #[test]
+fn remote_redaction_text_preserves_order_basename_and_newline_semantics() {
+    use adl_public_contracts::nessus_lane_data::redact_text;
+    let input = format!("/tmp/folder/log.txt arn:aws:fixture:region:123456789012:item 123456789012 i-deadbeef 192.0.2.1 AKIA{} bEaReR fixture.Token= ghp_{} GITHUB_TOKEN=fixture\r\n-----BEGIN TEST PRIVATE KEY-----\rfake\r-----END TEST PRIVATE KEY-----", "A".repeat(16), "x".repeat(20));
+    assert_eq!(redact_text(input.as_bytes()), "<machine-path-redacted>/log.txt <aws-arn-redacted> <account-id-redacted> <instance-id-redacted> <ip-address-redacted> <aws-access-key-redacted> bEaReR <credential-redacted> <github-token-redacted> <secret-assignment-redacted>\n<private-key-redacted>");
+    assert_eq!(
+        redact_text(b"/tmp/a/.. /tmp/a/. /tmp/a//"),
+        "<machine-path-redacted>/.. <machine-path-redacted>/a <machine-path-redacted>/a"
+    );
+    assert_eq!(
+        redact_text(b"untouched\xff\r\nend\r"),
+        "untouched\u{fffd}\nend\n"
+    );
+    assert_eq!(redact_text(b""), "");
+}
+
+#[test]
+fn remote_redaction_keeps_retained_unicode_word_space_and_case_behavior() {
+    use adl_public_contracts::nessus_lane_data::redact_text;
+    assert_eq!(
+        redact_text(b"xGITHUB_TOKEN=GITHUB_TOKEN=example"),
+        "xGITHUB_TOKEN=<secret-assignment-redacted>"
+    );
+    assert_eq!(
+        redact_text(b"xBasic Basic example"),
+        "xBasic Basic <credential-redacted>"
+    );
+    assert_eq!(
+        redact_text("\u{301}123456789012\u{301}".as_bytes()),
+        "\u{301}<account-id-redacted>\u{301}"
+    );
+    for edge in ["²", "Ⅻ", "α", "_"] {
+        let input = format!("{edge}123456789012{edge}");
+        assert_eq!(redact_text(input.as_bytes()), input);
+    }
+    for prefix in ["Basic", "Basİc", "Basıc", "Baſic"] {
+        assert_eq!(
+            redact_text(format!("{prefix} fixtureİıſK").as_bytes()),
+            format!("{prefix} <credential-redacted>")
+        );
+    }
+    for key in [
+        "GITHUB_TOKEN",
+        "GİTHUB_TOKEN",
+        "GıTHUB_TOKEN",
+        "OPENAİ_APİ_KEY",
+    ] {
+        assert_eq!(
+            redact_text(format!("{key}=fixture").as_bytes()),
+            "<secret-assignment-redacted>"
+        );
+    }
+    for space in ['\u{1c}', '\u{1d}', '\u{1e}', '\u{1f}'] {
+        assert_eq!(
+            redact_text(format!("/tmp/a{space}b").as_bytes()),
+            format!("<machine-path-redacted>/a{space}b")
+        );
+        assert_eq!(
+            redact_text(format!("Basic{space}fixture").as_bytes()),
+            "Basic <credential-redacted>"
+        );
+    }
+}
+
+#[test]
+fn remote_redaction_cli_writes_exact_transformed_bytes_without_extra_newline() {
+    use std::{
+        io::Write,
+        process::{Command, Stdio},
+    };
+    let mut child = Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
+        .args(["nessus-lane-data", "redact-text"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(b"Basic fixture\r\nend\xff")
+        .unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success());
+    assert!(output.stderr.is_empty());
+    assert_eq!(
+        output.stdout,
+        "Basic <credential-redacted>\nend\u{fffd}".as_bytes()
+    );
+}
+#[test]
 fn selected_lane_cardinality_and_command_refusal() {
     assert_eq!(
         selected(&json!({"run":[{"command":"bash public.sh"}]})).unwrap(),
