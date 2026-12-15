@@ -20,7 +20,7 @@ A known shell consumes its heredoc as executable source; a quoted heredoc passed
 to a data writer remains data. Unquoted command substitutions still execute and
 are inspected. First-line interpreter shebang payloads are separately refused.
 
-The focused suite has 26 native groups and passes under interpreter denial.
+The focused suite has 27 native groups and passes under interpreter denial.
 Independent findings concerning shell stdin modes and dynamic/static find
 execution operands were fixed and regression-covered. Nesting/source bounds
 refuse rather than silently omitting inspection. These are representative
@@ -75,6 +75,18 @@ closed the projection-base bypass; all 26 groups and strict Clippy passed.
 Macro expansion and general name resolution remain classification obligations;
 these fixtures do not establish their acceptance. This is bounded syntax
 analysis, not general Rust equivalence.
+
+Rust macro token trees now receive bounded native inspection. Known Command or
+collected alias identifiers require classification even inside nested macro
+definitions or invocations; literal tokens and comments remain inert. There is
+no invocation-name exemption, so a shadowable `stringify!` name cannot hide a
+process reference. A refusal is not a claim that the macro executes Ruby.
+Raw constructor, alias and argument-method identifiers retain their normal
+identities. The iterative token walk refuses above 500,000 tokens or 256 group
+levels. One additional unit group checks the limits with small fixtures; it and
+all 27 integration groups pass under interpreter denial and strict Clippy.
+Procedural expansion, synthesized names, generated includes and general name
+resolution remain unresolved; no whole-program or platform proof is inferred.
 
 Workflow YAML is parsed by execution field: job/step run payloads are inspected
 under known Bash/sh/zsh shells, including inherited defaults. Documentary name,

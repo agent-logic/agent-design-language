@@ -1,5 +1,5 @@
 use std::collections::BTreeSet;
-use syn::{visit::Visit, Expr, ExprCall, ExprMethodCall, Lit, UseTree};
+use syn::{ext::IdentExt, visit::Visit, Expr, ExprCall, ExprMethodCall, Lit, UseTree};
 
 #[derive(Default)]
 struct CommandTypes(BTreeSet<String>);
@@ -15,13 +15,22 @@ impl CommandTypes {
     fn contains(&self, path: &syn::Path) -> bool {
         path.segments
             .last()
-            .is_some_and(|s| s.ident == "Command" || self.0.contains(&s.ident.to_string()))
+            .is_some_and(|s| self.named(&s.ident.unraw().to_string()))
+    }
+    fn named(&self, name: &str) -> bool {
+        name == "Command" || self.0.contains(name)
     }
     fn constructor(&self, expr: &Expr) -> bool {
         match expr {
             Expr::Paren(value) => self.constructor(&value.expr),
             Expr::Group(value) => self.constructor(&value.expr),
-            Expr::Path(value) if value.path.segments.last().is_some_and(|s| s.ident == "new") => {
+            Expr::Path(value)
+                if value
+                    .path
+                    .segments
+                    .last()
+                    .is_some_and(|s| s.ident.unraw() == "new") =>
+            {
                 if value
                     .qself
                     .as_ref()
@@ -44,10 +53,8 @@ impl CommandTypes {
                     self.imports(tree);
                 }
             }
-            UseTree::Rename(value)
-                if value.ident == "Command" || self.0.contains(&value.ident.to_string()) =>
-            {
-                self.0.insert(value.rename.to_string());
+            UseTree::Rename(value) if self.named(&value.ident.unraw().to_string()) => {
+                self.0.insert(value.rename.unraw().to_string());
             }
             _ => {}
         }
@@ -59,7 +66,7 @@ impl<'ast> Visit<'ast> for CommandTypes {
     }
     fn visit_item_type(&mut self, item: &'ast syn::ItemType) {
         if self.contains_type(&item.ty) {
-            self.0.insert(item.ident.to_string());
+            self.0.insert(item.ident.unraw().to_string());
         }
         syn::visit::visit_item_type(self, item);
     }
@@ -85,11 +92,12 @@ fn command(expr: &Expr, types: &CommandTypes) -> Option<Vec<Option<String>>> {
         }
         Expr::MethodCall(call) => {
             let mut args = command(&call.receiver, types)?;
-            if call.method == "args_clear" {
+            let method = call.method.unraw().to_string();
+            if method == "args_clear" {
                 args.truncate(1);
-            } else if call.method == "arg" {
+            } else if method == "arg" {
                 args.push(call.args.first().and_then(literal));
-            } else if call.method == "args" {
+            } else if method == "args" {
                 let mut value = call.args.first();
                 if let Some(Expr::Reference(reference)) = value {
                     value = Some(&reference.expr);
@@ -118,7 +126,7 @@ impl Guard<'_> {
                 Expr::MethodCall(call) => {
                     ["status", "spawn", "output", "exec"]
                         .iter()
-                        .any(|m| call.method == *m)
+                        .any(|m| call.method.unraw() == *m)
                         || terminal(&call.receiver)
                 }
                 _ => false,
@@ -191,7 +199,49 @@ impl Guard<'_> {
         }
     }
 }
+fn macro_finding(
+    mac: &syn::Macro,
+    types: &CommandTypes,
+    token_limit: usize,
+    depth_limit: usize,
+) -> Option<&'static str> {
+    let buffer = syn::buffer::TokenBuffer::new2(mac.tokens.clone());
+    let mut pending = vec![(buffer.begin(), 0usize)];
+    let mut count = 0usize;
+    while let Some((mut cursor, depth)) = pending.pop() {
+        if depth > depth_limit {
+            return Some("Rust macro inspection bound requires classification");
+        }
+        while !cursor.eof() {
+            count += 1;
+            if count > token_limit {
+                return Some("Rust macro inspection bound requires classification");
+            }
+            if let Some((_, next)) = cursor.literal() {
+                cursor = next;
+            } else if let Some((ident, next)) = cursor.ident() {
+                if types.named(&ident.unraw().to_string()) {
+                    return Some("Rust macro process reference requires classification");
+                }
+                cursor = next;
+            } else if let Some((inside, _, _, next)) = cursor.any_group() {
+                pending.push((inside, depth + 1));
+                cursor = next;
+            } else if let Some((_, next)) = cursor.token_tree() {
+                cursor = next;
+            } else {
+                break;
+            }
+        }
+    }
+    None
+}
 impl<'ast> Visit<'ast> for Guard<'_> {
+    fn visit_macro(&mut self, mac: &'ast syn::Macro) {
+        if let Some(finding) = macro_finding(mac, self.types, 500_000, 256) {
+            self.findings.push(finding.into());
+        }
+    }
     fn visit_block(&mut self, block: &'ast syn::Block) {
         if let Some(syn::Stmt::Expr(expr, None)) = block.stmts.last() {
             self.stored_builder(expr);
@@ -282,5 +332,26 @@ pub fn inspect(source: &str) -> Vec<String> {
             guard.findings
         }
         Err(_) => vec!["Rust source could not be classified".into()],
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn macro_bounds_refuse_without_large_fixtures() {
+        let types = CommandTypes::default();
+        let tokens: syn::ExprMacro = syn::parse_quote!(fixture!("one" "two" "three"));
+        assert!(macro_finding(&tokens.mac, &types, 3, 2).is_none());
+        assert_eq!(
+            macro_finding(&tokens.mac, &types, 2, 2),
+            Some("Rust macro inspection bound requires classification")
+        );
+        let groups: syn::ExprMacro = syn::parse_quote!(fixture!((())));
+        assert!(macro_finding(&groups.mac, &types, 10, 2).is_none());
+        assert_eq!(
+            macro_finding(&groups.mac, &types, 10, 1),
+            Some("Rust macro inspection bound requires classification")
+        );
     }
 }
