@@ -20,7 +20,7 @@ A known shell consumes its heredoc as executable source; a quoted heredoc passed
 to a data writer remains data. Unquoted command substitutions still execute and
 are inspected. First-line interpreter shebang payloads are separately refused.
 
-The focused suite has 23 native groups and passes under interpreter denial.
+The focused suite has 24 native groups and passes under interpreter denial.
 Independent findings concerning shell stdin modes and dynamic/static find
 execution operands were fixed and regression-covered. Nesting/source bounds
 refuse rather than silently omitting inspection. These are representative
@@ -88,3 +88,19 @@ The actual entrypoints currently refuse the unresolved tree with exit 2. This
 is enforced blocking, not a green CI or downstream build/install result. The
 older exact-head macOS component packet predates this full-tree gate and must
 not be treated as current candidate acceptance.
+
+Qualification now shares the guard library directly: it checks a clean tracked
+source snapshot before creating output, then checks every unpacked public
+package before consumer compilation. Verification independently rechecks source
+and hash-matched archive contents and requires source plus all five package
+markers. Artifact inspection is bounded to 64 MiB and 100,000 members per tar.
+The existing five-package, eight-consumer, five-negative and 21/23 UTS
+denominators and macOS sandbox are retained. Current source refusal blocks this
+qualification path; no new positive installed proof is claimed.
+
+Package inspection keeps non-executable documentation as data while checking
+all source extensions and interpreter headers. CommonJS `.cjs` uses the JS
+parser; unsupported cmd/PowerShell script types require review. Opaque ELF,
+thin/fat Mach-O (both fat widths), and PE signatures require inspection even
+when renamed or non-executable. No opaque executable is classified as proven
+Ruby merely from its container signature.

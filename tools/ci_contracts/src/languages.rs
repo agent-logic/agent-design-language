@@ -1,6 +1,38 @@
 //! Native recurrence tripwire. Lexical evidence is a refusal, never platform proof.
 use regex::Regex;
 use std::{fs, path::Path, process::Command};
+fn executable_mode(metadata: &fs::Metadata) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        metadata.permissions().mode() & 0o111 != 0
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = metadata;
+        false
+    }
+}
+fn opaque_executable(data: &[u8]) -> bool {
+    data.starts_with(b"\x7fELF")
+        || [
+            [0xfe, 0xed, 0xfa, 0xce],
+            [0xce, 0xfa, 0xed, 0xfe],
+            [0xfe, 0xed, 0xfa, 0xcf],
+            [0xcf, 0xfa, 0xed, 0xfe],
+            [0xca, 0xfe, 0xba, 0xbe],
+            [0xbe, 0xba, 0xfe, 0xca],
+            [0xca, 0xfe, 0xba, 0xbf],
+            [0xbf, 0xba, 0xfe, 0xca],
+        ]
+        .iter()
+        .any(|magic| data.starts_with(magic))
+        || (data.starts_with(b"MZ")
+            && data.get(0x3c..0x40).is_some_and(|offset| {
+                let offset = u32::from_le_bytes(offset.try_into().unwrap()) as usize;
+                offset.checked_add(4).and_then(|end| data.get(offset..end)) == Some(b"PE\0\0")
+            }))
+}
 pub(crate) fn interpreter_program(program: &str) -> bool {
     let name = program
         .rsplit(['/', '\\'])
@@ -26,15 +58,23 @@ pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
     if lower.ends_with(".rb") || lower.ends_with(".py") {
         out.push("unapproved interpreter source".into());
     }
+    if opaque_executable(bytes) {
+        out.push("opaque executable requires inspection".into());
+        return out;
+    }
     let text = String::from_utf8_lossy(bytes);
     if text.lines().next().is_some_and(interpreter_header) {
         out.push("interpreter shebang".into());
+    }
+    if [".cmd", ".bat", ".ps1"].iter().any(|e| lower.ends_with(e)) {
+        out.push("unsupported executable script syntax requires review".into());
+        return out;
     }
     // Markdown and data records do not execute merely by naming an interpreter.
     // A shebang above still fails, even on a renamed documentary file.
     let source = executable
         || [
-            ".sh", ".bash", ".zsh", ".rs", ".js", ".mjs", ".yaml", ".yml", ".toml",
+            ".sh", ".bash", ".zsh", ".rs", ".js", ".mjs", ".cjs", ".yaml", ".yml", ".toml",
         ]
         .iter()
         .any(|e| lower.ends_with(e))
@@ -51,7 +91,7 @@ pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
         out.extend(crate::language_rust::inspect(&text));
         return out;
     }
-    if lower.ends_with(".js") || lower.ends_with(".mjs") {
+    if lower.ends_with(".js") || lower.ends_with(".mjs") || lower.ends_with(".cjs") {
         out.extend(crate::language_js::inspect(&text));
         return out;
     }
@@ -182,10 +222,17 @@ pub fn check_package(root: &Path) -> Result<(), String> {
                     .to_str()
                     .ok_or("non-UTF8 link target")?;
                 let data = fs::read(&target).map_err(|e| e.to_string())?;
-                for finding in violations(name, true, &data)
-                    .into_iter()
-                    .chain(violations(relative, true, &data))
-                {
+                for finding in violations(
+                    name,
+                    executable_mode(&fs::metadata(&target).map_err(|e| e.to_string())?),
+                    &data,
+                )
+                .into_iter()
+                .chain(violations(
+                    relative,
+                    executable_mode(&fs::metadata(&target).map_err(|e| e.to_string())?),
+                    &data,
+                )) {
                     failures.push(format!("{relative}: {finding}"));
                 }
             } else if metadata.is_dir() {
@@ -216,9 +263,10 @@ pub fn check_package(root: &Path) -> Result<(), String> {
                     ));
                     continue;
                 }
-                // Every member is checked as a possible executable, including a
-                // renamed payload without executable mode or known extension.
-                for finding in violations(relative, true, &data) {
+                let executable = executable_mode(&metadata);
+                // Headers and source extensions are checked in all members;
+                // ordinary documentation retains its data context.
+                for finding in violations(relative, executable, &data) {
                     failures.push(format!("{relative}: {finding}"));
                 }
             } else {

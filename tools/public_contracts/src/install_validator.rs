@@ -25,11 +25,53 @@ pub fn validate_interpreter_denials(report: &Value) -> Result<()> {
     }
     Ok(())
 }
+pub fn validate_language_guards(report: &Value) -> Result<()> {
+    ensure!(
+        report["source_language_guard"] == "passed",
+        "source language guard did not pass"
+    );
+    let packages = array(report, "packages")?;
+    ensure!(
+        packages.len() == 5 && packages.iter().all(|p| p["language_guard"] == "passed"),
+        "all five packaged language guards must pass"
+    );
+    Ok(())
+}
+pub fn validate_package_language_payload(artifact: &Path) -> Result<()> {
+    ensure!(
+        fs::metadata(artifact)?.len() <= 64 * 1024 * 1024,
+        "public package inspection size bound exceeded"
+    );
+    let files = archive::unpack(&fs::read(artifact)?, false)?;
+    ensure!(
+        files.len() <= 100_000,
+        "public package inspection member bound exceeded"
+    );
+    let scratch = tempfile::tempdir()?;
+    let unpacked = scratch.path().join("package");
+    archive::extract(&files, &unpacked)?;
+    adl_ci_contracts::languages::check_package(&unpacked)
+        .map_err(anyhow::Error::msg)
+        .context("packaged language guard refused")
+}
 pub fn validate(report: &Value, proof: &Path, repo: &Path, head: &str) -> Result<Value> {
     ensure!(
         report["schema"] == "adl.public.install-proof.v1" && report["source_revision"] == head,
         "install proof is not bound to current HEAD/schema"
     );
+    let status = Command::new("git")
+        .arg("-C")
+        .arg(repo)
+        .args(["status", "--porcelain", "--untracked-files=no"])
+        .output()?;
+    ensure!(
+        status.status.success() && status.stdout.is_empty(),
+        "tracked language-guard inputs changed after qualification"
+    );
+    adl_ci_contracts::languages::check(repo)
+        .map_err(anyhow::Error::msg)
+        .context("source language guard refused during verification")?;
+    validate_language_guards(report)?;
     validate_interpreter_denials(report)?;
     let consumer = &report["consumer"];
     ensure!(
@@ -74,6 +116,7 @@ pub fn validate(report: &Value, proof: &Path, repo: &Path, head: &str) -> Result
                 && archive::digest(&artifact)? == p["sha256"],
             "package artifact hash mismatch"
         );
+        validate_package_language_payload(&artifact)?;
         hashes.insert(
             p["package"].as_str().unwrap().to_owned(),
             p["sha256"].clone(),
@@ -201,7 +244,7 @@ pub fn validate(report: &Value, proof: &Path, repo: &Path, head: &str) -> Result
         "all five classified negative cases must reject"
     );
     Ok(
-        json!({"public_packages_consumed":5,"uts_fixtures_executed":21,"uts_canonical_fixtures_executed":23,"artifact_hashes":hashes,"dependency_lock_sha256":lock["sha256"]}),
+        json!({"public_packages_consumed":5,"source_language_guard":"passed","package_language_guards_passed":5,"uts_fixtures_executed":21,"uts_canonical_fixtures_executed":23,"artifact_hashes":hashes,"dependency_lock_sha256":lock["sha256"]}),
     )
 }
 pub fn run_with<F>(

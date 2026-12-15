@@ -545,3 +545,29 @@ fn child_process_references_and_bounded_aliases_preserve_api_kinds() {
     source.push_str("const a19 = cp.exec; a0('ruby x');");
     assert!(!violations("tool.mjs", false, source.as_bytes()).is_empty());
 }
+
+#[test]
+fn packaged_documentation_is_data_but_headers_and_opaque_programs_refuse() {
+    use adl_ci_contracts::languages::check_package;
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(
+        dir.path().join("README.md"),
+        "# History\n```rust\nCommand::new(\"ruby\");\n```\n```sh\npython3 old.py\n```\n",
+    )
+    .unwrap();
+    assert!(check_package(dir.path()).is_ok());
+    std::fs::write(dir.path().join("renamed.md"), "#!/usr/bin/ruby\nputs 1\n").unwrap();
+    assert!(check_package(dir.path()).is_err());
+    std::fs::remove_file(dir.path().join("renamed.md")).unwrap();
+    for magic in [b"\x7fELF", b"\xca\xfe\xba\xbf", b"\xbf\xba\xfe\xca"] {
+        std::fs::write(dir.path().join("opaque"), magic).unwrap();
+        assert!(check_package(dir.path()).is_err());
+    }
+    assert!(!violations(
+        "tool.cjs",
+        false,
+        b"require('child_process').exec('ruby x');"
+    )
+    .is_empty());
+    assert!(!violations("tool.ps1", false, b"Write-Output 'data'").is_empty());
+}

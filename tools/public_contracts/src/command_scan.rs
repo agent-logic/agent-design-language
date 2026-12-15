@@ -19,7 +19,9 @@ struct Family {
 pub struct Rules {
     active_path_prefixes: Vec<String>,
     historical_path_prefixes: Vec<String>,
-    unknown_path_prefixes: Vec<String>,
+    // Preserve the required wire field; unmatched paths also classify unknown.
+    #[serde(rename = "unknown_path_prefixes")]
+    _unknown_path_prefixes: Vec<String>,
     skip_path_substrings: Vec<String>,
     excluded_rel_paths: Vec<String>,
     historical_exact_paths: Vec<String>,
@@ -179,8 +181,6 @@ pub fn classify(path: &str, rules: &Rules) -> String {
         "historical"
     } else if starts(path, &rules.active_path_prefixes) {
         "active"
-    } else if starts(path, &rules.unknown_path_prefixes) {
-        "unknown"
     } else {
         "unknown"
     }

@@ -322,3 +322,11 @@ public CLI gate therefore failed after its Rust tests. That failure is retained,
 not counted as a pass. Isolated-target and relative-target denial regressions now
 pass, and the canonical dispatch fixture passes after them. Actual cleanup policy
 remains unchanged; a complete public gate rerun is separate evidence.
+
+Qualification's shared native guard is a repository-local Rust dependency; the
+five published library package dependency graphs are unchanged. Existing lockfile
+versions are preserved. Cache warming excludes every source-less lockfile entry,
+including nonworkspace local path dependencies, so copied checkouts cannot share
+mutable helper/guard outputs. Eleven cache groups include this boundary. The
+isolated worktree fixture carries both native source crates and keeps its own
+build target. Six helper Clippy cleanups preserve field and result semantics.
