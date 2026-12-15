@@ -90,6 +90,26 @@ fn local_logs_capture_both_streams_failure_and_empty_runs() {
     .unwrap();
     assert_eq!(packet["exit_code"], 7);
     assert_eq!(packet["status"], "failed");
+    assert_eq!(packet["schema_version"], "adl.build_action_log.v1");
+    assert_eq!(packet["runner"], "validation_manager");
+    assert_eq!(packet["lane_id"], "../unsafe lane");
+    assert_eq!(packet["command"], cmd);
+    assert_eq!(packet["cwd"], ".");
+    assert_eq!(packet["binary_path"], "shell");
+    assert_eq!(packet["cache_posture"], "local_target_or_repo_configured");
+    for field in ["started_at", "ended_at"] {
+        let stamp = packet[field].as_str().unwrap();
+        assert!(stamp.ends_with('Z'), "{field}: {stamp}");
+        assert_eq!(stamp.len(), 20);
+    }
+    assert!(packet["elapsed_ms"].as_u64().is_some());
+    for field in ["stdout_ref", "stderr_ref", "packet_ref"] {
+        let reference = Path::new(packet[field].as_str().unwrap());
+        assert!(reference.is_relative(), "{field}: {reference:?}");
+        let resolved = root.join(reference).canonicalize().unwrap();
+        assert!(resolved.starts_with(&root));
+        assert!(resolved.is_file());
+    }
     assert_eq!(
         packet["command_sha256"],
         format!("{:x}", Sha256::digest(cmd.as_bytes()))
@@ -107,6 +127,18 @@ fn local_logs_capture_both_streams_failure_and_empty_runs() {
     let manifest: Value =
         serde_json::from_slice(&fs::read(logs.join("manifest.json")).unwrap()).unwrap();
     assert_eq!(manifest["packet_count"], 2);
+    assert_eq!(
+        manifest["schema_version"],
+        "adl.build_action_log_manifest.v1"
+    );
+    assert_eq!(manifest["runner"], "validation_manager");
+    assert_eq!(
+        manifest["packets"],
+        json!([
+            profile["run"][0]["build_action_log"],
+            profile["run"][1]["build_action_log"]
+        ])
+    );
     assert_eq!(manifest["packets"][0], packet["packet_ref"]);
     let mut empty = json!({"status":"no_validation_needed","run":[]});
     assert_eq!(
