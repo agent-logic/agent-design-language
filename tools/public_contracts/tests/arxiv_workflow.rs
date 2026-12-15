@@ -154,15 +154,17 @@ fn cli_generates_only_new_output_and_rejects_extra_arguments() {
         String::from_utf8_lossy(&result.stderr)
     );
     audit(&adl_public_contracts::root(), &out).unwrap();
-    assert!(!Command::new(binary)
+    let existing_status = Command::new(binary)
         .arg("arxiv-workflow")
         .arg(&out)
         .status()
         .unwrap()
-        .success());
-    assert!(!Command::new(binary)
+        .success();
+    assert!(!existing_status);
+    let invalid_status = Command::new(binary)
         .args(["arxiv-workflow", "a", "b"])
         .status()
         .unwrap()
-        .success());
+        .success();
+    assert!(!invalid_status);
 }

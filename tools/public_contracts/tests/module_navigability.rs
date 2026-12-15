@@ -114,16 +114,14 @@ fn cli_relative_dot_root_unicode_table_and_usage() {
         vec!["--top"],
         vec!["--unknown"],
     ] {
-        assert_eq!(
-            Command::new(binary)
-                .arg("report-module-navigability")
-                .args(args)
-                .current_dir(tmp.path())
-                .output()
-                .unwrap()
-                .status
-                .code(),
-            Some(2)
-        );
+        let rejected = Command::new(binary)
+            .arg("report-module-navigability")
+            .args(args)
+            .current_dir(tmp.path())
+            .output()
+            .unwrap()
+            .status
+            .code();
+        assert_eq!(rejected, Some(2));
     }
 }

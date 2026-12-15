@@ -57,13 +57,11 @@ fn cli_uses_only_allowlisted_fields_and_no_credentials() {
     assert!(!String::from_utf8_lossy(&out.stdout).contains("must-not-appear"));
     assert!(v["generated_at_utc"].as_str().unwrap().ends_with('Z'));
     assert_eq!(v["os_name"], json!("fixture"));
-    assert_eq!(
-        Command::new(binary)
-            .args(["polis-status-env", "unexpected"])
-            .output()
-            .unwrap()
-            .status
-            .code(),
-        Some(2)
-    );
+    let rejected = Command::new(binary)
+        .args(["polis-status-env", "unexpected"])
+        .output()
+        .unwrap()
+        .status
+        .code();
+    assert_eq!(rejected, Some(2));
 }

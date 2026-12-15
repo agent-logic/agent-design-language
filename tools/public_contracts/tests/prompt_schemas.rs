@@ -52,13 +52,14 @@ fn supported_versions_and_interpreter_free_cli() {
         vec!["--template-set", "../1.0.5"],
         vec!["--template-set", "1.0.5", "extra"],
     ] {
-        assert!(!Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
+        let invalid_status = Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
             .arg("prompt-schemas")
             .args(args)
             .output()
             .unwrap()
             .status
-            .success());
+            .success();
+        assert!(!invalid_status);
     }
 }
 #[test]

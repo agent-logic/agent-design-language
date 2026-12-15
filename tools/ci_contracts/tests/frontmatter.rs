@@ -38,12 +38,13 @@ fn cli_checks_multiple_paths_and_propagates_failure() {
     fs::write(&good, "---\nname: fixture\n---\n").unwrap();
     fs::write(&bad, "---\nname: one\nname: two\n---\n").unwrap();
     let binary = env!("CARGO_BIN_EXE_adl-ci-contracts");
-    assert!(Command::new(binary)
+    let valid_status = Command::new(binary)
         .arg("skill-frontmatter")
         .arg(&good)
         .status()
         .unwrap()
-        .success());
+        .success();
+    assert!(valid_status);
     let out = Command::new(binary)
         .arg("skill-frontmatter")
         .arg(&good)
@@ -52,13 +53,11 @@ fn cli_checks_multiple_paths_and_propagates_failure() {
         .unwrap();
     assert_eq!(out.status.code(), Some(1));
     assert!(String::from_utf8_lossy(&out.stderr).contains("duplicate frontmatter key"));
-    assert_eq!(
-        Command::new(binary)
-            .arg("skill-frontmatter")
-            .output()
-            .unwrap()
-            .status
-            .code(),
-        Some(1)
-    );
+    let missing = Command::new(binary)
+        .arg("skill-frontmatter")
+        .output()
+        .unwrap()
+        .status
+        .code();
+    assert_eq!(missing, Some(1));
 }
