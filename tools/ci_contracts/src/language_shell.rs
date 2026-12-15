@@ -542,14 +542,13 @@ fn inspect_at(source: &str, depth: usize) -> Vec<String> {
             out.push("shell syntax nesting bound exceeded".into());
             continue;
         }
-        if node.kind() == "heredoc_body" {
-            if raw(node, bytes)
+        if node.kind() == "heredoc_body"
+            && raw(node, bytes)
                 .lines()
                 .next()
                 .is_some_and(crate::languages::interpreter_header)
-            {
-                out.push("embedded interpreter shebang payload".into());
-            }
+        {
+            out.push("embedded interpreter shebang payload".into());
         }
         if node.kind() == "heredoc_body" && node.parent().is_some_and(|p| quoted_heredoc(p, bytes))
         {
