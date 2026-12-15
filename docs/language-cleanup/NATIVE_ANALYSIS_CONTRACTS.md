@@ -297,3 +297,12 @@ assertions and shell status/stdout guards remain. Original/native fixture output
 is byte-identical; native execution passes under interpreter denial. Fifteen
 individual field corruptions and four malformed report shapes refuse. This is
 synthetic policy-fixture proof, not native lifecycle or release qualification.
+
+`nessus-lane-data selected PROFILE` and `rewrite COMMAND CHANGED_FILES` replace
+the Nessus lane wrapper's two inline Python metadata helpers. Thirty-four original
+and native cases match stdout and pass/refusal behavior, including repeated and
+quoted paths, Unicode, binary bytes and empty files. Nonstring command values and
+malformed lane arrays conservatively refuse. Three native groups and actual
+wrapper planning pass under interpreter denial. These helpers only construct
+metadata; no remote execution occurred. The historical fake-remote integration
+suite still has Python obligations and is not claimed as passing here.

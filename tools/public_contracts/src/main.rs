@@ -31,6 +31,13 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "nessus-lane-data" {
+        if let Err(error) = adl_public_contracts::nessus_lane_data::cli(&a[1..]) {
+            eprintln!("run_validation_manager_nessus_lane: {error:#}");
+            std::process::exit(2);
+        }
+        return Ok(());
+    }
     if action == "validation-inventory" {
         if let Err(error) = adl_public_contracts::validation_inventory::cli(&a[1..]) {
             eprintln!("validation_inventory: {error:#}");

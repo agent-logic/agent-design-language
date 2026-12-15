@@ -173,3 +173,4 @@ pub mod module_navigability;
 pub mod quality_gate_status;
 
 pub mod demo_server;
+pub mod nessus_lane_data;
