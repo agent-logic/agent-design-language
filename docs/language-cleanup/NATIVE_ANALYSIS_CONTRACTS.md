@@ -244,3 +244,13 @@ guards and historical non-equivalence wording remain intact. Shell stdout is
 unchanged; the shell check and three existing native schema groups pass under
 interpreter denial. Public schema consistency does not establish native edit,
 validation, lifecycle equivalence or private owner qualification.
+
+## Module navigability report
+
+`adl/tools/report_module_navigability.sh` retains total file/line counts,
+directory clusters, hotspot ordering and table/TSV output. Six original/native
+scenarios match bytes. Python positive, zero and negative top-slice semantics,
+hidden `.rs` files and Unicode widths are retained. Three native navigability
+groups preserve every original actual-source assertion; the shared collector
+three groups also pass under interpreter denial. Native alias/I/O refusal and
+signed64-bit numeric bounds apply. These signals do not decide refactor safety.
