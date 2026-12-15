@@ -605,6 +605,32 @@
       },
       "replacement": "tools/public_contracts/tests/quality_gate_status.rs",
       "disposition": "Inline Python status/assertions ported natively;12 original/native status+diagnostic comparisons match. Four native groups PASS under interpreter denial, including actual doc-only forced failure/inspect/portable logs and explicitly synthetic validator-success generator shape. Original actual four-check historical gate remains exit1 on retained Card Lifecycle Integration map mismatch; test entry preserves this refusal and its report/log, does not claim four-check acceptance. Existing accepted quality_surfaces refusal test and historical packet bytes unchanged. Independent review and caller closure confirmed."
+    },
+    {
+      "path": "adl/tools/demo_v0913_five_minute_sprint_console.sh",
+      "mode": "100755",
+      "blob": "a672a32b98105b0d2e83d5c6bf30c72db129fceb",
+      "bytes": 679,
+      "sha256": "1555c30839c1a145631b6214831980cddb068eeb47b968dfc73a2c29baf4fbb9",
+      "preservation": {
+        "revision": "c1bb8803779ce0f84408eaaba9a4a1ac57400cfc",
+        "path": "adl/tools/demo_v0913_five_minute_sprint_console.sh"
+      },
+      "replacement": "tools/public_contracts/src/demo_server.rs",
+      "disposition": "Python http.server replaced by a bounded Rust localhost server for the six advertised HTML/CSS/JS assets. Existing print-path/print-url and linked asset bytes preserved; deliberate narrowing excludes LAN binding, repository directory listing and arbitrary repo files. Five native groups pass under interpreter denial, including exact six asset bytes, HEAD/query/redirect, path/alias/method/header limits and absolute slow-header deadline. Both actual wrapper startup flows under denial served three byte-exact assets each, then owned processes were intentionally terminated and reaped. Independent resource-bound finding fixed and caller closure confirmed. Local component proof only; no browser/model/provider work or full Python HTTP/platform equivalence claimed."
+    },
+    {
+      "path": "adl/tools/demo_v0913_starharvest_html_game.sh",
+      "mode": "100755",
+      "blob": "db72840e121906b4580a353170745747c7c5f517",
+      "bytes": 688,
+      "sha256": "ec9d50ec83f29b261c4617253c78c5be2b8025ccc4147cfb769cb20f76caa30b",
+      "preservation": {
+        "revision": "c1bb8803779ce0f84408eaaba9a4a1ac57400cfc",
+        "path": "adl/tools/demo_v0913_starharvest_html_game.sh"
+      },
+      "replacement": "tools/public_contracts/src/demo_server.rs",
+      "disposition": "Python http.server replaced by a bounded Rust localhost server for the six advertised HTML/CSS/JS assets. Existing print-path/print-url and linked asset bytes preserved; deliberate narrowing excludes LAN binding, repository directory listing and arbitrary repo files. Five native groups pass under interpreter denial, including exact six asset bytes, HEAD/query/redirect, path/alias/method/header limits and absolute slow-header deadline. Both actual wrapper startup flows under denial served three byte-exact assets each, then owned processes were intentionally terminated and reaped. Independent resource-bound finding fixed and caller closure confirmed. Local component proof only; no browser/model/provider work or full Python HTTP/platform equivalence claimed."
     }
   ]
 }

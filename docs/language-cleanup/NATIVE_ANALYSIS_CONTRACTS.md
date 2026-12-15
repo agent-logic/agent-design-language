@@ -270,3 +270,23 @@ Integration route mismatch. `test_demo_v0913_quality_gate.sh` runs native groups
 then that unchanged real gate; failures propagate and retain their manifest and
 logs. The accepted historical-refusal test and packet bytes remain unchanged.
 No historical route or lifecycle qualification is inferred from synthetic proof.
+
+## Local sprint-console and game asset previews
+
+The two v0.91.3 demo launchers retain their advertised URLs, print-path/print-url
+shortcuts and six HTML/CSS/JavaScript assets. Their native server binds only
+127.0.0.1 and serves those six public assets; it does not expose a repository
+directory listing or arbitrary files. This deliberately replaces the general
+Python HTTP server with the documented local demo surface.
+
+Five native groups pass under interpreter denial, covering exact asset bytes,
+GET/HEAD/query behavior, redirect, aliases/private paths/methods/header limits and
+slow input. Headers have an absolute two-second deadline, response writes have
+a separate absolute two-second deadline, and connection draining has 50 ms and
+64 KiB limits. Headers are limited to16 KiB, asset bytes to8 MiB and active
+workers to16. I/O remains ordinary local filesystem I/O, not a real-time claim.
+
+Both actual launchers started under the denial policy on owned ephemeral ports,
+served their three assets byte for byte, then their owned processes were reaped
+after intentional termination. No browser, model or provider was run. This is
+local component proof and does not establish other supported-platform acceptance.
