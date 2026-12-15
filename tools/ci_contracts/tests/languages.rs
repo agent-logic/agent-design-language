@@ -110,6 +110,43 @@ fn rust_command_aliases_and_constructor_reference_escapes_cannot_hide_launches()
 }
 
 #[test]
+fn rust_builder_aggregate_and_return_escapes_require_classification() {
+    for source in [
+        r#"fn main(){let mut cmd = (Command::new("env"),).0; cmd.arg("ruby");}"#,
+        r#"fn main(){let cmd = &mut [Command::new("env")][0]; cmd.arg("ruby");}"#,
+        r#"fn main(){let cmd = values[consume(Command::new("env"))];}"#,
+        r#"fn main(){let cmd = Some(Command::new("env")).unwrap(); cmd.arg("ruby");}"#,
+        r#"fn main(){let (cmd,) = (Command::new("env"),); cmd.arg("ruby");}"#,
+        r#"fn main(){let cmds = [Command::new("env")]; cmds[0].arg("ruby");}"#,
+        r#"fn main(){let cmd = &mut Command::new("env"); cmd.arg("ruby");}"#,
+        r#"fn make()->Command{Command::new("env")}"#,
+        r#"fn make()->Command{return Command::new("env");}"#,
+        r#"fn main(){let make = || Command::new("env");}"#,
+        r#"fn main(){let cmd = match flag { true => Command::new("env"), _ => Command::new("echo") };}"#,
+        r#"fn main(){consume(Command::new("env"));}"#,
+        r#"fn main(){receiver.consume(Some(Command::new("env")));}"#,
+    ] {
+        assert!(
+            !violations("fixture.rs", false, source.as_bytes()).is_empty(),
+            "{source}"
+        );
+    }
+    for source in [
+        r#"fn main(){let status = (Command::new("echo").status().unwrap(),).0;}"#,
+        r#"fn main(){let status = [Command::new("echo").status().unwrap()][0];}"#,
+        r#"fn main(){let result = Some(Command::new("echo").status()).unwrap();}"#,
+        r#"fn main(){let results = [Command::new("echo").status().unwrap()];}"#,
+        r#"fn main(){consume(Command::new("echo").output()?);}"#,
+        r#"fn main(){let make = || Command::new("echo").output();}"#,
+        r#"fn make()->Output{Command::new("echo").output().unwrap()}"#,
+        r#"fn main(){let history = "let cmd = Some(Command::new(\"ruby\"))";}"#,
+    ] {
+        let found = violations("fixture.rs", false, source.as_bytes());
+        assert!(found.is_empty(), "{source}: {found:?}");
+    }
+}
+
+#[test]
 fn unpacked_package_members_and_opaque_payloads() {
     use adl_ci_contracts::languages::check_package;
     use std::fs;
