@@ -20,7 +20,7 @@ A known shell consumes its heredoc as executable source; a quoted heredoc passed
 to a data writer remains data. Unquoted command substitutions still execute and
 are inspected. First-line interpreter shebang payloads are separately refused.
 
-The focused suite has 22 native groups and passes under interpreter denial.
+The focused suite has 23 native groups and passes under interpreter denial.
 Independent findings concerning shell stdin modes and dynamic/static find
 execution operands were fixed and regression-covered. Nesting/source bounds
 refuse rather than silently omitting inspection. These are representative
@@ -67,3 +67,11 @@ defaults, reusable workflows, container/service images, and known Python/Ruby
 setup actions require review. Malformed jobs/steps refuse. The classifier does
 not establish transitive safety of arbitrary external actions or PowerShell/cmd
 semantics. No full-tree or platform acceptance is claimed here.
+
+Known child-process namespace and API references, assignments and static
+destructuring aliases retain shell/direct execution kinds through a bounded
+16-pass closure. Structured CommonJS selection preserves whitespace/comments;
+grouped calls use the same reference resolver. Dynamic process properties and
+call/apply/bind method dispatch require review. Foreign-module and documentary
+strings remain inert. This covers bounded known aliases, not arbitrary higher-
+order JavaScript execution or uninspected module dependency behavior.

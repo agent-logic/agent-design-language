@@ -153,25 +153,73 @@ fn aliases(node: Node<'_>, bytes: &[u8], names: &mut BTreeSet<String>) {
         aliases(child, bytes, names);
     }
 }
+fn process_require(node: Node<'_>, bytes: &[u8]) -> bool {
+    node.kind() == "call_expression"
+        && node
+            .child_by_field_name("function")
+            .is_some_and(|n| text(n, bytes) == "require")
+        && node
+            .child_by_field_name("arguments")
+            .and_then(|n| {
+                let mut cursor = n.walk();
+                let value = n
+                    .named_children(&mut cursor)
+                    .find(|n| n.kind() != "comment");
+                value
+            })
+            .and_then(|n| literal(n, bytes))
+            .is_some_and(|s| ["child_process", "node:child_process"].contains(&s.as_str()))
+}
+fn process_reference(
+    node: Node<'_>,
+    bytes: &[u8],
+    names: &BTreeSet<String>,
+    namespaces: &BTreeSet<String>,
+) -> Option<String> {
+    match node.kind() {
+        "identifier" => names
+            .contains(text(node, bytes))
+            .then(|| text(node, bytes).to_owned()),
+        "parenthesized_expression" => {
+            process_reference(node.named_child(0)?, bytes, names, namespaces)
+        }
+        "member_expression" | "subscript_expression" => {
+            let object = node.child_by_field_name("object")?;
+            if !namespaces.contains(text(object, bytes)) && !process_require(object, bytes) {
+                return None;
+            }
+            let name = if node.kind() == "member_expression" {
+                text(node.child_by_field_name("property")?, bytes).to_owned()
+            } else {
+                literal(node.child_by_field_name("index")?, bytes)?
+            };
+            names.contains(&name).then_some(name)
+        }
+        _ => None,
+    }
+}
 fn bindings(
     node: Node<'_>,
     bytes: &[u8],
     names: &mut BTreeSet<String>,
     namespaces: &mut BTreeSet<String>,
 ) {
-    if node.kind() == "variable_declarator" {
+    if ["variable_declarator", "assignment_expression"].contains(&node.kind()) {
         if let (Some(name), Some(value)) = (
-            node.child_by_field_name("name"),
-            node.child_by_field_name("value"),
+            node.child_by_field_name("name")
+                .or_else(|| node.child_by_field_name("left")),
+            node.child_by_field_name("value")
+                .or_else(|| node.child_by_field_name("right")),
         ) {
-            let raw = text(value, bytes);
-            if value.kind() == "call_expression"
-                && raw.starts_with("require(")
-                && (raw.contains("'node:child_process'")
-                    || raw.contains("\"node:child_process\"")
-                    || raw.contains("'child_process'")
-                    || raw.contains("\"child_process\""))
-            {
+            if name.kind() == "identifier" {
+                if process_reference(value, bytes, names, namespaces).is_some() {
+                    names.insert(text(name, bytes).to_owned());
+                }
+                if namespaces.contains(text(value, bytes)) {
+                    namespaces.insert(text(name, bytes).to_owned());
+                }
+            }
+            if process_require(value, bytes) || namespaces.contains(text(value, bytes)) {
                 if name.kind() == "identifier" {
                     namespaces.insert(text(name, bytes).to_owned());
                 } else if name.kind() == "object_pattern" {
@@ -181,7 +229,12 @@ fn bindings(
                             child.child_by_field_name("key"),
                             child.child_by_field_name("value"),
                         ) {
-                            if names.contains(text(key, bytes)) {
+                            let alias = if alias.kind() == "assignment_pattern" {
+                                alias.child_by_field_name("left").unwrap_or(alias)
+                            } else {
+                                alias
+                            };
+                            if names.contains(text(key, bytes)) && alias.kind() == "identifier" {
                                 names.insert(text(alias, bytes).to_owned());
                             }
                         }
@@ -219,6 +272,29 @@ fn inspect_node(
     evaluators: &BTreeMap<String, u8>,
     embedded: usize,
 ) {
+    if ["member_expression", "subscript_expression"].contains(&node.kind()) {
+        if let Some(object) = node.child_by_field_name("object") {
+            let property = if node.kind() == "member_expression" {
+                node.child_by_field_name("property")
+                    .map(|n| text(n, bytes).to_owned())
+            } else {
+                node.child_by_field_name("index")
+                    .and_then(|n| literal(n, bytes))
+            };
+            if property.is_none()
+                && (namespaces.contains(text(object, bytes)) || process_require(object, bytes))
+            {
+                findings.push("dynamic child-process reference requires review".into());
+            }
+            if property
+                .as_deref()
+                .is_some_and(|p| ["call", "apply", "bind"].contains(&p))
+                && process_reference(object, bytes, names, namespaces).is_some()
+            {
+                findings.push("JavaScript process method dispatch requires review".into());
+            }
+        }
+    }
     if ["member_expression", "subscript_expression"].contains(&node.kind()) {
         let property = if node.kind() == "member_expression" {
             node.child_by_field_name("property")
@@ -303,7 +379,10 @@ fn inspect_node(
             {
                 findings.push("dynamic child-process property requires review".into());
             }
-            let name = if function.kind() == "member_expression" {
+            let resolved = process_reference(function, bytes, names, namespaces);
+            let name = if let Some(name) = resolved.as_deref() {
+                name
+            } else if function.kind() == "member_expression" {
                 function
                     .child_by_field_name("property")
                     .map(|n| text(n, bytes))
@@ -313,10 +392,14 @@ fn inspect_node(
             } else {
                 text(function, bytes)
             };
-            let regex_exec = name == "exec"
+            let regex_exec = resolved.is_none()
+                && name == "exec"
                 && (function.kind() == "member_expression"
                     || function.kind() == "subscript_expression")
-                && !namespaces.contains(receiver);
+                && !namespaces.contains(receiver)
+                && !function
+                    .child_by_field_name("object")
+                    .is_some_and(|n| process_require(n, bytes));
             if names.contains(name) && !regex_exec {
                 let first = args.named_child(0);
                 if let Some(program) = first.and_then(|n| literal(n, bytes)) {
@@ -406,20 +489,31 @@ fn inspect_at(source: &str, embedded: usize) -> Vec<String> {
     aliases(tree.root_node(), source.as_bytes(), &mut names);
     let mut findings = Vec::new();
     let mut namespaces = BTreeSet::new();
-    bindings(
-        tree.root_node(),
-        source.as_bytes(),
-        &mut names,
-        &mut namespaces,
-    );
     let mut shell_names = BTreeSet::from(["exec".into(), "execSync".into()]);
     aliases(tree.root_node(), source.as_bytes(), &mut shell_names);
-    bindings(
-        tree.root_node(),
-        source.as_bytes(),
-        &mut shell_names,
-        &mut BTreeSet::new(),
-    );
+    let mut stable = false;
+    for _ in 0..16 {
+        let before = (names.clone(), namespaces.clone(), shell_names.clone());
+        bindings(
+            tree.root_node(),
+            source.as_bytes(),
+            &mut names,
+            &mut namespaces,
+        );
+        bindings(
+            tree.root_node(),
+            source.as_bytes(),
+            &mut shell_names,
+            &mut namespaces.clone(),
+        );
+        if before == (names.clone(), namespaces.clone(), shell_names.clone()) {
+            stable = true;
+            break;
+        }
+    }
+    if !stable {
+        return vec!["JavaScript process alias bound exceeded".into()];
+    }
     inspect_node(
         tree.root_node(),
         source.as_bytes(),
