@@ -196,6 +196,7 @@ pub mod quality_gate_status;
 
 pub mod demo_server;
 pub mod nessus_lane_data;
+pub mod nessus_summary;
 pub mod worktree_issue_states;
 
 #[cfg(test)]

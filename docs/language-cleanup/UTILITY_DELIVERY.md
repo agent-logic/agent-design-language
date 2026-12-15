@@ -426,3 +426,20 @@ and cross-name source/output aliases explicitly refuse before writes. Independen
 review closed the cross-name hardlink finding. Eleven helper groups now pass
 under interpreter denial and strict Clippy. The original remote copy caller is
 still unswitched; qualified Linux bootstrap/intake remains required.
+
+The staged `write-summary` action preserves the retained 26-field writer,
+strict string booleans, cleanup detail, eleven log references and cache fields.
+Eighteen original/native comparisons match parsed JSON across status/exit-code/
+cleanup variants and absent/populated cache logs. String redaction preserves
+embedded CRLF; only file-text redaction normalizes newlines. JSON Unicode escape
+encoding may differ, so this is semantic rather than byte equality. Integer
+inputs are signed 64-bit values, conservatively refusing Python-sized integers
+outside that range; the ordinary shell-generated values fit it.
+
+The retained cache parser checks `Compile requests` before `Compile requests
+executed`, so the latter overwrites the former field. This known prefix behavior
+is preserved and explicitly regression-tested, not presented as a corrected
+performance counter. Fourteen staged helper groups pass under interpreter
+denial and strict Clippy; independent review found no actionable findings in
+the bounded port. The original summary caller remains unswitched and the Linux
+bootstrap/intake and full remote integration obligations remain open.

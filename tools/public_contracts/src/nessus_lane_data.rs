@@ -9,6 +9,15 @@ use std::{
 
 /// Retained remote log transformation only; no file traversal or remote launch.
 pub fn redact_text(bytes: &[u8]) -> String {
+    // Retained read_text(errors="replace") normalizes file newlines.
+    redact_string(
+        String::from_utf8_lossy(bytes)
+            .replace("\r\n", "\n")
+            .replace('\r', "\n"),
+    )
+}
+
+pub(crate) fn redact_string(mut text: String) -> String {
     use regex::Regex;
     static WORD: std::sync::LazyLock<Regex> =
         std::sync::LazyLock::new(|| Regex::new(r"^[\p{L}\p{N}_]$").expect("word category regex"));
@@ -44,10 +53,6 @@ pub fn redact_text(bytes: &[u8]) -> String {
             (Regex::new(&compiled).expect("static redaction regex"), replacement, start, end)
         }).collect()
         });
-    // Python's retained read_text(errors="replace") also normalizes newlines.
-    let mut text = String::from_utf8_lossy(bytes)
-        .replace("\r\n", "\n")
-        .replace('\r', "\n");
     for (pattern, replacement, start_boundary, end_boundary) in PATTERNS.iter() {
         let mut output = String::with_capacity(text.len());
         let mut copied = 0;
@@ -228,6 +233,9 @@ pub fn rewrite(command: &str, changed: &Path) -> Result<String> {
 }
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action, path, fields @ ..] if action == "write-summary" => {
+            crate::nessus_summary::write_summary(Path::new(path), fields)?;
+        }
         [action, source, destination] if action == "publish-logs" => {
             publish_logs(Path::new(source), Path::new(destination))?;
         }
@@ -248,7 +256,7 @@ pub fn cli(args: &[String]) -> Result<()> {
             println!("{}", rewrite(command, Path::new(path))?)
         }
         _ => anyhow::bail!(
-            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION"
+            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS"
         ),
     }
     Ok(())
