@@ -4,6 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
+cargo run --locked --quiet --manifest-path tools/ci_contracts/Cargo.toml -- language-guard
 metadata="$(mktemp "${TMPDIR:-/tmp}/adl-public-metadata.XXXXXX")"
 trap 'rm -f "$metadata"' EXIT
 host="$(rustc -vV | sed -n 's/^host: //p')"

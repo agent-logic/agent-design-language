@@ -92,6 +92,10 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 0
+      - name: Native executable-language recurrence guard
+        run: |
+          cargo test --locked --manifest-path tools/ci_contracts/Cargo.toml --test languages
+          cargo run --locked --quiet --manifest-path tools/ci_contracts/Cargo.toml -- language-guard
       - name: Repository release and PR guardrails
         env:
           GH_TOKEN: ${{ github.token }}

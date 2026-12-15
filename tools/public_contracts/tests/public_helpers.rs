@@ -7,7 +7,7 @@ fn documentation_negative_fixtures() {
 }
 #[test]
 fn package_commands_and_failures() {
-    for fail in ["", "test", "fmt", "clippy"] {
+    for fail in ["", "run", "test", "fmt", "clippy"] {
         let t = tempfile::tempdir().unwrap();
         let log = t.path().join("calls");
         executable(&t.path().join("cargo"),"#!/bin/sh\nprintf '%s\\n' \"$@\" >> \"$CALL_LOG\"\nprintf '%s\\n' END >> \"$CALL_LOG\"\nif [ \"$1\" = \"$FAIL_COMMAND\" ]; then exit 23; fi\n").unwrap();
@@ -30,7 +30,31 @@ fn package_commands_and_failures() {
             .collect();
         if fail.is_empty() {
             assert!(output.status.success());
-            let mut expected = vec![];
+            let mut expected = vec![
+                vec![
+                    "run",
+                    "--locked",
+                    "--quiet",
+                    "--manifest-path",
+                    "tools/ci_contracts/Cargo.toml",
+                    "--",
+                    "language-guard",
+                ]
+                .into_iter()
+                .map(str::to_owned)
+                .collect(),
+                vec![
+                    "test",
+                    "--locked",
+                    "--manifest-path",
+                    "tools/language_inventory/Cargo.toml",
+                    "--test",
+                    "schema_distribution",
+                ]
+                .into_iter()
+                .map(str::to_owned)
+                .collect(),
+            ];
             for (path, name) in [
                 ("adl-schema", "adl-schema"),
                 ("adl-uts", "adl-uts"),
@@ -68,9 +92,10 @@ fn package_commands_and_failures() {
             assert_eq!(
                 calls.len(),
                 match fail {
-                    "test" => 1,
-                    "fmt" => 2,
-                    _ => 3,
+                    "run" => 1,
+                    "test" => 2,
+                    "fmt" => 4,
+                    _ => 5,
                 }
             );
             assert_eq!(calls.last().unwrap()[0], fail);
@@ -114,5 +139,41 @@ fn demo_outputs_preserved() {
             assert_eq!(fs::read_to_string(&file).unwrap(), "keep");
             assert!(dangling.is_symlink() && !dangling.exists() && linked.is_symlink());
         }
+    }
+}
+
+#[test]
+fn recurrence_refusal_stops_public_entrypoints_before_builds() {
+    for script in ["run_cli_ci.sh", "run_package_checks.sh"] {
+        let dir = tempfile::tempdir().unwrap();
+        let log = dir.path().join("calls");
+        executable(
+            &dir.path().join("cargo"),
+            "#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$CALL_LOG\"\nexit 23\n",
+        )
+        .unwrap();
+        executable(
+            &dir.path().join("rustc"),
+            "#!/bin/sh\nprintf '%s\\n' unexpected-rustc >> \"$CALL_LOG\"\nexit 77\n",
+        )
+        .unwrap();
+        let output = Command::new("bash")
+            .arg(root().join("tools/public_adl").join(script))
+            .current_dir(dir.path())
+            .env(
+                "PATH",
+                format!(
+                    "{}:{}",
+                    dir.path().display(),
+                    std::env::var("PATH").unwrap()
+                ),
+            )
+            .env("CALL_LOG", &log)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(23), "{script}");
+        let calls = fs::read_to_string(log).unwrap();
+        assert_eq!(calls.lines().count(), 1, "{script}: {calls}");
+        assert!(calls.contains("language-guard"), "{script}: {calls}");
     }
 }
