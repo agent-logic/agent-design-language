@@ -20,7 +20,7 @@ A known shell consumes its heredoc as executable source; a quoted heredoc passed
 to a data writer remains data. Unquoted command substitutions still execute and
 are inspected. First-line interpreter shebang payloads are separately refused.
 
-The focused suite has 17 native groups and passes under interpreter denial.
+The focused suite has 20 native groups and passes under interpreter denial.
 Independent findings concerning shell stdin modes and dynamic/static find
 execution operands were fixed and regression-covered. Nesting/source bounds
 refuse rather than silently omitting inspection. These are representative
@@ -51,6 +51,12 @@ exceeding a bound refuses. This is not whole-program JavaScript equivalence.
 A shared basename matcher covers interpreter versions, free-threaded Python,
 known interpreter-dependent launchers and executable paths containing spaces.
 Independent findings concerning attached/exact Node options and evaluator-method
-dispatch were fixed and regression-covered. Full argv-chain normalization for
-Rust/JavaScript wrappers and workflow execution-field classification still need
+dispatch were fixed and regression-covered. Rust command chains and JavaScript
+process calls now preserve complete argument order: shell source operands are
+inspected as code, while ordinary data and shell `$0` arguments remain data.
+Rust argument reset and grouped receivers are modeled, including independent
+nested commands in argument expressions. JavaScript exec/execSync shell strings
+are distinguished from spawn/execFile vectors, including import/CommonJS aliases.
+Shell-enabled or unresolved Node process options and unclassified interpreter
+stdin require review. Workflow execution-field classification still needs
 reconciliation; no full-tree or platform acceptance is claimed here.
