@@ -838,7 +838,7 @@ pub fn markdown(inventory: &Value) -> Result<String> {
     Ok(lines.join("\n"))
 }
 pub fn cli(args: &[String]) -> Result<()> {
-    let root = crate::root().canonicalize()?;
+    let (root, args) = crate::repository_context(args)?;
     let mut manifest = root.join("adl/config/validation_lane_selector.public.v1.json");
     let mut families = root.join("adl/config/slow_proof_families.public.v1.json");
     let mut format = "both".to_owned();
@@ -854,7 +854,7 @@ pub fn cli(args: &[String]) -> Result<()> {
     let mut i = 0;
     while i < args.len() {
         if args[i] == "--help" || args[i] == "-h" {
-            println!("usage: validation-inventory [--format json|markdown|both] [--manifest JSON] [--slow-proof-families JSON] [--json-out JSON] [--markdown-out MARKDOWN]");
+            println!("usage: validation-inventory [--repo-root DIR] [--format json|markdown|both] [--manifest JSON] [--slow-proof-families JSON] [--json-out JSON] [--markdown-out MARKDOWN]");
             return Ok(());
         }
         let value = args.get(i + 1).context("missing option value")?;

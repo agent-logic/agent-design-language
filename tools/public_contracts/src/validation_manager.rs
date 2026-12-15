@@ -1027,7 +1027,7 @@ fn absolute(path: &Path) -> Result<std::path::PathBuf> {
 }
 pub fn cli(args: &[String]) -> Result<i32> {
     use std::path::PathBuf;
-    let root = super::root().canonicalize()?;
+    let (root, args) = super::repository_context(args)?;
     let mut manifest = root.join("adl/config/validation_lane_selector.public.v1.json");
     let mut families = root.join("adl/config/slow_proof_families.public.v1.json");
     let mut changed = None;
@@ -1069,7 +1069,7 @@ pub fn cli(args: &[String]) -> Result<i32> {
     while i < args.len() {
         match args[i].as_str() {
             "--help" | "-h" => {
-                println!("usage: validation-manager [--changed-files FILE | --include-working-tree] [--manifest JSON] [--slow-proof-families JSON] [--base REF] [--head REF] [--max-selected-lanes N] [--json] [--report-out JSON] [--run] [--build-action-log-dir DIR] [--aws-spot-owner-runner EXECUTABLE] [--remote-runner nessus --remote-command COMMAND] [--remote-artifact-dir DIR] [--platform-routing] [--validation-platform auto|local|nessus|aws_spot|codebuild|wuji]");
+                println!("usage: validation-manager [--repo-root DIR] [--changed-files FILE | --include-working-tree] [--manifest JSON] [--slow-proof-families JSON] [--base REF] [--head REF] [--max-selected-lanes N] [--json] [--report-out JSON] [--run] [--build-action-log-dir DIR] [--aws-spot-owner-runner EXECUTABLE] [--remote-runner nessus --remote-command COMMAND] [--remote-artifact-dir DIR] [--platform-routing] [--validation-platform auto|local|nessus|aws_spot|codebuild|wuji]");
                 return Ok(0);
             }
             "--include-working-tree" => worktree = true,

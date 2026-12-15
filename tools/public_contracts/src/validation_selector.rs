@@ -548,7 +548,7 @@ fn text(plan: &Plan) -> String {
     out
 }
 pub fn cli(args: &[String]) -> Result<i32> {
-    let root = super::root().canonicalize()?;
+    let (root, args) = super::repository_context(args)?;
     let mut manifest = root.join("adl/config/validation_lane_selector.public.v1.json");
     let mut changed = None;
     let mut base = "origin/main".to_owned();
@@ -568,7 +568,7 @@ pub fn cli(args: &[String]) -> Result<i32> {
     while i < args.len() {
         match args[i].as_str() {
             "--help" | "-h" => {
-                println!("usage: validation-selector [--manifest JSON] [--changed-files FILE | --base REF --head REF] [--include-working-tree] [--json] [--run] [--report-out JSON]");
+                println!("usage: validation-selector [--repo-root DIR] [--manifest JSON] [--changed-files FILE | --base REF --head REF] [--include-working-tree] [--json] [--run] [--report-out JSON]");
                 return Ok(0);
             }
             "--include-working-tree" => worktree = true,
