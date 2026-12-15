@@ -219,7 +219,7 @@ impl Distribution {
             let blob = String::from_utf8(hashed.stdout)?;
             ensure!(
                 blob.trim() == row["git_blob"]
-                    && sha(&bytes) == row["sha256"]
+                    && sha(bytes) == row["sha256"]
                     && Some(bytes.len() as u64) == row["bytes"].as_u64(),
                 "frozen source provenance mismatch"
             );

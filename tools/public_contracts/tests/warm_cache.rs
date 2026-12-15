@@ -23,7 +23,7 @@ fn fixture() -> (tempfile::TempDir, Options) {
         &root.join("project/crates/helper/Cargo.toml"),
         "[package]\nname='helper'\nversion='0.1.0'\n",
     );
-    write(&root.join("project/Cargo.lock"),"version=4\n[[package]]\nname='adl'\nversion='0.1.0'\n[[package]]\nname='helper'\nversion='0.1.0'\n[[package]]\nname='serde'\nversion='1.0.0'\n[[package]]\nname='proc-macro2'\nversion='1.0.0'\n");
+    write(&root.join("project/Cargo.lock"),"version=4\n[[package]]\nname='adl'\nversion='0.1.0'\n[[package]]\nname='helper'\nversion='0.1.0'\n[[package]]\nname='serde'\nversion='1.0.0'\nsource='registry+https://github.com/rust-lang/crates.io-index'\n[[package]]\nname='proc-macro2'\nversion='1.0.0'\nsource='registry+https://github.com/rust-lang/crates.io-index'\n");
     for name in [
         "libserde-abc.rlib",
         "serde-abc.d",
@@ -324,4 +324,36 @@ fn wrapper_skips_cross_device_when_second_filesystem_is_available() {
         "source and destination target are on different filesystems; hardlink warm cache skipped"
     );
     assert_eq!(fs::read_dir(dest.path()).unwrap().count(), 0);
+}
+
+#[test]
+fn nonworkspace_local_path_dependency_outputs_are_not_shared() {
+    let (_dir, options) = fixture();
+    let lock = options.manifest.parent().unwrap().join("Cargo.lock");
+    let mut text = fs::read_to_string(&lock).unwrap();
+    text.push_str("\n[[package]]\nname='local-guard'\nversion='0.1.0'\n");
+    fs::write(lock, text).unwrap();
+    write(
+        &options.source.join("debug/deps/liblocal_guard-aaa.rlib"),
+        "mutable local crate",
+    );
+    write(
+        &options
+            .source
+            .join("debug/.fingerprint/local-guard-aaa/lib-local_guard"),
+        "mutable local fingerprint",
+    );
+    warm(&options).unwrap();
+    assert!(!options
+        .destination
+        .join("debug/deps/liblocal_guard-aaa.rlib")
+        .exists());
+    assert!(!options
+        .destination
+        .join("debug/.fingerprint/local-guard-aaa/lib-local_guard")
+        .exists());
+    assert!(options
+        .destination
+        .join("debug/deps/libserde-abc.rlib")
+        .exists());
 }

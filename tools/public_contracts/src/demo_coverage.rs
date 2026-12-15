@@ -308,8 +308,8 @@ pub fn audit(root: &Path) -> Result<()> {
         let state = status(&row["Status"])?;
         let indexed = status(&reference["Status"])?;
         ensure!(
-            !(state == "accepted" && indexed != "accepted")
-                && !(state != "accepted" && indexed == "accepted" && row["Demo ID"] != "D9"),
+            !(state == "accepted" && indexed != "accepted"
+                || state != "accepted" && indexed == "accepted" && row["Demo ID"] != "D9"),
             "demo/index acceptance mismatch"
         );
         ensure!(

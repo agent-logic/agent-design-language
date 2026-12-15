@@ -8,6 +8,14 @@ pub const PACKAGES: [(&str, &str); 5] = [
     ("adl-compiler", "adl-v2/crates/adl-compiler"),
     ("adl-legacy-contracts", "adl-legacy-contracts"),
 ];
+fn source_guarded_output(repo: &Path, output: &Path) -> Result<PathBuf> {
+    ensure!(!output.exists(), "proof output already exists");
+    adl_ci_contracts::languages::check(repo)
+        .map_err(anyhow::Error::msg)
+        .context("source language guard refused")?;
+    fs::create_dir_all(output)?;
+    Ok(fs::canonicalize(output)?)
+}
 pub fn resources(package: &Path) -> Result<Value> {
     let pin: Value = serde_json::from_slice(&fs::read(package.join("resources-pin.json"))?)?;
     let mut files = archive::walk(&package.join("resources"))?;
@@ -92,7 +100,11 @@ pub fn run(output: &Path) -> Result<Value> {
         .to_owned();
     let mut status = vec!["status", "--porcelain", "--"];
     status.extend(PACKAGES.iter().map(|(_, p)| *p));
-    status.extend(["tools/public_adl", "tools/public_contracts"]);
+    status.extend([
+        "tools/public_adl",
+        "tools/public_contracts",
+        "tools/ci_contracts",
+    ]);
     ensure!(
         git(&status)?.is_empty(),
         "Commit package and qualification sources before candidate proof."
@@ -101,9 +113,11 @@ pub fn run(output: &Path) -> Result<Value> {
         Path::new("/usr/bin/sandbox-exec").is_file(),
         "This qualification requires macOS sandbox-exec; no unenforced fallback."
     );
-    ensure!(!output.exists(), "proof output already exists");
-    fs::create_dir_all(output)?;
-    let output = fs::canonicalize(output)?;
+    ensure!(
+        git(&["status", "--porcelain", "--untracked-files=no"])?.is_empty(),
+        "Commit all tracked language-guard inputs before exact-head qualification."
+    );
+    let output = source_guarded_output(&repo, output)?;
     let tool = |name: &str| -> Result<PathBuf> {
         let o = checked(Command::new("rustup").args(["which", name]))?;
         Ok(fs::canonicalize(text(&o).0.trim())?)
@@ -169,7 +183,10 @@ pub fn run(output: &Path) -> Result<Value> {
             .map(|(p, b)| (p.strip_prefix(&format!("{name}/")).unwrap().to_owned(), b))
             .collect();
         archive::extract(&package_files, &vendor.join(name))?;
-        artifacts.push(json!({"package":name,"version":version,"source":source,"artifact":artifact,"sha256":archive::digest(&output.join(&artifact))?,"manifest_normalization":"standalone workspace; existing sibling public dependencies retained"}));
+        adl_ci_contracts::languages::check_package(&vendor.join(name))
+            .map_err(anyhow::Error::msg)
+            .with_context(|| format!("packaged language guard refused: {name}"))?;
+        artifacts.push(json!({"package":name,"version":version,"source":source,"artifact":artifact,"sha256":archive::digest(&output.join(&artifact))?,"language_guard":"passed","manifest_normalization":"standalone workspace; existing sibling public dependencies retained"}));
         versions.insert(name, version);
     }
     let uts = resources(&vendor.join("adl-uts"))?;
@@ -366,10 +383,40 @@ pub fn run(output: &Path) -> Result<Value> {
         ],
         &["failed to select a version"],
     )?);
-    let report = json!({"schema":"adl.public.install-proof.v1","source_revision":head,"packages":artifacts,"consumer":consumer_report,"uts_resources":uts,"dependency_lock":{"path":"consumer.Cargo.lock","sha256":archive::digest(&output.join("consumer.Cargo.lock"))?},"toolchain_versions":toolchain_versions,"sandbox":"macOS sandbox-exec: network, home and producer source denied; toolchain/public registry allowed","negative_cases":probes,"interpreter_denial_probes":interpreter_probes,"negative_expected":5,"negative_executed":5,"public_packages_consumed":5,"execution_authority_claimed":false,"registry_publication_claimed":false});
+    let report = json!({"schema":"adl.public.install-proof.v1","source_revision":head,"source_language_guard":"passed","packages":artifacts,"consumer":consumer_report,"uts_resources":uts,"dependency_lock":{"path":"consumer.Cargo.lock","sha256":archive::digest(&output.join("consumer.Cargo.lock"))?},"toolchain_versions":toolchain_versions,"sandbox":"macOS sandbox-exec: network, home and producer source denied; toolchain/public registry allowed","negative_cases":probes,"interpreter_denial_probes":interpreter_probes,"negative_expected":5,"negative_executed":5,"public_packages_consumed":5,"execution_authority_claimed":false,"registry_publication_claimed":false});
     fs::write(
         output.join("report.json"),
         format!("{}\n", serde_json::to_string_pretty(&report)?),
     )?;
     Ok(report)
+}
+
+#[cfg(test)]
+mod language_tests {
+    use super::*;
+    #[test]
+    fn source_refusal_precedes_output_creation() {
+        let dir = tempfile::tempdir().unwrap();
+        let repo = dir.path().join("checkout");
+        fs::create_dir(&repo).unwrap();
+        checked(Command::new("git").args(["init", "-q"]).arg(&repo)).unwrap();
+        fs::write(repo.join("README.md"), "public fixture\n").unwrap();
+        fs::write(repo.join("bad.py"), "print(1)\n").unwrap();
+        checked(Command::new("git").arg("-C").arg(&repo).args(["add", "."])).unwrap();
+        let output = dir.path().join("proof");
+        assert!(source_guarded_output(&repo, &output)
+            .unwrap_err()
+            .to_string()
+            .contains("source language guard refused"));
+        assert!(!output.exists());
+        checked(
+            Command::new("git")
+                .arg("-C")
+                .arg(&repo)
+                .args(["rm", "-f", "bad.py"]),
+        )
+        .unwrap();
+        assert!(source_guarded_output(&repo, &output).unwrap().is_dir());
+        assert!(source_guarded_output(&repo, &output).is_err());
+    }
 }

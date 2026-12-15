@@ -283,8 +283,7 @@ fn rust_inventory(
     Ok(Value::Object(result))
 }
 fn record(
-    path: &str,
-    kind: &str,
+    identity: (&str, &str),
     lane: Option<&str>,
     owner: Option<String>,
     resource: Option<&str>,
@@ -292,6 +291,7 @@ fn record(
     mut features: Vec<String>,
     mut families: Vec<String>,
 ) -> Value {
+    let (path, kind) = identity;
     features.sort();
     families.sort();
     json!({"path":path,"surface_kind":kind,"lane_class":lane,"owner":owner,"resource_class":resource,"proof_role":role,"feature_requirements":features,"slow_proof_families":families})
@@ -393,8 +393,7 @@ fn surfaces(
             for path in files {
                 if globs.matches(path, array(lane, "path_hints")?)? {
                     records.push(record(
-                        path,
-                        "manifest_surface",
+                        (path, "manifest_surface"),
                         Some(class),
                         owner(path, manifest, rules, globs)?,
                         resource(class),
@@ -417,8 +416,7 @@ fn surfaces(
         let path = path.as_str().context("invalid Rust path")?;
         if globs.matches(path, rust_hints)? {
             records.push(record(
-                path,
-                "rust_validation_surface",
+                (path, "rust_validation_surface"),
                 Some("fast_unit"),
                 owner(path, manifest, rules, globs)?,
                 Some("normal"),
@@ -439,8 +437,7 @@ fn surfaces(
             .context("invalid source path")?;
         if name.starts_with("demo_") && (path.ends_with(".sh") || path.ends_with(".py")) {
             records.push(record(
-                path,
-                "demo_proof_surface",
+                (path, "demo_proof_surface"),
                 Some("integration_worktree"),
                 owner(path, manifest, rules, globs)?,
                 Some("expensive"),
@@ -475,8 +472,7 @@ fn surfaces(
                     || name.starts_with("run_") && tokens.iter().any(|token| name.contains(token)))
             {
                 records.push(record(
-                    path,
-                    kind,
+                    (path, kind),
                     None,
                     owner(path, manifest, rules, globs)?,
                     Some("normal"),
@@ -503,8 +499,7 @@ fn surfaces(
                     .filter_map(|id| feature_map.get(id).cloned()),
             );
             records.push(record(
-                path,
-                "slow_proof_surface",
+                (path, "slow_proof_surface"),
                 Some("release_gate"),
                 owner(path, manifest, rules, globs)?,
                 Some("expensive"),
@@ -515,8 +510,7 @@ fn surfaces(
         }
         if globs.matches(path, array(rules, "coverage_only_patterns")?)? {
             records.push(record(
-                path,
-                "coverage_only_surface",
+                (path, "coverage_only_surface"),
                 Some("release_gate"),
                 owner(path, manifest, rules, globs)?,
                 Some("expensive"),
@@ -527,8 +521,7 @@ fn surfaces(
         }
         if globs.matches(path, &release)? {
             records.push(record(
-                path,
-                "release_gate_surface",
+                (path, "release_gate_surface"),
                 Some("release_gate"),
                 owner(path, manifest, rules, globs)?,
                 Some("expensive"),

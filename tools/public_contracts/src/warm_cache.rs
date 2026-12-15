@@ -76,7 +76,10 @@ fn prefixes(manifest: &Path) -> Result<BTreeSet<String>> {
             .get("name")
             .and_then(|v| v.as_str())
             .context("package name missing")?;
-        if !workspace.contains(name) {
+        // Lockfile entries without a source are local packages, including path
+        // dependencies outside explicit workspace membership. Their mutable
+        // outputs must never be shared between copied checkouts.
+        if package.get("source").and_then(|v| v.as_str()).is_some() && !workspace.contains(name) {
             result.insert(name.replace('-', "_"));
         }
     }

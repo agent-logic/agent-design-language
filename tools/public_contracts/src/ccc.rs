@@ -25,7 +25,7 @@ fn portable(text: &str) -> Result<()> {
     Ok(())
 }
 fn number(twice: u64) -> Value {
-    if twice % 2 == 0 {
+    if twice.is_multiple_of(2) {
         json!(twice / 2)
     } else {
         json!(twice as f64 / 2.0)

@@ -118,3 +118,69 @@ fn os_sandbox_enforces_read_and_network_denials() {
     assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
     denied(&["/bin/cat", sibling.to_str().unwrap()]);
 }
+
+#[test]
+fn language_guard_report_denominators_cannot_be_omitted_or_partial() {
+    use serde_json::json;
+    let valid = json!({"source_language_guard":"passed", "packages":[
+        {"language_guard":"passed"},{"language_guard":"passed"},{"language_guard":"passed"},
+        {"language_guard":"passed"},{"language_guard":"passed"}
+    ]});
+    install_validator::validate_language_guards(&valid).unwrap();
+    for value in [
+        json!(null),
+        json!({}),
+        json!({"source_language_guard":"passed","packages":[]}),
+    ] {
+        assert!(install_validator::validate_language_guards(&value).is_err());
+    }
+    let mut missing_source = valid.clone();
+    missing_source
+        .as_object_mut()
+        .unwrap()
+        .remove("source_language_guard");
+    assert!(install_validator::validate_language_guards(&missing_source).is_err());
+    for index in 0..5 {
+        for status in [json!(null), json!("failed"), json!("not_run"), json!(true)] {
+            let mut bad = valid.clone();
+            bad["packages"][index]["language_guard"] = status;
+            assert!(install_validator::validate_language_guards(&bad).is_err());
+        }
+    }
+}
+
+#[test]
+fn package_payload_inspection_ignores_claimed_markers_and_checks_actual_bytes() {
+    use adl_public_contracts::archive;
+    use std::collections::BTreeMap;
+    let dir = tempfile::tempdir().unwrap();
+    let artifact = dir.path().join("package.tar");
+    let mut files = BTreeMap::from([(
+        "pkg/README.md".into(),
+        (b"# History\n```sh\npython3 old.py\n```\n".to_vec(), 0o644),
+    )]);
+    fs::write(&artifact, archive::pack(&files).unwrap()).unwrap();
+    install_validator::validate_package_language_payload(&artifact).unwrap();
+    for (path, bytes) in [
+        ("pkg/tool.py", b"print(1)\n".as_slice()),
+        ("pkg/renamed", b"#!/usr/bin/ruby\nputs 1\n".as_slice()),
+        ("pkg/opaque", b"\x7fELF\0\0".as_slice()),
+        ("pkg/hidden", b"PK\x03\x04payload".as_slice()),
+    ] {
+        files.insert(path.into(), (bytes.to_vec(), 0o644));
+        fs::write(&artifact, archive::pack(&files).unwrap()).unwrap();
+        assert!(
+            install_validator::validate_package_language_payload(&artifact).is_err(),
+            "{path}"
+        );
+        files.remove(path);
+    }
+    fs::OpenOptions::new()
+        .write(true)
+        .truncate(true)
+        .open(&artifact)
+        .unwrap()
+        .set_len(64 * 1024 * 1024 + 1)
+        .unwrap();
+    assert!(install_validator::validate_package_language_payload(&artifact).is_err());
+}
