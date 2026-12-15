@@ -49,14 +49,13 @@ fn process_options(node: Node<'_>, bytes: &[u8], findings: &mut Vec<String>) {
             "string" => literal(n, bytes),
             _ => None,
         });
-        if name.is_none() || name.as_deref() == Some("shell") {
-            if name.as_deref() != Some("shell")
-                || !property
+        if name.is_none()
+            || (name.as_deref() == Some("shell")
+                && property
                     .child_by_field_name("value")
-                    .is_some_and(|v| v.kind() == "false")
-            {
-                findings.push("JavaScript process shell/options boundary requires review".into());
-            }
+                    .is_none_or(|v| v.kind() != "false"))
+        {
+            findings.push("JavaScript process shell/options boundary requires review".into());
         }
     }
 }
@@ -262,16 +261,22 @@ fn bindings(
         bindings(child, bytes, names, namespaces);
     }
 }
+struct ProcessBindings<'a> {
+    names: &'a BTreeSet<String>,
+    shell_names: &'a BTreeSet<String>,
+    namespaces: &'a BTreeSet<String>,
+}
 fn inspect_node(
     node: Node<'_>,
     bytes: &[u8],
-    names: &BTreeSet<String>,
-    shell_names: &BTreeSet<String>,
+    processes: &ProcessBindings<'_>,
     findings: &mut Vec<String>,
-    namespaces: &BTreeSet<String>,
     evaluators: &BTreeMap<String, u8>,
     embedded: usize,
 ) {
+    let names = processes.names;
+    let shell_names = processes.shell_names;
+    let namespaces = processes.namespaces;
     if ["member_expression", "subscript_expression"].contains(&node.kind()) {
         if let Some(object) = node.child_by_field_name("object") {
             let property = if node.kind() == "member_expression" {
@@ -433,16 +438,7 @@ fn inspect_node(
     }
     let mut cursor = node.walk();
     for child in node.named_children(&mut cursor) {
-        inspect_node(
-            child,
-            bytes,
-            names,
-            shell_names,
-            findings,
-            namespaces,
-            evaluators,
-            embedded,
-        );
+        inspect_node(child, bytes, processes, findings, evaluators, embedded);
     }
 }
 fn inspect_at(source: &str, embedded: usize) -> Vec<String> {
@@ -517,10 +513,12 @@ fn inspect_at(source: &str, embedded: usize) -> Vec<String> {
     inspect_node(
         tree.root_node(),
         source.as_bytes(),
-        &names,
-        &shell_names,
+        &ProcessBindings {
+            names: &names,
+            shell_names: &shell_names,
+            namespaces: &namespaces,
+        },
         &mut findings,
-        &namespaces,
         &evaluators,
         embedded,
     );
