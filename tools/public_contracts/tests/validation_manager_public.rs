@@ -408,3 +408,50 @@ fn tiny_docs_remote_request_is_rejected_before_execution_or_logs() {
     assert!(!tmp.path().join("must-not-exist").exists());
     assert!(!String::from_utf8_lossy(&output.stdout).contains("must-not-run"));
 }
+
+#[test]
+fn exact_retained_private_and_fanout_vectors_cannot_reactivate_retired_planners() {
+    let fixture: Value = serde_json::from_str(include_str!(
+        "fixtures/validation_manager/public_refusals.json"
+    ))
+    .unwrap();
+    assert_eq!(
+        fixture["schema"],
+        "adl.validation_manager.public_correspondence.v1"
+    );
+    let cases = fixture["cases"].as_array().unwrap();
+    assert_eq!(cases.len(), 12);
+    let tmp = tempfile::tempdir().unwrap();
+    for case in cases {
+        let paths: Vec<_> = case["paths"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|v| v.as_str().unwrap())
+            .collect();
+        assert_eq!(
+            case["current_contract"],
+            "escalation_required_without_private_planner"
+        );
+        let p = profile(&paths, tmp.path(), &[]);
+        assert_eq!(p["status"], "escalation_required", "{}", case["name"]);
+        assert_eq!(p["pr_publication_sufficient"], false);
+        assert_eq!(p["validation_split"]["fast_lane"]["runnable"], false);
+        assert_eq!(p["validation_split"]["fail_closed"]["required"], true);
+        assert_eq!(p["slow_proof_families"], json!([]));
+        assert!(p["diagnostics"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|d| d["code"] == "unmapped_review_requires_escalation"
+                || d["code"] == "release_gate_review_requires_escalation"));
+        assert!(!lanes(&p).contains("rust_pr_fast"));
+        assert!(!lanes(&p).contains("csdlc_v2_standalone"));
+        assert!(!lanes(&p).contains("ci_path_policy_contracts"));
+        assert!(p["validation_dag"]["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|n| n["status"] != "disposition_recorded"));
+    }
+}
