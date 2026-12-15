@@ -459,5 +459,15 @@ discards remote script bytes and deletes only its own disposable build-helper
 copy; the controller still finishes its clock/display path. The three groups
 and existing helper/encoder groups pass under interpreter denial and strict
 Clippy; independent review found no actionable findings. No remote script ran.
-Transport-failure and portable-result Python paths and remote bootstrap remain
-unqualified; the source-build route requires Rust/Cargo locally.
+Portable-result Python paths and remote bootstrap remain unqualified; the
+source-build route requires Rust/Cargo locally.
+
+The local transport-failure writer now uses the native helper as well. Its
+eleven-field payload, unobserved-cleanup status and full-path masking preserve
+the original contract; 24 original/native output files match byte for byte.
+The actual-controller fixtures cover successful fetch, fetch failure after
+successful transport (exit without fallback), and failed transport with failed
+fetch (native fallback retaining the transport exit). Eighteen helper/controller
+groups pass under interpreter denial and strict Clippy. Independent review
+found no actionable findings. These fake-SSH cases do not execute remote script
+bytes or qualify remote cleanup, portable execution or a Linux bootstrap.

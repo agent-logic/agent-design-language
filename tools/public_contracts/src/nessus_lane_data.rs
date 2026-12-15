@@ -17,7 +17,11 @@ pub fn redact_text(bytes: &[u8]) -> String {
     )
 }
 
-pub(crate) fn redact_string(mut text: String) -> String {
+pub(crate) fn redact_string(text: String) -> String {
+    redact_string_with_paths(text, true)
+}
+
+pub(crate) fn redact_string_with_paths(mut text: String, keep_basename: bool) -> String {
     use regex::Regex;
     static WORD: std::sync::LazyLock<Regex> =
         std::sync::LazyLock::new(|| Regex::new(r"^[\p{L}\p{N}_]$").expect("word category regex"));
@@ -82,11 +86,15 @@ pub(crate) fn redact_string(mut text: String) -> String {
             }
             output.push_str(&text[copied..payload_start]);
             if *replacement == "<machine-path-redacted>" {
-                let name = capture[0]
-                    .split('/')
-                    .rfind(|v| !v.is_empty() && *v != ".")
-                    .unwrap_or("");
-                output.push_str(&format!("<machine-path-redacted>/{name}"));
+                output.push_str("<machine-path-redacted>");
+                if keep_basename {
+                    let name = capture[0]
+                        .split('/')
+                        .rfind(|v| !v.is_empty() && *v != ".")
+                        .unwrap_or("");
+                    output.push('/');
+                    output.push_str(name);
+                }
             } else {
                 capture.expand(replacement, &mut output);
             }
@@ -233,6 +241,9 @@ pub fn rewrite(command: &str, changed: &Path) -> Result<String> {
 }
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action, path, fields @ ..] if action == "write-transport-failure" => {
+            crate::nessus_summary::write_transport_failure(Path::new(path), fields)?;
+        }
         [action, root] if action == "self-executable" => {
             ensure!(crate::root().canonicalize()? == Path::new(root).canonicalize()?, "native data helper belongs to a different source checkout");
             println!("{}", std::env::current_exe()?.canonicalize()?.to_str().context("native data helper path is not UTF-8")?);
@@ -267,7 +278,7 @@ pub fn cli(args: &[String]) -> Result<()> {
             println!("{}", rewrite(command, Path::new(path))?)
         }
         _ => anyhow::bail!(
-            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
+            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | write-transport-failure OUTPUT 11_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
         ),
     }
     Ok(())

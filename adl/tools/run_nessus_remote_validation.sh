@@ -852,105 +852,10 @@ fetch_logs_tarball() {
 
 write_transport_failure_summary() {
   local destination="$1"
-  python3 - <<'PY' \
+  "$LOCAL_NATIVE_HELPER" nessus-lane-data write-transport-failure \
     "$destination" "$RUN_ID" "$RUN_EXIT" "$COMMAND_STRING" "$EXECUTOR" "$HOST" "$SSH_USER" \
     "$REMOTE_ROOT" "$REMOTE_SUMMARY_PATH" "$REMOTE_RUN_ROOT" "$REPO_URL" "$GIT_REF"
-import json
-import sys
-
-(
-    destination,
-    run_id,
-    exit_code,
-    command,
-    executor,
-    host,
-    ssh_user,
-    remote_root,
-    remote_summary_path,
-    remote_run_root,
-    repo_url,
-    git_ref,
-) = sys.argv[1:]
-
-payload = {
-    "schema_version": "adl.remote_validation_run.v1",
-    "runner": "nessus",
-    "run_id": run_id,
-    "status": "failed",
-    "exit_code": int(exit_code),
-    "failure_class": "provider_availability",
-    "cleanup": {
-        "attempted": False,
-        "complete": False,
-        "detail": "transport failed before remote process cleanup could be observed",
-    },
-    "command": command,
-    "repo_url": repo_url,
-    "git_ref": git_ref,
-    "resolved_commit": "unknown",
-    "remote_root": remote_root,
-    "run_root": remote_run_root,
-    "repo_dir": f"{remote_root}/agent-design-language",
-    "target_dir": f"{remote_root}/cache/target",
-    "sccache_dir": f"{remote_root}/cache/sccache",
-    "started_at": "unknown",
-    "finished_at": "unknown",
-    "elapsed_seconds": 0,
-    "transport_failure": {
-        "executor": executor,
-        "host": host,
-        "ssh_user": ssh_user,
-        "summary_fetch_failed": True,
-        "expected_remote_summary_path": remote_summary_path,
-    },
-    "logs": {
-        "host_facts": "not_available",
-        "rustc_version": "not_available",
-        "cargo_version": "not_available",
-        "sccache_version": "not_available",
-        "apt_update": "not_available",
-        "git_fetch": "not_available",
-        "git_checkout": "not_available",
-        "command": "not_available",
-        "sccache_stats": "not_available",
-        "windows_identity": "not_available",
-        "wsl_identity": "not_available",
-    },
-    "cache_status": {
-        "target_dir": f"{remote_root}/cache/target",
-        "sccache_dir": f"{remote_root}/cache/sccache",
-        "sccache_stats_log": "not_available",
-    },
-    "apt_sources_list": "unknown",
-    "apt_kubernetes_list": "unknown",
 }
-
-def redact(value):
-    import re
-    if isinstance(value, dict):
-        return {key: redact(item) for key, item in value.items()}
-    if isinstance(value, list):
-        return [redact(item) for item in value]
-    if isinstance(value, str):
-        value = re.sub(r"/(?:Users|Volumes|private|tmp|root|home|var/folders)/[^\s,\"]*", "<machine-path-redacted>", value)
-        value = re.sub(r"arn:aws:[^\s,\"]*", "<aws-arn-redacted>", value)
-        value = re.sub(r"\b\d{12}\b", "<account-id-redacted>", value)
-        value = re.sub(r"\bi-[0-9a-f]{8,17}\b", "<instance-id-redacted>", value)
-        value = re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "<ip-address-redacted>", value)
-        value = re.sub(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b", "<aws-access-key-redacted>", value)
-        value = re.sub(r"(?i)\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+", r"\1 <credential-redacted>", value)
-        value = re.sub(r"\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\b", "<github-token-redacted>", value)
-        value = re.sub(r"(?i)\b(?:AWS_SECRET_ACCESS_KEY|GITHUB_TOKEN|OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY)\s*[:=]\s*[^\s,\"']+", "<secret-assignment-redacted>", value)
-        value = re.sub(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", "<private-key-redacted>", value, flags=re.DOTALL)
-    return value
-
-with open(destination, "w", encoding="utf-8") as handle:
-    json.dump(redact(payload), handle, indent=2, sort_keys=True)
-    handle.write("\n")
-PY
-}
-
 # Resolve once from this source checkout. The cached executable is a data helper,
 # not an installed lifecycle owner; no PATH or interpreter fallback is selected.
 BUILT_NATIVE_HELPER="$(cargo run --locked --quiet --jobs 1 \

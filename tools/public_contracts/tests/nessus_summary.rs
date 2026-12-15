@@ -1,5 +1,5 @@
 //! Staged summary correspondence; no remote executor or owner admission.
-use adl_public_contracts::nessus_summary::summary;
+use adl_public_contracts::nessus_summary::{summary, transport_failure};
 use serde_json::Value;
 use std::{fs, process::Command};
 
@@ -118,4 +118,44 @@ fn summary_cli_writes_json_only_to_requested_file_and_refuses_bad_fields() {
     assert!(result.stdout.is_empty());
     assert_eq!(fs::read_to_string(&out).unwrap(), "retained");
     assert!(summary(&args[..25], None).is_err());
+}
+
+#[test]
+fn transport_failure_preserves_availability_schema_and_hides_entire_paths() {
+    let args: Vec<String> = [
+        "run",
+        "7",
+        "printf fixture\r\nnext",
+        "ssh",
+        "192.0.2.1",
+        "fixture-user",
+        "/root/remote",
+        "/root/remote/logs/run/summary.json",
+        "/root/remote/transient/run",
+        "https://example.invalid/repo.git",
+        "origin/main",
+    ]
+    .into_iter()
+    .map(String::from)
+    .collect();
+    let p = transport_failure(&args).unwrap();
+    assert_eq!(p["status"], "failed");
+    assert_eq!(p["exit_code"], 7);
+    assert_eq!(p["failure_class"], "provider_availability");
+    assert_eq!(p["command"], "printf fixture\r\nnext");
+    assert_eq!(p["remote_root"], "<machine-path-redacted>");
+    assert_eq!(p["transport_failure"]["host"], "<ip-address-redacted>");
+    assert_eq!(p["transport_failure"]["summary_fetch_failed"], true);
+    assert_eq!(p["cleanup"]["attempted"], false);
+    assert_eq!(p["cleanup"]["complete"], false);
+    assert_eq!(p["elapsed_seconds"], 0);
+    assert_eq!(p["started_at"], "unknown");
+    assert_eq!(p["logs"].as_object().unwrap().len(), 11);
+    assert!(p["logs"]
+        .as_object()
+        .unwrap()
+        .values()
+        .all(|v| v == "not_available"));
+    assert!(p.get("builder_image").is_none());
+    assert!(transport_failure(&args[..10]).is_err());
 }
