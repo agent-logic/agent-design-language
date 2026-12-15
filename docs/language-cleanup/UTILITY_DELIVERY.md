@@ -381,3 +381,17 @@ original interface assertions remain. The complete CI contract suite passed
 Clippy and formatting checks passed. This repairs the caller proof only. The
 legacy manager scenarios, remaining interpreter callers and supported-platform
 acceptance remain part of the full #1352 obligation.
+
+## Nessus local portable-plan extraction
+
+The remote runner's eight local portable-plan field reads now use the native
+metadata helper. Strings, positive resource budgets and optional cancellation
+paths retain their validated-plan values; malformed types explicitly refuse.
+Thirty-two original-expression/native stdout comparisons match, including
+quotes, Unicode, newlines and missing/null cancellation. Five helper groups pass
+under OS interpreter denial and strict Clippy passes. The actual wrapper also
+consumed the native fields under denial, then intentionally refused an invalid
+executor before creating or launching a remote script, using a synthetic plan
+producer. No remote job ran. Pre-toolchain resource, summary, timeout and artifact
+Python inside the remote execution path remains unresolved; this partial port
+does not establish runner or supported-platform acceptance.

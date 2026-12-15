@@ -1,7 +1,28 @@
 //! Local command metadata only; never launches a remote runner.
 use anyhow::{ensure, Context, Result};
 use serde_json::Value;
-use std::{fs, path::Path};
+use std::{fs, io::Read, path::Path};
+pub fn portable_field(plan: &Value, field: &str) -> Result<String> {
+    match field {
+        "shell_command" | "source_ref" | "revision" | "fallback" => Ok(plan[field]
+            .as_str()
+            .context("portable plan field must be a string")?
+            .into()),
+        "cancellation_file" => match plan.get(field) {
+            None | Some(Value::Null) => Ok(String::new()),
+            Some(Value::String(value)) => Ok(value.clone()),
+            _ => anyhow::bail!("portable cancellation file must be a string or null"),
+        },
+        "cpu_cores" | "memory_mib" | "timeout_seconds" => {
+            let value = plan["resource_budget"][field]
+                .as_u64()
+                .filter(|v| *v > 0)
+                .context("portable resource budget must be a positive integer")?;
+            Ok(value.to_string())
+        }
+        _ => anyhow::bail!("unknown portable plan field"),
+    }
+}
 pub fn selected(profile: &Value) -> Result<String> {
     let empty = Vec::new();
     let run = match profile.get("run") {
@@ -39,6 +60,11 @@ pub fn rewrite(command: &str, changed: &Path) -> Result<String> {
 }
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action, field] if action == "portable-field" => {
+            let mut input = String::new();
+            std::io::stdin().read_to_string(&mut input)?;
+            println!("{}", portable_field(&serde_json::from_str(&input)?, field)?);
+        }
         [action, path] if action == "selected" => {
             println!("{}", selected(&serde_json::from_slice(&fs::read(path)?)?)?)
         }
@@ -46,7 +72,7 @@ pub fn cli(args: &[String]) -> Result<()> {
             println!("{}", rewrite(command, Path::new(path))?)
         }
         _ => anyhow::bail!(
-            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES"
+            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON"
         ),
     }
     Ok(())
