@@ -306,3 +306,11 @@ malformed lane arrays conservatively refuse. Three native groups and actual
 wrapper planning pass under interpreter denial. These helpers only construct
 metadata; no remote execution occurred. The historical fake-remote integration
 suite still has Python obligations and is not claimed as passing here.
+
+`worktree-issue-states` replaces the worktree cleanup utility's inline JSON
+parser. Greedy array extraction, record order and case-normalized states remain;
+nonpositive or noninteger identities conservatively supply no state. Cleanup
+policy is unchanged. Two native groups and the original temporary-repository
+cleanup assertions pass under interpreter denial. The exact-source original
+regression also passes. Tests touch only their own temporary repositories; this
+is not authorization or evidence of actual project worktree cleanup.

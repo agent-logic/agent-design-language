@@ -378,6 +378,32 @@
       },
       "replacement": "tools/public_contracts/src/nessus_lane_data.rs",
       "disposition": "Both inline Python metadata helpers ported natively: selected local command cardinality and changed-file transfer command construction. 34 original/native stdout and pass/refusal comparisons match across quoting/repetition/Unicode/empty+binary data. Three native groups and actual current wrapper planning PASS under interpreter denial. Nonstring command values and malformed arrays conservatively refuse. Independent review clean. No --run, remote executor, provider, model or cloud operation performed; historical fake-remote integration remains Python-dependent and unverified."
+    },
+    {
+      "path": "adl/tools/worktree_prune.sh",
+      "mode": "100755",
+      "blob": "c7de1436b28a2fc0403ae4f765a48c48f49fe198",
+      "bytes": 14826,
+      "sha256": "a45f71db4c4f8ce5303c5e3dceae304470d24f204e35340b9b9027878b2d0a24",
+      "preservation": {
+        "revision": "3182e8eaed",
+        "path": "adl/tools/worktree_prune.sh"
+      },
+      "replacement": "tools/public_contracts/src/worktree_issue_states.rs",
+      "disposition": "Inline Python issue-state parser replaced natively; cleanup policy unchanged. Greedy array extraction, order, state case normalization retained. Nonpositive/noninteger identities conservatively ignored so malformed identities cannot supply closure. Two native groups and unchanged temporary-repository cleanup assertions PASS under interpreter denial; original exact-source regression also PASS. Isolated fixture copies explicit Cargo manifests/source, no real project worktree cleanup. Independent review clean."
+    },
+    {
+      "path": "adl/tools/test_worktree_prune.sh",
+      "mode": "100755",
+      "blob": "a1e1ae54d1f46a6ea2e55aab2a3e505a7ac575c2",
+      "bytes": 6557,
+      "sha256": "4750171cabff1f2116058cb09982cb7ffb30e2eb47dff01929abbf754500d490",
+      "preservation": {
+        "revision": "3182e8eaed",
+        "path": "adl/tools/test_worktree_prune.sh"
+      },
+      "replacement": "tools/public_contracts/src/worktree_issue_states.rs",
+      "disposition": "Inline Python issue-state parser replaced natively; cleanup policy unchanged. Greedy array extraction, order, state case normalization retained. Nonpositive/noninteger identities conservatively ignored so malformed identities cannot supply closure. Two native groups and unchanged temporary-repository cleanup assertions PASS under interpreter denial; original exact-source regression also PASS. Isolated fixture copies explicit Cargo manifests/source, no real project worktree cleanup. Independent review clean."
     }
   ],
   "remaining_python_exception_budget": {

@@ -31,6 +31,9 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "worktree-issue-states" {
+        return adl_public_contracts::worktree_issue_states::cli(&a[1..]);
+    }
     if action == "nessus-lane-data" {
         if let Err(error) = adl_public_contracts::nessus_lane_data::cli(&a[1..]) {
             eprintln!("run_validation_manager_nessus_lane: {error:#}");

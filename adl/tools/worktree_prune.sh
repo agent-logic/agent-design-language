@@ -102,31 +102,7 @@ load_issue_states() {
     rm -f "$issue_json_tmp"
   fi
   [[ -n "$source_json" ]] || return 0
-  ADL_WORKTREE_PRUNE_ISSUE_JSON="$source_json" python3 - "$issue_states_file" <<'PY'
-import json
-import os
-import re
-import sys
-
-out = sys.argv[1]
-raw = os.environ.get("ADL_WORKTREE_PRUNE_ISSUE_JSON", "")
-match = re.search(r"(\[\s*\{.*\}\s*\])", raw, flags=re.S)
-if not match:
-    raise SystemExit(0)
-try:
-    issues = json.loads(match.group(1))
-except json.JSONDecodeError:
-    raise SystemExit(0)
-with open(out, "w", encoding="utf-8") as handle:
-    for issue in issues:
-        number = issue.get("number")
-        state = issue.get("state")
-        if isinstance(state, str):
-            state = state.lower()
-        if number is None or state not in {"open", "closed"}:
-            continue
-        handle.write(f"{number}|{state}\n")
-PY
+  ADL_WORKTREE_PRUNE_ISSUE_JSON="$source_json" cargo run --locked --quiet --manifest-path "$script_dir/../../tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- worktree-issue-states > "$issue_states_file"
 }
 
 issue_state_for() {
