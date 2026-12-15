@@ -134,6 +134,23 @@ added. `git diff --check` and independent source-grounded review complement the
 native tests. CI integration and later interpreter-free platform qualification
 remain separate evidence.
 
+## #1352 continuation and proof boundaries
+
+#1345–#1351 checkpoint closure does not establish final interpreter-free delivery.
+In particular, #1351's [merged checkpoint](https://github.com/agent-logic/agent-design-language/pull/1363)
+explicitly transfers unfinished Python and embedded callers to #1352. The
+[native analysis contracts](NATIVE_ANALYSIS_CONTRACTS.md) record subsequent ports;
+the [guard boundaries](NATIVE_GUARD_BOUNDARIES.md) distinguish executable syntax
+from documentary text and retain unresolved classifications.
+
+The [macOS arm64 component packet](proof/macos-arm64-7bfcf7.json) pins source
+`7bfcf7c466c65999d0ecc33a43b0102be736adbf`, its five package hashes and actual
+interpreter-denial checks. It establishes local CLI/package/installed-consumer
+results for that revision only. It does not qualify later heads, the entire
+source tree, external owner interfaces or the remaining supported CI/platform
+matrix. The Python exception budget remains zero; unresolved ownership,
+execution classification and platform evidence remain acceptance blockers.
+
 ## Workflow boundary
 
 The operator authorized Git/`gh` fallback when native tooling blocks this wave.
