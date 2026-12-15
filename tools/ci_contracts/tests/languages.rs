@@ -512,3 +512,36 @@ fn workflow_malformed_steps_refuse() {
         );
     }
 }
+
+#[test]
+fn child_process_references_and_bounded_aliases_preserve_api_kinds() {
+    for source in [
+        "const cp = require ('child_process'); const run = cp.spawnSync; run('ruby');",
+        "const cp = require('child_process'); (cp.exec)('ruby x');",
+        "const run = require('child_process').spawnSync; (run)('ruby');",
+        "const cp = require('child_process'); const {exec:run} = cp; run('ruby x');",
+        "const cp = require('child_process'); const {exec:run = fallback} = cp; run('ruby x');",
+        "const run = require(/* source */ 'child_process').exec; run('echo ok; python3 x');",
+        "const cp = require('child_process'); const other = cp; const run = other['execSync']; run('ruby x');",
+        "let run; run = require('child_process').spawnSync; const again = run; again('python3');",
+        "require('child_process').exec('ruby x');",
+        "const cp = require('child_process'); const run = cp[key]; run('echo');",
+        "const cp = require('child_process'); const run = cp.spawnSync.bind(cp); run('ruby');",
+    ] {
+        assert!(!violations("tool.mjs", false, source.as_bytes()).is_empty(), "{source}");
+    }
+    for source in [
+        "const cp = require('child_process'); const run = cp.spawnSync; run('sh', ['-c','echo','python3']);",
+        "const cp = require('child_process'); const run = cp.exec; run('echo python3');",
+        "const cp = require('foreign'); const run = cp.exec; run('ruby x');",
+        "const old = \"const run = cp.spawnSync; run('ruby')\";",
+    ] {
+        assert!(violations("tool.mjs", false, source.as_bytes()).is_empty(), "{source}");
+    }
+    let mut source = String::from("const cp = require('child_process'); const a0 = a1;");
+    for i in 1..19 {
+        source.push_str(&format!("const a{i} = a{};", i + 1));
+    }
+    source.push_str("const a19 = cp.exec; a0('ruby x');");
+    assert!(!violations("tool.mjs", false, source.as_bytes()).is_empty());
+}
