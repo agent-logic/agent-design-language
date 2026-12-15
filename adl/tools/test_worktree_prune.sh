@@ -7,7 +7,23 @@ PRUNE_SRC="$ROOT_DIR/adl/tools/worktree_prune.sh"
 BASH_BIN="$(command -v bash)"
 
 tmpdir="$(mktemp -d)"
-trap 'rm -rf "$tmpdir"' EXIT
+native_target=""
+trap 'rm -rf "$tmpdir"; [[ -z "$native_target" ]] || rm -rf "$native_target"' EXIT
+
+# A copied crate must not share workspace outputs with its source checkout:
+# Cargo embeds the fixture's temporary manifest directory in the helper.
+source_target="${CARGO_TARGET_DIR:-}"
+if [[ -n "$source_target" && -d "$source_target" ]]; then
+  source_target="$(cd "$source_target" && pwd -P)"
+  native_target="$(mktemp -d "${source_target%/}/../worktree-prune-target.XXXXXX")"
+  ADL_RUST_WARM_CACHE_SOURCE_TARGET="$source_target" \
+  ADL_RUST_WARM_CACHE_DEST_TARGET="$native_target" \
+  ADL_RUST_WARM_CACHE_MANIFEST_PATH="$ROOT_DIR/tools/public_contracts/Cargo.toml" \
+    bash "$ROOT_DIR/adl/tools/rust_validation_warm_cache.sh" > "$tmpdir/warm-cache.json"
+else
+  native_target="$tmpdir/native-target"
+fi
+export CARGO_TARGET_DIR="$native_target"
 
 repo="$tmpdir/repo"
 managed_root="$tmpdir/managed"

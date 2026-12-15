@@ -314,3 +314,11 @@ policy is unchanged. Two native groups and the original temporary-repository
 cleanup assertions pass under interpreter denial. The exact-source original
 regression also passes. Tests touch only their own temporary repositories; this
 is not authorization or evidence of actual project worktree cleanup.
+
+The copied-crate cleanup regression uses its own absolute build target and the
+supported dependency-only warmup route. Sharing the caller's workspace target
+had left a helper embedding the deleted fixture checkout path; the first later
+public CLI gate therefore failed after its Rust tests. That failure is retained,
+not counted as a pass. Isolated-target and relative-target denial regressions now
+pass, and the canonical dispatch fixture passes after them. Actual cleanup policy
+remains unchanged; a complete public gate rerun is separate evidence.
