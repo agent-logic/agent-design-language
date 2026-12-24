@@ -1,3 +1,23 @@
+# v0.93.2 engineering checkpoint — December 24, 2026
+
+The [scope amendment](SCOPE_AMENDMENT_v0.93.2.md) records the operator's decision
+to close v0.93.2 as an ADL engineering milestone. The [1303 quality gate](QUALITY_GATE_v0.93.2.md)
+and [carryover list](CARRYOVER_v0.93.2.md) are local closeout work, pending exact
+validation/review and separately authorized publication. CodeFriend is being
+replaced by codefriend-lite; #92/#172/#291 remain unfinished with original
+acceptance preserved. No qualified or launched CodeFriend service is claimed.
+
+Authenticated December 24 observation: #1302 closed as not planned; #1303–#1313
+remain the eleven open ADL milestone issues. ADR #1429 and GHB #1413/#1414/#1415
+are closed. Source/component evidence retains its original limits. No tag,
+release, milestone closure or product requalification was performed by 1303.
+The detailed documentation and release-tail refresh belongs to later issues.
+
+The December 11 checkpoint below is historical and is superseded for current
+status by this amendment and the dated evidence ledger.
+
+---
+
 # v0.93.2 delivery checkpoint — December 11, 2026
 
 Current development milestone and public `adl` source version: **v0.93.2**.

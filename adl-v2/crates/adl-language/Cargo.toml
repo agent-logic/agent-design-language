@@ -8,7 +8,7 @@ description = "Pure clean-room six-primitives language core for ADL v2"
 
 [dependencies]
 schemars = { version = "=1.2.1", default-features = false, features = ["derive", "std"] }
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.151"
 yaml_serde = "=0.10.4"
 
