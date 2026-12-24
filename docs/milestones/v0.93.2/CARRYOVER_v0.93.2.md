@@ -205,4 +205,3 @@ Deterministic offline many-file/range/parallel-crash/UNKNOWN/queue/rate-limit/ca
 Native #290 per-parent profile transition and Website agent-logic/codefriend.ai#298 adoption are enablers, not proof of this SLA. Website #296 removes metadata-only queue pacing; it does not remove provider work. This issue initially owns architecture and offline feasibility plan. Do not widen #290 implementation. Preserve the current active parent and all prior UNKNOWN custody. No deployment/provider/policy/capacity actions authorized by creation.
 
 </details>
-
