@@ -50,3 +50,15 @@ The original denominator and opening allocations remain historical. The dated
 engineering amendment takes precedence over product-launch wording when judging
 ADL engineering closeout. Product qualification and launch retain their original
 owner gates, exact candidate and scenario requirements, and separate approval.
+
+## Bounded quality-gate repair — December 24
+
+The operator additionally requested fixing the public ADL validation job's yanked
+serde dependency as part of engineering closeout. #1303 includes the two exact
+serde pins and three associated lockfiles, existing public language/compiler
+checks, and the actual fresh installed-consumer qualification path. This does not
+expand into product implementation or change the original CodeFriend carryover
+requirements. Fresh proof and independent review must cover the repaired
+candidate. Commit authorship uses the authenticated GitHub noreply identity;
+original local commits remain preserved. Privacy settings and the shared
+installed C-SDLC link are unchanged.

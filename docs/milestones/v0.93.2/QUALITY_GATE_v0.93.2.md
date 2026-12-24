@@ -13,7 +13,7 @@ Authenticated observation: `2026-12-24T17:58:26.766923+00:00`. ADL milestone 5 r
 with exactly eleven issues, 1303–1313. #1302 is closed as `NOT_PLANNED`.
 CodeFriend #128/#139/#259/#273 are also `NOT_PLANNED`; #92/#172/#291 remain open.
 These are tracker dispositions, not actual launch or qualification outcomes.
-No product runtime, provider, cloud, deployment or load checks ran for 1303.
+No CodeFriend/Runtime qualification, provider, cloud, deployment or load checks are claimed by 1303. Public ADL library validation is recorded separately below.
 
 ## Engineering denominator and evidence
 
@@ -74,9 +74,35 @@ The focused checker passed over all 38 identities, 3 preserved carryovers and
 22 local links, with 10 adverse controls, including false product acceptance,
 lost obligations, foreign source substitution and wrong closing-PR identity.
 Native card validation completed successfully. These are documentation-contract
-results; zero product, installed or launch scenarios were executed for 1303.
+results; zero CodeFriend/Runtime qualification or launch scenarios are claimed.
 The subsequent native proof and independent exact-head review must retain the
 committed candidate identity separately before publication is considered.
+
+## Operator-added public CI dependency repair
+
+The operator added this bounded repair to #1303 after the documentation review.
+[CI run 51643444351](https://github.com/agent-logic/agent-design-language/actions/runs/51643444351)
+failed in `public-adl-validation` at the fresh independent consumer. Its retained
+qualification artifact reports `serde = "=1.0.229"` cannot resolve because that
+version is yanked. Existing producer lockfiles can still build the yanked version;
+that does not prove a fresh consumer can resolve the public packages.
+
+The crates.io sparse index was observed with 1.0.229 yanked and 1.0.230 not
+yanked. Both `adl-language` and `adl-compiler` pins now select exactly 1.0.230.
+Cargo updated the workspace and two standalone locks, including serde_core and
+serde_derive. Standalone locks also refresh stale self-package entries to the
+already-declared 0.92.1 version; the manifests' crate versions are unchanged.
+No public API, Runtime source, sandbox denial, CI gate or account privacy setting
+is changed by the dependency repair. The historical 38-identity ledger remains
+unchanged; this is remediation within TAIL-01, not a new historical package.
+
+This repair requires new exact-candidate proof and independent review. Native
+proof covers the ledger, candidate diff and ADL v2 workspace tests. Supplemental
+validation uses the required public CLI script and actual `tools/public_adl/run_ci.sh`
+producer/installed-consumer lane with the original macOS sandbox and negative
+cases. Build/cache output is isolated from source. Public library consumption is
+not CodeFriend qualification or a launch claim. Actual execution results remain
+separately bound to the final source revision; changing a pin alone is not PASS.
 
 ## ADR and GHB evidence limits
 
@@ -92,7 +118,7 @@ Gate A/B empirical success or future Runtime architecture is claimed here.
 
 ## Validation and review contract
 
-Lane: `docs_only`; proof role: deterministic documentation contract and claim
+Lanes: `docs_only` for the ledger and `local_contract` for the public dependency repair; documentation proof role: deterministic contract and claim
 hygiene; local low-resource execution; release gate: ADL engineering closeout
 only. Run `python3 tools/check_v0932_closeout.py --self-test` for denominator,
 disposition, source identity, carryover integrity, documentation links and private
