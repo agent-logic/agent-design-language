@@ -133,6 +133,9 @@ These docs describe worktree governance, large-module tracking, and related main
 
 Important repo-local tooling surfaces include:
 
+- `tools/csdlc` — the issue process for new issues; see
+  [AGENTS.md](../../AGENTS.md#which-process-an-issue-uses). The `csdlc` commands below belong to
+  C-SDLC v3, for the issues that finish there
 - `.adl/bin/native-v3/csdlc doctor` — typed readiness and drift diagnostics
 - `csdlc issue` and `csdlc bind` — typed issue preparation and exact
   Git-topology binding
@@ -174,7 +177,7 @@ Important repo-local tooling surfaces include:
 - [Historical build-platform benchmarks](BUILD_PLATFORM_BENCHMARKS.md) preserve
   the original timing workload and evidence. The ADL command is retired;
   use separately admitted Infrastructure owner routes for new execution.
-- lifecycle authority comes from the authenticated installed C-SDLC owner package
+- for issues that finish on v3, lifecycle authority comes from the authenticated installed C-SDLC owner package
   and its repository binding. Use its exact admitted executable and paired
   manuals; project-local selectors are historical. See [current authority](../csdlc-v3/CURRENT_AUTHORITY.md).
 - `adl/tools/report_large_rust_modules.sh` — non-blocking Rust source-and-test module size report; by default it scans both `adl/src` and `adl/tests`, and current snapshots should live under `.adl/reports/manual/` instead of tracked repo docs

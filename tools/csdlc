@@ -1,0 +1,42 @@
+#!/bin/sh
+# Runs csdlc, the tool that takes an issue from its plan to the merge. See
+# AGENTS.md. Everyone here uses the version below. The first run builds it into the
+# Git folder, which all worktrees share. To use a newer one, change the commit.
+set -eu
+commit=93b702d3e37239024a7e602a0fcc6601ef435542
+# Variables that would make `cd` and `git` look in another place.
+unset CDPATH GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE
+
+here=$(cd "$(dirname "$0")" && pwd)
+shared=$(git -C "$here" rev-parse --git-common-dir)
+shared=$(cd "$here" && cd "$shared" && pwd)
+root=$shared/csdlc-tool/$commit
+if [ ! -x "$root/bin/csdlc" ]; then
+  echo "Building csdlc $commit once. This takes a minute or two." >&2
+  mkdir -p "$shared/csdlc-tool"
+  build=$(mktemp -d "$shared/csdlc-tool/build.XXXXXX")
+  trap 'rm -rf "$build"' EXIT
+  trap 'exit 1' HUP INT TERM
+  # Cargo fetches and builds exactly this commit, with the toolchain that this
+  # repository uses, and puts the program in place only when it is complete. The build
+  # folder is its own, because a shared one can hold another version. Git asks only
+  # gh for the sign-in: another helper would be told to save it, so an empty value first
+  # clears the list.
+  (
+    cd "$here"
+    export CARGO_NET_GIT_FETCH_WITH_CLI=true GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=2 \
+      GIT_CONFIG_KEY_0=credential.https://github.com.helper GIT_CONFIG_VALUE_0='' \
+      GIT_CONFIG_KEY_1=credential.https://github.com.helper \
+      GIT_CONFIG_VALUE_1='!gh auth git-credential'
+    exec cargo install --quiet --locked --force --no-track --root "$root" --target-dir "$build" \
+      --git https://github.com/agent-logic/csdlc --rev "$commit" csdlc
+  ) >&2 || {
+    echo "csdlc could not be built. It needs cargo, git, and gh signed in to GitHub with read access to agent-logic/csdlc." >&2
+    exit 1
+  }
+  rm -rf "$build"
+  trap - EXIT HUP INT TERM
+fi
+# The commands in its output then begin with this script.
+export CSDLC_COMMAND=tools/csdlc
+exec "$root/bin/csdlc" "$@"

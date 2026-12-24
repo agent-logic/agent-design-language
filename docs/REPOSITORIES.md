@@ -7,7 +7,8 @@ qualification claim. Each repository owns its current setup and validation guide
 | Repository | Responsibility |
 | --- | --- |
 | [agent-design-language](https://github.com/agent-logic/agent-design-language) | Public ADL language, contracts and CLI; coordinates the split. |
-| [cognitive-sdlc](https://github.com/agent-logic/cognitive-sdlc) | Native issue lifecycle, package admission, review/publication and terminal reconciliation. |
+| [cognitive-sdlc](https://github.com/agent-logic/cognitive-sdlc) | C-SDLC v3, for issues that were started on it: native issue lifecycle, package admission, review/publication and terminal reconciliation. |
+| [csdlc](https://github.com/agent-logic/csdlc) | C-SDLC v4, for new issues: plan, checks, four reviews and merge. Run it through `tools/csdlc`. |
 | [agent-logic-runtime](https://github.com/agent-logic/agent-logic-runtime) | Runtime kernel, execution, Guardian, CSM and Observatory; versioned shared product library. |
 | [universal-tool-schema](https://github.com/agent-logic/universal-tool-schema) | Provider-neutral descriptive tool schema; validity does not grant execution authority. |
 | [codefriend](https://github.com/agent-logic/codefriend) | CodeFriend product CLI, agent and server; consumes qualified shared-library artifacts. |
@@ -29,7 +30,8 @@ its authenticated identity; sibling checkouts and mutable latest artifacts are
 not substitutes. Runtime produces the shared product library and policy interface;
 CodeFriend and Enterprise Security document their respective acquisition contracts.
 
-Cognitive-SDLC supplies the lifecycle executable and matching manuals. Use the
+For issues that finish on C-SDLC v3, Cognitive-SDLC supplies the lifecycle executable and
+matching manuals. Use the
 exact executable admitted for the target repository. A source checkout, downloaded
 ZIP or successful manual lookup alone establishes no operational authority.
 See [package manual lookup](csdlc-v3/man/README.md).
