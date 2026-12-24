@@ -1,70 +1,83 @@
-# v0.93.3 delivery status — 2026-12-01
+# v0.93.3 status — 2026-12-24
 
-## Overall status
+## Overall
 
-Partially delivered; milestone acceptance remains open. The original setup is complete (ADL #1403 is closed), and implementation has progressed beyond the old blanket “not started” wording. Closed tracker components do not establish integrated installed acceptance, deployment or release approval.
+Of the 38 work packages, 25 are open in adl-polis, 8 are built there, 1 stays in this repository, and 4 only coordinated the others and are replaced. v0.93.3 closes in this repository when #1352 is done. The rest closes in adl-polis. The record lists its milestones, and the three issues without one.
 
-This is a dated, authenticated tracker observation for documentation issue [#1428](https://github.com/agent-logic/agent-design-language/issues/1428), not a new qualification campaign. Runtime evidence uses the bounded search for `"v0.93.3"`; ADL evidence uses the v0.93.3 milestone. These queries are not the complete work-package denominator. The canonical execution graph, original acceptance criteria and adverse cases remain unchanged. No percentage-complete claim is made.
+“Built” means that the code and its tests are on the main branch of adl-polis. The code was read for this status, and not run. The proof on an installed node that the plan asks for is still open.
 
-## Current owners and next gates
+A closed issue does not establish installed qualification, deployment or a release. The state is that of 2026-12-24, so look at the issue before you act on it. adl-polis is a private repository. [The record](REORGANIZATION_1439.md) says why the work moved.
 
-| Area | Observed delivery | Remaining gate / owner |
+## Stays in this repository
+
+| Package | Outcome | Issue |
 | --- | --- | --- |
-| Runtime v4 foundations | RV-01/#292, RV-02/#294, RV-03/#298 and RV-09/#300 closed | RV-10/#302 open; Worker #19 owns it. Remaining RV-04–08/RV-11 and integrated foundation gates still require their original exact-input evidence; this search does not establish their acceptance. |
-| GHB machinery | WP03/#275, WP04/#276, WP05/#281 and WP06/#282 closed | Closed machinery does not prove an installed resident improvement cycle. |
-| Governance | GOV-01/#288, GOV-02/#289, GOV-03/#305 and GOV-11/#306 closed | Consume the scoped evidence at the exact admitted identities; whole-program acceptance remains open. |
-| Citizen continuity | CM-01/#309 and CM-03/#314 closed | CM-02/#313 and CM-04/#315 open. Sprint 2D remains stopped by the operator; this refresh does not resume it. |
-| GHB integration | Baseline Sprint 1/#244 closed | Sprint 2/#245, Sprint 3/#246 and program/#238 open. Installed Gate A/B proof remains mandatory. |
-| Public ADL delivery | Earlier cleanup predecessors are separate deliveries | ADL #1352 open; Worker #48 owns the final language guard and interpreter-free supported-platform proof. |
-| Communications follow-ons | Runtime #231 closed | Human participation #241 and cross-polis/distributed qualification #242 open. |
+| ADL-1352 | Finish interpreter-free public delivery carryover | [#1352](https://github.com/agent-logic/agent-design-language/issues/1352) |
 
-Owner assignments for #302/#1352 come from the operator's December 1 instructions, not inferred GitHub assignee metadata. Worker #48 acknowledged its assignment. Native-tooling issue creation is owned separately by Worker #35; documentation does not claim that tooling repaired.
+## Open in adl-polis
 
-## Release and qualification boundary
-
-- Preserve all 38 planned work-package identities and the #1416 sprint allocation; the rows below include umbrella and predecessor issues and must not be summed as work-package completion.
-- Gate A requires the installed resident's complete observation, hypothesis/candidate, authorized experiment, measured result, belief update, authorized activation and useful subsequent task, with identity and useful continuation after restart.
-- Gate B requires independent held-out/transfer evaluation of a bounded improvement-process change and consumption by a later cycle.
-- Retain standing, continuity, evaluator integrity, failure/retry and negative-case obligations. Source tests, closed issues and CI cannot replace installed/live evidence.
-- No milestone release acceptance is established by this refresh. Tags, deployment, restarts, package changes, spend and separately stopped work retain their own authorization boundaries.
-
-## Authenticated tracker snapshot
-
-The issue links are live; the state column is the December 1 snapshot. Recheck before acting on it.
-
-| Repository | Issue | State at check |
+| Package | Outcome | Issues |
 | --- | --- | --- |
-| agent-logic-runtime | [#231 — [v0.93.3][Runtime][COMMS] Qualify resident collaboration and plan human and cross-polis exchanges ](https://github.com/agent-logic/agent-logic-runtime/issues/231) | CLOSED |
-| agent-logic-runtime | [#234 — [v0.93.3][Runtime][DM-03] Integrate the shadow decision agent into Runtime lifecycle and Observatory ](https://github.com/agent-logic/agent-logic-runtime/issues/234) | CLOSED |
-| agent-logic-runtime | [#236 — [v0.93.3][Runtime][Observatory] Distinguish stable resident identity from current model bindings ](https://github.com/agent-logic/agent-logic-runtime/issues/236) | CLOSED |
-| agent-logic-runtime | [#238 — [v0.93.3][GHB][Program] Deliver governed improvement across three sprints ](https://github.com/agent-logic/agent-logic-runtime/issues/238) | OPEN |
-| agent-logic-runtime | [#239 — [v0.93.2][GHB][WP00] Audit actual callers and establish the baseline ](https://github.com/agent-logic/agent-logic-runtime/issues/239) | CLOSED |
-| agent-logic-runtime | [#241 — [v0.93.3][COMMS-04] Plan authenticated human participation in resident exchanges ](https://github.com/agent-logic/agent-logic-runtime/issues/241) | OPEN |
-| agent-logic-runtime | [#242 — [v0.93.3][COMMS-05/06] Plan cross-polis exchanges and distributed qualification ](https://github.com/agent-logic/agent-logic-runtime/issues/242) | OPEN |
-| agent-logic-runtime | [#244 — [v0.93.2][GHB][Sprint 1] Establish the GHB baseline, specification and contracts ](https://github.com/agent-logic/agent-logic-runtime/issues/244) | CLOSED |
-| agent-logic-runtime | [#245 — [v0.93.3][GHB][Sprint 2] Build GHB improvement machinery and required continuity ](https://github.com/agent-logic/agent-logic-runtime/issues/245) | OPEN |
-| agent-logic-runtime | [#246 — [v0.93.3][GHB][Sprint 3] Qualify installed GHB improvement and complete handoff ](https://github.com/agent-logic/agent-logic-runtime/issues/246) | OPEN |
-| agent-logic-runtime | [#275 — [v0.93.3][GHB][WP03] Belief update and experiment selection ](https://github.com/agent-logic/agent-logic-runtime/issues/275) | CLOSED |
-| agent-logic-runtime | [#276 — [v0.93.3][GHB][WP04] Candidate generation and archive ](https://github.com/agent-logic/agent-logic-runtime/issues/276) | CLOSED |
-| agent-logic-runtime | [#281 — [v0.93.3][GHB][WP05] Isolated body builder and experiment executor ](https://github.com/agent-logic/agent-logic-runtime/issues/281) | CLOSED |
-| agent-logic-runtime | [#282 — [v0.93.3][GHB][WP06] Independent evaluator and promotion decision ](https://github.com/agent-logic/agent-logic-runtime/issues/282) | CLOSED |
-| agent-logic-runtime | [#288 — [v0.93.3][GHB][2C][GOV-01] Enforce citizen and guest actor boundaries ](https://github.com/agent-logic/agent-logic-runtime/issues/288) | CLOSED |
-| agent-logic-runtime | [#289 — [v0.93.3][GHB][2C][GOV-02] Evaluate trace-grounded rights and duties ](https://github.com/agent-logic/agent-logic-runtime/issues/289) | CLOSED |
-| agent-logic-runtime | [#292 — [v0.93.3][RV-01] Resolve plugin lifecycle design findings ](https://github.com/agent-logic/agent-logic-runtime/issues/292) | CLOSED |
-| agent-logic-runtime | [#294 — [v0.93.3][RV-02] Adapt built-in components to the native plugin contract ](https://github.com/agent-logic/agent-logic-runtime/issues/294) | CLOSED |
-| agent-logic-runtime | [#295 — [GHB][Sprint 2C] Record scoped Runtime foundation admission ](https://github.com/agent-logic/agent-logic-runtime/issues/295) | CLOSED |
-| agent-logic-runtime | [#298 — [v0.93.3][RV-03] Implement recoverable plugin generation transitions ](https://github.com/agent-logic/agent-logic-runtime/issues/298) | CLOSED |
-| agent-logic-runtime | [#300 — [v0.93.3][RV-09] Migrate versioned plugin state ](https://github.com/agent-logic/agent-logic-runtime/issues/300) | CLOSED |
-| agent-logic-runtime | [#302 — [v0.93.3][RV-10] Reconfigure a plugin atomically ](https://github.com/agent-logic/agent-logic-runtime/issues/302) | OPEN |
-| agent-logic-runtime | [#305 — [v0.93.3][GHB][2C][GOV-03] Apply evidence-backed standing transitions ](https://github.com/agent-logic/agent-logic-runtime/issues/305) | CLOSED |
-| agent-logic-runtime | [#306 — [v0.93.3][GHB][2C][GOV-11] Enforce delegated action authority ](https://github.com/agent-logic/agent-logic-runtime/issues/306) | CLOSED |
-| agent-logic-runtime | [#309 — [v0.93.3][GHB][2D][CM-01] Accept citizen migration and descendant identity contracts ](https://github.com/agent-logic/agent-logic-runtime/issues/309) | CLOSED |
-| agent-logic-runtime | [#313 — [v0.93.3][GHB][2D][CM-02] Migrate one citizen without conflicting active identity ](https://github.com/agent-logic/agent-logic-runtime/issues/313) | OPEN |
-| agent-logic-runtime | [#314 — [v0.93.3][GHB][2D][CM-03] Create a governed descendant with distinct identity ](https://github.com/agent-logic/agent-logic-runtime/issues/314) | CLOSED |
-| agent-logic-runtime | [#315 — [v0.93.3][GHB][2D][CM-04] Qualify citizen migration and reproduction recovery ](https://github.com/agent-logic/agent-logic-runtime/issues/315) | OPEN |
-| agent-design-language | [#1352 — [v0.93.3] Enforce language limits and verify interpreter-free public delivery ](https://github.com/agent-logic/agent-design-language/issues/1352) | OPEN |
-| agent-design-language | [#1403 — [v0.93.3][planning] Set up Runtime v4 and plan v0.93.4–v0.93.6 ](https://github.com/agent-logic/agent-design-language/issues/1403) | CLOSED |
+| RV-01 | Resolve plugin lifecycle design findings | [#208](https://github.com/agent-logic/adl-polis/issues/208), [#210](https://github.com/agent-logic/adl-polis/issues/210) |
+| RV-03 | Implement recoverable plugin generation transitions | [#210](https://github.com/agent-logic/adl-polis/issues/210) |
+| RV-09 | Migrate versioned plugin state | [#210](https://github.com/agent-logic/adl-polis/issues/210) |
+| RV-10 | Reconfigure a plugin atomically | [#210](https://github.com/agent-logic/adl-polis/issues/210) |
+| RV-11 | Remove a plugin without breaking dependents | [#210](https://github.com/agent-logic/adl-polis/issues/210) |
+| RV-04 | Run a governed process plugin | [#208](https://github.com/agent-logic/adl-polis/issues/208) |
+| RV-05 | Run a bounded WASM component plugin | [#209](https://github.com/agent-logic/adl-polis/issues/209) |
+| RV-06 | Prove cross-adapter module equivalence | [#209](https://github.com/agent-logic/adl-polis/issues/209) |
+| RV-08 | Qualify installed plugin recovery and operations | [#155](https://github.com/agent-logic/adl-polis/issues/155), [#214](https://github.com/agent-logic/adl-polis/issues/214) |
+| GOV-11 | Enforce delegated action authority | [#207](https://github.com/agent-logic/adl-polis/issues/207) |
+| CM-02 | Migrate one citizen without conflicting active identity | [#156](https://github.com/agent-logic/adl-polis/issues/156), [#157](https://github.com/agent-logic/adl-polis/issues/157) |
+| CM-04 | Qualify citizen migration and reproduction recovery | [#158](https://github.com/agent-logic/adl-polis/issues/158), [#215](https://github.com/agent-logic/adl-polis/issues/215) |
+| GHB-WP03 | [GHB][WP03] Belief update and experiment selection | [#211](https://github.com/agent-logic/adl-polis/issues/211) |
+| GHB-WP04 | [GHB][WP04] Candidate generation and archive | [#211](https://github.com/agent-logic/adl-polis/issues/211) |
+| GHB-WP05 | [GHB][WP05] Isolated body builder and experiment executor | [#212](https://github.com/agent-logic/adl-polis/issues/212) |
+| GHB-WP06 | [GHB][WP06] Independent evaluator and promotion decision | [#212](https://github.com/agent-logic/adl-polis/issues/212), [#162](https://github.com/agent-logic/adl-polis/issues/162) |
+| GHB-WP08 | [GHB][WP08] Successor activation and rollback | [#159](https://github.com/agent-logic/adl-polis/issues/159) |
+| GHB-WP09 | [GHB][WP09] Live GHB resident loop and Gate A | [#160](https://github.com/agent-logic/adl-polis/issues/160) |
+| GHB-WP10 | [GHB][WP10] Bounded recursive improvement | [#161](https://github.com/agent-logic/adl-polis/issues/161) |
+| GHB-WP11 | [GHB][WP11] Longitudinal qualification, fleet adoption and Gate B | [#162](https://github.com/agent-logic/adl-polis/issues/162), [#213](https://github.com/agent-logic/adl-polis/issues/213) |
+| GHB-WP12 | [GHB][WP12] Research evidence and operator documentation | [#213](https://github.com/agent-logic/adl-polis/issues/213) |
+| FOUNDATION-REVIEW | Accept Runtime foundation evidence | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
+| FOUNDATION-CLOSE | Close foundations and hand off | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
+| GHB-REVIEW | Accept GHB and its prerequisites | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
+| GHB-CLOSE | Hand off the GHB baseline | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
 
-## Historical preservation
+## Built in adl-polis, with the proof on an installed node still open
 
-`REORGANIZATION_*.md`, allocation JSON, the execution graph, issue-wave YAML and retained `sources/` packets preserve the original scope/provenance. Historical feature files retain their original dated planning language; the active feature index points here for current delivery. This status refresh does not rewrite those decisions or narrow their requirements.
+| Package | Outcome | Issues for the open proof |
+| --- | --- | --- |
+| RV-02 | Adapt built-in components to the native plugin contract | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| RV-07 | Move provider instances to plugin configuration | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| GOV-01 | Enforce citizen and guest actor boundaries | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| GOV-02 | Evaluate trace-grounded rights and duties | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| GOV-03 | Apply evidence-backed standing transitions | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| CM-01 | Accept citizen migration and descendant identity contracts | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| CM-03 | Create a governed descendant with distinct identity | [#232](https://github.com/agent-logic/adl-polis/issues/232), [#158](https://github.com/agent-logic/adl-polis/issues/158), [#215](https://github.com/agent-logic/adl-polis/issues/215) |
+| GHB-WP07 | [P1] Complete the governed resident-to-birthday activation path | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+
+For RV-07 and GOV-01, reading the code did not settle every negative case. [#232](https://github.com/agent-logic/adl-polis/issues/232) names what is left.
+
+## Replaced
+
+WP-01, GHB-PROGRAM, GHB-S2, GHB-S3 only coordinated the others. The milestones of adl-polis take their place. The condition of WP-01, that v0.93.2 is accepted first, still applies to #1352.
+
+## An exception: one criterion of RV-08
+
+RV-08 also asks to keep the CodeFriend API and artifact contract. adl-polis does not deliver that, by decision of the owner. The criterion stays in the plan as not delivered, and nobody works on it now.
+
+## Outside the 38 packages
+
+Runtime #241 and #242 carried the label of this milestone, but are not in its plan. They continue as adl-polis [#205](https://github.com/agent-logic/adl-polis/issues/205) (people in the conversations of residents) and [#206](https://github.com/agent-logic/adl-polis/issues/206) (exchange between two installed Polises).
+
+## What is still required
+
+- Gate A needs an installed resident that completes the whole loop: observation, hypothesis and candidate, authorized experiment, measured result, belief update, authorized activation and a useful later task. Identity and useful work must continue after a restart.
+- Gate B needs an independent evaluation, with held-out cases, of a bounded change to the improvement process, and a later cycle that uses that change.
+- Standing, continuity, the integrity of the evaluator, failure, retry and all negative cases stay as planned. Tests of the source, closed issues and CI do not replace proof on an installed node.
+- This status accepts no release. Tags, deployments, restarts, package changes and spending keep their own approvals.
+
+## Earlier states
+
+The state of 2026-12-01, with the list of issues in agent-logic-runtime, is in [the earlier version of this file](https://github.com/agent-logic/agent-design-language/blob/940ad2f844e0afd3806700cfb693d2ba9588d9e1/docs/milestones/v0.93.3/STATUS_v0.93.3.md). The `REORGANIZATION_*.md` files, the `REALLOCATION_*.json` files and `sources/` keep the original scope.

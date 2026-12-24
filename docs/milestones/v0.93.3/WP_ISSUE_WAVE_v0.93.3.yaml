@@ -40,12 +40,18 @@
         "kind": "version_specific_gate"
       },
       "wp": "WP-01",
-      "outcome": "Admit only the reviewed Runtime v4 foundations after accepted v0.93.2 inputs; assign the first bounded sprint without activating successor programmes."
+      "outcome": "Admit only the reviewed Runtime v4 foundations after accepted v0.93.2 inputs; assign the first bounded sprint without activating successor programmes.",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     },
     {
       "id": "RV-01",
       "title": "Resolve plugin lifecycle design findings",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.1/RD-11",
         "WP-01"
@@ -80,12 +86,20 @@
         "kind": "retained_work"
       },
       "wp": "RV-01",
-      "outcome": "An accepted plugin contract defines topology precedence, epochs, durable activation journal, in-flight delivery, cancellation, versioned state/config migration, two-phase reconfiguration, dependency-safe removal and recovery classes."
+      "outcome": "An accepted plugin contract defines topology precedence, epochs, durable activation journal, in-flight delivery, cancellation, versioned state/config migration, two-phase reconfiguration, dependency-safe removal and recovery classes.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          208,
+          210
+        ]
+      }
     },
     {
       "id": "RV-02",
       "title": "Adapt built-in components to the native plugin contract",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-01"
       ],
@@ -118,12 +132,20 @@
         "kind": "retained_work"
       },
       "wp": "RV-02",
-      "outcome": "Existing Runtime behavior and identity survive native adapter conversion with no second scheduler."
+      "outcome": "Existing Runtime behavior and identity survive native adapter conversion with no second scheduler.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "RV-03",
       "title": "Implement recoverable plugin generation transitions",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-02"
       ],
@@ -158,12 +180,19 @@
         "kind": "retained_work"
       },
       "wp": "RV-03",
-      "outcome": "The durable generation transaction stages, quiesces, activates and rolls back to one fenced generation after interruption; in-flight work and cancellation retain their declared disposition."
+      "outcome": "The durable generation transaction stages, quiesces, activates and rolls back to one fenced generation after interruption; in-flight work and cancellation retain their declared disposition.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
+      }
     },
     {
       "id": "RV-09",
       "title": "Migrate versioned plugin state",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-03"
       ],
@@ -198,12 +227,19 @@
         "kind": "retained_work"
       },
       "wp": "RV-09",
-      "outcome": "An installed plugin migrates declared prior-version state to the selected version and preserves the prior generation when the migrator refuses or fails."
+      "outcome": "An installed plugin migrates declared prior-version state to the selected version and preserves the prior generation when the migrator refuses or fails.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
+      }
     },
     {
       "id": "RV-10",
       "title": "Reconfigure a plugin atomically",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-09"
       ],
@@ -240,12 +276,19 @@
         "kind": "retained_work"
       },
       "wp": "RV-10",
-      "outcome": "Versioned configuration migration and two-phase validation/activation apply one accepted configuration, or preserve the prior version and active configuration on refusal, failure or interruption."
+      "outcome": "Versioned configuration migration and two-phase validation/activation apply one accepted configuration, or preserve the prior version and active configuration on refusal, failure or interruption.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
+      }
     },
     {
       "id": "RV-11",
       "title": "Remove a plugin without breaking dependents",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-10"
       ],
@@ -280,12 +323,19 @@
         "kind": "retained_work"
       },
       "wp": "RV-11",
-      "outcome": "A requested plugin removal checks dependencies and in-flight work, refuses unsafe removal, and completes authorized removal with durable recovery state."
+      "outcome": "A requested plugin removal checks dependencies and in-flight work, refuses unsafe removal, and completes authorized removal with durable recovery state.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
+      }
     },
     {
       "id": "RV-04",
       "title": "Run a governed process plugin",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-11"
       ],
@@ -320,12 +370,19 @@
         "kind": "retained_work"
       },
       "wp": "RV-04",
-      "outcome": "One real non-core plugin uses authenticated bounded transport, deadlines and process supervision."
+      "outcome": "One real non-core plugin uses authenticated bounded transport, deadlines and process supervision.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          208
+        ]
+      }
     },
     {
       "id": "RV-05",
       "title": "Run a bounded WASM component plugin",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-04"
       ],
@@ -359,12 +416,19 @@
         "kind": "retained_work"
       },
       "wp": "RV-05",
-      "outcome": "The canonical contract drives a default-deny WIT adapter with enforced memory, time and host-call limits."
+      "outcome": "The canonical contract drives a default-deny WIT adapter with enforced memory, time and host-call limits.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          209
+        ]
+      }
     },
     {
       "id": "RV-06",
       "title": "Prove cross-adapter module equivalence",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-05"
       ],
@@ -398,12 +462,19 @@
         "kind": "retained_work"
       },
       "wp": "RV-06",
-      "outcome": "One module has equivalent CSM-visible identity, messages, failure and state behavior across native, process and WASM adapters."
+      "outcome": "One module has equivalent CSM-visible identity, messages, failure and state behavior across native, process and WASM adapters.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          209
+        ]
+      }
     },
     {
       "id": "RV-07",
       "title": "Move provider instances to plugin configuration",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-06"
       ],
@@ -437,12 +508,20 @@
         "kind": "retained_work"
       },
       "wp": "RV-07",
-      "outcome": "Provider instances consume host-owned credentials and versioned configuration through the common inference capability."
+      "outcome": "Provider instances consume host-owned credentials and versioned configuration through the common inference capability.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "RV-08",
       "title": "Qualify installed plugin recovery and operations",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-07"
       ],
@@ -478,7 +557,16 @@
         "kind": "retained_work"
       },
       "wp": "RV-08",
-      "outcome": "Installed package signing, checkpoint compatibility, generation recovery and Observatory operations pass with a retained known-good rollback."
+      "outcome": "Installed package signing, checkpoint compatibility, generation recovery and Observatory operations pass with a retained known-good rollback.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          155,
+          214
+        ],
+        "exception": "The criterion about the CodeFriend API and artifact contract is not delivered, by decision of the owner. It stays in this plan."
+      }
     },
     {
       "id": "ADL-1352",
@@ -514,7 +602,14 @@
       "disposition": "reuse_existing_carryover",
       "sprint": 1,
       "wp": "ADL-1352",
-      "outcome": "Complete the existing #1352 language-limit/interpreter-free public-delivery acceptance without reopening delivered cleanup."
+      "outcome": "Complete the existing #1352 language-limit/interpreter-free public-delivery acceptance without reopening delivered cleanup.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/agent-design-language",
+        "issues": [
+          1352
+        ]
+      }
     },
     {
       "id": "FOUNDATION-REVIEW",
@@ -547,7 +642,14 @@
       },
       "sprint": 3,
       "wp": "FOUNDATION-REVIEW",
-      "outcome": "One independent integrated review accepts the exact Runtime foundation lockset and carryover; reuse valid tests and qualification instead of repeating them."
+      "outcome": "One independent integrated review accepts the exact Runtime foundation lockset and carryover; reuse valid tests and qualification instead of repeating them.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      }
     },
     {
       "id": "FOUNDATION-CLOSE",
@@ -579,12 +681,19 @@
       },
       "sprint": 3,
       "wp": "FOUNDATION-CLOSE",
-      "outcome": "Record accepted foundation interfaces, compatibility, recovery limits and successor handoff; release/tag only under a separate scoped decision."
+      "outcome": "Record accepted foundation interfaces, compatibility, recovery limits and successor handoff; release/tag only under a separate scoped decision.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      }
     },
     {
       "id": "GOV-01",
       "title": "Enforce citizen and guest actor boundaries",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-08",
         "WP-01"
@@ -624,12 +733,20 @@
       "program_sprint": 2,
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GOV-01",
-      "outcome": "Runtime admits citizen conduct only through bound identity, Freedom Gate and signed trace; guest/operator action remains distinct."
+      "outcome": "Runtime admits citizen conduct only through bound identity, Freedom Gate and signed trace; guest/operator action remains distinct.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "GOV-02",
       "title": "Evaluate trace-grounded rights and duties",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GOV-01"
       ],
@@ -665,12 +782,20 @@
       "program_sprint": 2,
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GOV-02",
-      "outcome": "A Runtime policy evaluator returns rights/duties decisions with trace evidence for a bounded action."
+      "outcome": "A Runtime policy evaluator returns rights/duties decisions with trace evidence for a bounded action.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "GOV-03",
       "title": "Apply evidence-backed standing transitions",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GOV-02"
       ],
@@ -707,12 +832,20 @@
       "program_sprint": 2,
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GOV-03",
-      "outcome": "Standing maintenance, restriction, restoration and revocation consume existing state primitives and retain reasons and challenge context."
+      "outcome": "Standing maintenance, restriction, restoration and revocation consume existing state primitives and retain reasons and challenge context.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "GOV-11",
       "title": "Enforce delegated action authority",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GOV-03"
       ],
@@ -752,12 +885,19 @@
       "program_sprint": 2,
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GOV-11",
-      "outcome": "Delegated action binds identity, standing, resource, capability and policy without exceeding the delegator grant."
+      "outcome": "Delegated action binds identity, standing, resource, capability and policy without exceeding the delegator grant.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          207
+        ]
+      }
     },
     {
       "id": "CM-01",
       "title": "Accept citizen migration and descendant identity contracts",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-08",
         "GOV-01"
@@ -796,12 +936,20 @@
       "program_sprint": 2,
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "CM-01",
-      "outcome": "A reviewed contract distinguishes same-identity migration and recovery from new-identity descendants, replication and independent clones; it defines authority, lineage, consent, state inheritance, fencing and recovery outcomes."
+      "outcome": "A reviewed contract distinguishes same-identity migration and recovery from new-identity descendants, replication and independent clones; it defines authority, lineage, consent, state inheritance, fencing and recovery outcomes.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "CM-02",
       "title": "Migrate one citizen without conflicting active identity",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "CM-01",
         "v0.93.2/WP-S3"
@@ -842,12 +990,20 @@
       "program_sprint": 2,
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "CM-02",
-      "outcome": "Two owned Runtime endpoints transfer one authorized citizen checkpoint and scoped continuity evidence; the source is fenced before destination activation and interruption can recover without two active holders or lost lineage."
+      "outcome": "Two owned Runtime endpoints transfer one authorized citizen checkpoint and scoped continuity evidence; the source is fenced before destination activation and interruption can recover without two active holders or lost lineage.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          156,
+          157
+        ]
+      }
     },
     {
       "id": "CM-03",
       "title": "Create a governed descendant with distinct identity",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "CM-01",
         "GOV-11",
@@ -888,12 +1044,22 @@
       "program_sprint": 2,
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "CM-03",
-      "outcome": "An authorized parent creates one distinctly identified descendant with explicit lineage, selected inherited state and newly scoped authority while preserving the parent and protecting private state."
+      "outcome": "An authorized parent creates one distinctly identified descendant with explicit lineage, selected inherited state and newly scoped authority while preserving the parent and protecting private state.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232,
+          158,
+          215
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "CM-04",
       "title": "Qualify citizen migration and reproduction recovery",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "CM-02",
         "CM-03"
@@ -933,7 +1099,15 @@
       "program_sprint": 2,
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "CM-04",
-      "outcome": "Independent installed scenarios exercise migration and descendant creation across restart, interruption and retry, verify lineage/privacy/fencing and expose the resulting identity and custody status to the operator."
+      "outcome": "Independent installed scenarios exercise migration and descendant creation across restart, interruption and retry, verify lineage/privacy/fencing and expose the resulting identity and custody status to the operator.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          158,
+          215
+        ]
+      }
     },
     {
       "id": "GHB-PROGRAM",
@@ -981,7 +1155,13 @@
       ],
       "relationship": "containment; closes after all three sprints; never a child completion prerequisite",
       "wp": "GHB-PROGRAM",
-      "outcome": "Open and coordinate the approved GHB program without granting execution, spend, or completion authority."
+      "outcome": "Open and coordinate the approved GHB program without granting execution, spend, or completion authority.",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     },
     {
       "id": "GHB-WP03",
@@ -1005,7 +1185,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP03] Belief update and experiment selection",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP02",
         "FOUNDATION-CLOSE",
@@ -1030,7 +1210,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GHB-WP03",
-      "outcome": "Owner: Runtime algorithm lane; exact module selected by WP00. Dependencies: WP02."
+      "outcome": "Owner: Runtime algorithm lane; exact module selected by WP00. Dependencies: WP02.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          211
+        ]
+      }
     },
     {
       "id": "GHB-WP04",
@@ -1054,7 +1241,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP04] Candidate generation and archive",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP02",
         "GHB-WP03"
@@ -1075,7 +1262,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GHB-WP04",
-      "outcome": "Owner: Runtime algorithm lane. Dependencies: WP02; integrate WP03 selection after initial archive support."
+      "outcome": "Owner: Runtime algorithm lane. Dependencies: WP02; integrate WP03 selection after initial archive support.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          211
+        ]
+      }
     },
     {
       "id": "GHB-WP05",
@@ -1099,7 +1293,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP05] Isolated body builder and experiment executor",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP02"
       ],
@@ -1119,7 +1313,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GHB-WP05",
-      "outcome": "Owner: Runtime/execution. Dependencies: WP02."
+      "outcome": "Owner: Runtime/execution. Dependencies: WP02.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          212
+        ]
+      }
     },
     {
       "id": "GHB-WP06",
@@ -1143,7 +1344,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP06] Independent evaluator and promotion decision",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP00",
         "v0.93.2/GHB-WP02",
@@ -1166,7 +1367,15 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GHB-WP06",
-      "outcome": "Owner: evaluation lane. Dependencies: WP00 protocol, WP02 contracts, WP03 statistics, WP05 executor."
+      "outcome": "Owner: evaluation lane. Dependencies: WP00 protocol, WP02 contracts, WP03 statistics, WP05 executor.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          212,
+          162
+        ]
+      }
     },
     {
       "id": "GHB-WP07",
@@ -1190,7 +1399,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[P1] Complete the governed resident-to-birthday activation path",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP00",
         "RV-09",
@@ -1213,7 +1422,15 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GHB-WP07",
-      "outcome": "Owner: Runtime. Dependencies: WP00 audit; coordinate/reuse Runtime #112 rather than opening a duplicate."
+      "outcome": "Owner: Runtime. Dependencies: WP00 audit; coordinate/reuse Runtime #112 rather than opening a duplicate.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "GHB-WP08",
@@ -1237,7 +1454,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP08] Successor activation and rollback",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP02",
         "GHB-WP05",
@@ -1263,7 +1480,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S2",
       "wp": "GHB-WP08",
-      "outcome": "Owner: Runtime. Dependencies: WP02, WP05, WP06, WP07."
+      "outcome": "Owner: Runtime. Dependencies: WP02, WP05, WP06, WP07.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          159
+        ]
+      }
     },
     {
       "id": "GHB-WP09",
@@ -1287,7 +1511,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP09] Live GHB resident loop and Gate A",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GHB-WP03",
         "GHB-WP04",
@@ -1312,7 +1536,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "wp": "GHB-WP09",
-      "outcome": "Owner: Runtime resident integration. Dependencies: WP03\u2013WP08."
+      "outcome": "Owner: Runtime resident integration. Dependencies: WP03\u2013WP08.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          160
+        ]
+      }
     },
     {
       "id": "GHB-WP10",
@@ -1336,7 +1567,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP10] Bounded recursive improvement",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GHB-WP09"
       ],
@@ -1356,7 +1587,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "wp": "GHB-WP10",
-      "outcome": "Owner: Runtime algorithm and activation owners. Dependencies: Gate A."
+      "outcome": "Owner: Runtime algorithm and activation owners. Dependencies: Gate A.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          161
+        ]
+      }
     },
     {
       "id": "GHB-WP11",
@@ -1380,7 +1618,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP11] Longitudinal qualification, fleet adoption and Gate B",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GHB-WP10"
       ],
@@ -1400,7 +1638,15 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "wp": "GHB-WP11",
-      "outcome": "Owner: evaluation + Runtime. Dependencies: WP10; test design begins during WP06."
+      "outcome": "Owner: evaluation + Runtime. Dependencies: WP10; test design begins during WP06.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          162,
+          213
+        ]
+      }
     },
     {
       "id": "GHB-WP12",
@@ -1424,7 +1670,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP12] Research evidence and operator documentation",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP01",
         "GHB-WP11"
@@ -1445,7 +1691,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "wp": "GHB-WP12",
-      "outcome": "Owner: docs/research, with independent review. Dependencies: WP01 for vocabulary; WP11 for final claims."
+      "outcome": "Owner: docs/research, with independent review. Dependencies: WP01 for vocabulary; WP11 for final claims.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          213
+        ]
+      }
     },
     {
       "status": "planned",
@@ -1482,7 +1735,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "wp": "GHB-REVIEW",
-      "outcome": "Independently accept the complete installed GHB baseline and its required continuity/standing proof, reusing unchanged input evidence."
+      "outcome": "Independently accept the complete installed GHB baseline and its required continuity/standing proof, reusing unchanged input evidence.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      }
     },
     {
       "status": "planned",
@@ -1518,7 +1778,14 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "wp": "GHB-CLOSE",
-      "outcome": "Record the exact accepted GHB interfaces and limitations for v0.93.6 governance and v0.93.7 affect/humour. Any release remains separately authorized."
+      "outcome": "Record the exact accepted GHB interfaces and limitations for v0.93.6 governance and v0.93.7 affect/humour. Any release remains separately authorized.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      }
     },
     {
       "id": "GHB-S2",
@@ -1559,7 +1826,13 @@
       "issue_repository": "agent-logic/agent-logic-runtime",
       "relationship": "containment; umbrella depends on its exit, children do not depend on umbrella completion",
       "wp": "GHB-S2",
-      "outcome": "Coordinate and accept only GHB program Sprint 2; preserve its assigned package acceptance and negative cases."
+      "outcome": "Coordinate and accept only GHB program Sprint 2; preserve its assigned package acceptance and negative cases.",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     },
     {
       "id": "GHB-S3",
@@ -1599,7 +1872,13 @@
       "issue_repository": "agent-logic/agent-logic-runtime",
       "relationship": "containment; umbrella depends on its exit, children do not depend on umbrella completion",
       "wp": "GHB-S3",
-      "outcome": "Coordinate and accept only GHB program Sprint 3; preserve its assigned package acceptance and negative cases."
+      "outcome": "Coordinate and accept only GHB program Sprint 3; preserve its assigned package acceptance and negative cases.",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     }
   ],
   "sprint_plan": {
@@ -1691,5 +1970,6 @@
         }
       }
     ]
-  }
+  },
+  "delivery_record": "REORGANIZATION_1439.md"
 }

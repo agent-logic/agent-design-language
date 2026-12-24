@@ -1,5 +1,7 @@
 > **Current #1416 routing (2026-11-04):** Governance/continuity GOV-01/02/03/11 and CM-01..04 moved to v0.93.3 with unchanged acceptance, negative cases and resource limits. Only the nine C-SDLC v4 setup/tooling/review/release packages remain here. C-SDLC release is not a prerequisite for the current GHB audit/spec baseline. See [lossless relocation register](../v0.93.3/REALLOCATION_1416.json) and [three-sprint decision](../v0.93.3/REORGANIZATION_1416.md). Planning is not execution, spend, installed qualification or release authority.
 
+> **Inputs from v0.93.3 (2026-12-24):** Two dependencies of this plan are delivered in adl-polis now: FOUNDATION-CLOSE by issue 233, which accepts 155, 208 to 210, 214 and 232 together with #1352, and CM-04 by issues 158 and 215. See [the record](../v0.93.3/REORGANIZATION_1439.md).
+
 # v0.93.4 Readme
 
 ## Metadata
