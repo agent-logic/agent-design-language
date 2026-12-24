@@ -1,0 +1,1957 @@
+{
+  "schema": "adl.v0932.engineering_quality_gate.v1",
+  "issue": 1303,
+  "engineering_baseline": "3596c8683c87360d47184209ecda2281e97524cb",
+  "observed_at": "2026-12-24T17:58:26.766923+00:00",
+  "observation_scope": "Authenticated GitHub issue state and closure provenance; no new product execution or qualification.",
+  "observation_sha256": "29d26b3e82f71db36fdc4fa67eb8fa319afa7642176f59382e58252e11f45b35",
+  "scope_decision": "Operator approved December 22, reconfirmed December 24: ADL engineering milestone, unfinished product work stays with owner repositories.",
+  "product_qualified": false,
+  "product_launched": false,
+  "publication_authorized": false,
+  "milestone_closed": false,
+  "denominator": 38,
+  "counts": {
+    "retained_source": 25,
+    "carried_product": 3,
+    "pending_tail": 10
+  },
+  "rows": [
+    {
+      "id": "WP-01",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1296",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1296,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-design-language#1296",
+      "original_acceptance": "Reconcile the approved smaller milestones and losslessly route all prior identities without downstream activation.; Record exact consumer versions, scenario counts, failures and review dispositions.",
+      "original_adverse_cases": "Unaccepted predecessor; Missing opening approval; Duplicate issue identities",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1297,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1297",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-19T22:52:45Z",
+          "baseRefName": "main",
+          "headRefOid": "1c5f164ca8d2eac35b9d1b16a98e136f5021f4b7",
+          "mergeCommit": {
+            "oid": "74c5431062974e410e41d315088beb68b18a63d1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CSDLC-296",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/296",
+      "repository": "agent-logic/cognitive-sdlc",
+      "issue": 296,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/cognitive-sdlc#296",
+      "original_acceptance": "Preserve edits and historical compatibility while ensuring derived-view drift cannot block valid source publication.; Preserve the full acceptance and adverse cases of existing agent-logic/cognitive-sdlc#296; this planning summary does not narrow its scope.; Measure affected-operation owned overhead and external calls; no duplicate builds, reviews or remote writes.",
+      "original_adverse_cases": "Required proof bypassed; Existing work or historical evidence lost; Uncertain operation repeated",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 306,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/306",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T02:03:11Z",
+          "baseRefName": "main",
+          "headRefOid": "0597970e2ee05cc303e2e0e213e9f2b134622e14",
+          "mergeCommit": {
+            "oid": "87519cede76206612641ee03fc18f9b5bdd5efe0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CSDLC-297",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/297",
+      "repository": "agent-logic/cognitive-sdlc",
+      "issue": 297,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/cognitive-sdlc#297",
+      "original_acceptance": "Preserve applicable proof/review for title/body-only changes; source, head, configuration and linkage changes retain correct freshness and identity checks.; Preserve the full acceptance and adverse cases of existing agent-logic/cognitive-sdlc#297; this planning summary does not narrow its scope.; Measure affected-operation owned overhead and external calls; no duplicate builds, reviews or remote writes.",
+      "original_adverse_cases": "Required proof bypassed; Existing work or historical evidence lost; Uncertain operation repeated",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 305,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/305",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T01:45:56Z",
+          "baseRefName": "main",
+          "headRefOid": "1ec0f8cfd626f208e7c1e93c837e94a22077a4c3",
+          "mergeCommit": {
+            "oid": "a78581b2a7760b316a15bbcad130e4692114211a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CSDLC-298",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/298",
+      "repository": "agent-logic/cognitive-sdlc",
+      "issue": 298,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/cognitive-sdlc#298",
+      "original_acceptance": "Use ordinary independent candidate review and authenticated package provenance without mutable PR-body attestation or unrelated lifecycle gates.; Preserve the full acceptance and adverse cases of existing agent-logic/cognitive-sdlc#298; this planning summary does not narrow its scope.; Measure affected-operation owned overhead and external calls; no duplicate builds, reviews or remote writes.",
+      "original_adverse_cases": "Required proof bypassed; Existing work or historical evidence lost; Uncertain operation repeated",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 307,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/307",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T02:09:30Z",
+          "baseRefName": "main",
+          "headRefOid": "be2cafab932682364c5012be304be701f88b5ecb",
+          "mergeCommit": {
+            "oid": "5d22802faf055921bfe2ac56b1c0ef94252d1341"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CSDLC-299",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/299",
+      "repository": "agent-logic/cognitive-sdlc",
+      "issue": 299,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/cognitive-sdlc#299",
+      "original_acceptance": "Provide optional safe worktree start and coherent expected-head delivery; confirmed merge is delivery, issue closure is reported separately and cleanup stays optional.; Preserve the full acceptance and adverse cases of existing agent-logic/cognitive-sdlc#299; this planning summary does not narrow its scope.; Measure affected-operation owned overhead and external calls; no duplicate builds, reviews or remote writes.",
+      "original_adverse_cases": "Required proof bypassed; Existing work or historical evidence lost; Uncertain operation repeated",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 308,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/308",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T02:27:19Z",
+          "baseRefName": "main",
+          "headRefOid": "d951a7cefb2dd2fd81d2de99964045f4cbf1e349",
+          "mergeCommit": {
+            "oid": "007f84b4a98ba2c38767f67dadc88a142e1cfa88"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-B1-01",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/120",
+      "repository": "agent-logic/codefriend",
+      "issue": 120,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/codefriend#120",
+      "original_acceptance": "Review actual outputs and end-to-end journeys on representative repositories; agree a prioritized gap register and measurable Beta 1 acceptance denominator with the operator.; Record exact candidate, exercised cases, failures and user-visible evidence; no completion from scaffolding.",
+      "original_adverse_cases": "Unreproduced defect claimed; Prior qualification substituted for user acceptance",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 131,
+          "url": "https://github.com/agent-logic/codefriend/pull/131",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T10:52:21Z",
+          "baseRefName": "main",
+          "headRefOid": "5fce8b307827cea4560ee8193887f83e89144b1a",
+          "mergeCommit": {
+            "oid": "5a60074b61a023e8aae5de1879675200c6ef2c15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "WP-S1",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/9",
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "issue": 9,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-enterprise-security#9",
+      "original_acceptance": "Define and enforce CodeFriend principal, tenant, repository, service and paired-agent trust boundaries against supported Runtime interfaces; identify any missing primitive as a bounded prerequisite.; Record exact consumer versions, scenario counts, failures and review dispositions.; Preserve least privilege, revocation, secret redaction, audit integrity, tenant isolation and supported-consumer failure behavior; do not silently remove an invariant to eliminate a dependency.",
+      "original_adverse_cases": "Implicit internal trust; Connection treated as permission",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 18,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/18",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T21:50:11Z",
+          "baseRefName": "main",
+          "headRefOid": "da372408a1035ea4c71d975bf862fe3f1a8bc1f5",
+          "mergeCommit": {
+            "oid": "644454c87ff8fdd1597168e654fc02950f021448"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-B1-02",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/121",
+      "repository": "agent-logic/codefriend",
+      "issue": 121,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/codefriend#121",
+      "original_acceptance": "Resolve accepted report-quality gaps against the comprehensive-review PDF reference, using Geist; verify supported export formats, evidence links and human readability.; Record exact candidate, exercised cases, failures and user-visible evidence; no completion from scaffolding.",
+      "original_adverse_cases": "Unreadable export; Broken evidence link; Unsupported format claimed",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 146,
+          "url": "https://github.com/agent-logic/codefriend/pull/146",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T04:34:47Z",
+          "baseRefName": "main",
+          "headRefOid": "23772bbe01315a7bb027b6f632afaf91d926f12e",
+          "mergeCommit": {
+            "oid": "036be29f90ae6fc1d6e000fa03d8105c32dc0d9b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-B1-03",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/123",
+      "repository": "agent-logic/codefriend",
+      "issue": 123,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/codefriend#123",
+      "original_acceptance": "Resolve accepted review correctness, actionable-finding and recovery gaps using the agreed repository denominator.; Record exact candidate, exercised cases, failures and user-visible evidence; no completion from scaffolding.",
+      "original_adverse_cases": "Unsupported finding; Silent partial result; Retry duplicates work",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 134,
+          "url": "https://github.com/agent-logic/codefriend/pull/134",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T23:50:41Z",
+          "baseRefName": "main",
+          "headRefOid": "11e06ee04aa6b38412e0eeca15ae7963f40aa33d",
+          "mergeCommit": {
+            "oid": "dfade33d2ed87be7622cbf93b81b165b52a533c3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "WP-S2",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/10",
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "issue": 10,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-enterprise-security#10",
+      "original_acceptance": "Enforce per-action and per-message least privilege, bounded delegation and revocation for CodeFriend using supported Runtime contracts; preserve denial reasons.; Record exact consumer versions, scenario counts, failures and review dispositions.; Preserve least privilege, revocation, secret redaction, audit integrity, tenant isolation and supported-consumer failure behavior; do not silently remove an invariant to eliminate a dependency.",
+      "original_adverse_cases": "Stale/revoked grant; Malformed/replayed/out-of-order message",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 19,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/19",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-21T19:19:37Z",
+          "baseRefName": "main",
+          "headRefOid": "9bc4778d9a3eebff0682844d4a2e2311d5eb05e4",
+          "mergeCommit": {
+            "oid": "06cd3e80d32610f2e360d0824a3195c7f43eb8e5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "WP-S3",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/12",
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "issue": 12,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-enterprise-security#12",
+      "original_acceptance": "Current scoped keys work and rotated/revoked keys fail in signed/encrypted message and checkpoint consumers.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.; Preserve least privilege, revocation, secret redaction, audit integrity, tenant isolation and supported-consumer failure behavior; do not silently remove an invariant to eliminate a dependency.",
+      "original_adverse_cases": "Wrong-scope key; Secret in output; Revocation ignored",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 22,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/22",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T23:49:46Z",
+          "baseRefName": "main",
+          "headRefOid": "b810e1cfff3b8ffa95eec23a28260a11de73bfe7",
+          "mergeCommit": {
+            "oid": "ee544fa29ec1a123b6d6ee1e0d7a6253ace39191"
+          }
+        }
+      ]
+    },
+    {
+      "id": "WP-S4",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/14",
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "issue": 14,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-enterprise-security#14",
+      "original_acceptance": "Produce tamper-evident, linked and redacted CodeFriend incident evidence accepted by the operator-review consumer; preserve full constitutional-appeal integration for v0.93.3.; Record exact consumer versions, scenario counts, failures and review dispositions.; Preserve least privilege, revocation, secret redaction, audit integrity, tenant isolation and supported-consumer failure behavior; do not silently remove an invariant to eliminate a dependency.",
+      "original_adverse_cases": "Tampered event; Raw private-state dump",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 20,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/20",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T04:41:27Z",
+          "baseRefName": "main",
+          "headRefOid": "b9d35ba5b28b508e75e50051eca6a535157cf0b3",
+          "mergeCommit": {
+            "oid": "6b0bd11ba7afbdc4e7792aa6c4b900fb5d7cf1e2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "WP-S5",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/15",
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "issue": 15,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-enterprise-security#15",
+      "original_acceptance": "Enforce tenant/repository isolation, consent, retention, deletion and redacted CodeFriend exports; preserve citizen and social-memory integration for v0.93.3.; Record exact consumer versions, scenario counts, failures and review dispositions.; Preserve least privilege, revocation, secret redaction, audit integrity, tenant isolation and supported-consumer failure behavior; do not silently remove an invariant to eliminate a dependency.",
+      "original_adverse_cases": "Cross-tenant or cross-repository leak; Unredacted private-data export; Deletion leaves accessible data",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 24,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/24",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-26T16:44:58Z",
+          "baseRefName": "main",
+          "headRefOid": "811163913864ee4a4302beafe0370a3b40167a41",
+          "mergeCommit": {
+            "oid": "23714930af6a98a3d9b23d758054a986c3afb377"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-B1-04",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/125",
+      "repository": "agent-logic/codefriend",
+      "issue": 125,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/codefriend#125",
+      "original_acceptance": "Prove invited login, repository consent, agent pairing where enabled, first review and results, including revocation and recovery.; Record exact candidate, exercised cases, failures and user-visible evidence; no completion from scaffolding.",
+      "original_adverse_cases": "Consent bypass; Revoked pairing accepted; Login loop",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 147,
+          "url": "https://github.com/agent-logic/codefriend/pull/147",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T04:23:59Z",
+          "baseRefName": "main",
+          "headRefOid": "f357dff63c3edfe3e90b69ef2105d2d6f50228fe",
+          "mergeCommit": {
+            "oid": "b9352ce97ad67fe472d96b53c2359e93b42ad2c8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CF-B1-05",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/126",
+      "repository": "agent-logic/codefriend",
+      "issue": 126,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/codefriend#126",
+      "original_acceptance": "Resolve accepted resource, diagnostics, retention and support gaps; verify bounded execution and safe disablement on the supported deployment configuration.; Record exact candidate, exercised cases, failures and user-visible evidence; no completion from scaffolding.",
+      "original_adverse_cases": "Unbounded resource use; Secret in error; Deletion leaves accessible data",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 149,
+          "url": "https://github.com/agent-logic/codefriend/pull/149",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-26T02:10:04Z",
+          "baseRefName": "main",
+          "headRefOid": "3fcfa94c481b4fe566a1fb5b8aada2fda2200275",
+          "mergeCommit": {
+            "oid": "4550e2f98bf88a18d9766d8c2b5cef3051de808b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "WP-S6",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/16",
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "issue": 16,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-enterprise-security#16",
+      "original_acceptance": "One bounded red/blue/purple drill replays a seed per control area and produces mitigation, provenance, threat-board and release-risk evidence.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.; Preserve least privilege, revocation, secret redaction, audit integrity, tenant isolation and supported-consumer failure behavior; do not silently remove an invariant to eliminate a dependency.",
+      "original_adverse_cases": "Undeclared target; Non-replayable finding; Unproven mitigation",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 21,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/21",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T05:29:42Z",
+          "baseRefName": "main",
+          "headRefOid": "56b9905d015c2e1f193415f9d72e9424616c8eae",
+          "mergeCommit": {
+            "oid": "b0c1bf439e6641b831f08f79b8e4368b16591b5f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEMO-SEC",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/17",
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "issue": 17,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-enterprise-security#17",
+      "original_acceptance": "Execute D9-D12 plus per-message ACIP cases against the private provider and installed Runtime.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Synthetic mechanics claimed as enterprise qualification",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 23,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/23",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-26T00:26:29Z",
+          "baseRefName": "main",
+          "headRefOid": "a55ed0ae8ec4f6de9aad5bb311b84a9041e87e71",
+          "mergeCommit": {
+            "oid": "4b507ea4eade391120d028240686cde4db3644da"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CI-205",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/205",
+      "repository": "agent-logic/cognitive-sdlc",
+      "issue": 205,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/cognitive-sdlc#205",
+      "original_acceptance": "Preserve the full repository coverage, shared-contract, required-check and measured-budget acceptance criteria in existing C-SDLC #205.; Code and non-paper documentation repositories use appropriate distinct lanes; paper workflows remain unchanged.; No duplicate builds or tests, no missing required checks, and no blanket cancellation or restart of paid runs.",
+      "original_adverse_cases": "Required checks remain pending; Unexecuted proof reported green; Coverage removed without rationale",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 225,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/225",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-12T19:43:57Z",
+          "baseRefName": "main",
+          "headRefOid": "55093af84f5796fb852c51722982596883b4d552",
+          "mergeCommit": {
+            "oid": "d81f0ed68779e0966ffa54d76a80bd3ffa4eccd1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "INTEGRATE",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/127",
+      "repository": "agent-logic/codefriend",
+      "issue": 127,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "carried_product",
+      "owner_target": "agent-logic/codefriend#172",
+      "original_acceptance": "Integrate the exact CodeFriend, site, supported Runtime and enterprise-security lockset; prove complete customer journeys and safe disablement without Runtime v4 or GHB.; Record exact consumer versions, scenario counts, failures and review dispositions.",
+      "original_adverse_cases": "Authority lost across product boundary",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 132,
+          "url": "https://github.com/agent-logic/codefriend/pull/132",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-21T17:45:13Z",
+          "baseRefName": "main",
+          "headRefOid": "2734eff484d25ac76e807209e01e348804eaf9d0",
+          "mergeCommit": {
+            "oid": "4b1d86391eb46a69996e36b04a3aa0eaf1b31b8c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "QUALIFY",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/128",
+      "repository": "agent-logic/codefriend",
+      "issue": 128,
+      "observed_state": "CLOSED",
+      "state_reason": "NOT_PLANNED",
+      "disposition": "carried_product",
+      "owner_target": "agent-logic/codefriend#172",
+      "original_acceptance": "Independently qualify the exact Beta 1 candidate against the accepted product and security denominator before launch; prior v0.93.1 evidence is reused only where still applicable.; Record exact consumer versions, scenario counts, failures and review dispositions.",
+      "original_adverse_cases": "Wrong artifact head; Missing negative scenario",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "CF-92",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/92",
+      "repository": "agent-logic/codefriend",
+      "issue": 92,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "carried_product",
+      "owner_target": "agent-logic/codefriend#92",
+      "original_acceptance": "Deploy and launch the separately authorized Beta 1 candidate; verify live onboarding, review/results, waiting list and rollback or safe disablement.; Record exact consumer versions, scenario counts, failures and review dispositions.",
+      "original_adverse_cases": "Planning allocation treated as deployment authorization; Unqualified candidate or missing predecessor; Public availability inferred from ready-to-deploy evidence",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-01",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1303",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1303,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1303",
+      "original_acceptance": "Verify launch outcomes and all required release evidence before the milestone review tail.; Record exact consumer versions, scenario counts, failures and review dispositions.; GHB Sprint 1 audit/spec/schema baseline accepted before milestone quality/release acceptance; unrelated active Beta Sprint 4 remains independently executable.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-02",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1304",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1304,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1304",
+      "original_acceptance": "Deliver the complete documentation review and external-review handoff result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-03",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1305",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1305,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1305",
+      "original_acceptance": "Deliver the complete publication finalization result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-04",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1306",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1306,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1306",
+      "original_acceptance": "Deliver the complete internal milestone review result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-05",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1307",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1307,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1307",
+      "original_acceptance": "Deliver the complete external or third-party review result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-06",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1308",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1308,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1308",
+      "original_acceptance": "Deliver the complete accepted-findings remediation or explicit deferral capture result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-07",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1309",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1309,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1309",
+      "original_acceptance": "Deliver the complete next-milestone planning result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-08",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1310",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1310,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1310",
+      "original_acceptance": "Deliver the complete next-milestone closeout planning result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-09",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1311",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1311,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1311",
+      "original_acceptance": "Deliver the complete next-milestone planning review result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "TAIL-10",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1312",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1312,
+      "observed_state": "OPEN",
+      "state_reason": null,
+      "disposition": "pending_tail",
+      "owner_target": "agent-logic/agent-design-language#1312",
+      "original_acceptance": "Deliver the complete release ceremony and milestone close result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.; Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+      "original_adverse_cases": "Missing predecessor acceptance; Private evidence in public report",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": []
+    },
+    {
+      "id": "GHB-PREP",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1413",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1413,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-design-language#1413",
+      "original_acceptance": "Verify actual current installed interfaces and missing capabilities without claiming future Runtime v4, standing, continuity or evaluator integrity accepted.; Reuse ADL #1413; audit/specification work may proceed without future v0.93.3 foundations or v0.93.4 release; activation remains separately gated.",
+      "original_adverse_cases": "Missing predecessor acceptance; Unsupported completion claim",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1417,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1417",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-11-04T20:54:13Z",
+          "baseRefName": "main",
+          "headRefOid": "cee9038e02640077d976dbf0a7d16daf681c27dd",
+          "mergeCommit": {
+            "oid": "c43cb02c492cbcfbd8c4c53e5dd59ff5b30e82e8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GHB-WP00",
+      "source_issue": "https://github.com/agent-logic/agent-logic-runtime/issues/239",
+      "repository": "agent-logic/agent-logic-runtime",
+      "issue": 239,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-runtime#239",
+      "original_acceptance": "source-to-caller matrix at pinned revisions; no duplicated owner planned; runnable unchanged-agent baseline; measurable Gate A scenario; approved evaluation protocol and task/data licenses. A missing existing owner is an explicit gap rather than assumed absence.",
+      "original_adverse_cases": "Planning status treated as execution authority; Duplicate owner or issue identity; Fixture evidence substituted for installed behavior",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 248,
+          "url": "https://github.com/agent-logic/agent-logic-runtime/pull/248",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-11-04T21:54:01Z",
+          "baseRefName": "main",
+          "headRefOid": "8d451e0881da062e0485d557e0ee604d5ad7ffe1",
+          "mergeCommit": {
+            "oid": "3a3cdf22d9749870925d15b85137e25e08fb0124"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GHB-WP01",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1414",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1414,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-design-language#1414",
+      "original_acceptance": "every transition has inputs, outputs, authority, side effects and stop conditions; fresh inference versus replay is explicit; historical docs link to the normative successor after review; conformance labels remain proposed until accepted.",
+      "original_adverse_cases": "Planning status treated as execution authority; Duplicate owner or issue identity; Fixture evidence substituted for installed behavior",
+      "adr_disposition": "covered",
+      "source_prs": []
+    },
+    {
+      "id": "GHB-WP02",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1415",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1415,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-design-language#1415",
+      "original_acceptance": "canonical digest/round-trip tests, malformed and stale-reference rejection, schema examples, installed Runtime compatibility test, and a migration policy for existing artifacts. New tests are classified in the validation inventory when authored.",
+      "original_adverse_cases": "Planning status treated as execution authority; Duplicate owner or issue identity; Fixture evidence substituted for installed behavior",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1420,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1420",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-11-04T23:36:20Z",
+          "baseRefName": "main",
+          "headRefOid": "693c49deb9397d3ab2540fcff381046a63403552",
+          "mergeCommit": {
+            "oid": "268feb0667e50fe2d69d59900ad6526c7249f9c8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GHB-S1",
+      "source_issue": "https://github.com/agent-logic/agent-logic-runtime/issues/244",
+      "repository": "agent-logic/agent-logic-runtime",
+      "issue": 244,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-logic-runtime#244",
+      "original_acceptance": "All assigned GHB Sprint 1 results and adverse cases accepted; no completion from planning or closure status.",
+      "original_adverse_cases": "Planning status treated as execution authority; Duplicate owner or issue identity; Fixture evidence substituted for installed behavior",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 255,
+          "url": "https://github.com/agent-logic/agent-logic-runtime/pull/255",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-11-05T00:33:08Z",
+          "baseRefName": "main",
+          "headRefOid": "5f4e6afa9fb09bde0aacf2f33de8eb722e98a3e4",
+          "mergeCommit": {
+            "oid": "e674ff1ac89f0d237ddc10221dbb0cf06d4aa891"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ADL-1275",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1275",
+      "repository": "agent-logic/agent-design-language",
+      "issue": 1275,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/agent-design-language#1275",
+      "original_acceptance": "The post-split documentation audit in #1269 found that several repository adapters still resolve lifecycle tooling through ADL_HOME, a sibling agent-design-language checkout, or retired conductor wrappers. Native delivery cannot be inferred from those fields. The operator requested a separate issue for new/adapted repository adapters, while authorizing a bounded documentation-only gh delivery exception for #1269.\n\n## Scope\n\nAudit the repository-local adapters and admitted native lifecycle setup for all 13 repositories in #1269. Reuse verified working native contexts for ADL, Cognitive-SDLC, Runtime and CodeFriend; do not replace them gratuitously. Prioritize Infrastructure, Enterprise Security, both websites, UTS, Strategic Cognitive Reserve and all three paper repositories.\n\nObserved read-only readiness results on 2026-10-14: Infrastructure and both websites report intent_semantic_authority_changed; Enterprise Security reports intent_semantic_migration_required; Reserve reports intent_semantic_state_missing. UTS, Godel-Hadamard-Bayes and C-SDLC Paper had no existing GitHub issue context in the audited listing. General Intelligence initially lacked a local checkout. These observations identify setup/reconciliation gaps, not proof that any installed executable is missing or defective.\n\n## Required outcome\n\n- Define current repository-local owner/package discovery, exact repository identity, approved worktree policy, six-card template registry and validation profile.\n- Replace active ADL-source/conductor routing with admitted native C-SDLC contracts, retaining legacy records as historical evidence.\n- Provide an explicit supported first-issue/bootstrap route where no prepared issue exists; do not borrow unrelated issue authority or fabricate state.\n- Reconcile stale/retained native state through supported owner routes, preserving pending operations and independent review.\n- Prove read-only doctor/status behavior and one bounded prepare/bind/proof/review/publication/finish/clean lifecycle per applicable adapter, with exact targets and operator-approved remote effects.\n- Record per-repository changed/no-change dispositions, actual installed package identities and unresolved prerequisites.\n- Retire the temporary documentation delivery exception only after native capability is actually demonstrated.\n\n## Boundaries\n\nNo automatic binary replacement, source-build admission, copied receipts, raw-write fallback, broad cloud/provider activity, or historical evidence rewrite. A current package/manual lookup is not repository admission. Installation, publication, merge and terminal cleanup remain separately authorized and evidence-bound. The #1269 exception authorizes documentation issue/PR publication only, not native finish or merge.\n\n\n\n",
+      "original_adverse_cases": "No automatic binary replacement, source-build admission, copied receipts, raw-write fallback, broad cloud/provider activity, or historical evidence rewrite. A current package/manual lookup is not repository admission. Installation, publication, merge and terminal cleanup remain separately authorized and evidence-bound. The #1269 exception authorizes documentation issue/PR publication only, not native finish or merge.",
+      "adr_disposition": "documented_no_new_adr",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1354,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1354",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-26T01:32:43Z",
+          "baseRefName": "main",
+          "headRefOid": "9a4f917d233ea04d2d4fcd816c32148157c38bd3",
+          "mergeCommit": {
+            "oid": "8bdfd51f7ac6bef1701019b22b6cba4e7d5095bd"
+          }
+        }
+      ],
+      "requirements_sha256": "3040aa5f286f6ea3bbb39dc1294252c92e1cf75efddd10ab32ae35950adfa536",
+      "source_body_sha256": "666805b558477c3158920aa1dd7663bbb8e971b70d5d74e2f0c410697bbdd7bc"
+    },
+    {
+      "id": "CSDLC-304",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/304",
+      "repository": "agent-logic/cognitive-sdlc",
+      "issue": 304,
+      "observed_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "disposition": "retained_source",
+      "owner_target": "agent-logic/cognitive-sdlc#304",
+      "original_acceptance": "## Milestone\nv0.93.2. Permanent installation-identity reliability fix. The repository currently has no v0.93.2 GitHub milestone.\n\n## Problem\nThe installation verification record persists Unix st_dev as durable identity. Device identifiers can change after filesystem remounts or reboot. Ordinary commands then fail with installation_record_identity_invalid even when other recorded file metadata remains unchanged. Explicit installation verification restores service, but the persistent comparison can fail again after renumbering.\n\n## Required outcome\nUse stable filesystem/volume identity for persisted installation custody across remounts. Preserve canonical-path, file-identity, permission and package-integrity protections. Do not merely remove identity checks or accept a copied installation on a different volume.\n\n## Acceptance criteria\n1. Same-volume device renumbering with otherwise unchanged verified files does not invalidate ordinary admission.\n2. Different-volume copies, replaced files, symlink substitution and relevant metadata changes remain rejected or require explicit verification.\n3. Focused regression tests cover renumbering and adverse cases, including macOS and Linux behavior or explicit platform-specific handling.\n4. Ordinary admission stays read-only and does not hash all payloads/binaries, read the package archive, repeatedly launch disk utilities or silently regenerate verification records.\n5. Any schema migration is explicit and bounded, preserving original provenance.\n6. Independent review and focused native admission proof pass before publication. PVF: deterministic small local installation-contract tests, required for the fix; no provider, cloud or deployment execution.\n\n## Relevant source\ncsdlc-v3/src/authority/installation_record.rs: Identity.device, directory_identity, Record.installation and read identity checks. Existing explicit recovery is documented in docs/csdlc-v3/INSTALLATION_VERIFICATION_219.md; it is recovery, not a permanent remount fix.\n\n## Operator-added correction: remove worktree-location policy enforcement\nThe operator assigned this correction to #304. WorkerBee #18 remains focused on #299; this is not additional scope for that worker or PR.\n\nRemove mandatory worktree-location policy enforcement from prepare/start/bind. FastWork is this machine's default destination, not a lifecycle admission condition. Remove the policy requirement altogether rather than replacing it with another mandatory configuration or relaxing one allowed parent. Callers must be able to choose an explicit worktree destination; omission uses a machine-local default. No tracked policy file, policy digest, fixed parent or policy-file alias check may gate worktree placement. This change is distinct from the installation-integrity protections above, which remain required.\n\nAdditional acceptance criteria:\n1. Missing, stale or malformed location-policy files do not block ordinary preparation or explicit-destination binding; the bundled fallback does not reintroduce enforcement.\n2. On this machine, omitted destinations default to FastWork. Explicit alternate destinations remain supported. Report actual filesystem or Git errors directly.\n3. Preserve Git safeguards against occupied targets, destructive overwrites, conflicting branches and duplicate bindings.\n4. Existing unbound CodeFriend #120 and enterprise-security #9 preparation records can resume at the selected FastWork destination through the native owner without manual state edits or duplicate issue identities. Preserve their source, plan and review truth.\n5. Update affected contracts, documentation and focused tests to remove the mandatory placement policy. PVF: deterministic small CLI/Git fixtures covering missing/stale policy, default and explicit destinations, existing-record reconciliation, occupied targets and duplicate bindings; no provider/cloud execution.\n6. Independent review and focused native proof must establish the correction before claiming Sprint 2 unblocked. Installation/admission of a delivered package is a separate coordinated action; do not replace shared binaries during preparation.\n\nRelevant source: csdlc-v3/src/worktree_policy.rs, authority/installed_tool.rs, authority/resources.rs, application/intent/local.rs and application/intent/start_delivery.rs. The repository policy files in CodeFriend and enterprise-security were removed locally at the operator's request; the installed package's bundled fallback still enforces placement. Deleting only those files is not completion.\n\n## Non-goals\nNo runtime restart, shared binary replacement, broad CI redesign, recurring hash checks or unrelated lifecycle repair.\n\n\n",
+      "original_adverse_cases": "1. Same-volume device renumbering with otherwise unchanged verified files does not invalidate ordinary admission.\n2. Different-volume copies, replaced files, symlink substitution and relevant metadata changes remain rejected or require explicit verification.\n3. Focused regression tests cover renumbering and adverse cases, including macOS and Linux behavior or explicit platform-specific handling.\n4. Ordinary admission stays read-only and does not hash all payloads/binaries, read the package archive, repeatedly launch disk utilities or silently regenerate verification records.\n5. Any schema migration is explicit and bounded, preserving original provenance.\n6. Independent review and focused native admission proof pass before publication. PVF: deterministic small local installation-contract tests, required for the fix; no provider, cloud or deployment execution.\n\n## Relevant source\ncsdlc-v3/src/authority/installation_record.rs: Identity.device, directory_identity, Record.installation and read identity checks. Existing explicit recovery is documented in docs/csdlc-v3/INSTALLATION_VERIFICATION_219.md; it is recovery, not a permanent remount fix.\n\n## Operator-added correction: remove worktree-location policy enforcement\nThe operator assigned this correction to #304. WorkerBee #18 remains focused on #299; this is not additional scope for that worker or PR.\n\nRemove mandatory worktree-location policy enforcement from prepare/start/bind. FastWork is this machine's default destination, not a lifecycle admission condition. Remove the policy requirement altogether rather than replacing it with another mandatory configuration or relaxing one allowed parent. Callers must be able to choose an explicit worktree destination; omission uses a machine-local default. No tracked policy file, policy digest, fixed parent or policy-file alias check may gate worktree placement. This change is distinct from the installation-integrity protections above, which remain required.\n\nAdditional acceptance criteria:\n1. Missing, stale or malformed location-policy files do not block ordinary preparation or explicit-destination binding; the bundled fallback does not reintroduce enforcement.\n2. On this machine, omitted destinations default to FastWork. Explicit alternate destinations remain supported. Report actual filesystem or Git errors directly.\n3. Preserve Git safeguards against occupied targets, destructive overwrites, conflicting branches and duplicate bindings.\n4. Existing unbound CodeFriend #120 and enterprise-security #9 preparation records can resume at the selected FastWork destination through the native owner without manual state edits or duplicate issue identities. Preserve their source, plan and review truth.\n5. Update affected contracts, documentation and focused tests to remove the mandatory placement policy. PVF: deterministic small CLI/Git fixtures covering missing/stale policy, default and explicit destinations, existing-record reconciliation, occupied targets and duplicate bindings; no provider/cloud execution.\n6. Independent review and focused native proof must establish the correction before claiming Sprint 2 unblocked. Installation/admission of a delivered package is a separate coordinated action; do not replace shared binaries during preparation.\n\nRelevant source: csdlc-v3/src/worktree_policy.rs, authority/installed_tool.rs, authority/resources.rs, application/intent/local.rs and application/intent/start_delivery.rs. The repository policy files in CodeFriend and enterprise-security were removed locally at the operator's request; the installed package's bundled fallback still enforces placement. Deleting only those files is not completion.\n\n## Non-goals\nNo runtime restart, shared binary replacement, broad CI redesign, recurring hash checks or unrelated lifecycle repair.",
+      "adr_disposition": "covered",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 311,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/311",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T03:20:46Z",
+          "baseRefName": "main",
+          "headRefOid": "fe2b80788b1a6edf640fe549482e6f15177f14ea",
+          "mergeCommit": {
+            "oid": "7429dbacf6a5442d92762f291c0c27f273175edb"
+          }
+        }
+      ],
+      "requirements_sha256": "0dcf0389b9b084ca7648c4dda499d56528589a711437e0883f491ddd5f0e88ad",
+      "source_body_sha256": "8bce9de49889244175d0c7ddf3aff1bd7810ef3b1e9ffad5f634af372690baa2"
+    }
+  ],
+  "carryover": [
+    {
+      "issue": 92,
+      "url": "https://github.com/agent-logic/codefriend/issues/92",
+      "title": "[v0.93.2 or later] Deploy and launch the qualified CodeFriend service",
+      "observed_state": "OPEN",
+      "updated_at": "2026-12-23T19:04:49Z",
+      "source_body_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "requirements_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "requirements": "## Scheduling and origin\n\nTarget: **v0.93.2 or later**, as explicitly directed by the operator on 2026-10-04. Do not include this issue in v0.93.1 closeout. No v0.93.2 milestone currently exists in this repository; retain the target here until future milestone planning.\n\nThis preserves the original live-launch obligations from CodeFriend #46 and ADL Sprint 3 #1229. v0.93.1 instead delivers qualified, deployable artifacts, the built/tested waiting-list mechanism and deployment readiness, without deployment.\n\n## Required outcome\n\nAfter explicit authorization of the exact candidate, audience, environment and budget, deploy the approved product/site entry points, enable the approved waiting-list flow, admit authorized testers, verify live end-to-end journeys, and retain exercised rollback or safe-disablement evidence.\n\n## Prerequisites\n\n- Deployment readiness and waiting-list implementation: agent-logic/codefriend#46\n- Website handoff: agent-logic/codefriend.ai#21\n- Exact accepted product/site lockset: agent-logic/codefriend#45\n- Independent installed qualification: agent-logic/agent-design-language#1150\n- Refresh any candidate-sensitive qualification affected by changes after v0.93.1; reuse still-valid evidence.\n\n## Preserved launch acceptance\n\n- Obtain a scoped launch decision naming exact artifacts/lockset, invited audience, destination environment/origin and OAuth configuration, provider/model route, call/concurrency/time/spend limits, retention, support contact and responsible operator.\n- Publish only those approved artifacts and enable the waiting-list mechanism with its approved configuration, storage, privacy and operational controls.\n- Admit only authorized testers; verify live invited login, consent, hosted and paired-local execution as enabled, results, and separate publication-approval behavior.\n- Confirm live product identity matches qualified artifacts and record actual scenario counts, installed versions and independent review dispositions.\n- Exercise and record rollback or safe disablement. Where no prior accepted beta exists, do not claim restoration to a previous working beta; preserve the unchanged coming-soon fallback and test access withdrawal truthfully.\n- Record adverse/unknown outcomes and reconcile uncertain operations before retrying.\n\n## Required negative cases\n\nMissing launch authorization; live product differs from qualified artifact; onboarding fails after publication; rollback or safe disablement cannot restore the intended access state; waiting-list submission/storage fails or discloses private data.\n\n## Authority and cost boundaries\n\nCreating this issue does not authorize deployment, public publication, audience admission, provider calls, AWS changes or spend. Execution requires the later explicit scoped launch decision. Keep preparation/source proof distinct from deployed/live acceptance and preserve exact-candidate evidence. No blanket CI reruns.\n\n## Traceability\n\nSuperseded launch gate: https://github.com/agent-logic/codefriend/issues/46\nSprint scope correction: https://github.com/agent-logic/agent-design-language/issues/1229\nOriginal CF-07 specification: ADL docs/milestones/v0.93.1/WP_EXECUTION_SPECIFICATIONS_v0.93.1.yaml and features/CODEFRIEND_LAUNCH_v0.93.1.md. Preserve historical requirements while updating current planning to point here.\n",
+      "destination_repository": "agent-logic/codefriend-lite",
+      "disposition": "carryover_unqualified",
+      "destination_issue": null
+    },
+    {
+      "issue": 172,
+      "url": "https://github.com/agent-logic/codefriend/issues/172",
+      "title": "[Beta 1][CF-G08] Qualify website-only Beta 1 at 100 active accounts",
+      "observed_state": "OPEN",
+      "updated_at": "2026-12-23T19:04:50Z",
+      "source_body_sha256": "65f9030f9ddabb83f4fd513cb9d66c9f835f67e6e0838d0a1785dd91ba4da61d",
+      "requirements_sha256": "89740dff10153dd2bb80f5f7d6164b01b6feb65c4d5e4c8962c3f9fa2dc68ba8",
+      "requirements": "## Parent and planning status\n\n**Scheduling: Sprint 4 under #139, approved by the operator on 2026-10-26. Planning only; unassigned; implementation has not started.**\nPart of https://github.com/agent-logic/codefriend/issues/139 — website-only Beta 1 architecture and scale revision, approved 2026-10-26.\n\nPlanning only: create the issue and dependency links; do not start implementation, prepare cards, create execution worktrees, assign a worker, invoke providers, provision AWS or deploy.\n\n## Required outcome\nQualify website-only Beta 1 at 100 active accounts.\n\n## Scope and responsibility\nCodeFriend139 integration lead with website/infrastructure owners. This coordinating issue lives in CodeFriend; preserve website, Runtime, security and infrastructure repository ownership. Plan any owner-specific implementation issues before cross-repository changes. Responsibility is not an assignment.\n\nJourney coverage: All hosted journeys; J11 explicitly excluded from architecture review #160.\n\n## Acceptance criteria\nExtend #139 or create a bounded load-proof child, not a duplicate qualification wave. Synthetic 10K-account data/access boundary checks; measured 100-concurrently-active-account journey mix and rejection of 101st; independent worker/provider limits; queue latency/load/recovery/Spot/DLQ, account isolation, deletion, support and rollback/disablement. Define measurable latency and job-cap targets before execution. Final exact candidate/site/runtime/template identities; reused evidence justified. No current performance/launch claim from plan.\n\n## Depends on\n- https://github.com/agent-logic/codefriend/issues/165\n- https://github.com/agent-logic/codefriend/issues/166\n- https://github.com/agent-logic/codefriend/issues/167\n- https://github.com/agent-logic/codefriend/issues/168\n- https://github.com/agent-logic/codefriend/issues/169\n- https://github.com/agent-logic/codefriend/issues/170\n- https://github.com/agent-logic/codefriend/issues/171\n- https://github.com/agent-logic/codefriend/issues/129\n- https://github.com/agent-logic/codefriend/issues/161\n- https://github.com/agent-logic/codefriend/issues/162\n\nThis is a qualification child of #139. #139 waits for this outcome; this child does not depend on #139 being complete. Reuse the independent acceptance already absorbed from #128; no duplicate post-merge qualification wave.\n\n## Downstream\n- This outcome is required by #139; the integrated qualification child additionally depends on implementation gaps CF-G01 through CF-G07.\n- #92 remains the separate scoped deployment/launch gate.\n\n## Validation plan\nBefore execution, declare the smallest source/contract, installed, adverse and integration checks needed for this outcome. Record actual exact-candidate results and limits; reuse accepted unchanged evidence. Planning creates no passing result or release acceptance. Any live load/provider/cloud execution needs its scoped budget and environment authorization.\n\n## Shared Beta 1 boundaries\nWebsite-only customer journey; design for 10,000 registered accounts; cap the beta at 100 concurrently active accounts. Activity-lease measurement and idle expiry must be specified; sessions/tabs do not multiply accounts. Job/provider concurrency is separately bounded, not 100 concurrent analyses. Small initial workers scale independently. Preserve consent, tenant isolation, uncertain-effect/no-blind-retry behavior, journal identity and exact result/export approval.\n\nExisting public-source, size, retention and bounded-run policies remain in force until explicitly revised. Closed #120/#125/#126 evidence retains its original meaning. Reuse #129 journal template, #130 design assets, #161 Bedrock and #162 secure custody where relevant. #164 remains backlog-only and is not a prerequisite of this issue or Beta 1.\n\n\n\n## Owner advice folded into acceptance — 2026-10-26\n\nKeep this Sprint 4 qualification under #139; do not expand Sprint 3 or replace Worker #32/#34 current hosted acceptance work. Reuse valid #125/#126, Security #12/#15, #161/#162 and associated owner proofs only for unchanged inputs/behaviors. Add only new distributed-boundary checks: cross-account references, queued/running revocation, stale-worker completion, duplicate events/provider uncertainty, download expiry, deletion/restore and measured active-account admission. #130 supplies design assets, not qualified production templates: pin actual integrated template versions and validate affected outputs. Implementation children -> #172 -> #139 integration completion -> #92 launch; no extra post-merge qualification wave.\n\nKeep this issue planning-only until explicitly assigned. Do not change current worker assignments or repeat accepted tests. #164 remains backlog-only.\n\n\nDesign input: #130 supplies template assets. Its closure is not a substitute for actual integrated template-version and output validation, nor an independent prerequisite for this qualification issue.\n\n\n\n## Terraform deployment requirement — 2026-10-26\n\nGenerate and maintain version-controlled Terraform for this issue's AWS resources and use that Terraform to deploy them. A diagram, deployment script or manual console setup alone does not satisfy deployment acceptance. Reuse the owning repository's deployment root and shared resources; if none exists, establish one simple Beta 1 root with small reusable modules where needed. Keep resource ownership and state boundaries explicit; do not create a separate stack or duplicate shared resources for each gap. Existing resources adopted into the deployment must be imported or otherwise explicitly reconciled.\n\nPin Terraform/provider versions, commit the provider lockfile, keep environment inputs separate from code, and use encrypted remote state with locking and controlled access. Credentials and secret values stay outside committed configuration and plan/log artifacts. Reference versioned application/worker artifacts rather than rebuilding them implicitly during apply. Include outputs needed by dependent services, the small-worker baseline and configurable scaling limits. Use the approved Agent Logic business AWS profile/account.\n\nBefore deployment, run `terraform fmt -check` and `terraform validate`, review the target-environment plan, and deploy the reviewed configuration through the declared owner path. Record configuration revision, target environment, plan/apply results and the resource/output identities used by consumer checks. Prove a subsequent plan has no unintended changes and document the bounded update/rollback procedure. This planning update runs no Terraform or AWS operations and does not authorize deployment.\n\nIssue-specific scope: Qualify the actual Terraform-deployed website-only environment. Retain fresh-environment creation and reviewed-update evidence, consumer smoke and post-apply plan results; verify10K-account design and100-active-account admission targets separately from job/provider caps. Reuse unchanged accepted evidence and existing infrastructure; do not launch a second stack solely for this issue.\n\nExisting dependency links and Sprint4 scheduling are unchanged. Keep this issue unassigned and planning-only until implementation is explicitly started. #164 remains backlog-only.\n\n\n\n## Sprint 4 performance and quality priority (operator direction)\nOptimize for speed and result quality first, then cost. Keep the design simple. Prefer suitable higher-performance AWS Spot workers over slow t3 workers where interruption recovery makes them appropriate; retain a bounded On-Demand fallback for capacity shortages or work that cannot safely tolerate interruption. This is a preference to qualify, not a claim that any particular instance family is already faster or accepted.\n\nEvaluate higher-capability models for analysis and review using representative repository/user journeys. Select by result quality and end-to-end latency first, then cost among options meeting those targets. Record model/version, task routing, latency, quality outcomes and per-run cost; do not silently replace accepted provider or security contracts. Preserve explicit provider/job concurrency and budget limits.\n\nRetain the website-only scope, 10K registered-account design target and 100 concurrently active-account beta cap; these are not 100 concurrent analyses. Keep CF-G01–CF-G08 dependency order and #164 backlog unchanged. This planning update does not provision AWS, invoke paid models, change a running environment or redirect another worker's current work.\n\nQualification acceptance: record journey-level end-to-end latency and result quality for the proposed worker/model configuration, including Spot interruption/capacity fallback. Report actual worker/provider concurrency, model/version and cost. Agree acceptance targets before any live qualification; this issue does not invent numerical latency or quality thresholds.\n\n\n\n## Authorized qualification preparation — 2026-10-27\n\nDirect operator instruction to Worker38 to start the next issue supersedes the historical planning-only/unassigned restriction for CF-G08 preparation. Native-bound branch codex/172-gap-172-planning, initial preparation commit b6159d3. One website-only qualification packet covers23not-run journeys (J11excluded), reusable exact component inputs and an offline descriptive measurement helper. Eight synthetic local tests pass and independent review resolved J20/J21 coverage findings. This is preparation, not measured capacity or integrated acceptance.\n\nWorker35 retains168/website100. Final reviewed/published website/native/runtime/template lockset, installed custody proof and exact component-reuse comparisons remain required. Security17 owner receipts are located and pinned with their reviewed-local-installation and distinctRuntime-candidate limits; no duplicate security demonstrations run. Actual100active/101strefusal, worker/provider caps, latency/quality, Spot/recovery and hosted journeys remain not_run. Live execution still needs explicit agreed targets, environment and spend/time limits after prerequisite delivery. No second stack, provider call, cloud deployment,139completion or92launch is authorized or claimed by this update.\n\n\n",
+      "destination_repository": "agent-logic/codefriend-lite",
+      "disposition": "carryover_unqualified",
+      "destination_issue": null
+    },
+    {
+      "issue": 291,
+      "url": "https://github.com/agent-logic/codefriend/issues/291",
+      "title": "Deliver first whole-repository analysis within 15 minutes and incremental source-free reuse",
+      "observed_state": "OPEN",
+      "updated_at": "2026-12-23T19:04:51Z",
+      "source_body_sha256": "1fc0e49e8c35204784fcc0d36431b508d857141d26457373942db5735ef62bf6",
+      "requirements_sha256": "52ec64966d78d48df5916461ff8e1c93d192a7bbc26868beae0d5c0a88795bfc",
+      "requirements": "## Acceptance target\nFirst full analysis of the approved public ADL repository (baseline 2,341 discovered files, exact pinned commit) must finish within 900 seconds END TO END, including complete coverage accounting, final human reports, PDF and immutable archive. Subsequent unchanged commits with identical valid context/cache keys must make ZERO provider calls and report “Reports are up to date”; changed commits reanalyze changed and conservatively impacted scope. This target is unproven, not a promise from model switching alone.\n\n## Measured baseline and feasibility\nRetained first ten batches assessed 72 files in 70 serial provider calls: 1,971.5s transport-observed elapsed, 1,087,046 input tokens and 120,947 output tokens (zero cached-input tokens). Seven serial calls per batch; docs/diagrams/tests consumed 73% of elapsed time. Linear projection at 7.2 files/batch is ~326 batches/~2,282 calls/~17.9 provider-work hours before finalization. A 180s non-model reserve leaves 720s: preserving that work requires roughly 90 simultaneous average calls, ~190 RPM, ~2.95M input TPM and ~0.33M output TPM. These are estimates, not admitted quotas or a spending authorization. Sol speed and quality are not yet qualified.\n\n## Required bounded native redesign\n1. Native owns a resumable bounded parallel stage DAG, durable per-call identity/custody/cancellation and actual provider capacity/backpressure. Preserve exact commit/source consent/UNKNOWN/current authorization and finite resources per worker; no repository-total cap or silent subset. Current single-active custody/7-call Cell budgets are not concurrency-ready.\n2. Analyze every eligible source range through bounded evidence packets. Avoid re-generating full docs/diagrams/test suites for every tiny packet. Keep required source-grounded review coverage; aggregate source-free findings/evidence maps, then produce repository-level deliverables once using bounded hierarchical synthesis and honest cross-batch context limitations. New activity/coverage contracts required; no invented global proof.\n3. Measure alternatives before selecting batch width/concurrency/model: total calls/tokens, provider rate limits, queue/inference/transport where observable, preparation/checkpoint/archive/PDF wall time, validation failure and quality. Respect existing account/global quotas and held UNKNOWN; no capacity increase, new grants or paid benchmark until separately reviewed.\n4. Incremental tree/blob/dependency fingerprints reuse ONLY source-free findings/artifacts under existing retention and account/tenant boundaries. Never retain raw source permanently or reuse customer outputs cross-tenant. Preserve original generated dates and execution provenance on reused reports. Reused work is not invented new analysis.\n5. Cache keys include blob/range+path/role, parser/tool/template/prompt contract, exact resolved model+parameters, relevant policy/security/context and explicit dependency inputs. Conservative changed+impacted invalidation must not hash the entire repository context into every file key. Unknown/dynamic dependencies widen affected scope honestly; model/policy/context/version changes invalidate explicitly.\n6. Coverage distinguishes reused/new/changed/skipped/failed/unresolved, all discovered content terminal before complete. Unchanged-commit zero-call assertion applies only with valid matching cache/context; expiry or explicit invalidation is reported as such.\n\n## Validation and release gates\nDeterministic offline many-file/range/parallel-crash/UNKNOWN/queue/rate-limit/cancellation/coverage/cache-isolation/retention fixtures; unchanged-commit zero-provider and changed+impacted invalidation tests; source-free artifact custody and original timestamps; then ONE separately reviewed paid ADL benchmark with exact source/model/prompt/policy/cost/coverage denominator and 900s final PDF/archive endpoint. No cherry-picked first batch timing. Failure to meet SLA remains explicit.\n\n## Dependencies and boundaries\nNative #290 per-parent profile transition and Website agent-logic/codefriend.ai#298 adoption are enablers, not proof of this SLA. Website #296 removes metadata-only queue pacing; it does not remove provider work. This issue initially owns architecture and offline feasibility plan. Do not widen #290 implementation. Preserve the current active parent and all prior UNKNOWN custody. No deployment/provider/policy/capacity actions authorized by creation.\n\n\n",
+      "destination_repository": "agent-logic/codefriend-lite",
+      "disposition": "carryover_unqualified",
+      "destination_issue": null
+    }
+  ],
+  "source_files": {
+    "ADR_COVERAGE_v0.93.2.md": "e134dada2d7eff64416cb49d6f7b93ae7e70d6676003dba85761022ca686b05d",
+    "WP_EXECUTION_SPECIFICATIONS_v0.93.2.yaml": "2ad415b383e3395f194f20135efd5eccec7996133e2e422af19445ea5fd608e3",
+    "ISSUES_v0.93.2.md": "988d2bba2066a1ba105b4cf1b5180026bb57554fd04abde6d3e8b3fb0cef6909",
+    "ghb/NORMATIVE_SPEC_1414.md": "4a8204b9899d448e0d9c66addb31b63efc7dcf03d40abdb031807b67e9565ef8",
+    "ghb/MIGRATION_1414.md": "db9843eddd602d7246fd818c17d2d0e5597676a153a6e2569e4fa32af734c886"
+  },
+  "observed_issues": [
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1275,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1275",
+      "title": "[v0.93.2] Reconcile post-split repository adapters and native lifecycle admission",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-26T01:32:45Z",
+      "updatedAt": "2026-10-26T01:32:45Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1354,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1354",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-26T01:32:43Z",
+          "baseRefName": "main",
+          "headRefOid": "9a4f917d233ea04d2d4fcd816c32148157c38bd3",
+          "mergeCommit": {
+            "oid": "8bdfd51f7ac6bef1701019b22b6cba4e7d5095bd"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1296,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1296",
+      "title": "[v0.93.2][WP-01] Open CodeFriend Beta 1 and enterprise security milestone",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-19T22:52:46Z",
+      "updatedAt": "2026-10-19T22:52:46Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1297,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1297",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-19T22:52:45Z",
+          "baseRefName": "main",
+          "headRefOid": "1c5f164ca8d2eac35b9d1b16a98e136f5021f4b7",
+          "mergeCommit": {
+            "oid": "74c5431062974e410e41d315088beb68b18a63d1"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1298,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1298",
+      "title": "[v0.93.2][Sprint 1] Simplify C-SDLC before product delivery",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T02:28:59Z",
+      "updatedAt": "2026-10-20T02:29:00Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1299,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1299",
+      "title": "[v0.93.2][Sprint 2] Acceptance and security contracts",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T22:19:59Z",
+      "updatedAt": "2026-10-20T22:19:59Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1319,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1319",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T22:19:57Z",
+          "baseRefName": "main",
+          "headRefOid": "418bc27c31bbdea12226cf19e75a0f08854a7d91",
+          "mergeCommit": {
+            "oid": "8cf07d2208b24906b93da27f08e3ef184bf49869"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1301,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1301",
+      "title": "[v0.93.2][Sprint 3] Beta 1 improvements and enterprise security",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-30T21:54:09Z",
+      "updatedAt": "2026-10-30T21:54:10Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1302,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1302",
+      "title": "[v0.93.2][Sprint 4] Candidate integration and qualification",
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "closedAt": "2026-12-23T19:08:04Z",
+      "updatedAt": "2026-12-23T19:08:04Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1303,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1303",
+      "title": "[v0.93.2][TAIL-01] Quality gate",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:04Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1304,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1304",
+      "title": "[v0.93.2][TAIL-02] Documentation review and external-review handoff",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:10Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1305,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1305",
+      "title": "[v0.93.2][TAIL-03] Publication finalization",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:16Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1306,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1306",
+      "title": "[v0.93.2][TAIL-04] Internal milestone review",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:22Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1307,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1307",
+      "title": "[v0.93.2][TAIL-05] External or third-party review",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:28Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1308,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1308",
+      "title": "[v0.93.2][TAIL-06] Accepted-findings remediation or explicit deferral capture",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:34Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1309,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1309",
+      "title": "[v0.93.2][TAIL-07] Next-milestone planning",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:40Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1310,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1310",
+      "title": "[v0.93.2][TAIL-08] Next-milestone closeout planning",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:46Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1311,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1311",
+      "title": "[v0.93.2][TAIL-09] Next-milestone planning review",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:52Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1312,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1312",
+      "title": "[v0.93.2][TAIL-10] Release ceremony and milestone close",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-19T22:42:58Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1313,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1313",
+      "title": "[v0.93.2][Sprint 5] Authorized launch and release review",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-10-31T03:54:00Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1403,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1403",
+      "title": "[v0.93.3][planning] Set up Runtime v4 and plan v0.93.4–v0.93.6",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-31T04:40:08Z",
+      "updatedAt": "2026-10-31T04:40:08Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1404,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1404",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-31T04:40:07Z",
+          "baseRefName": "main",
+          "headRefOid": "89e32ed9cbc8fb308025ce685bb82ab743052f77",
+          "mergeCommit": {
+            "oid": "608bc6f4d92237e4d3776c29b620447ff595b7aa"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1413,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1413",
+      "title": "[v0.93.2][GHB-PREP] Admit the current Runtime baseline for GHB Sprint 1",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-11-04T20:54:15Z",
+      "updatedAt": "2026-11-04T20:54:15Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1417,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1417",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-11-04T20:54:13Z",
+          "baseRefName": "main",
+          "headRefOid": "cee9038e02640077d976dbf0a7d16daf681c27dd",
+          "mergeCommit": {
+            "oid": "c43cb02c492cbcfbd8c4c53e5dd59ff5b30e82e8"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1414,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1414",
+      "title": "[v0.93.2][GHB][WP01] Define normative phases and invariants",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-12-14T05:37:24Z",
+      "updatedAt": "2026-12-14T05:37:24Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1415,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1415",
+      "title": "[v0.93.2][GHB][WP02] Deliver schemas and installed contract parity",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-11-04T23:36:21Z",
+      "updatedAt": "2026-11-04T23:36:21Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1420,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1420",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-11-04T23:36:20Z",
+          "baseRefName": "main",
+          "headRefOid": "693c49deb9397d3ab2540fcff381046a63403552",
+          "mergeCommit": {
+            "oid": "268feb0667e50fe2d69d59900ad6526c7249f9c8"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1429,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1429",
+      "title": "[v0.93.3][ADR] Complete decision records and audit v0.93.2 coverage",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-12-09T20:05:01Z",
+      "updatedAt": "2026-12-09T20:05:01Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 1431,
+          "url": "https://github.com/agent-logic/agent-design-language/pull/1431",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-12-09T20:05:00Z",
+          "baseRefName": "main",
+          "headRefOid": "5e78e31c6f13566c0cdb67c6c9b12bafba198e03",
+          "mergeCommit": {
+            "oid": "c50328cab195b941d94b79f739da55357c65e817"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "number": 10,
+      "url": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/10",
+      "title": "[v0.93.2][WP-S2] Enforce per-action and per-message authorization",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-21T19:19:39Z",
+      "updatedAt": "2026-10-21T19:19:39Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 19,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/19",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-21T19:19:37Z",
+          "baseRefName": "main",
+          "headRefOid": "9bc4778d9a3eebff0682844d4a2e2311d5eb05e4",
+          "mergeCommit": {
+            "oid": "06cd3e80d32610f2e360d0824a3195c7f43eb8e5"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "number": 12,
+      "url": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/12",
+      "title": "[v0.93.2][WP-S3] Enforce key and secret lifecycle",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-25T23:49:47Z",
+      "updatedAt": "2026-10-25T23:49:47Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 22,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/22",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T23:49:46Z",
+          "baseRefName": "main",
+          "headRefOid": "b810e1cfff3b8ffa95eec23a28260a11de73bfe7",
+          "mergeCommit": {
+            "oid": "ee544fa29ec1a123b6d6ee1e0d7a6253ace39191"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "number": 14,
+      "url": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/14",
+      "title": "[v0.93.2][WP-S4] Produce tamper-evident incident evidence",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-25T04:41:29Z",
+      "updatedAt": "2026-10-25T04:41:29Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 20,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/20",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T04:41:27Z",
+          "baseRefName": "main",
+          "headRefOid": "b9d35ba5b28b508e75e50051eca6a535157cf0b3",
+          "mergeCommit": {
+            "oid": "6b0bd11ba7afbdc4e7792aa6c4b900fb5d7cf1e2"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "number": 15,
+      "url": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/15",
+      "title": "[v0.93.2][WP-S5] Enforce protected data lifecycle and isolation",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-26T16:45:00Z",
+      "updatedAt": "2026-10-26T16:45:00Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 24,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/24",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-26T16:44:58Z",
+          "baseRefName": "main",
+          "headRefOid": "811163913864ee4a4302beafe0370a3b40167a41",
+          "mergeCommit": {
+            "oid": "23714930af6a98a3d9b23d758054a986c3afb377"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "number": 16,
+      "url": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/16",
+      "title": "[v0.93.2][WP-S6] Operate a replayable security regression drill",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-25T05:29:44Z",
+      "updatedAt": "2026-10-25T05:29:44Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 21,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/21",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T05:29:42Z",
+          "baseRefName": "main",
+          "headRefOid": "56b9905d015c2e1f193415f9d72e9424616c8eae",
+          "mergeCommit": {
+            "oid": "b0c1bf439e6641b831f08f79b8e4368b16591b5f"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "number": 17,
+      "url": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/17",
+      "title": "[v0.93.2][DEMO-SEC] Run integrated security demonstrations",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-26T00:26:31Z",
+      "updatedAt": "2026-10-26T00:26:31Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 23,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/23",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-26T00:26:29Z",
+          "baseRefName": "main",
+          "headRefOid": "a55ed0ae8ec4f6de9aad5bb311b84a9041e87e71",
+          "mergeCommit": {
+            "oid": "4b507ea4eade391120d028240686cde4db3644da"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-enterprise-security",
+      "number": 9,
+      "url": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/9",
+      "title": "[v0.93.2][WP-S1] Enforce the enterprise zero-trust boundary",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T21:50:13Z",
+      "updatedAt": "2026-10-20T21:50:13Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 18,
+          "url": "https://github.com/agent-logic/agent-logic-enterprise-security/pull/18",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T21:50:11Z",
+          "baseRefName": "main",
+          "headRefOid": "da372408a1035ea4c71d975bf862fe3f1a8bc1f5",
+          "mergeCommit": {
+            "oid": "644454c87ff8fdd1597168e654fc02950f021448"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-runtime",
+      "number": 239,
+      "url": "https://github.com/agent-logic/agent-logic-runtime/issues/239",
+      "title": "[v0.93.2][GHB][WP00] Audit actual callers and establish the baseline",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-11-04T21:54:02Z",
+      "updatedAt": "2026-11-04T21:54:02Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 248,
+          "url": "https://github.com/agent-logic/agent-logic-runtime/pull/248",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-11-04T21:54:01Z",
+          "baseRefName": "main",
+          "headRefOid": "8d451e0881da062e0485d557e0ee604d5ad7ffe1",
+          "mergeCommit": {
+            "oid": "3a3cdf22d9749870925d15b85137e25e08fb0124"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/agent-logic-runtime",
+      "number": 244,
+      "url": "https://github.com/agent-logic/agent-logic-runtime/issues/244",
+      "title": "[v0.93.2][GHB][Sprint 1] Establish the GHB baseline, specification and contracts",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-11-05T00:33:10Z",
+      "updatedAt": "2026-11-05T00:33:10Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 255,
+          "url": "https://github.com/agent-logic/agent-logic-runtime/pull/255",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-11-05T00:33:08Z",
+          "baseRefName": "main",
+          "headRefOid": "5f4e6afa9fb09bde0aacf2f33de8eb722e98a3e4",
+          "mergeCommit": {
+            "oid": "e674ff1ac89f0d237ddc10221dbb0cf06d4aa891"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 120,
+      "url": "https://github.com/agent-logic/codefriend/issues/120",
+      "title": "[v0.93.2][CF-B1-01] Assess Beta 1 against customer acceptance",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T10:52:22Z",
+      "updatedAt": "2026-10-20T10:52:22Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 131,
+          "url": "https://github.com/agent-logic/codefriend/pull/131",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T10:52:21Z",
+          "baseRefName": "main",
+          "headRefOid": "5fce8b307827cea4560ee8193887f83e89144b1a",
+          "mergeCommit": {
+            "oid": "5a60074b61a023e8aae5de1879675200c6ef2c15"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 121,
+      "url": "https://github.com/agent-logic/codefriend/issues/121",
+      "title": "[v0.93.2][CF-B1-02] Deliver readable and useful reports and exports",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-25T04:34:48Z",
+      "updatedAt": "2026-10-25T04:34:48Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 146,
+          "url": "https://github.com/agent-logic/codefriend/pull/146",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T04:34:47Z",
+          "baseRefName": "main",
+          "headRefOid": "23772bbe01315a7bb027b6f632afaf91d926f12e",
+          "mergeCommit": {
+            "oid": "036be29f90ae6fc1d6e000fa03d8105c32dc0d9b"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 123,
+      "url": "https://github.com/agent-logic/codefriend/issues/123",
+      "title": "[v0.93.2][CF-B1-03] Close review quality and recovery gaps",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T23:50:42Z",
+      "updatedAt": "2026-10-20T23:50:42Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 134,
+          "url": "https://github.com/agent-logic/codefriend/pull/134",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T23:50:41Z",
+          "baseRefName": "main",
+          "headRefOid": "11e06ee04aa6b38412e0eeca15ae7963f40aa33d",
+          "mergeCommit": {
+            "oid": "dfade33d2ed87be7622cbf93b81b165b52a533c3"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 125,
+      "url": "https://github.com/agent-logic/codefriend/issues/125",
+      "title": "[v0.93.2][CF-B1-04] Complete the first-review user journey",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-25T04:24:01Z",
+      "updatedAt": "2026-10-25T04:24:01Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 147,
+          "url": "https://github.com/agent-logic/codefriend/pull/147",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-25T04:23:59Z",
+          "baseRefName": "main",
+          "headRefOid": "f357dff63c3edfe3e90b69ef2105d2d6f50228fe",
+          "mergeCommit": {
+            "oid": "b9352ce97ad67fe472d96b53c2359e93b42ad2c8"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 126,
+      "url": "https://github.com/agent-logic/codefriend/issues/126",
+      "title": "[v0.93.2][CF-B1-05] Complete Beta 1 operational readiness",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-26T02:10:05Z",
+      "updatedAt": "2026-10-26T02:10:05Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 149,
+          "url": "https://github.com/agent-logic/codefriend/pull/149",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-26T02:10:04Z",
+          "baseRefName": "main",
+          "headRefOid": "3fcfa94c481b4fe566a1fb5b8aada2fda2200275",
+          "mergeCommit": {
+            "oid": "4550e2f98bf88a18d9766d8c2b5cef3051de808b"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 127,
+      "url": "https://github.com/agent-logic/codefriend/issues/127",
+      "title": "[v0.93.2][PREREQUISITE] Deliver CodeFriend enterprise security enforcement",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-21T17:45:14Z",
+      "updatedAt": "2026-10-21T17:45:14Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 132,
+          "url": "https://github.com/agent-logic/codefriend/pull/132",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-21T17:45:13Z",
+          "baseRefName": "main",
+          "headRefOid": "2734eff484d25ac76e807209e01e348804eaf9d0",
+          "mergeCommit": {
+            "oid": "4b1d86391eb46a69996e36b04a3aa0eaf1b31b8c"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 128,
+      "url": "https://github.com/agent-logic/codefriend/issues/128",
+      "title": "[v0.93.2][QUALIFY] Independently qualify the installed milestone",
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "closedAt": "2026-12-23T18:46:12Z",
+      "updatedAt": "2026-12-23T18:46:12Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 139,
+      "url": "https://github.com/agent-logic/codefriend/issues/139",
+      "title": "[v0.93.2][INTEGRATE] Integrate the CodeFriend Beta 1 candidate and enterprise security",
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "closedAt": "2026-12-23T19:04:36Z",
+      "updatedAt": "2026-12-23T19:04:36Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 172,
+      "url": "https://github.com/agent-logic/codefriend/issues/172",
+      "title": "[Beta 1][CF-G08] Qualify website-only Beta 1 at 100 active accounts",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-12-23T19:04:50Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 259,
+      "url": "https://github.com/agent-logic/codefriend/issues/259",
+      "title": "[v0.93.2][Defect] Diagnose default reporter failure after green comparison CI",
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "closedAt": "2026-12-23T19:04:38Z",
+      "updatedAt": "2026-12-23T19:04:38Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 273,
+      "url": "https://github.com/agent-logic/codefriend/issues/273",
+      "title": "[Beta 1] Deploy accepted native candidate on preserved Oregon dev Root",
+      "state": "CLOSED",
+      "stateReason": "NOT_PLANNED",
+      "closedAt": "2026-12-23T19:04:40Z",
+      "updatedAt": "2026-12-23T19:04:40Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 291,
+      "url": "https://github.com/agent-logic/codefriend/issues/291",
+      "title": "Deliver first whole-repository analysis within 15 minutes and incremental source-free reuse",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-12-23T19:04:51Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/codefriend",
+      "number": 92,
+      "url": "https://github.com/agent-logic/codefriend/issues/92",
+      "title": "[v0.93.2 or later] Deploy and launch the qualified CodeFriend service",
+      "state": "OPEN",
+      "stateReason": null,
+      "closedAt": null,
+      "updatedAt": "2026-12-23T19:04:49Z",
+      "source_prs": []
+    },
+    {
+      "repository": "agent-logic/cognitive-sdlc",
+      "number": 205,
+      "url": "https://github.com/agent-logic/cognitive-sdlc/issues/205",
+      "title": "[v0.93.1][CI] Review and normalize CI across all Agent Logic repositories",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T06:30:11Z",
+      "updatedAt": "2026-10-20T06:30:11Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 225,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/225",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-12T19:43:57Z",
+          "baseRefName": "main",
+          "headRefOid": "55093af84f5796fb852c51722982596883b4d552",
+          "mergeCommit": {
+            "oid": "d81f0ed68779e0966ffa54d76a80bd3ffa4eccd1"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/cognitive-sdlc",
+      "number": 296,
+      "url": "https://github.com/agent-logic/cognitive-sdlc/issues/296",
+      "title": "Use one editable issue source; remove projection drift as a publication gate",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T02:03:12Z",
+      "updatedAt": "2026-10-20T02:03:12Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 306,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/306",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T02:03:11Z",
+          "baseRefName": "main",
+          "headRefOid": "0597970e2ee05cc303e2e0e213e9f2b134622e14",
+          "mergeCommit": {
+            "oid": "87519cede76206612641ee03fc18f9b5bdd5efe0"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/cognitive-sdlc",
+      "number": 297,
+      "url": "https://github.com/agent-logic/cognitive-sdlc/issues/297",
+      "title": "Preserve source proof and review across publication metadata-only edits",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T01:45:57Z",
+      "updatedAt": "2026-10-20T01:45:57Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 305,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/305",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T01:45:56Z",
+          "baseRefName": "main",
+          "headRefOid": "1ec0f8cfd626f208e7c1e93c837e94a22077a4c3",
+          "mergeCommit": {
+            "oid": "a78581b2a7760b316a15bbcad130e4692114211a"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/cognitive-sdlc",
+      "number": 298,
+      "url": "https://github.com/agent-logic/cognitive-sdlc/issues/298",
+      "title": "Remove mandatory portable-review attestation and publication receipt gates",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T02:09:32Z",
+      "updatedAt": "2026-10-20T02:09:32Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 307,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/307",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T02:09:30Z",
+          "baseRefName": "main",
+          "headRefOid": "be2cafab932682364c5012be304be701f88b5ecb",
+          "mergeCommit": {
+            "oid": "5d22802faf055921bfe2ac56b1c0ef94252d1341"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/cognitive-sdlc",
+      "number": 299,
+      "url": "https://github.com/agent-logic/cognitive-sdlc/issues/299",
+      "title": "Simplify lifecycle commands: optional start and consolidated delivery",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T02:27:20Z",
+      "updatedAt": "2026-10-20T02:27:20Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 308,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/308",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T02:27:19Z",
+          "baseRefName": "main",
+          "headRefOid": "d951a7cefb2dd2fd81d2de99964045f4cbf1e349",
+          "mergeCommit": {
+            "oid": "007f84b4a98ba2c38767f67dadc88a142e1cfa88"
+          }
+        }
+      ]
+    },
+    {
+      "repository": "agent-logic/cognitive-sdlc",
+      "number": 304,
+      "url": "https://github.com/agent-logic/cognitive-sdlc/issues/304",
+      "title": "[v0.93.2][BUG] Fix remount identity and remove worktree-location policy enforcement",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "closedAt": "2026-10-20T03:20:47Z",
+      "updatedAt": "2026-10-20T03:20:47Z",
+      "source_prs": [
+        {
+          "__typename": "PullRequest",
+          "number": 311,
+          "url": "https://github.com/agent-logic/cognitive-sdlc/pull/311",
+          "state": "MERGED",
+          "merged": true,
+          "mergedAt": "2026-10-20T03:20:46Z",
+          "baseRefName": "main",
+          "headRefOid": "fe2b80788b1a6edf640fe549482e6f15177f14ea",
+          "mergeCommit": {
+            "oid": "7429dbacf6a5442d92762f291c0c27f273175edb"
+          }
+        }
+      ]
+    }
+  ],
+  "open_milestone_issues": [
+    {
+      "number": 1303,
+      "title": "[v0.93.2][TAIL-01] Quality gate",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1303"
+    },
+    {
+      "number": 1304,
+      "title": "[v0.93.2][TAIL-02] Documentation review and external-review handoff",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1304"
+    },
+    {
+      "number": 1305,
+      "title": "[v0.93.2][TAIL-03] Publication finalization",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1305"
+    },
+    {
+      "number": 1306,
+      "title": "[v0.93.2][TAIL-04] Internal milestone review",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1306"
+    },
+    {
+      "number": 1307,
+      "title": "[v0.93.2][TAIL-05] External or third-party review",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1307"
+    },
+    {
+      "number": 1308,
+      "title": "[v0.93.2][TAIL-06] Accepted-findings remediation or explicit deferral capture",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1308"
+    },
+    {
+      "number": 1309,
+      "title": "[v0.93.2][TAIL-07] Next-milestone planning",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1309"
+    },
+    {
+      "number": 1310,
+      "title": "[v0.93.2][TAIL-08] Next-milestone closeout planning",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1310"
+    },
+    {
+      "number": 1311,
+      "title": "[v0.93.2][TAIL-09] Next-milestone planning review",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1311"
+    },
+    {
+      "number": 1312,
+      "title": "[v0.93.2][TAIL-10] Release ceremony and milestone close",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1312"
+    },
+    {
+      "number": 1313,
+      "title": "[v0.93.2][Sprint 5] Authorized launch and release review",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1313"
+    }
+  ],
+  "review_boundary": "Local engineering review only; native review, publication, integration and release have distinct evidence."
+}
