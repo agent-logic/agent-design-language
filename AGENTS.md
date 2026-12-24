@@ -117,7 +117,9 @@ committed.
   blocks, fix at once only what must not wait. Put the other findings into one new issue called
   "Minor findings of #7", with the number of yours, and name it in the answer to each finding.
 - `deliver` merges. Do not merge by hand, because nothing then checks that the reviews and CI
-  passed on that commit.
+  passed on that commit. CI skips the jobs that a change does not need. Then the first
+  `deliver` marks the pull request ready and stops, and CI runs once more. Run `deliver` again
+  when it has passed.
 - `tools/csdlc` counts the time and tokens itself, from the logs that Claude Code and Codex
   keep on this machine. Only counts and times go into the cards, never text.
 - To go on with an issue that was last worked on elsewhere, run
