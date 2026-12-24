@@ -2,7 +2,7 @@
 
 ## Overall
 
-Of the 38 work packages, 25 are open in adl-polis, 8 are built there, 1 stays in this repository, and 4 only coordinated the others and are replaced. v0.93.3 closes in this repository when #1352 is done. The rest closes in adl-polis, in its own milestones.
+Of the 38 work packages, 25 are open in adl-polis, 8 are built there, 1 stays in this repository, and 4 only coordinated the others and are replaced. v0.93.3 closes in this repository when #1352 is done. The rest closes in adl-polis. The record lists its milestones, and the three issues without one.
 
 “Built” means that the code and its tests are on the main branch of adl-polis. The code was read for this status, and not run. The proof on an installed node that the plan asks for is still open.
 
