@@ -97,10 +97,11 @@ is changed by the dependency repair. The historical 38-identity ledger remains
 unchanged; this is remediation within TAIL-01, not a new historical package.
 
 This repair requires new exact-candidate proof and independent review. Native
-proof covers the ledger, candidate diff and ADL v2 workspace tests. Supplemental
-validation uses the required public CLI script and actual `tools/public_adl/run_ci.sh`
-producer/installed-consumer lane with the original macOS sandbox and negative
-cases. Build/cache output is isolated from source. Public library consumption is
+proof covers the ledger and candidate diff. The separately retained, exact-head
+`tools/public_adl/run_ci.sh` execution covers the required public CLI script, both
+ADL v2 packages, all five public packages and the fresh installed consumer with
+the original macOS sandbox and negative cases. Independent review joins those
+results rather than repeating the same tests under a second harness. Build/cache output is isolated from source. Public library consumption is
 not CodeFriend qualification or a launch claim. Actual execution results remain
 separately bound to the final source revision; changing a pin alone is not PASS.
 
