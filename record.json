@@ -7,34 +7,236 @@
       "title": "Use csdlc (C-SDLC v4) for new issues",
       "url": "https://github.com/agent-logic/agent-design-language/issues/1435"
     },
-    "goal": null,
-    "required_outcome": null,
-    "scope": null,
-    "constraints": null,
-    "decisions_for_person": null
+    "goal": "Let new issues use the shorter process without confusing it with the one that started issues finish on",
+    "required_outcome": "The acceptance criteria hold on main after v0.93.2 has closed",
+    "scope": {
+      "included": [
+        "tools/csdlc",
+        "AGENTS.md",
+        "A document with the v3 rules",
+        "Pointers in the current guides"
+      ],
+      "excluded": [
+        "Issues 1302 to 1313",
+        "Milestone documents and historical records",
+        "Skills on the owner's computer",
+        "The workflow of external contributors"
+      ]
+    },
+    "constraints": [
+      {
+        "text": "Not merged before v0.93.2 has closed",
+        "source": "The owner, December 24, 2026"
+      },
+      {
+        "text": "Issues that were started on v3 finish on v3",
+        "source": "The owner, December 24, 2026"
+      }
+    ],
+    "decisions_for_person": {
+      "none": true
+    }
   },
   "stp": {
-    "deliverables": null,
-    "acceptance_criteria": null,
-    "approach": null,
-    "dependencies": null,
-    "tools_and_permissions": null,
-    "risks": null
+    "deliverables": [
+      "tools/csdlc",
+      "AGENTS.md for both ways",
+      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
+      "Updated pointers"
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "text": "tools/csdlc builds version 93b702d3e37239024a7e602a0fcc6601ef435542 in a clone that has not built it before"
+      },
+      {
+        "id": "AC2",
+        "text": "AGENTS.md says at the top which issues use csdlc and which finish on v3, and gives commands only for csdlc"
+      },
+      {
+        "id": "AC3",
+        "text": "The v3 rules are kept in a document for the issues that finish there, and no rule for them is lost"
+      },
+      {
+        "id": "AC4",
+        "text": "The current guides send a reader to the right one of the two, and their links work"
+      }
+    ],
+    "approach": "Move the v3 rules out of AGENTS.md, and describe csdlc there",
+    "dependencies": [
+      "v0.93.2 has closed",
+      "agent-logic/csdlc at the pinned version"
+    ],
+    "tools_and_permissions": [
+      "git",
+      "gh",
+      "cargo"
+    ],
+    "risks": [
+      {
+        "risk": "An agent uses the wrong process for an issue",
+        "mitigation": "The first section decides it, and lists the issues that finish on v3"
+      },
+      {
+        "risk": "The cards of a public repository are public",
+        "mitigation": "AGENTS.md says so, and what must not be in them"
+      }
+    ]
   },
   "spp": {
     "risk": null,
     "raised_risk": null,
-    "steps": null,
-    "planned_files": null,
+    "steps": [
+      {
+        "id": "S1",
+        "action": "Add tools/csdlc",
+        "serves": [
+          "AC1"
+        ]
+      },
+      {
+        "id": "S2",
+        "action": "Split AGENTS.md",
+        "serves": [
+          "AC2",
+          "AC3"
+        ]
+      },
+      {
+        "id": "S3",
+        "action": "Update the guides",
+        "serves": [
+          "AC4"
+        ]
+      }
+    ],
+    "planned_files": [
+      "tools/csdlc",
+      "AGENTS.md",
+      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
+      "docs/csdlc-v3/CURRENT_AUTHORITY.md",
+      "docs/default_workflow.md",
+      "docs/codex_playbook.md",
+      "docs/README.md",
+      "docs/REPOSITORIES.md",
+      "docs/onboarding.md",
+      "docs/tooling/README.md",
+      "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
+      "REVIEW.md",
+      "adl/README.md",
+      "adl/tools/test_cli_owner_command_guidance.sh",
+      "adl/tools/test_closeout_completed_issue_wave.sh"
+    ],
     "workers": null,
     "progress": null,
     "changed_files": null,
     "departures": null
   },
   "vpp": {
-    "checks": null,
-    "review_questions": null,
-    "left_out": null,
+    "checks": [
+      {
+        "id": "build",
+        "command": [
+          "sh",
+          "-c",
+          "set -e; d=$(mktemp -d); trap 'rm -rf \"$d\"' EXIT; git clone -q . \"$d/repo\"; cd \"$d/repo\"; grep -q '^commit=93b702d3e37239024a7e602a0fcc6601ef435542$' tools/csdlc; tools/csdlc help | grep -q 'csdlc deliver'; echo built the version"
+        ],
+        "proves": "csdlc builds in a fresh clone",
+        "covers": [
+          "AC1"
+        ],
+        "perspective": "security",
+        "expect": "built the version"
+      },
+      {
+        "id": "split",
+        "command": [
+          "sh",
+          "-c",
+          "set -e; head -40 AGENTS.md | grep -q 'ISSUES_STARTED_ON_V3.md'; head -40 AGENTS.md | grep -q 'tools/csdlc'; ! grep -nE 'csdlc (bind|publish|finish|clean|prepare)|native-v3' AGENTS.md; grep -q 'native-v3' docs/csdlc-v3/ISSUES_STARTED_ON_V3.md; echo split is plain"
+        ],
+        "proves": "AGENTS.md names both ways at the top and gives commands only for csdlc",
+        "covers": [
+          "AC2"
+        ],
+        "perspective": "correctness",
+        "expect": "split is plain"
+      },
+      {
+        "id": "links",
+        "command": [
+          "sh",
+          "-c",
+          "python3 -I - <<'P'\nimport re,subprocess,pathlib\nbad=0;n=0\nfor f in subprocess.run(['git','diff','--name-only','origin/main...HEAD','--','*.md'],capture_output=True,text=True,check=True).stdout.split():\n  p=pathlib.Path(f)\n  if not p.exists(): continue\n  for t in re.findall(r'\\]\\(([^)#\\s]+)[^)]*\\)',p.read_text()):\n    if '://' in t or t.startswith('mailto:'): continue\n    n+=1\n    if not (p.parent/t).exists(): bad+=1;print(f,t)\nassert n and not bad\nprint('all local links work')\nP"
+        ],
+        "proves": "Every relative link in the changed documents leads somewhere",
+        "covers": [
+          "AC4"
+        ],
+        "perspective": "correctness",
+        "expect": "all local links work"
+      },
+      {
+        "id": "guidance",
+        "command": [
+          "sh",
+          "-c",
+          "bash adl/tools/test_cli_owner_command_guidance.sh && bash adl/tools/test_generate_active_command_reference_scan.sh"
+        ],
+        "proves": "The repository's own tests of its guidance pass",
+        "covers": [
+          "AC3"
+        ],
+        "perspective": "correctness",
+        "expect": "PASS: live CLI owner command guidance"
+      },
+      {
+        "id": "boundary",
+        "command": [
+          "sh",
+          "-c",
+          "cargo test --locked --manifest-path tools/source_retirement/validator/Cargo.toml --test public_boundary && cargo test --locked --manifest-path tools/language_inventory/Cargo.toml --test inventory portable:: && echo boundary tests pass"
+        ],
+        "proves": "The new files keep the public boundary and the language inventory",
+        "perspective": "policy",
+        "expect": "boundary tests pass"
+      },
+      {
+        "id": "whitespace",
+        "command": [
+          "sh",
+          "-c",
+          "git diff --check origin/main...HEAD && echo clean diff"
+        ],
+        "proves": "The documents are clean",
+        "perspective": "correctness",
+        "expect": "clean diff"
+      }
+    ],
+    "review_questions": [
+      {
+        "perspective": "correctness",
+        "question": "Is every sentence about csdlc true for the pinned version, and is every v3 rule of the old AGENTS.md still there for the issues that need it?"
+      },
+      {
+        "perspective": "security",
+        "question": "This repository is public. Can following the text put private information or a secret into cards, pull requests or logs? Were the rules for credentials and accounts kept?"
+      },
+      {
+        "perspective": "adversarial",
+        "question": "Take an issue of each kind, and one that is hard to place. Does an agent that reads only these files choose the right process, and can the two damage each other's state?"
+      },
+      {
+        "perspective": "policy",
+        "question": "Does the change keep to the owner's decision and leave v0.93.2 issues, milestone documents and history alone?"
+      }
+    ],
+    "left_out": [
+      {
+        "what": "The Rust packages",
+        "why_safe": "No product file changes, and CI runs them if it selects them"
+      }
+    ],
     "results": null
   },
   "srp": {
