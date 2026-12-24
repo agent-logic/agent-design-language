@@ -1,4 +1,4 @@
-> **Where this milestone is delivered (2026-12-24):** Only #1352 is still delivered in this repository, and v0.93.3 closes here when it is done. The other packages are delivered in adl-polis, where they close in milestones of their own. [The status](STATUS_v0.93.3.md) lists each package with its issue, and [the record](REORGANIZATION_1439.md) says what moved and why. Acceptance, negative cases and dependencies of each package are unchanged.
+> **Where this milestone is delivered (2026-12-24):** Only #1352 is still delivered in this repository, and v0.93.3 closes here when it is done. The other packages are delivered in adl-polis, where they close in milestones of their own. [The status](STATUS_v0.93.3.md) lists each package with its issue, and [the record](REORGANIZATION_1439.md) says what moved and why. Acceptance, negative cases and dependencies of each package are unchanged in the plan, with one exception in delivery that the status names.
 
 # v0.93.3 Decisions
 
@@ -8,7 +8,7 @@ Planning template set: 1.1.0. Milestone: v0.93.3. Date: 2026-10-30. Setup amendm
 
 ## Purpose
 
-38 planned work packages. Of these, 21 are open in adl-polis, 8 are built there, 1 (#1352) stays in this repository, and 8 that only coordinate or review the others are replaced by the reviews and milestones of adl-polis. The five sprints of the plan are the order that was planned before, and are kept as a record. See [the status](STATUS_v0.93.3.md).
+38 planned work packages. Of these, 25 are open in adl-polis, 8 are built there with their installed proof still open, 1 (#1352) stays in this repository, and 4 that only coordinate the others are replaced by the milestones of adl-polis. The five sprints of the plan are the order that was planned before, and are kept as a record. See [the status](STATUS_v0.93.3.md).
 
 ## How To Use
 
@@ -24,4 +24,4 @@ Assign owners and exact accepted inputs at sprint activation. Measure C-SDLC rem
 
 ## Exit Criteria
 
-Every assigned outcome and required adverse case is accepted at exact input/candidate identities; review findings are resolved or explicitly dispositioned. No source/CI-only substitution for installed/live proof. Administrative cleanup is optional and asynchronous.
+For this repository, this applies to #1352 only. The other packages meet it in adl-polis. Every assigned outcome and required adverse case is accepted at exact input/candidate identities; review findings are resolved or explicitly dispositioned. No source/CI-only substitution for installed/live proof. Administrative cleanup is optional and asynchronous.

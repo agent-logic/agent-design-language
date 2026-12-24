@@ -43,7 +43,7 @@
         "state": "replaced",
         "repository": "agent-logic/adl-polis",
         "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "by": "the milestones of adl-polis"
       }
     },
     {
@@ -130,7 +130,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -488,7 +490,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -536,7 +540,8 @@
         "issues": [
           155,
           214
-        ]
+        ],
+        "exception": "The criterion about the CodeFriend API and artifact contract is not delivered, by decision of the owner. It stays in this plan."
       }
     },
     {
@@ -611,10 +616,11 @@
       },
       "sprint": 3,
       "delivery": {
-        "state": "replaced",
+        "state": "open",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "issues": [
+          233
+        ]
       }
     },
     {
@@ -647,10 +653,11 @@
       },
       "sprint": 3,
       "delivery": {
-        "state": "replaced",
+        "state": "open",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "issues": [
+          233
+        ]
       }
     },
     {
@@ -698,7 +705,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -743,7 +752,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -789,7 +800,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -887,7 +900,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -989,7 +1004,11 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232,
+          158,
+          215
+        ],
         "installed_proof": "open"
       }
     },
@@ -1093,7 +1112,7 @@
         "state": "replaced",
         "repository": "agent-logic/adl-polis",
         "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "by": "the milestones of adl-polis"
       }
     },
     {
@@ -1297,7 +1316,8 @@
         "state": "open",
         "repository": "agent-logic/adl-polis",
         "issues": [
-          212
+          212,
+          162
         ]
       }
     },
@@ -1348,7 +1368,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -1645,10 +1667,11 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "delivery": {
-        "state": "replaced",
+        "state": "open",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "issues": [
+          233
+        ]
       }
     },
     {
@@ -1685,10 +1708,11 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "delivery": {
-        "state": "replaced",
+        "state": "open",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "issues": [
+          233
+        ]
       }
     },
     {
@@ -1733,7 +1757,7 @@
         "state": "replaced",
         "repository": "agent-logic/adl-polis",
         "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "by": "the milestones of adl-polis"
       }
     },
     {
@@ -1777,7 +1801,7 @@
         "state": "replaced",
         "repository": "agent-logic/adl-polis",
         "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "by": "the milestones of adl-polis"
       }
     }
   ],

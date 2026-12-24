@@ -2,7 +2,7 @@
 
 ## Overall
 
-Of the 38 work packages, 21 are open in adl-polis, 8 are built there, 1 stays in this repository, and 8 only coordinated or reviewed the others and are replaced. v0.93.3 closes in this repository when #1352 is done. The rest closes in adl-polis, in its own milestones.
+Of the 38 work packages, 25 are open in adl-polis, 8 are built there, 1 stays in this repository, and 4 only coordinated the others and are replaced. v0.93.3 closes in this repository when #1352 is done. The rest closes in adl-polis, in its own milestones.
 
 “Built” means that the code and its tests are on the main branch of adl-polis. The code was read for this status, and not run. The proof on an installed node that the plan asks for is still open.
 
@@ -33,29 +33,39 @@ A closed issue does not establish installed qualification, deployment or a relea
 | GHB-WP03 | [GHB][WP03] Belief update and experiment selection | [#211](https://github.com/agent-logic/adl-polis/issues/211) |
 | GHB-WP04 | [GHB][WP04] Candidate generation and archive | [#211](https://github.com/agent-logic/adl-polis/issues/211) |
 | GHB-WP05 | [GHB][WP05] Isolated body builder and experiment executor | [#212](https://github.com/agent-logic/adl-polis/issues/212) |
-| GHB-WP06 | [GHB][WP06] Independent evaluator and promotion decision | [#212](https://github.com/agent-logic/adl-polis/issues/212) |
+| GHB-WP06 | [GHB][WP06] Independent evaluator and promotion decision | [#212](https://github.com/agent-logic/adl-polis/issues/212), [#162](https://github.com/agent-logic/adl-polis/issues/162) |
 | GHB-WP08 | [GHB][WP08] Successor activation and rollback | [#159](https://github.com/agent-logic/adl-polis/issues/159) |
 | GHB-WP09 | [GHB][WP09] Live GHB resident loop and Gate A | [#160](https://github.com/agent-logic/adl-polis/issues/160) |
 | GHB-WP10 | [GHB][WP10] Bounded recursive improvement | [#161](https://github.com/agent-logic/adl-polis/issues/161) |
 | GHB-WP11 | [GHB][WP11] Longitudinal qualification, fleet adoption and Gate B | [#162](https://github.com/agent-logic/adl-polis/issues/162), [#213](https://github.com/agent-logic/adl-polis/issues/213) |
 | GHB-WP12 | [GHB][WP12] Research evidence and operator documentation | [#213](https://github.com/agent-logic/adl-polis/issues/213) |
+| FOUNDATION-REVIEW | Accept Runtime foundation evidence | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
+| FOUNDATION-CLOSE | Close foundations and hand off | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
+| GHB-REVIEW | Accept GHB and its prerequisites | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
+| GHB-CLOSE | Hand off the GHB baseline | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
 
-## Built in adl-polis
+## Built in adl-polis, with the proof on an installed node still open
 
-| Package | Outcome | Where |
+| Package | Outcome | Issues for the open proof |
 | --- | --- | --- |
-| RV-02 | Adapt built-in components to the native plugin contract | `plugin.rs`, with `lifelog` as the one plugin |
-| RV-07 | Move provider instances to plugin configuration | `polis-providers` |
-| GOV-01 | Enforce citizen and guest actor boundaries | `standing.rs`, the gate and the birthday |
-| GOV-02 | Evaluate trace-grounded rights and duties | `constitution.rs` and `laws.rs` |
-| GOV-03 | Apply evidence-backed standing transitions | `standing.rs` |
-| CM-01 | Accept citizen migration and descendant identity contracts | `docs/dehydrate.md` and `docs/descendants.md` |
-| CM-03 | Create a governed descendant with distinct identity | `descendants.rs` |
-| GHB-WP07 | [P1] Complete the governed resident-to-birthday activation path | `birthday.rs` |
+| RV-02 | Adapt built-in components to the native plugin contract | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| RV-07 | Move provider instances to plugin configuration | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| GOV-01 | Enforce citizen and guest actor boundaries | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| GOV-02 | Evaluate trace-grounded rights and duties | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| GOV-03 | Apply evidence-backed standing transitions | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| CM-01 | Accept citizen migration and descendant identity contracts | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+| CM-03 | Create a governed descendant with distinct identity | [#232](https://github.com/agent-logic/adl-polis/issues/232), [#158](https://github.com/agent-logic/adl-polis/issues/158), [#215](https://github.com/agent-logic/adl-polis/issues/215) |
+| GHB-WP07 | [P1] Complete the governed resident-to-birthday activation path | [#232](https://github.com/agent-logic/adl-polis/issues/232) |
+
+For RV-07 and GOV-01, reading the code did not settle every negative case. [#232](https://github.com/agent-logic/adl-polis/issues/232) names what is left.
 
 ## Replaced
 
-WP-01, FOUNDATION-REVIEW, FOUNDATION-CLOSE, GHB-PROGRAM, GHB-REVIEW, GHB-CLOSE, GHB-S2, GHB-S3 deliver no function of their own. In adl-polis, the four reviews of each change and the closing of a milestone take their place.
+WP-01, GHB-PROGRAM, GHB-S2, GHB-S3 only coordinated the others. The milestones of adl-polis take their place. The condition of WP-01, that v0.93.2 is accepted first, still applies to #1352.
+
+## An exception: one criterion of RV-08
+
+RV-08 also asks to keep the CodeFriend API and artifact contract. adl-polis does not deliver that, by decision of the owner. The criterion stays in the plan as not delivered, and nobody works on it now.
 
 ## Outside the 38 packages
 

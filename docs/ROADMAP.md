@@ -30,7 +30,7 @@ it is not a new product release or a replacement for the existing sprint plan.
 
 ## v0.93.3 delivery checkpoint — 2026-12-24
 
-Only #1352 is still delivered in this repository, and v0.93.3 closes here when it is done. [The status](milestones/v0.93.3/STATUS_v0.93.3.md) lists where each of the 38 packages is delivered: 21 are open in adl-polis, 8 are built there, and 8 that only coordinated the others are replaced. This checkpoint does not activate work or approve a release.
+Only #1352 is still delivered in this repository, and v0.93.3 closes here when it is done. [The status](milestones/v0.93.3/STATUS_v0.93.3.md) lists where each of the 38 packages is delivered: 25 are open in adl-polis, 8 are built there with their installed proof still open, and 4 that only coordinated the others are replaced. This checkpoint does not activate work or approve a release.
 
 ## Current allocation — 2026-11-04
 

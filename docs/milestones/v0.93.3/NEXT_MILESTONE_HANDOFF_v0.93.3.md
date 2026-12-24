@@ -1,4 +1,4 @@
-> **Where this milestone is delivered (2026-12-24):** Only #1352 is still delivered in this repository, and v0.93.3 closes here when it is done. The other packages are delivered in adl-polis, where they close in milestones of their own. [The status](STATUS_v0.93.3.md) lists each package with its issue, and [the record](REORGANIZATION_1439.md) says what moved and why. Acceptance, negative cases and dependencies of each package are unchanged.
+> **Where this milestone is delivered (2026-12-24):** Only #1352 is still delivered in this repository, and v0.93.3 closes here when it is done. The other packages are delivered in adl-polis, where they close in milestones of their own. [The status](STATUS_v0.93.3.md) lists each package with its issue, and [the record](REORGANIZATION_1439.md) says what moved and why. Acceptance, negative cases and dependencies of each package are unchanged in the plan, with one exception in delivery that the status names.
 
 # v0.93.3 Next Milestone Handoff
 
@@ -14,8 +14,10 @@ Open. This repository still has to deliver #1352. The other packages are deliver
 
 Hand off #1352 to [v0.93.4](../v0.93.4/README.md). The plan of v0.93.4 also names two inputs that adl-polis delivers now:
 
-- FOUNDATION-CLOSE: the plugin foundations, in [#208](https://github.com/agent-logic/adl-polis/issues/208), [#209](https://github.com/agent-logic/adl-polis/issues/209), [#210](https://github.com/agent-logic/adl-polis/issues/210)
+- FOUNDATION-CLOSE: the plugin foundations, accepted as a whole in [#233](https://github.com/agent-logic/adl-polis/issues/233), after [#155](https://github.com/agent-logic/adl-polis/issues/155), [#208](https://github.com/agent-logic/adl-polis/issues/208), [#209](https://github.com/agent-logic/adl-polis/issues/209), [#210](https://github.com/agent-logic/adl-polis/issues/210), [#214](https://github.com/agent-logic/adl-polis/issues/214), [#232](https://github.com/agent-logic/adl-polis/issues/232) and #1352
 - CM-04: the proof of moves and descendants on installed nodes, in [#158](https://github.com/agent-logic/adl-polis/issues/158), [#215](https://github.com/agent-logic/adl-polis/issues/215)
+
+v0.93.6 and v0.93.7 also depend on packages of v0.93.3. The record that [#233](https://github.com/agent-logic/adl-polis/issues/233) asks for says what they may rely on.
 
 The original setup authorized planning only. Subsequent issue-level delivery is recorded in the [current status ledger](STATUS_v0.93.3.md); this page adds no execution or release authority.
 

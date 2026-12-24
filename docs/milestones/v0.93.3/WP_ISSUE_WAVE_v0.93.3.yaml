@@ -45,7 +45,7 @@
         "state": "replaced",
         "repository": "agent-logic/adl-polis",
         "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "by": "the milestones of adl-polis"
       }
     },
     {
@@ -136,7 +136,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -510,7 +512,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -560,7 +564,8 @@
         "issues": [
           155,
           214
-        ]
+        ],
+        "exception": "The criterion about the CodeFriend API and artifact contract is not delivered, by decision of the owner. It stays in this plan."
       }
     },
     {
@@ -639,10 +644,11 @@
       "wp": "FOUNDATION-REVIEW",
       "outcome": "One independent integrated review accepts the exact Runtime foundation lockset and carryover; reuse valid tests and qualification instead of repeating them.",
       "delivery": {
-        "state": "replaced",
+        "state": "open",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "issues": [
+          233
+        ]
       }
     },
     {
@@ -677,10 +683,11 @@
       "wp": "FOUNDATION-CLOSE",
       "outcome": "Record accepted foundation interfaces, compatibility, recovery limits and successor handoff; release/tag only under a separate scoped decision.",
       "delivery": {
-        "state": "replaced",
+        "state": "open",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "issues": [
+          233
+        ]
       }
     },
     {
@@ -730,7 +737,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -777,7 +786,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -825,7 +836,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -927,7 +940,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -1033,7 +1048,11 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232,
+          158,
+          215
+        ],
         "installed_proof": "open"
       }
     },
@@ -1141,7 +1160,7 @@
         "state": "replaced",
         "repository": "agent-logic/adl-polis",
         "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "by": "the milestones of adl-polis"
       }
     },
     {
@@ -1353,7 +1372,8 @@
         "state": "open",
         "repository": "agent-logic/adl-polis",
         "issues": [
-          212
+          212,
+          162
         ]
       }
     },
@@ -1406,7 +1426,9 @@
       "delivery": {
         "state": "built",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
+        "issues": [
+          232
+        ],
         "installed_proof": "open"
       }
     },
@@ -1715,10 +1737,11 @@
       "wp": "GHB-REVIEW",
       "outcome": "Independently accept the complete installed GHB baseline and its required continuity/standing proof, reusing unchanged input evidence.",
       "delivery": {
-        "state": "replaced",
+        "state": "open",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "issues": [
+          233
+        ]
       }
     },
     {
@@ -1757,10 +1780,11 @@
       "wp": "GHB-CLOSE",
       "outcome": "Record the exact accepted GHB interfaces and limitations for v0.93.6 governance and v0.93.7 affect/humour. Any release remains separately authorized.",
       "delivery": {
-        "state": "replaced",
+        "state": "open",
         "repository": "agent-logic/adl-polis",
-        "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "issues": [
+          233
+        ]
       }
     },
     {
@@ -1807,7 +1831,7 @@
         "state": "replaced",
         "repository": "agent-logic/adl-polis",
         "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "by": "the milestones of adl-polis"
       }
     },
     {
@@ -1853,7 +1877,7 @@
         "state": "replaced",
         "repository": "agent-logic/adl-polis",
         "issues": [],
-        "by": "the four reviews of each change, and the closing of a milestone in adl-polis"
+        "by": "the milestones of adl-polis"
       }
     }
   ],
