@@ -298,49 +298,49 @@
     "results": [
       {
         "check": "build",
-        "commit": "a29c405f019c9cead1497993815753e2cf0c3e4e",
+        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
         "outcome": "passed",
-        "seconds": 1,
+        "seconds": 138,
         "evidence": "exit status: 0, and the output has the expected text"
       },
       {
         "check": "split",
-        "commit": "a29c405f019c9cead1497993815753e2cf0c3e4e",
+        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
         "outcome": "passed",
         "seconds": 0,
         "evidence": "exit status: 0, and the output has the expected text"
       },
       {
         "check": "links",
-        "commit": "a29c405f019c9cead1497993815753e2cf0c3e4e",
+        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
         "outcome": "passed",
         "seconds": 0,
         "evidence": "exit status: 0, and the output has the expected text"
       },
       {
         "check": "guidance",
-        "commit": "a29c405f019c9cead1497993815753e2cf0c3e4e",
+        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
         "outcome": "passed",
         "seconds": 1,
         "evidence": "exit status: 0, and the output has the expected text"
       },
       {
         "check": "boundary",
-        "commit": "a29c405f019c9cead1497993815753e2cf0c3e4e",
+        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
         "outcome": "passed",
-        "seconds": 3,
+        "seconds": 1,
         "evidence": "exit status: 0, and the output has the expected text"
       },
       {
         "check": "whitespace",
-        "commit": "a29c405f019c9cead1497993815753e2cf0c3e4e",
+        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
         "outcome": "passed",
         "seconds": 0,
         "evidence": "exit status: 0, and the output has the expected text"
       },
       {
         "check": "ci",
-        "commit": "a29c405f019c9cead1497993815753e2cf0c3e4e",
+        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
         "outcome": "passed",
         "seconds": 6,
         "evidence": "exit status: 0, and the output has the expected text"
