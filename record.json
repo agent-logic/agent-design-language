@@ -14,7 +14,8 @@
         "tools/csdlc",
         "AGENTS.md",
         "A document with the v3 rules",
-        "Pointers in the current guides"
+        "Pointers in the current guides",
+        "The trigger of the ci workflow"
       ],
       "excluded": [
         "Issues 1302 to 1313",
@@ -60,6 +61,10 @@
       {
         "id": "AC4",
         "text": "The current guides send a reader to the right one of the two, and their links work"
+      },
+      {
+        "id": "AC5",
+        "text": "CI also runs when a draft pull request becomes ready, so that deliver does not wait for a run that never starts"
       }
     ],
     "approach": "Move the v3 rules out of AGENTS.md, and describe csdlc there",
@@ -80,6 +85,10 @@
       {
         "risk": "The cards of a public repository are public",
         "mitigation": "AGENTS.md says so, and what must not be in them"
+      },
+      {
+        "risk": "CI skips jobs that a change does not need, and csdlc counts a skip on a draft as open",
+        "mitigation": "CI runs again when the pull request becomes ready"
       }
     ]
   },
@@ -112,6 +121,13 @@
         "serves": [
           "AC4"
         ]
+      },
+      {
+        "id": "S4",
+        "action": "Let CI run on ready_for_review",
+        "serves": [
+          "AC5"
+        ]
       }
     ],
     "planned_files": [
@@ -129,7 +145,8 @@
       "REVIEW.md",
       "adl/README.md",
       "adl/tools/test_cli_owner_command_guidance.sh",
-      "adl/tools/test_closeout_completed_issue_wave.sh"
+      "adl/tools/test_closeout_completed_issue_wave.sh",
+      ".github/workflows/ci.yaml"
     ],
     "workers": [
       {
@@ -139,23 +156,7 @@
       }
     ],
     "progress": null,
-    "changed_files": [
-      "AGENTS.md",
-      "REVIEW.md",
-      "adl/README.md",
-      "adl/tools/test_cli_owner_command_guidance.sh",
-      "adl/tools/test_closeout_completed_issue_wave.sh",
-      "docs/README.md",
-      "docs/REPOSITORIES.md",
-      "docs/codex_playbook.md",
-      "docs/csdlc-v3/CURRENT_AUTHORITY.md",
-      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
-      "docs/default_workflow.md",
-      "docs/onboarding.md",
-      "docs/tooling/README.md",
-      "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
-      "tools/csdlc"
-    ],
+    "changed_files": null,
     "departures": null
   },
   "vpp": {
@@ -237,6 +238,20 @@
         "proves": "The documents are clean",
         "perspective": "correctness",
         "expect": "clean diff"
+      },
+      {
+        "id": "ci",
+        "command": [
+          "sh",
+          "-c",
+          "grep -q '^      - ready_for_review$' .github/workflows/ci.yaml && cargo run --locked --quiet --manifest-path tools/ci_contracts/Cargo.toml -- workflow-policy && cargo test --locked --manifest-path tools/ci_contracts/Cargo.toml --test workflow && cargo test --locked --manifest-path tools/ci_contracts/Cargo.toml --test ci && echo ci contracts hold"
+        ],
+        "proves": "The workflow has the trigger and keeps the repository's contracts",
+        "covers": [
+          "AC5"
+        ],
+        "perspective": "adversarial",
+        "expect": "ci contracts hold"
       }
     ],
     "review_questions": [
@@ -263,50 +278,7 @@
         "why_safe": "No product file changes, and CI runs them if it selects them"
       }
     ],
-    "results": [
-      {
-        "check": "build",
-        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
-        "outcome": "passed",
-        "seconds": 7,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "split",
-        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "links",
-        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "guidance",
-        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
-        "outcome": "passed",
-        "seconds": 1,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "boundary",
-        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
-        "outcome": "passed",
-        "seconds": 4,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "whitespace",
-        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      }
-    ]
+    "results": null
   },
   "srp": {
     "commit": null,
