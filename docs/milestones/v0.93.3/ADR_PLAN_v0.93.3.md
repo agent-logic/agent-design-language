@@ -1,6 +1,4 @@
-> **Delivery checkpoint — 2026-12-01:** [Current status, owners and remaining acceptance gates](STATUS_v0.93.3.md). The requirements below remain the acceptance baseline; planning prose is not evidence that work has not started or that qualification passed.
-
-> **Current #1416 routing (2026-11-04):** Runtime v4 foundations remain in Sprints 1–3. GHB program Sprint 2 is milestone Sprint 4, including GOV-01/02/03/11 and CM-01..04 unchanged requirements; GHB program Sprint 3 is milestone Sprint 5. Runtime #238 remains the whole-program parent and closes after all three sprints. Containment never makes a child depend on parent completion. Actual Runtime v4, standing, continuity and protected evaluator integrity precede activation; installed Gate A/B proof remains required. See [lossless relocation register](../v0.93.3/REALLOCATION_1416.json) and [three-sprint decision](../v0.93.3/REORGANIZATION_1416.md). Planning is not execution, spend, installed qualification or release authority.
+> **Where this milestone is delivered (2026-12-24):** Only #1352 is still delivered in this repository, and v0.93.3 closes here when it is done. The other packages are delivered in adl-polis, where they close in milestones of their own. [The status](STATUS_v0.93.3.md) lists each package with its issue, and [the record](REORGANIZATION_1439.md) says what moved and why. Acceptance, negative cases and dependencies of each package are unchanged.
 
 # v0.93.3 ADR Plan
 
@@ -32,7 +30,7 @@ ADR documentation is separate from implementation, installed acceptance, cloud/p
 
 ## Metadata
 
-Planning template set: 1.1.0. Milestone: v0.93.3. Date: 2026-10-30. Setup amendment: [#1405](https://github.com/agent-logic/agent-design-language/issues/1405). Planning owner: Planning #12. Current retained assignments: Worker #19 owns Runtime #302; Worker #48 owns ADL #1352. Other ownership follows the existing owner issues.
+Planning template set: 1.1.0. Milestone: v0.93.3. Date: 2026-10-30. Setup amendment: [#1405](https://github.com/agent-logic/agent-design-language/issues/1405). Planning owner: Planning #12. Moved to adl-polis: [#1439](https://github.com/agent-logic/agent-design-language/issues/1439). Worker #48 owns #1352.
 
 ## Scope and acceptance
 
@@ -46,4 +44,4 @@ PVF planning_contract for this setup: registry headings, JSON/YAML mirrors, sour
 
 ## GHB relocation acceptance boundary
 
-Runtime v4 foundations remain in Sprints 1–3. GHB program Sprint 2 is milestone Sprint 4, including GOV-01/02/03/11 and CM-01..04 unchanged requirements; GHB program Sprint 3 is milestone Sprint 5. Runtime #238 remains the whole-program parent and closes after all three sprints. Containment never makes a child depend on parent completion. Actual Runtime v4, standing, continuity and protected evaluator integrity precede activation; installed Gate A/B proof remains required. No new later-child issues or cards are authorized by this planning amendment. Preserve all existing negative cases, resource bounds and legitimate non-improvement outcomes.
+The GHB packages, with the standing and continuity packages that they need, are delivered in adl-polis through the issues that [the status](STATUS_v0.93.3.md) names. Real standing, continuity and an evaluator that nobody can influence come before activation. The proof of Gate A and Gate B on an installed node is still required. All negative cases, resource bounds and legitimate outcomes without an improvement stay as they are.
