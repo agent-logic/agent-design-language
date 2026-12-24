@@ -17,13 +17,14 @@ if [ ! -x "$root/bin/csdlc" ]; then
   build=$(mktemp -d "$shared/csdlc-tool/build.XXXXXX")
   trap 'rm -rf "$build"' EXIT
   trap 'exit 1' HUP INT TERM
-  # Cargo fetches and builds exactly this commit, with the toolchain that this
-  # repository uses, and puts the program in place only when it is complete. The build
-  # folder is its own, because a shared one can hold another version. Git asks only
+  # Cargo fetches and builds exactly this commit, with the toolchain that Cargo uses in
+  # this folder, and puts the program in place only when it is complete. The build
+  # folders are its own, because a shared one can hold another version. Git asks only
   # gh for the sign-in: another helper would be told to save it, so an empty value first
   # clears the list.
   (
     cd "$here"
+    export CARGO_BUILD_BUILD_DIR="$build"
     export CARGO_NET_GIT_FETCH_WITH_CLI=true GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=2 \
       GIT_CONFIG_KEY_0=credential.https://github.com.helper GIT_CONFIG_VALUE_0='' \
       GIT_CONFIG_KEY_1=credential.https://github.com.helper \

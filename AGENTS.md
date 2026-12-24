@@ -61,7 +61,7 @@ These are the four behavioral principles at the center of this file.
 
 Use only `tools/csdlc`. It runs the version of
 [csdlc](https://github.com/agent-logic/csdlc) that this repository uses. The first run builds
-it, which needs `cargo`, and `gh` with read access to that private repository. Do not use
+it, which needs `cargo` with Rust 1.92 or newer, and `gh` with read access to that private repository. Do not use
 another program called `csdlc`, such as the one in `.adl/bin`, or a skill that was written for
 v3. They belong to the issues that finish on v3.
 
@@ -120,6 +120,17 @@ committed.
   passed on that commit. CI skips the jobs that a change does not need. Then the first
   `deliver` marks the pull request ready and stops, and CI runs once more. Run `deliver` again
   when it has passed.
+- GitHub can refuse a push that would publish a private email address, and `check` pushes only
+  after all checks have run. So unless `git config user.email` already shows a GitHub no-reply
+  address, take one from the account that `gh` uses, for each command that commits or merges:
+  `EMAIL=$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"') &&
+  GIT_AUTHOR_EMAIL=$EMAIL GIT_COMMITTER_EMAIL=$EMAIL git commit`. An amended commit keeps its old
+  author address unless you add `--reset-author`. Do not set the address with `git config` in a
+  worktree, because that changes the whole checkout.
+- Once `tools/csdlc status` says that the issue is complete, remove its worktree from outside it:
+  `git -C <checkout> worktree remove <worktree>`. Git deletes ignored files in it without asking,
+  so first move out any that are still needed. If Git refuses because of other files, look at
+  them instead of forcing it.
 - `tools/csdlc` counts the time and tokens itself, from the logs that Claude Code and Codex
   keep on this machine. Only counts and times go into the cards, never text.
 - To go on with an issue that was last worked on elsewhere, run
@@ -137,7 +148,7 @@ explicitly, for every issue. Any agent that can run commands can review.
   one, and prints a line for each. Start each one without your conversation, and give it only
   its line. For the next round, name another new folder, such as `DIR/reviewers-2`.
 - If fewer than four can run at a time, start the others as soon as one has finished.
-  In Codex, close the finished one first.
+  If Codex has `close_agent`, close the finished one first.
 - When the output asks for two models, name another model for at least one reviewer. Record
   the model that really reviewed. If you cannot choose a second one, stop and tell the owner.
 - After a fix, all four review the new commit. Answer their findings in `srp.resolutions` of
@@ -155,7 +166,10 @@ csdlc needs the network for GitHub, and must write to two folders outside the fi
 checkout: `.git`, and `agent-design-language-worktrees` beside the checkout. A sandbox may also
 refuse writes to `~/.cargo` and `~/.rustup`. So the owner first runs `tools/csdlc status 1`
 once outside it, and again when its version here changes. That builds the tool, even though it
-then says that issue 1 was not started. Where Cargo's own settings put its target folder
+then says that issue 1 was not started. Before every run outside the sandbox, the owner first
+looks for changes in `.git/config` and `.git/hooks`, and then uses a clean checkout of main,
+reads the changes to the script and deletes `.git/csdlc-tool`, because an agent can have
+edited them all. Where Cargo's own settings put its target folder
 outside the checkout, set `CARGO_TARGET_DIR` to a folder that the agent may write to.
 
 Codex keeps `.git` read-only, also inside a folder that it may write to. Only the owner
