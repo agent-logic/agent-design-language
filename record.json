@@ -84,7 +84,11 @@
     ]
   },
   "spp": {
-    "risk": null,
+    "risk": {
+      "level": "high",
+      "kind_of_work": "other",
+      "reason": "tools/csdlc is not a kind of file with a lower level"
+    },
     "raised_risk": null,
     "steps": [
       {
@@ -127,9 +131,31 @@
       "adl/tools/test_cli_owner_command_guidance.sh",
       "adl/tools/test_closeout_completed_issue_wave.sh"
     ],
-    "workers": null,
+    "workers": [
+      {
+        "part": "Implementation",
+        "agent": "Claude Code",
+        "model": "claude-opus-5-6"
+      }
+    ],
     "progress": null,
-    "changed_files": null,
+    "changed_files": [
+      "AGENTS.md",
+      "REVIEW.md",
+      "adl/README.md",
+      "adl/tools/test_cli_owner_command_guidance.sh",
+      "adl/tools/test_closeout_completed_issue_wave.sh",
+      "docs/README.md",
+      "docs/REPOSITORIES.md",
+      "docs/codex_playbook.md",
+      "docs/csdlc-v3/CURRENT_AUTHORITY.md",
+      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
+      "docs/default_workflow.md",
+      "docs/onboarding.md",
+      "docs/tooling/README.md",
+      "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
+      "tools/csdlc"
+    ],
     "departures": null
   },
   "vpp": {
@@ -237,7 +263,50 @@
         "why_safe": "No product file changes, and CI runs them if it selects them"
       }
     ],
-    "results": null
+    "results": [
+      {
+        "check": "build",
+        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
+        "outcome": "passed",
+        "seconds": 7,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "split",
+        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "links",
+        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "guidance",
+        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
+        "outcome": "passed",
+        "seconds": 1,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "boundary",
+        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
+        "outcome": "passed",
+        "seconds": 4,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "whitespace",
+        "commit": "0cdeae015d445a5971420190b77980c81bed99e4",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      }
+    ]
   },
   "srp": {
     "commit": null,
