@@ -402,6 +402,12 @@
         "outcome": "pass",
         "evidence": "Read the diff (AGENTS.md, tools/csdlc, ci.yaml, guides, test scripts, the v3 document) and the latest fix commit. Compared the old AGENTS.md line by line with the new AGENTS.md plus the v3 document: apart from reworded headings, intro lines and a moved link, every old line is kept. Read the pinned csdlc 7e4af24 source in the local Cargo checkout (store.rs, render.rs, checks.rs, usage.rs, logs.rs, parts of review.rs, deliver.rs, github.rs): check results hold exit status and a short message, not log text; cards are committed as 'csdlc <cards@csdlc.invalid>'; saved cards and answer files are scanned for common secret shapes; the log reading records numbers and fixed error messages, not conversation text or paths; an address is refused as the worker name. The new public-repository warning matches this, so the answers to security-1 and correctness-4 hold. tools/csdlc clears other Git credential helpers and uses gh only, and prints no token. ci.yaml only adds ready_for_review to a pull_request trigger; no pull_request_target or secrets reference found in ci.yaml. A grep of added lines for /Users, /Volumes, 12-digit numbers, AKIA and GitHub token shapes found nothing. The PR body names the 7e4af24 pin in AC1. gh pr checks at review time: adl-path-policy passed, five other jobs still pending.",
         "not_checked": "Did not run tools/csdlc, a build, any test script or a link check. Did not read all of the csdlc source (e.g. close.rs report content, handover.rs, rest.rs, packets.rs, lessons.rs only in part or not at all) or its dependencies. Did not read the saved cards on GitHub. Did not verify the AC4 wording answers beyond seeing the added pointers in the diff. CI had not finished."
+      },
+      {
+        "perspective": "adversarial",
+        "outcome": "pass",
+        "evidence": "Read the full diff, AGENTS.md, tools/csdlc, the v3 document, and start/repo/store code of the pinned csdlc 7e4af24. Compared every paragraph and list item of the old AGENTS.md with the new AGENTS.md plus the v3 document: only the applicability paragraph, a relative link, one descriptive sentence and two headings differ, no rule is lost. Placed all open issues, using read-only looks at the owner's checkout: #1304 to #1313 and #1352 go to v3 by the list; #1434, #251 and #269 go to tools/csdlc; #1226 has only a prepared v3 record and is named; #84 has a worktree with .csdlc/issues/84 and is not on the list, so the stop-and-ask rule fires. State is separate: csdlc uses refs/csdlc/N, csdlc/N-* branches, .git/csdlc and .git/csdlc-tool, v3 uses .git/csdlc-v3 and .csdlc in its worktree. csdlc start has no check for v3 records, so the written rule is the only guard; a wrong start adds a second branch and record but overwrites no v3 state. Relative links and anchors of the 23 changed Markdown files resolve. test_cli_owner_command_guidance.sh passes. test_closeout_completed_issue_wave.sh fails on a sentence missing from CURRENT_AUTHORITY.md; the pull request says so and says it failed before. All CI checks pass on this commit. Earlier findings: the pointers, the #1226 rule, and AC1 in the pull request hold; one line named in adversarial-2 was not changed, see remaining_risk.",
+        "not_checked": "Did not run tools/csdlc or build it in a fresh clone (AC1), did not run start on a v3 issue or any v3 command, did not observe a ready_for_review run (AC5), and did not review credentials handling, the csdlc source beyond start and its storage, or the milestone documents. The failure of the closeout test on main was taken from the pull request, not rerun there."
       }
     ],
     "reviewers": [
@@ -420,6 +426,14 @@
         "seconds": 99,
         "tokens": 111613,
         "tool_seconds": 26
+      },
+      {
+        "perspective": "adversarial",
+        "reviewer": "Claude Code csdlc-reviewer (adversarial)",
+        "model": "claude-opus-5-6",
+        "seconds": 573,
+        "tokens": 109129,
+        "tool_seconds": 489
       }
     ],
     "findings": [
@@ -580,7 +594,12 @@
       "The pull request text lists AC1 to AC4 and not AC5. It describes the CI trigger only under scope.",
       "The list of v3 issues goes out of date until the merge: #1304 is closed already. The pull request plans to update it. #84 is open, not on the list, and has a worktree with v3 cards, so an agent will stop and ask there, as the rule says.",
       "Keeping private details out of public cards relies on the writer: csdlc's scan only catches common token and key shapes, not account numbers, private paths or product details.",
-      "The PR body lists AC1 to AC4 but not the AC5 named in the review brief."
+      "The PR body lists AC1 to AC4 but not the AC5 named in the review brief.",
+      "docs/tooling/README.md:36 still calls ../default_workflow.md the 'Default contributor workflow', although adversarial-2 named that line and was answered as fixed. The linked page opens by limiting itself to v3 issues and pointing to AGENTS.md, so the reader is still corrected.",
+      "docs/tooling/issue-prompts/README.md:54 and docs/cognitive-sdlc/README.md:9 give the v3 workflow as the current one without a pointer of their own. The pages they link to correct the reader.",
+      "A closed v3 issue that is reopened later is hard to place: 'started on v3 finish on v3' says v3, but 'This list is complete' says tools/csdlc, and if its worktree is gone the stop-and-ask rule does not fire. No open issue is in this state now.",
+      "tools/csdlc start does not refuse an issue with v3 records, so only the text keeps the two processes apart.",
+      "The list in AGENTS.md must be brought up to date after v0.93.2 closes and before the merge, as the pull request says."
     ]
   },
   "sor": {
