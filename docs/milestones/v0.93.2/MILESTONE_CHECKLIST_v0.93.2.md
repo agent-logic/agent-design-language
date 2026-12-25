@@ -1,3 +1,11 @@
+> **1308 findings checkpoint:** the [scoped register](FINDINGS_AND_CARRYOVER_1308.md)
+> records two historical accepted review findings and three delivery corrections,
+> all resolved at their accepted source revisions. Product carryover remains
+> unqualified with successor adoption pending; external review remains deferred
+> to Daniel for v0.93.3, not passed or replaced. Later gates and release approval
+> are still pending. Source proof/review/CI remain separate delivery gates for
+> this register. Stop before 1309, tags, releases or milestone closure for approval.
+
 > **1307 deferral checkpoint:** 1303–1306 are merged and closed. The
 > [external-review disposition](EXTERNAL_REVIEW_DEFERRAL_1307.md) records
 > **deferred**, owner **Daniel**, reconsideration **v0.93.3**. External review was

@@ -1,0 +1,432 @@
+{
+  "schema": "adl.v0932.closeout_findings.v1",
+  "issue": 1308,
+  "input_revision": "a1ecacc77a136c4ba2555f05ff5e181f33f85e35",
+  "observed_at": "2026-12-25T04:09:14.147992+00:00",
+  "scope": "Accepted ADL engineering review findings and delivery corrections from1303\u20131307, not whole-product completion or every historical setup attempt.",
+  "review_sources": [
+    {
+      "id": "1303-final",
+      "issue": 1303,
+      "reviewer": "codex/review_1303_quality",
+      "reviewed_revision": "1dd652deec47b60fed459d192898181eb99f298b",
+      "verdict": "pass",
+      "sha256": "59b6b607320e33501b9ac45ea8d46426f9a2a807b8a0a15542c9a610f4275846",
+      "kind": "internal_source_or_comparison_review",
+      "delivery_pr": "https://github.com/agent-logic/agent-design-language/pull/1438",
+      "currency_note": "Exact historical revision/comparison only; not1308 review or external/third-party review."
+    },
+    {
+      "id": "1303-comparison",
+      "issue": 1303,
+      "reviewer": "codex/review_1303_quality",
+      "reviewed_revision": "1dd652deec47b60fed459d192898181eb99f298b",
+      "verdict": "pass",
+      "sha256": "c5fd43cbc9500a681468467baba960391e539b000de576912315d35e2138b4c0",
+      "kind": "internal_source_or_comparison_review",
+      "delivery_pr": "https://github.com/agent-logic/agent-design-language/pull/1438",
+      "currency_note": "Exact historical revision/comparison only; not1308 review or external/third-party review."
+    },
+    {
+      "id": "1304-source",
+      "issue": 1304,
+      "reviewer": "codex/review_1304",
+      "reviewed_revision": "1b52c435499323a908541f01ee4585726df4584c",
+      "verdict": "pass",
+      "sha256": "d75ca0a1e1c2e213a4706af1334c6e611c50398f406055659de1d99a6fbf1776",
+      "kind": "internal_source_or_comparison_review",
+      "delivery_pr": "https://github.com/agent-logic/agent-design-language/pull/1441",
+      "currency_note": "Exact historical revision/comparison only; not1308 review or external/third-party review."
+    },
+    {
+      "id": "1304-comparison",
+      "issue": 1304,
+      "reviewer": "codex/review_1304",
+      "reviewed_revision": "1b52c435499323a908541f01ee4585726df4584c",
+      "verdict": "pass",
+      "sha256": "fbe3e839333bb242562229d311d03d859268738c9178be36c0feee367b331fd8",
+      "kind": "internal_source_or_comparison_review",
+      "delivery_pr": "https://github.com/agent-logic/agent-design-language/pull/1441",
+      "currency_note": "Exact historical revision/comparison only; not1308 review or external/third-party review."
+    },
+    {
+      "id": "1305-source",
+      "issue": 1305,
+      "reviewer": "codex/review_1305",
+      "reviewed_revision": "6de0496f11cdaeb1414e6b04a858052b09f485d8",
+      "verdict": "pass",
+      "sha256": "4edecfba68d8852d436539ee69e7109f4c42cc1b06641852014515ad4bc8cc0d",
+      "kind": "internal_source_or_comparison_review",
+      "delivery_pr": "https://github.com/agent-logic/agent-design-language/pull/1442",
+      "currency_note": "Exact historical revision/comparison only; not1308 review or external/third-party review."
+    },
+    {
+      "id": "1306-source",
+      "issue": 1306,
+      "reviewer": "codex/review_1306",
+      "reviewed_revision": "d6f02ba98107a640901ec4ab982ddbce2f5d9a6e",
+      "verdict": "pass",
+      "sha256": "0ecda64e74263a9b791342cb7745d63b30712d6d8f09253a02c69c3396a23090",
+      "kind": "internal_source_or_comparison_review",
+      "delivery_pr": "https://github.com/agent-logic/agent-design-language/pull/1444",
+      "currency_note": "Exact historical revision/comparison only; not1308 review or external/third-party review."
+    },
+    {
+      "id": "1307-source",
+      "issue": 1307,
+      "reviewer": "codex/review_1307",
+      "reviewed_revision": "035266199cd69436d933da6ba554b6b772bbeb09",
+      "verdict": "pass",
+      "sha256": "63b1f675495164edc4849f02b7248af518219bf7e480940dd6377bd5a1ce8c0e",
+      "kind": "internal_source_or_comparison_review",
+      "delivery_pr": "https://github.com/agent-logic/agent-design-language/pull/1445",
+      "currency_note": "Exact historical revision/comparison only; not1308 review or external/third-party review."
+    }
+  ],
+  "internal_assessment": {
+    "source_issue": 1306,
+    "sha256": "6698e24ad24c69ddfb0d405b25a7fce5f2aa919c9a016289a270d37d801c4971",
+    "reference": "docs/milestones/v0.93.2/evidence/1306-internal-review.json",
+    "actionable_findings": []
+  },
+  "findings": [
+    {
+      "id": "R1303-01",
+      "kind": "accepted_review_finding",
+      "source_issue": 1303,
+      "requirement": "Preserve exact source issue and owner PR provenance; reject source/PR substitution.",
+      "problem": "Earlier engineering ledger checking did not fully enforce source/PR identity correspondence.",
+      "state": "resolved",
+      "owner_repository": "agent-logic/agent-design-language",
+      "remediation": "Source-map identity and retained authenticated PR correspondence were tightened, adverse substitution checks added, and independent review rejoined the original observations.",
+      "resolved_revision": "1dd652deec47b60fed459d192898181eb99f298b",
+      "review_sources": [
+        "1303-final"
+      ],
+      "evidence": [
+        "tools/check_v0932_closeout.py",
+        "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json",
+        "https://github.com/agent-logic/agent-design-language/pull/1438"
+      ]
+    },
+    {
+      "id": "R1303-02",
+      "kind": "accepted_review_finding",
+      "source_issue": 1303,
+      "requirement": "Retain complete original ADL1275 and C-SDLC304 sidecar acceptance instead of truncated summaries.",
+      "problem": "Sidecar requirement text was incomplete in the earlier candidate.",
+      "state": "resolved",
+      "owner_repository": "agent-logic/agent-design-language",
+      "remediation": "Complete sidecar criteria and requirement hashes were restored and independently compared with retained originals; this is preservation, not new product acceptance.",
+      "resolved_revision": "1dd652deec47b60fed459d192898181eb99f298b",
+      "review_sources": [
+        "1303-final"
+      ],
+      "evidence": [
+        "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json",
+        "tools/check_v0932_closeout.py",
+        "https://github.com/agent-logic/agent-design-language/pull/1438"
+      ]
+    },
+    {
+      "id": "X1303-01",
+      "kind": "ci_dependency_correction",
+      "source_issue": 1303,
+      "requirement": "Restore actual public ADL validation without weakening package, consumer or sandbox checks.",
+      "problem": "Exact serde1.0.229 requirements were yanked and blocked public-adl-validation.",
+      "state": "resolved",
+      "owner_repository": "agent-logic/agent-design-language",
+      "remediation": "Two exact manifest pins and three coherent locks moved to serde1.0.230; actual local public validation and all eight hosted jobs passed on the accepted revision.",
+      "resolved_revision": "1dd652deec47b60fed459d192898181eb99f298b",
+      "review_sources": [
+        "1303-final",
+        "1303-comparison"
+      ],
+      "evidence": [
+        "docs/milestones/v0.93.2/QUALITY_GATE_v0.93.2.md",
+        "https://github.com/agent-logic/agent-design-language/actions/runs/51652803738",
+        "https://github.com/agent-logic/agent-design-language/pull/1438"
+      ]
+    },
+    {
+      "id": "X1305-01",
+      "kind": "provenance_correction",
+      "source_issue": 1305,
+      "requirement": "Distinguish producer PR head from the actual tested checkout and accepted merge tree.",
+      "problem": "Producer metadata names the PR head while qualification records a synthetic merge checkout.",
+      "state": "resolved",
+      "owner_repository": "agent-logic/agent-design-language",
+      "remediation": "Manifest and text pin producer1b52, tested4750, authenticated parents afc1+1b52 and tree296d equal to accepted1e372; all four retained archive digests were independently verified.",
+      "resolved_revision": "6de0496f11cdaeb1414e6b04a858052b09f485d8",
+      "review_sources": [
+        "1305-source"
+      ],
+      "evidence": [
+        "docs/milestones/v0.93.2/PUBLICATION_FINALIZATION_1305.md",
+        "docs/milestones/v0.93.2/evidence/1305-publication-manifest.json",
+        "https://github.com/agent-logic/agent-design-language/pull/1442"
+      ]
+    },
+    {
+      "id": "X1306-01",
+      "kind": "preproof_validator_correction",
+      "source_issue": 1306,
+      "requirement": "Validate the real internal assessment contract and documentary boundary without weakening it.",
+      "problem": "Initial local checker assumed a descriptive mutation field was Boolean and did not normalize a wrapped boundary sentence.",
+      "state": "resolved",
+      "owner_repository": "agent-logic/agent-design-language",
+      "remediation": "Original assessment text remained intact; a separate explicit source-mutation Boolean and whitespace-aware boundary check passed six adverse controls, native proof, independent review and CI. These were pre-proof checker assumptions, not product failures or new internal-assessment findings.",
+      "resolved_revision": "d6f02ba98107a640901ec4ab982ddbce2f5d9a6e",
+      "review_sources": [
+        "1306-source"
+      ],
+      "evidence": [
+        "tools/check_v0932_internal_review.py",
+        "docs/milestones/v0.93.2/INTERNAL_REVIEW_1306.md",
+        "https://github.com/agent-logic/agent-design-language/pull/1444"
+      ]
+    }
+  ],
+  "counts": {
+    "accepted_review_findings": 2,
+    "execution_corrections": 3,
+    "resolved": 5,
+    "unresolved_blocking_accepted_engineering_findings": 0
+  },
+  "operating_notes": [
+    {
+      "id": "O1303-proof",
+      "state": "settled_by_supported_recovery",
+      "description": "Original proof/export refusal remains retained; supported recovery restored the actual successful proof without rerunning or relabeling the original failed outer command.",
+      "owner_repository": "agent-logic/cognitive-sdlc",
+      "source_issue": 1303,
+      "evidence": [
+        "https://github.com/agent-logic/agent-design-language/pull/1438"
+      ]
+    },
+    {
+      "id": "O1303-privacy",
+      "state": "settled_before_publication",
+      "description": "Original publication privacy refusal retained; approved noreply commits, refreshed proof/review and accepted final publication replaced the candidate. Privacy settings and shared link were not changed.",
+      "owner_repository": "agent-logic/agent-design-language",
+      "source_issue": 1303,
+      "evidence": [
+        "https://github.com/agent-logic/agent-design-language/pull/1438"
+      ]
+    },
+    {
+      "id": "O1304-review-phase",
+      "state": "expected_guard_handled",
+      "description": "A second review after merge-ready was refused. Original exact-head review stayed canonical; the new-base comparison was retained separately. No record repair or guard bypass was required.",
+      "owner_repository": "agent-logic/cognitive-sdlc",
+      "source_issue": 1304,
+      "evidence": [
+        "https://github.com/agent-logic/agent-design-language/pull/1441"
+      ]
+    },
+    {
+      "id": "O1306-ready",
+      "state": "settled_by_supported_recovery",
+      "description": "Original Ready readback timeout/unknown evidence remains retained. The exact native operation was recovered once under operator approval, succeeded, and had no pending uncertainty at merge.",
+      "owner_repository": "agent-logic/cognitive-sdlc",
+      "source_issue": 1306,
+      "evidence": [
+        "docs/milestones/v0.93.2/EXTERNAL_REVIEW_DEFERRAL_1307.md",
+        "https://github.com/agent-logic/agent-design-language/pull/1444"
+      ]
+    },
+    {
+      "id": "O-cleanup",
+      "state": "handled_by_approved_operator_method",
+      "description": "Pinned native cleanup rejects generated files. Operator-approved hash-verified archival followed by non-force removal preserved unique evidence and canonical records. No native-clean success or tooling source fix is claimed.",
+      "owner_repository": "agent-logic/cognitive-sdlc",
+      "source_issue": 1303,
+      "evidence": [
+        "https://github.com/agent-logic/agent-design-language/pull/1438",
+        "https://github.com/agent-logic/agent-design-language/pull/1445"
+      ]
+    }
+  ],
+  "native_predecessor_observations": [
+    {
+      "issue": 1303,
+      "generation": 39,
+      "phase": "merged",
+      "pending": null
+    },
+    {
+      "issue": 1304,
+      "generation": 17,
+      "phase": "merged",
+      "pending": null
+    },
+    {
+      "issue": 1305,
+      "generation": 18,
+      "phase": "merged",
+      "pending": null
+    },
+    {
+      "issue": 1306,
+      "generation": 20,
+      "phase": "merged",
+      "pending": null
+    },
+    {
+      "issue": 1307,
+      "generation": 18,
+      "phase": "merged",
+      "pending": null
+    }
+  ],
+  "carryover": [
+    {
+      "issue": 92,
+      "source_repository": "agent-logic/codefriend",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/92",
+      "observed_state": "OPEN",
+      "source_body_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "requirements_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "requirements_reference": "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md",
+      "state": "carried_unqualified",
+      "owner_repository": "agent-logic/codefriend-lite",
+      "destination_issue": null,
+      "mapping_status": "pending_owner_acceptance",
+      "current_backlog_handle": "https://github.com/agent-logic/codefriend/issues/92",
+      "adoption_claimed": false,
+      "criteria_waived": false,
+      "reason": "Operator-approved engineering scope preserves original open product obligation; no accepted successor mapping is adopted by this register."
+    },
+    {
+      "issue": 172,
+      "source_repository": "agent-logic/codefriend",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/172",
+      "observed_state": "OPEN",
+      "source_body_sha256": "65f9030f9ddabb83f4fd513cb9d66c9f835f67e6e0838d0a1785dd91ba4da61d",
+      "requirements_sha256": "89740dff10153dd2bb80f5f7d6164b01b6feb65c4d5e4c8962c3f9fa2dc68ba8",
+      "requirements_reference": "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md",
+      "state": "carried_unqualified",
+      "owner_repository": "agent-logic/codefriend-lite",
+      "destination_issue": null,
+      "mapping_status": "pending_owner_acceptance",
+      "current_backlog_handle": "https://github.com/agent-logic/codefriend/issues/172",
+      "adoption_claimed": false,
+      "criteria_waived": false,
+      "reason": "Operator-approved engineering scope preserves original open product obligation; no accepted successor mapping is adopted by this register."
+    },
+    {
+      "issue": 291,
+      "source_repository": "agent-logic/codefriend",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/291",
+      "observed_state": "OPEN",
+      "source_body_sha256": "1fc0e49e8c35204784fcc0d36431b508d857141d26457373942db5735ef62bf6",
+      "requirements_sha256": "52ec64966d78d48df5916461ff8e1c93d192a7bbc26868beae0d5c0a88795bfc",
+      "requirements_reference": "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md",
+      "state": "carried_unqualified",
+      "owner_repository": "agent-logic/codefriend-lite",
+      "destination_issue": null,
+      "mapping_status": "pending_owner_acceptance",
+      "current_backlog_handle": "https://github.com/agent-logic/codefriend/issues/291",
+      "adoption_claimed": false,
+      "criteria_waived": false,
+      "reason": "Operator-approved engineering scope preserves original open product obligation; no accepted successor mapping is adopted by this register."
+    }
+  ],
+  "owner_mapping_observation": {
+    "repository": "agent-logic/codefriend-lite",
+    "issues_observed": 18,
+    "explicit_original_issue_references_observed": 0,
+    "scope": "Original three issue bodies and18existing Lite issue bodies; no global absence claim about PRs or private decisions.",
+    "accepted_successor_mapping_claimed": false
+  },
+  "residual_obligations": [
+    {
+      "id": "external-review",
+      "state": "approved_deferral_not_passed",
+      "owner": "Daniel",
+      "owner_repository": "agent-logic/agent-design-language",
+      "existing_handle": "https://github.com/agent-logic/agent-design-language/issues/1307",
+      "reconsider_in": "v0.93.3",
+      "requirement_reference": "docs/milestones/v0.93.2/evidence/1307-external-review-deferral.json",
+      "reason": "Explicit operator decision; external review remains unperformed and internal review is not a replacement.",
+      "completion_claimed": false,
+      "handle_role": "delivered_deferral_reference"
+    },
+    {
+      "id": "product-carryover",
+      "state": "carried_unqualified_mapping_pending",
+      "owner": "codefriend-lite product planning and original component owners",
+      "owner_repository": "agent-logic/codefriend-lite",
+      "existing_handle": "https://github.com/agent-logic/codefriend/issues/92",
+      "requirement_reference": "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md",
+      "reason": "Original92/172/291 handles and criteria remain live; destination adoption is not inferred from replacement repository existence.",
+      "completion_claimed": false,
+      "existing_handles": [
+        "https://github.com/agent-logic/codefriend/issues/92",
+        "https://github.com/agent-logic/codefriend/issues/172",
+        "https://github.com/agent-logic/codefriend/issues/291"
+      ],
+      "handle_role": "original_open_backlog"
+    },
+    {
+      "id": "adr-revisit",
+      "state": "retained_future_or_unimplemented",
+      "owner": "Decision owners named in the revisit register",
+      "owner_repository": "agent-logic/agent-design-language",
+      "existing_handle": "https://github.com/agent-logic/agent-design-language/issues/1429",
+      "requirement_reference": "docs/architecture/adr/issue-1429/REVISIT_REGISTER.md",
+      "reason": "Documentation coverage does not accept Proposed decisions, implementation or installed qualification.",
+      "completion_claimed": false,
+      "implementation_owners": "Detailed owners are named per row in the retained revisit register; no implementation adoption claimed.",
+      "handle_role": "historical_audit_reference"
+    },
+    {
+      "id": "later-tail",
+      "state": "pending_separate_gates",
+      "owner": "ADL closeout operator",
+      "owner_repository": "agent-logic/agent-design-language",
+      "existing_handle": "https://github.com/agent-logic/agent-design-language/issues/1309",
+      "existing_issue_numbers": [
+        1309,
+        1310,
+        1311,
+        1312,
+        1313
+      ],
+      "reason": "Each later issue retains its own required outcome or approved disposition; no1309work or implicit waiver here.",
+      "completion_claimed": false,
+      "handle_role": "pending_separate_gate"
+    },
+    {
+      "id": "release-assets-and-ceremony",
+      "state": "pending_separate_approval",
+      "owner": "Daniel/release operator",
+      "owner_repository": "agent-logic/agent-design-language",
+      "existing_handle": "https://github.com/agent-logic/agent-design-language/issues/1312",
+      "requirement_reference": "docs/milestones/v0.93.2/evidence/1305-publication-manifest.json",
+      "reason": "CI artifact URLs expire; permanent release assets, tags and milestone closure require separate approval. Originals remain retained.",
+      "completion_claimed": false,
+      "handle_role": "pending_separate_gate"
+    }
+  ],
+  "external_review_performed": false,
+  "external_review_passed": false,
+  "internal_review_substituted": false,
+  "product_qualified": false,
+  "product_launched": false,
+  "all_product_work_complete": false,
+  "all_tail_work_complete": false,
+  "release_approved": false,
+  "milestone_ready_for_closure": false,
+  "milestone_closed": false,
+  "stop_before_1309": true,
+  "review_judgments_total": 8,
+  "historical_review_summary": {
+    "id": "1303-initial-private",
+    "kind": "private_historical_source_review",
+    "record_sha256": "6f89a80ebf66e13a6500bf04b85ab414e057debaaee63a1962f5a47e58fa0f87",
+    "metadata_publicly_disclosed": false,
+    "raw_record_retained": true,
+    "resolution_review_id": "1303-final"
+  }
+}
