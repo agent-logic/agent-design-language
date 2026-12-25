@@ -389,9 +389,25 @@
     ]
   },
   "srp": {
-    "commit": null,
-    "verdicts": null,
-    "reviewers": null,
+    "commit": "e3fa6b862b67c24214d245896a183a1a659638ad",
+    "verdicts": [
+      {
+        "perspective": "correctness",
+        "outcome": "pass",
+        "evidence": "Read the diff and the source of csdlc at 7e4af24d (main, start, checks, builds, review, packets, deliver, close, github). Compared the main statements about csdlc in AGENTS.md with it and found no false one; the corrected text on what the cards publish matches, because checks save only an exit status line. Built the tool with tools/csdlc in a fresh clone; help, help cards, 'status 1' (says not started) and 'close v0.93.3' without --into behave as described. A script compared every line of the old AGENTS.md with the new one plus the v3 document: only the introduction, two renamed headings and one adjusted link differ, so no rule is lost. A link and anchor script found nothing broken in the changed Markdown files. test_cli_owner_command_guidance.sh passes. test_closeout_completed_issue_wave.sh fails on a sentence that CURRENT_AUTHORITY.md also lacks on the base commit, as the pull request says. Read ci.yaml: ready_for_review starts the same jobs, whose conditions do not look at the draft state. Earlier answers hold, except for one line, see the finding.",
+        "not_checked": "No start, check, review or deliver was run, so those were judged from the source only. A real draft-to-ready CI run was not observed, and CI was still running when last looked at. The statements about Codex, sandboxes, and the email rule of GitHub were not tested. The planned CI contract, public boundary and language inventory tests were not repeated. The saved plan cards were not opened; AC1 was seen in the brief and the pull request."
+      }
+    ],
+    "reviewers": [
+      {
+        "perspective": "correctness",
+        "reviewer": "Claude Code csdlc-reviewer (correctness)",
+        "model": "claude-opus-5-6",
+        "seconds": 267,
+        "tokens": 162265,
+        "tool_seconds": 175
+      }
+    ],
     "findings": [
       {
         "id": "correctness-1",
@@ -476,6 +492,13 @@
         "location": "CONTRIBUTING.md:64",
         "perspective": "policy",
         "summary": "The section for maintainers and managed agents still sends all internal issue delivery to the native workflow, an issue-bound goal and the six native cards. The excluded scope is the workflow of external contributors, not this section. Its links lead to pages that correct the reader, so a short pointer is enough."
+      },
+      {
+        "id": "correctness-5",
+        "severity": "low",
+        "location": "docs/tooling/README.md:36",
+        "perspective": "correctness",
+        "summary": "The answer to adversarial-2 does not hold for one line that it named. The 'Start Here' list still calls ../default_workflow.md the 'Default contributor workflow', although that page is now only for issues that finish on v3. The page itself corrects the reader in its first paragraph, so this can wait. Name it the workflow of issues that finish on v3."
       }
     ],
     "resolutions": [
@@ -528,8 +551,14 @@
         "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
       }
     ],
-    "disagreements": null,
-    "remaining_risk": null
+    "disagreements": {
+      "none": true
+    },
+    "remaining_risk": [
+      "Some tooling pages without the pointer still present v3 as current: docs/tooling/structured-prompt-contracts.md:7 and :206, docs/tooling/structured-prompt-validator-binary-resolution.md:8 and docs/tooling/editor/command_adapter.md:28. They describe v3 cards and the editor rather than choose a process, and AGENTS.md overrides them, but the same note would help.",
+      "The pull request text lists AC1 to AC4 and not AC5. It describes the CI trigger only under scope.",
+      "The list of v3 issues goes out of date until the merge: #1304 is closed already. The pull request plans to update it. #84 is open, not on the list, and has a worktree with v3 cards, so an agent will stop and ask there, as the rule says."
+    ]
   },
   "sor": {
     "summary": null,
