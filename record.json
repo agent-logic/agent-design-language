@@ -374,6 +374,12 @@
         "outcome": "block",
         "evidence": "Read the change, the old and new AGENTS.md, the v3 document and the csdlc source at the pinned commit 7e4af24d. Ran tools/csdlc in a fresh clone: it built 7e4af24d in 27 s, and `help`, `help cards`, `status 1` and the read-only `close` of v0.93.2 and v0.93.3 behaved as AGENTS.md says. A sentence-by-sentence comparison found no operative v3 rule deleted from both files. All relative links and anchors in the 12 changed Markdown files resolve. test_cli_owner_command_guidance.sh passes. test_closeout_completed_issue_wave.sh fails; the sentence it looks for in CURRENT_AUTHORITY.md is also missing on the base. gh pr checks showed all 9 checks passing.",
         "not_checked": "Did not run start, check, review, deliver, take-over or close --into, because they write to Git or GitHub; those claims were compared with the source, not all of them line by line. Did not test the sandbox text, the Codex and Claude Code tool settings, Rust 1.92 as the minimum, or a real ready_for_review run. Did not run the Rust tests of the repository. Did not read every older document under docs/tooling, nor milestone documents."
+      },
+      {
+        "perspective": "security",
+        "outcome": "pass",
+        "evidence": "Read the diff (tools/csdlc, ci.yaml, AGENTS.md old and new, the v3 rules document, the other guides). gh pr checks: all listed checks pass. Compared the credential, provider-key and AWS rules before and after: all kept, and the v3 GitHub token and gh transport rules are in ISSUES_STARTED_ON_V3.md. A secret and private-path pattern search of the added lines matched nothing. The script pins a full commit SHA with --locked, the pin is an ancestor of csdlc main, and Git is told to ask only gh for the sign-in. ci.yaml only adds the pull_request type ready_for_review; a search of that file found no pull_request_target and no secrets reference. Cloned agent-logic/csdlc read-only into a temporary folder (since removed) and read parts of checks.rs, store.rs, github.rs and usage.rs at 7e4af24: cards are committed under a fixed neutral author, a few secret shapes are refused, check logs stay local in a private folder, saved check evidence is only the exit status, and the PR body is the goal and acceptance criteria. Fetched refs/csdlc/1435 and searched record.json for private paths, addresses, token shapes and 12-digit numbers: the only hit was the word secret in this review's own question. Did not run tools/csdlc or Cargo. My copy is clean.",
+        "not_checked": "The behaviour of the sandbox and Codex instructions was not tried. Most of the csdlc source (handover, review packets, deliver, close, logs.rs) was not audited, and csdlc was not built or run. Its dependency tree was not reviewed. Links, tests and the completeness of the v3 rules apart from credential rules were left to other reviewers. GitHub repository settings and the CI run logs were not read."
       }
     ],
     "reviewers": [
@@ -384,6 +390,14 @@
         "seconds": 359,
         "tokens": 129010,
         "tool_seconds": 255
+      },
+      {
+        "perspective": "security",
+        "reviewer": "Claude Code csdlc-reviewer (security)",
+        "model": "claude-sonnet-5-6",
+        "seconds": 121,
+        "tokens": 82470,
+        "tool_seconds": 43
       }
     ],
     "findings": [
@@ -414,15 +428,25 @@
         "location": "AGENTS.md:69",
         "perspective": "correctness",
         "summary": "Not true for the pinned version: it says csdlc saves the checks 'with the end of their output' on GitHub. src/checks.rs saves only the outcome, the seconds and a line such as 'exit status: 0, and the output has the expected text'. The logs stay under .git/csdlc. The warning to keep secrets out of output can stay."
+      },
+      {
+        "id": "security-1",
+        "severity": "low",
+        "location": "AGENTS.md:68",
+        "perspective": "security",
+        "summary": "The public-repository warning does not match what the pinned csdlc publishes. It says checks are saved with the end of their output, but at 7e4af24 only the exit status is saved and logs stay local. Its list of what to keep clean (plan, reviewers' answers, output of checks) leaves out the progress and outcome cards (progress.json, outcome.json: resolutions, summary, lesson), whose free text is just as public. Name those cards in the list and correct the sentence about output."
       }
     ],
     "resolutions": null,
-    "disagreements": {
-      "none": true
-    },
+    "disagreements": [
+      "The verdicts on 9c8025c1dde1 differ"
+    ],
     "remaining_risk": [
       "The list of v3 issues in AGENTS.md matches the open v0.93.2 issues today and has to be brought up to date before the merge, as the pull request says.",
-      "The ci workflow does not run on pushes to main, and `close` reported that no CI check passed or failed there. So the refusal to close while CI on main fails or runs gives little protection in this repository."
+      "The ci workflow does not run on pushes to main, and `close` reported that no CI check passed or failed there. So the refusal to close while CI on main fails or runs gives little protection in this repository.",
+      "The secret refusal in csdlc knows only a few shapes (GitHub, Anthropic, Slack, AWS key id, PEM private key). It would not stop, for example, an OpenAI or Google key, an account number or a private path, so the written rule is the main protection.",
+      "Not a security matter, but seen on the way: AC1 and the PR body name csdlc version 93b702d3, while tools/csdlc pins the later 7e4af24d. The correctness or policy reviewer should confirm that this is intended and recorded.",
+      "The body of PR 1436 carries a claude.ai project thread link and a requester name that this change's text does not produce. It is publicly readable; the owner may want to remove it."
     ]
   },
   "sor": {
