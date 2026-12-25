@@ -478,7 +478,56 @@
         "summary": "The section for maintainers and managed agents still sends all internal issue delivery to the native workflow, an issue-bound goal and the six native cards. The excluded scope is the workflow of external contributors, not this section. Its links lead to pages that correct the reader, so a short pointer is enough."
       }
     ],
-    "resolutions": null,
+    "resolutions": [
+      {
+        "finding": "correctness-1",
+        "no_change_because": "The newer version is meant, because it can close a milestone. AC1 in the plan and in the pull request now names it"
+      },
+      {
+        "finding": "correctness-2",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "correctness-3",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "correctness-4",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "security-1",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "adversarial-1",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "adversarial-2",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "adversarial-3",
+        "no_change_because": "The newer version is meant, because it can close a milestone. AC1 in the plan and in the pull request now names it"
+      },
+      {
+        "finding": "adversarial-4",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "policy-1",
+        "no_change_because": "The newer version is meant, because it can close a milestone. AC1 in the plan and in the pull request now names it"
+      },
+      {
+        "finding": "policy-2",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "policy-3",
+        "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      }
+    ],
     "disagreements": null,
     "remaining_risk": null
   },
