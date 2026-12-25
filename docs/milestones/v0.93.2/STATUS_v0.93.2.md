@@ -1,17 +1,26 @@
-# v0.93.2 engineering checkpoint — December 24, 2026
+# Current ADL engineering closeout — December 24, 2026
 
-The [scope amendment](SCOPE_AMENDMENT_v0.93.2.md) records the operator's decision
-to close v0.93.2 as an ADL engineering milestone. The [1303 quality gate](QUALITY_GATE_v0.93.2.md)
-and [carryover list](CARRYOVER_v0.93.2.md) are local closeout work, pending exact
-validation/review and separately authorized publication. CodeFriend is being
-replaced by codefriend-lite; #92/#172/#291 remain unfinished with original
-acceptance preserved. No qualified or launched CodeFriend service is claimed.
+The [approved scope amendment](SCOPE_AMENDMENT_v0.93.2.md) supersedes the
+product-launch path below for current v0.93.2 closeout. [1303](QUALITY_GATE_v0.93.2.md)
+is merged and closed through [PR 1438](https://github.com/agent-logic/agent-design-language/pull/1438),
+merge `28475b7afd791e7461b23ffb9ed615785e40add6`, reviewed source
+`1dd652deec47b60fed459d192898181eb99f298b`.
 
-Authenticated December 24 observation: #1302 closed as not planned; #1303–#1313
-remain the eleven open ADL milestone issues. ADR #1429 and GHB #1413/#1414/#1415
-are closed. Source/component evidence retains its original limits. No tag,
-release, milestone closure or product requalification was performed by 1303.
-The detailed documentation and release-tail refresh belongs to later issues.
+CodeFriend is not qualified or launched. Original CodeFriend #92/#172/#291
+acceptance is preserved in the [carryover register](CARRYOVER_v0.93.2.md) for
+codefriend-lite planning; destination issue acceptance remains pending. Each
+repository will own its milestones. No new omnibus successor is activated.
+
+1304 supplies the [documentation review and handoff](DOCUMENTATION_REVIEW_1304.md).
+1305 finalizes release text; 1306 performs internal review; 1307 records Daniel's
+external-review deferral for reconsideration in v0.93.3. Internal review does not
+replace external review, and deferred does not mean passed. Those issues require
+their own delivery evidence. 1308 and later work require a further operator decision.
+Tags, release publication and milestone closure require separate explicit approval.
+
+The text below is preserved historical planning, not current status or acceptance.
+
+---
 
 The December 11 checkpoint below is historical and is superseded for current
 status by this amendment and the dated evidence ledger.

@@ -1,3 +1,27 @@
+# Current ADL engineering closeout — December 24, 2026
+
+The [approved scope amendment](SCOPE_AMENDMENT_v0.93.2.md) supersedes the
+product-launch path below for current v0.93.2 closeout. [1303](QUALITY_GATE_v0.93.2.md)
+is merged and closed through [PR 1438](https://github.com/agent-logic/agent-design-language/pull/1438),
+merge `28475b7afd791e7461b23ffb9ed615785e40add6`, reviewed source
+`1dd652deec47b60fed459d192898181eb99f298b`.
+
+CodeFriend is not qualified or launched. Original CodeFriend #92/#172/#291
+acceptance is preserved in the [carryover register](CARRYOVER_v0.93.2.md) for
+codefriend-lite planning; destination issue acceptance remains pending. Each
+repository will own its milestones. No new omnibus successor is activated.
+
+1304 supplies the [documentation review and handoff](DOCUMENTATION_REVIEW_1304.md).
+1305 finalizes release text; 1306 performs internal review; 1307 records Daniel's
+external-review deferral for reconsideration in v0.93.3. Internal review does not
+replace external review, and deferred does not mean passed. Those issues require
+their own delivery evidence. 1308 and later work require a further operator decision.
+Tags, release publication and milestone closure require separate explicit approval.
+
+The text below is preserved historical planning, not current status or acceptance.
+
+---
+
 # v0.93.2 closeout target — Monday, December 14, 2026
 
 Current development remains v0.93.2. This is the remaining-work list checked on
