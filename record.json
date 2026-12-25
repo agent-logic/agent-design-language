@@ -380,6 +380,12 @@
         "outcome": "pass",
         "evidence": "Read the diff (tools/csdlc, ci.yaml, AGENTS.md old and new, the v3 rules document, the other guides). gh pr checks: all listed checks pass. Compared the credential, provider-key and AWS rules before and after: all kept, and the v3 GitHub token and gh transport rules are in ISSUES_STARTED_ON_V3.md. A secret and private-path pattern search of the added lines matched nothing. The script pins a full commit SHA with --locked, the pin is an ancestor of csdlc main, and Git is told to ask only gh for the sign-in. ci.yaml only adds the pull_request type ready_for_review; a search of that file found no pull_request_target and no secrets reference. Cloned agent-logic/csdlc read-only into a temporary folder (since removed) and read parts of checks.rs, store.rs, github.rs and usage.rs at 7e4af24: cards are committed under a fixed neutral author, a few secret shapes are refused, check logs stay local in a private folder, saved check evidence is only the exit status, and the PR body is the goal and acceptance criteria. Fetched refs/csdlc/1435 and searched record.json for private paths, addresses, token shapes and 12-digit numbers: the only hit was the word secret in this review's own question. Did not run tools/csdlc or Cargo. My copy is clean.",
         "not_checked": "The behaviour of the sandbox and Codex instructions was not tried. Most of the csdlc source (handover, review packets, deliver, close, logs.rs) was not audited, and csdlc was not built or run. Its dependency tree was not reviewed. Links, tests and the completeness of the v3 rules apart from credential rules were left to other reviewers. GitHub repository settings and the CI run logs were not read."
+      },
+      {
+        "perspective": "adversarial",
+        "outcome": "block",
+        "evidence": "Read the whole change, the old AGENTS.md, and the source of csdlc at 7e4af24 (start, branch and worktree lookup, deliver, close). Compared the old AGENTS.md line by line with the new file plus ISSUES_STARTED_ON_V3.md: only introductions and headings differ, so no v3 rule is lost. Placed the open issues of the repository against the rule, and looked read-only at the v3 state on this machine: #1304 and #1352 are bound on v3 and listed; #1305 to #1313 are listed; #84 is not listed but has v3 cards in its worktree, so the stop-and-ask rule catches it; #251, #269 and #1434 have no v3 cards and go to tools/csdlc; #1226 has v3 cards only in Git metadata and is not caught. State of the two is separate by design: v4 uses refs/csdlc/N, branches csdlc/N-* and .git/csdlc-tool, v3 uses .git/csdlc-v3/local, .csdlc/issues and codex/ branches, and start refuses a folder that already exists. Searched the other current guides for v3 instructions. Read the saved plan on GitHub. gh pr checks: all listed checks pass.",
+        "not_checked": "I did not run tools/csdlc, build it, or run any test or v3 command. I did not read the source of v3, so that v3 doctor, bind and clean ignore the worktrees, branches and refs of csdlc is inferred from where each keeps its state. I did not check whether v3 binds to a hash of AGENTS.md. Milestone documents, the skills on the owner's computer and the behaviour of CI on ready_for_review were not examined beyond the trigger."
       }
     ],
     "reviewers": [
@@ -398,6 +404,14 @@
         "seconds": 121,
         "tokens": 82470,
         "tool_seconds": 43
+      },
+      {
+        "perspective": "adversarial",
+        "reviewer": "Claude Code csdlc-reviewer (adversarial)",
+        "model": "claude-opus-5-6",
+        "seconds": 195,
+        "tokens": 126937,
+        "tool_seconds": 78
       }
     ],
     "findings": [
@@ -435,6 +449,34 @@
         "location": "AGENTS.md:68",
         "perspective": "security",
         "summary": "The public-repository warning does not match what the pinned csdlc publishes. It says checks are saved with the end of their output, but at 7e4af24 only the exit status is saved and logs stay local. Its list of what to keep clean (plan, reviewers' answers, output of checks) leaves out the progress and outcome cards (progress.json, outcome.json: resolutions, summary, lesson), whose free text is just as public. Name those cards in the list and correct the sentence about output."
+      },
+      {
+        "id": "adversarial-1",
+        "severity": "medium",
+        "location": "CONTRIBUTING.md:64",
+        "perspective": "adversarial",
+        "summary": "AC4 does not hold here. The section 'Maintainers and managed agents' still sends all internal issue delivery to the native maintainer workflow, and requires an issue-bound goal, the six native lifecycle cards and native publication. AGENTS.md links to this file in its first paragraph. An agent with a new issue that reads it gets the v3 process without any word of tools/csdlc. Point it to 'Which process an issue uses', and limit the v3 duties to the issues that finish there."
+      },
+      {
+        "id": "adversarial-2",
+        "severity": "medium",
+        "location": "docs/tooling/ACTIVE_BOOT_PATHS.md:22",
+        "perspective": "adversarial",
+        "summary": "AC4 does not hold here either. This page calls itself the current subsystem map and says 'Native C-SDLC v3 is the only ordinary lifecycle path', with no mention of tools/csdlc. docs/tooling/README.md, which this change edits, still introduces it at line 34 as 'the sole ordinary native v3 lifecycle entrypoint' and calls default_workflow.md the default contributor workflow. That contradicts AGENTS.md for every new issue. Add the pointer to the page and correct those lines of the README. adl/tools/README.md:13 and :82 (native entrypoint, prepare and bind under 'Canonical Workflow Commands') and docs/tooling/worktree_governance.md:57 (cleanup only with v3 finish and clean) need the same one-line pointer."
+      },
+      {
+        "id": "adversarial-3",
+        "severity": "medium",
+        "location": "tools/csdlc:6",
+        "perspective": "adversarial",
+        "summary": "AC1 is false as worded. It names version 93b702d3e37239024a7e602a0fcc6601ef435542, but the script pins 7e4af24dc5ddde7b2576b0c73840a481e6198832. The check for AC1 looks for 7e4af24, so it passes while the public cards and the pull request claim another version. The newer version looks intended, because close needs it, so correct the criterion in the plan and the pull request, not the script."
+      },
+      {
+        "id": "adversarial-4",
+        "severity": "low",
+        "location": "AGENTS.md:33",
+        "perspective": "adversarial",
+        "summary": "The stop-and-ask rule looks only for v3 cards in a worktree, but v3 keeps the cards of a prepared issue that is not bound yet in .git/csdlc-v3/local/issues/N. Open issue #1226 is in that state (phase ready, no worktree, not on the list), so an agent starts it on csdlc without noticing the v3 record. Nothing is overwritten, but two records for one issue remain. Name that folder in the rule too, or say that an issue that was only prepared on v3 uses tools/csdlc."
       }
     ],
     "resolutions": null,
@@ -446,7 +488,9 @@
       "The ci workflow does not run on pushes to main, and `close` reported that no CI check passed or failed there. So the refusal to close while CI on main fails or runs gives little protection in this repository.",
       "The secret refusal in csdlc knows only a few shapes (GitHub, Anthropic, Slack, AWS key id, PEM private key). It would not stop, for example, an OpenAI or Google key, an account number or a private path, so the written rule is the main protection.",
       "Not a security matter, but seen on the way: AC1 and the PR body name csdlc version 93b702d3, while tools/csdlc pins the later 7e4af24d. The correctness or policy reviewer should confirm that this is intended and recorded.",
-      "The body of PR 1436 carries a claude.ai project thread link and a requester name that this change's text does not produce. It is publicly readable; the owner may want to remove it."
+      "The body of PR 1436 carries a claude.ai project thread link and a requester name that this change's text does not produce. It is publicly readable; the owner may want to remove it.",
+      "The list in AGENTS.md is a snapshot. #1304 to #1313 are still open, and v3 stays in use on main until the merge, so the list has to be compared with the v3 state again right before it. Nothing in the tool enforces the limit that v0.93.2 closes first.",
+      "tools/csdlc start has no guard against an issue on v3. Run by mistake for #1304 or #1352, it would make a second branch, worktree and record beside the v3 ones. Only the text prevents that."
     ]
   },
   "sor": {
