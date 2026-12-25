@@ -1,3 +1,11 @@
+> **1306 internal review checkpoint:** 1303–1305 are merged and closed.
+> [1305 / PR1442](https://github.com/agent-logic/agent-design-language/pull/1442)
+> merged at `fc2a7dc59459fb3822f6a11dd84d60a66b24b6d8`, after all eight CI jobs passed.
+> The [actual internal review](INTERNAL_REVIEW_1306.md) accepts the pinned ADL
+> engineering scope with explicit deferrals and no actionable findings. Its own
+> source proof, pre-PR review and CI remain separate delivery gates. External
+> review remains deferred to Daniel for v0.93.3; no release or milestone closure.
+
 > **1305 checkpoint:** 1304 is merged and closed through PR1441, merge
 > `1e372a064d53f74afa70b92baec6707c0be166f4`. The [1305 publication packet](PUBLICATION_FINALIZATION_1305.md)
 > finalizes engineering release text and evidence references; its publication,

@@ -1,0 +1,587 @@
+{
+  "schema": "adl.v0932.internal_review_summary.v1",
+  "issue": 1306,
+  "reviewer": "codex/internal_milestone_assessment",
+  "implementer": "codex/root",
+  "input_revision": "fc2a7dc59459fb3822f6a11dd84d60a66b24b6d8",
+  "scope": "Independent INTERNAL assessment of accepted ADL engineering closeout1303\u20131305; not external/third-party review or installed/product qualification",
+  "decision": "pass_for_ADL_engineering_scope_with_explicit_deferrals",
+  "actionable_findings": [],
+  "assertions": [
+    {
+      "id": "scope",
+      "status": "pass",
+      "assertion": "Operator-amended ADL engineering scope is explicit and governs current closeout; original product-launch prerequisites remain attributed historical obligations, not passing engineering product acceptance.",
+      "evidence": [
+        "SCOPE_AMENDMENT_v0.93.2.md",
+        "QUALITY_GATE_v0.93.2.md",
+        "DOCUMENTATION_REVIEW_1304.md"
+      ]
+    },
+    {
+      "id": "denominator",
+      "status": "pass",
+      "assertion": "All38 original identities map one-to-one to ADR/source ledger identities:25retained_source,3carried_product,10then-pending_tail. Ledger observation date is preserved and not presented as current tracker state. All5 retained source-file hashes match.",
+      "evidence": [
+        "ADR_COVERAGE_v0.93.2.md",
+        "evidence/1303-engineering-ledger.json",
+        "tools/check_v0932_closeout.py --self-test"
+      ]
+    },
+    {
+      "id": "source_not_product",
+      "status": "pass",
+      "assertion": "25closed/completed source outcomes retain exact original owner PR/head/merge and acceptance/adverse criteria; not-planned CodeFriend128/139/259/273 and ADL1302 are not converted to passing qualification/launch. No CodeFriend/Runtime installed or live acceptance inferred.",
+      "evidence": [
+        "QUALITY_GATE_v0.93.2.md",
+        "CARRYOVER_v0.93.2.md",
+        "evidence/1303-engineering-ledger.json"
+      ]
+    },
+    {
+      "id": "lossless_carryover",
+      "status": "pass",
+      "assertion": "CodeFriend92/172/291 requirement snapshots match their ledger digests and document bytes. Rejoined the exact authenticated retained issue observation SHA to ledger, and all3 original body SHA256 values match. Original100active-account/101st-refusal and900seconds end-to-end criteria remain. Destinationcodefriend-lite owner mapping is pending, not claimed complete.",
+      "evidence": [
+        "CARRYOVER_v0.93.2.md",
+        "evidence/1303-engineering-ledger.json",
+        "authenticated captured issue observation"
+      ]
+    },
+    {
+      "id": "adr_status",
+      "status": "pass",
+      "assertion": "v0.93.2 coverage has38rows:18covered,20documented_no_new_adr. Source-file hash is unchanged. Proposed companion decisions remain Proposed; coverage does not accept implementation, new designs or installed qualification. Owner revisit register remains available.",
+      "evidence": [
+        "ADR_COVERAGE_v0.93.2.md",
+        "docs/architecture/adr/issue-1429/REVISIT_REGISTER.md"
+      ]
+    },
+    {
+      "id": "engineering_execution",
+      "status": "pass",
+      "assertion": "1303accepted head1dd652de has persisted passing native proof and actual eight-job hosted CI success. Five public packages/eight consumer cases/21UTSfixtures/23canonical cases/five sandbox negatives stay attributed to that public-source proof. No new broad product validation was performed by this internal review.",
+      "evidence": [
+        "QUALITY_GATE_v0.93.2.md",
+        "DOCUMENTATION_REVIEW_1304.md",
+        "1303nativeproof and hostedCI raw records"
+      ]
+    },
+    {
+      "id": "documentation_delivery",
+      "status": "pass",
+      "assertion": "1304reviewed head1b52c435 and merge1e372a06 remain distinct; native proof passes, independent base comparison coversafc1f7e4 and all8hostedjobs+Codecov completedSUCCESS. Current docs overlay dated historical planning without deleting original criteria.",
+      "evidence": [
+        "DOCUMENTATION_REVIEW_1304.md",
+        "1304nativeproof,PR_CI_FINAL,INDEPENDENT_BASE_REVIEW"
+      ]
+    },
+    {
+      "id": "artifact_provenance",
+      "status": "pass",
+      "assertion": "Independently SHA256/size-verified all4 original ZIP archives against authenticated metadata and public manifest. IDs17817700382,17817296947,17816821999,17815949607 and expiry/role remain exact. CI evidence artifacts are not promoted or mislabeled as permanent release assets.",
+      "evidence": [
+        "evidence/1305-publication-manifest.json",
+        "1305accepted-artifacts/INTAKE.actual.json",
+        "four retained ZIP bytes"
+      ]
+    },
+    {
+      "id": "tested_merge",
+      "status": "pass",
+      "assertion": "Producerrun51705701337/a1 names PRhead1b52; qualification actual checkout4750f0eb has parentbaseafc1+head1b52, tree296d1b0d. Independently checked manifest against authenticated merge metadata and acceptedmerge1e372tree; same tree, distinct commit identity.",
+      "evidence": [
+        "PUBLICATION_FINALIZATION_1305.md",
+        "evidence/1305-publication-manifest.json",
+        "1305TESTED_MERGE.stdout.json",
+        "1305retained qualification report"
+      ]
+    },
+    {
+      "id": "publication_finalization_delivery",
+      "status": "pass",
+      "assertion": "1305reviewed6de0496f has persisted passing native proof, independent review, all8actualCIjobsSUCCESS onrun51708153512, mergedPR1442 atfc2a7dc5 and closedissue1305. Finalization means engineering text/references, not release/tag or milestone closure.",
+      "evidence": [
+        "PUBLICATION_FINALIZATION_1305.md",
+        "1305nativeproof,independentreview,CI_RUN_FINAL,FINAL_CLOSEOUT"
+      ]
+    },
+    {
+      "id": "ownership",
+      "status": "pass",
+      "assertion": "Future repository-owned milestones and publicADL/privateowner split remain explicit; unfinished product implementation stays withownerrepositories. No new omnibus successor activation or implicit destination acceptance is asserted.",
+      "evidence": [
+        "docs/REPOSITORIES.md",
+        "CARRYOVER_v0.93.2.md",
+        "STATUS_v0.93.2.md"
+      ]
+    },
+    {
+      "id": "external_review",
+      "status": "deferred",
+      "assertion": "External review was not performed or passed. Direct operator decision assigns Daniel ownership and reconsideration inv0.93.3. This internal assessment is not a replacement and cannot authorize release.1307still owns delivering that deferral record.",
+      "evidence": [
+        "DOCUMENTATION_REVIEW_1304.md",
+        "PUBLICATION_FINALIZATION_1305.md",
+        "direct operator instruction in this conversation"
+      ]
+    },
+    {
+      "id": "publication_boundaries",
+      "status": "pass",
+      "assertion": "No new tag,release,releaseassets,milestoneclosure,deployment,provider/cloudspend or Runtime restart is authorized by reviewed engineering docs. Stopbefore1308 and release/tag/closure decisions remains explicit.",
+      "evidence": [
+        "PUBLICATION_FINALIZATION_1305.md",
+        "RELEASE_PLAN_v0.93.2.md",
+        "STATUS_v0.93.2.md"
+      ]
+    },
+    {
+      "id": "focused_validation",
+      "status": "pass",
+      "assertion": "Independently reproduced engineering checker38identities/3carryovers/24links/10adversecontrols and publication checker4artifacts/36links/9adversecontrols on inputfc2a7dc5. Public documents omit host custody paths/credentials; retained private raw evidence is not published.",
+      "evidence": [
+        "tools/check_v0932_closeout.py --self-test",
+        "tools/check_v0932_publication.py --self-test",
+        "1304/1305independent exact-head judgments"
+      ]
+    }
+  ],
+  "identity_count": 38,
+  "identity_dispositions": [
+    {
+      "id": "WP-01",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1296",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CSDLC-296",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/296",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CSDLC-297",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/297",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CSDLC-298",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/298",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CSDLC-299",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/299",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CF-B1-01",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/120",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "WP-S1",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/9",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CF-B1-02",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/121",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CF-B1-03",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/123",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "WP-S2",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/10",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "WP-S3",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/12",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "WP-S4",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/14",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "WP-S5",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/15",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CF-B1-04",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/125",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CF-B1-05",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/126",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "WP-S6",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/16",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "DEMO-SEC",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/17",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CI-205",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/205",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "INTEGRATE",
+      "disposition": "carried_product",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/127",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "QUALIFY",
+      "disposition": "carried_product",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/128",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CF-92",
+      "disposition": "carried_product",
+      "source_issue": "https://github.com/agent-logic/codefriend/issues/92",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-01",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1303",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-02",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1304",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-03",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1305",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-04",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1306",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-05",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1307",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-06",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1308",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-07",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1309",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-08",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1310",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-09",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1311",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "TAIL-10",
+      "disposition": "pending_tail",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1312",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "OPEN",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "GHB-PREP",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1413",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "GHB-WP00",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-runtime/issues/239",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "GHB-WP01",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1414",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "GHB-WP02",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1415",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "GHB-S1",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-logic-runtime/issues/244",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "ADL-1275",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1275",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    },
+    {
+      "id": "CSDLC-304",
+      "disposition": "retained_source",
+      "source_issue": "https://github.com/agent-logic/cognitive-sdlc/issues/304",
+      "acceptance_preserved": true,
+      "adverse_cases_preserved": true,
+      "dated_source_state": "CLOSED",
+      "review_scope": "dated source/disposition correspondence, not current product acceptance"
+    }
+  ],
+  "counts": {
+    "retained_source": 25,
+    "carried_product": 3,
+    "pending_tail": 10
+  },
+  "carryover_checks": [
+    {
+      "issue": 92,
+      "original_body_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "requirements_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "source_and_snapshot_correspondence": "verified",
+      "destination_issue": null,
+      "status": "carryover_unqualified"
+    },
+    {
+      "issue": 172,
+      "original_body_sha256": "65f9030f9ddabb83f4fd513cb9d66c9f835f67e6e0838d0a1785dd91ba4da61d",
+      "requirements_sha256": "89740dff10153dd2bb80f5f7d6164b01b6feb65c4d5e4c8962c3f9fa2dc68ba8",
+      "source_and_snapshot_correspondence": "verified",
+      "destination_issue": null,
+      "status": "carryover_unqualified"
+    },
+    {
+      "issue": 291,
+      "original_body_sha256": "1fc0e49e8c35204784fcc0d36431b508d857141d26457373942db5735ef62bf6",
+      "requirements_sha256": "52ec64966d78d48df5916461ff8e1c93d192a7bbc26868beae0d5c0a88795bfc",
+      "source_and_snapshot_correspondence": "verified",
+      "destination_issue": null,
+      "status": "carryover_unqualified"
+    }
+  ],
+  "residual_obligations": [
+    {
+      "id": "external-review",
+      "status": "deferred_not_passed",
+      "owner": "Daniel",
+      "reconsider_in": "v0.93.3",
+      "route": "1307explicit disposition; future external review remains unperformed"
+    },
+    {
+      "id": "product-carryover",
+      "status": "unfinished_unqualified",
+      "owner": "codefriend-lite product planning, with existing Runtime/site/security/infrastructure owners",
+      "route": "Original CodeFriend92/172/291 criteria retained; destinationissue/milestoneacceptance pending"
+    },
+    {
+      "id": "adr-revisit",
+      "status": "future_or_unimplemented_choices",
+      "owner": "owners named in ADRrevisitregister",
+      "route": "Actual implementation/qualification or new decision needs owner evidence; Proposed remains Proposed"
+    },
+    {
+      "id": "remaining-tail",
+      "status": "not_accepted_by_this_review",
+      "owner": "ADLcloseout operator",
+      "route": "1307deferralrecord then stopbefore1308;1308\u20131313 retain their own required outcomes and approval"
+    },
+    {
+      "id": "release-assets-and-ceremony",
+      "status": "not_authorized",
+      "owner": "Daniel/releaseoperator",
+      "route": "CIartifactlinks expire; permanent releaseasset publication, tag and milestone closure require separate explicit authorization"
+    }
+  ],
+  "external_review_passed": false,
+  "internal_replaces_external": false,
+  "product_qualified": false,
+  "product_launched": false,
+  "release_approved": false,
+  "milestone_closed": false,
+  "source_pins_sha256": {
+    "docs/milestones/v0.93.2/SCOPE_AMENDMENT_v0.93.2.md": "d85c620b8a73716faaea3e19a41603b63222569e87292237443947b5b6d9b2da",
+    "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md": "cdc4614bf8471d493206cdc1a5a94f459477ea62e4340e1f91ab3504f5ba8e3e",
+    "docs/milestones/v0.93.2/QUALITY_GATE_v0.93.2.md": "2cf586fa9b289c28b20e230974e04aa65e7704055f3f8364b5332f4222659cc6",
+    "docs/milestones/v0.93.2/ADR_COVERAGE_v0.93.2.md": "e134dada2d7eff64416cb49d6f7b93ae7e70d6676003dba85761022ca686b05d",
+    "docs/milestones/v0.93.2/DOCUMENTATION_REVIEW_1304.md": "9b2da837707fa926b27a15521b1a4acef9df1688781a823a457e52cdf81b2985",
+    "docs/milestones/v0.93.2/PUBLICATION_FINALIZATION_1305.md": "a94348dc53a4de92b00113939eda02e1fd15f2bff1d32156d6172e25fea9910e",
+    "docs/milestones/v0.93.2/STATUS_v0.93.2.md": "f3164553a83fd4a1a5db977d469e38778c1189f4deb61f13e9fd50bf96b7ba02",
+    "docs/milestones/v0.93.2/RELEASE_NOTES_v0.93.2.md": "a9936ed75d6ef658d2f7cc7fa9fbfbe10037ba6012f23aba2dc70b3c1f04545c",
+    "docs/milestones/v0.93.2/RELEASE_PLAN_v0.93.2.md": "454ded8259461cdb0cec840307909af557ea4dfb1255e831c76a0722acca65ef",
+    "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json": "d8707a77a4913475fabd78cf60b2341f7c6a3e2e0cec9a58b9aa12a1a57e5ae8",
+    "docs/milestones/v0.93.2/evidence/1305-publication-manifest.json": "02df11200705ae2ea486f89ceb41fa936e805520bf09c1f3d65fa2c3149223d4",
+    "docs/REPOSITORIES.md": "4b18b0b526951686a1eed08c0b702f661a5c33f716412f3946d911304c066b0a",
+    "docs/architecture/adr/issue-1429/REVISIT_REGISTER.md": "c9dd49e8e27905da4018ca64645bd82441050abe593de9b7568d004febb5d675",
+    "tools/check_v0932_closeout.py": "ba030f83f3d3bdb4f3e75b12f01242ecc2caa774a08d6177015545906b165edd",
+    "tools/check_v0932_publication.py": "bc605e15c631af0a7df2fa51a246298c51f36ac1eb09ad133c93188157876324"
+  },
+  "mutations_performed": "Only this private assessment/script; no trackedsource,card,v3record,nativecommand or remote effect",
+  "created_at": "2026-12-25T02:31:44.539542+00:00",
+  "assessment_record_sha256": "6698e24ad24c69ddfb0d405b25a7fce5f2aa919c9a016289a270d37d801c4971",
+  "scope_note": "Internal review of the pinned input revision; source hashes and dated ledger observations are historical, not a claim about later tracker state or product acceptance.",
+  "assessment_source_mutations_performed": false
+}

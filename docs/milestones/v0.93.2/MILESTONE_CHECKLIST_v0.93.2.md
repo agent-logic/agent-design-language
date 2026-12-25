@@ -1,3 +1,11 @@
+> **1306 internal review checkpoint:** 1303–1305 are merged and closed.
+> [1305 / PR1442](https://github.com/agent-logic/agent-design-language/pull/1442)
+> merged at `fc2a7dc59459fb3822f6a11dd84d60a66b24b6d8`, after all eight CI jobs passed.
+> The [actual internal review](INTERNAL_REVIEW_1306.md) accepts the pinned ADL
+> engineering scope with explicit deferrals and no actionable findings. Its own
+> source proof, pre-PR review and CI remain separate delivery gates. External
+> review remains deferred to Daniel for v0.93.3; no release or milestone closure.
+
 # Current ADL engineering closeout — December 24, 2026
 
 The [approved scope amendment](SCOPE_AMENDMENT_v0.93.2.md) supersedes the
