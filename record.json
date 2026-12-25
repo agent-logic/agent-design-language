@@ -406,6 +406,12 @@
         "outcome": "pass",
         "evidence": "Read the whole change. Compared every line of the old AGENTS.md with the new AGENTS.md plus docs/csdlc-v3/ISSUES_STARTED_ON_V3.md by script: the only lines not found word for word are reworded applicability text, two headings, a relinked manual link and introductory prose, so no v3 rule is lost. A script found no broken relative link or heading anchor in the changed Markdown files. In a fresh scratch clone, tools/csdlc built 7e4af24d and ran help, help cards, 'status 1' (says issue 1 was not started) and 'close v0.93.2' without --into (lists what is in the way, changes nothing). Compared the csdlc statements in AGENTS.md with the source at that commit (main, start, check, checks, review, packets, deliver, close, builds, and parts of github, repo and store): command forms, worktree place, saved results without output, draft and ready handling, build folders, name rules and Rust 1.92 agree. The ci workflow has ready_for_review. The answers to the earlier findings hold: AC1 in the pull request names 7e4af24d, the guides have the pointer, the review rules are in the list, the text on check output is corrected, #1226 is covered, docs/tooling/README.md names the v3 workflow, and the safety limits are under 'Credentials and accounts'. test_cli_owner_command_guidance.sh passed. test_closeout_completed_issue_wave.sh fails (exit 1) on a sentence missing from CURRENT_AUTHORITY.md; that sentence is also missing at the base commit, and the pull request says so.",
         "not_checked": "CI had not finished: adl-path-policy passed and five jobs were pending when I looked. I did not run start, check, review, deliver, take-over or close --into, so those statements rest on reading the source. Statements about Codex and Claude Code settings and sandboxes, the no-reply address refusal by GitHub, token counting in logs.rs, and whether other open issues have v3 worktrees on the owner's computer were not checked. External links were not opened. The other planned checks were not run again."
+      },
+      {
+        "perspective": "security",
+        "outcome": "pass",
+        "evidence": "Read the diff of AGENTS.md, tools/csdlc, ci.yaml, CONTRIBUTING.md, REVIEW.md, docs/codex_playbook.md and the two test scripts, the new v3 rules document, and the removed AGENTS.md text. Provider and AWS account rules are kept word for word, and the token and force, bypass, permission, credential, bulk and repository limits hold for every issue under 'Credentials and accounts', so the answer to security-2 holds. Read the parts of the pinned csdlc source that publish cards and check results: check output stays in local logs that only the user can read, and only the outcome, time and a status line go into the cards, so the answer to security-1 holds. The answers to the other earlier findings are outside this perspective except as covered by that text. The ci change only adds ready_for_review to a pull_request trigger and adds no secret or permission. A pattern search of the published cards of issue 1435 found no home or temporary paths, tokens or account numbers, and the commits of this change use GitHub no-reply addresses. gh pr checks: adl-path-policy passed, five jobs still pending.",
+        "not_checked": "Did not run tools/csdlc, a build or any test. Did not wait for the pending CI jobs. Did not read all of the pinned csdlc source. Did not review the link and pointer edits in the other guides line by line. The pattern search of the cards was not a full reading of them."
       }
     ],
     "reviewers": [
@@ -416,6 +422,14 @@
         "seconds": 207,
         "tokens": 148346,
         "tool_seconds": 128
+      },
+      {
+        "perspective": "security",
+        "reviewer": "Claude Code csdlc-reviewer (security)",
+        "model": "claude-sonnet-5-6",
+        "seconds": 136,
+        "tokens": 82854,
+        "tool_seconds": 63
       }
     ],
     "findings": [
@@ -516,6 +530,13 @@
         "location": "AGENTS.md:190",
         "perspective": "security",
         "summary": "Some safety limits now apply only to v3 issues. The old rules forbade, under ordinary project approval, force operations, administrative merge bypass, silent permission or security changes, credential mutation, destructive bulk actions and unrelated repository administration, and forbade exposing environment dumps or sensitive request and response bodies. These moved to the v3 document only. For new issues, AGENTS.md keeps secrets out of output, says not to merge by hand, and asks the owner before a release or an access change, but says nothing on credential changes, force pushes, bulk deletion or other repository administration, although agents run with the owner's gh sign-in. Add one or two lines under 'Credentials and accounts' that keep these limits for every issue."
+      },
+      {
+        "id": "security-3",
+        "severity": "low",
+        "location": "AGENTS.md:71",
+        "perspective": "security",
+        "summary": "The text asks to keep private paths and details out of reviewers' answers, but also says to start each reviewer with only its line, and the brief does not say in general that answers are published. A reviewer who has not loaded AGENTS.md can put local paths or private details into evidence or not_checked, which then go to GitHub with the cards. Add under 'The four reviewers' that each answer is read for secrets, private paths and private details before it is saved with `review --from`."
       }
     ],
     "resolutions": [
@@ -581,7 +602,9 @@
     },
     "remaining_risk": [
       "adl/tools/test_closeout_completed_issue_wave.sh fails on this commit as it did on the base, because CURRENT_AUTHORITY.md lacks the sentence that it looks for. CI does not run it. Repair or retire it in a follow-up.",
-      "docs/tooling/C_SDLC_V2_ISSUE_CREATION_AND_BINDING_RUNBOOK.md still says that current work uses native v3, and docs/tooling/editor/README.md names the v3 workflow as the current one. Both are legacy pages, and the pages they link to correct the reader."
+      "docs/tooling/C_SDLC_V2_ISSUE_CREATION_AND_BINDING_RUNBOOK.md still says that current work uses native v3, and docs/tooling/editor/README.md names the v3 workflow as the current one. Both are legacy pages, and the pages they link to correct the reader.",
+      "The rule not to put sensitive request bodies in command arguments, and to pass authored content in a private file, now stands only in the v3 rules. The general rule to keep secrets out of output still holds.",
+      "Nothing but the written warning keeps private paths, account numbers or private product details out of public cards, and the tool's secret scan covers only some token shapes."
     ]
   },
   "sor": {
