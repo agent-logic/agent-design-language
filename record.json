@@ -95,8 +95,8 @@
   "spp": {
     "risk": {
       "level": "high",
-      "kind_of_work": "other",
-      "reason": "tools/csdlc is not a kind of file with a lower level"
+      "kind_of_work": "configuration",
+      "reason": ".github/workflows/ci.yaml is repository or tool configuration"
     },
     "raised_risk": null,
     "steps": [
@@ -184,7 +184,35 @@
         "status": "done"
       }
     ],
-    "changed_files": null,
+    "changed_files": [
+      ".github/workflows/ci.yaml",
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "REVIEW.md",
+      "adl/README.md",
+      "adl/tools/README.md",
+      "adl/tools/skills/docs/OPERATIONAL_SKILLS_GUIDE.md",
+      "adl/tools/test_cli_owner_command_guidance.sh",
+      "adl/tools/test_closeout_completed_issue_wave.sh",
+      "docs/README.md",
+      "docs/REPOSITORIES.md",
+      "docs/architecture/ADL_ARCHITECTURE.md",
+      "docs/codex_playbook.md",
+      "docs/csdlc-v3/CURRENT_AUTHORITY.md",
+      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
+      "docs/default_workflow.md",
+      "docs/onboarding.md",
+      "docs/tooling/ACTIVE_BOOT_PATHS.md",
+      "docs/tooling/ADL_PLATFORM_CLI_BINARY_TAXONOMY.md",
+      "docs/tooling/DEVELOPER_THROUGHPUT_FAST_LANE.md",
+      "docs/tooling/OWNER_BINARY_INSTALLATION.md",
+      "docs/tooling/PREP_SCOUT_NEXT_ISSUE_READINESS_LANE.md",
+      "docs/tooling/README.md",
+      "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
+      "docs/tooling/card-lifecycle.md",
+      "docs/tooling/worktree_governance.md",
+      "tools/csdlc"
+    ],
     "departures": {
       "none": true
     }
@@ -308,7 +336,57 @@
         "why_safe": "No product file changes, and CI runs them if it selects them"
       }
     ],
-    "results": null
+    "results": [
+      {
+        "check": "build",
+        "commit": "e3fa6b862b67c24214d245896a183a1a659638ad",
+        "outcome": "passed",
+        "seconds": 30,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "split",
+        "commit": "e3fa6b862b67c24214d245896a183a1a659638ad",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "links",
+        "commit": "e3fa6b862b67c24214d245896a183a1a659638ad",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "guidance",
+        "commit": "e3fa6b862b67c24214d245896a183a1a659638ad",
+        "outcome": "passed",
+        "seconds": 2,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "boundary",
+        "commit": "e3fa6b862b67c24214d245896a183a1a659638ad",
+        "outcome": "passed",
+        "seconds": 1,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "whitespace",
+        "commit": "e3fa6b862b67c24214d245896a183a1a659638ad",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "ci",
+        "commit": "e3fa6b862b67c24214d245896a183a1a659638ad",
+        "outcome": "passed",
+        "seconds": 2,
+        "evidence": "exit status: 0, and the output has the expected text"
+      }
+    ]
   },
   "srp": {
     "commit": null,
