@@ -419,7 +419,7 @@
   "release_approved": false,
   "milestone_ready_for_closure": false,
   "milestone_closed": false,
-  "stop_before_1309": true,
+  "stop_before_1309": false,
   "review_judgments_total": 8,
   "historical_review_summary": {
     "id": "1303-initial-private",
@@ -428,5 +428,40 @@
     "metadata_publicly_disclosed": false,
     "raw_record_retained": true,
     "resolution_review_id": "1303-final"
-  }
+  },
+  "stop_before_1312": true,
+  "operator_followup": {
+    "owner": "Daniel",
+    "authorized_issues": [
+      1309,
+      1310,
+      1311
+    ],
+    "stop_before_issue": 1312,
+    "old_issue_mutations_authorized": false,
+    "tag_release_or_milestone_closure_authorized": false
+  },
+  "non_error_deferrals": [
+    {
+      "id": "external-review",
+      "owner": "Daniel",
+      "state": "deferred_not_error",
+      "reason": "Approved external review deferral; reconsider in v0.93.3, not an engineering error or internal-review replacement.",
+      "completion_claimed": false
+    },
+    {
+      "id": "product-successor-mapping",
+      "owner": "Daniel",
+      "state": "deferred_not_error",
+      "reason": "Original CodeFriend92/172/291 acceptance remains live; assignment to a simpler replacement requires a separate owner decision, not remediation of an ADL error.",
+      "completion_claimed": false
+    },
+    {
+      "id": "adr-revisit",
+      "owner": "Daniel",
+      "state": "deferred_not_error",
+      "reason": "Future or unimplemented architecture choices remain with their original criteria and decision owners; no present ADL engineering defect inferred.",
+      "completion_claimed": false
+    }
+  ]
 }

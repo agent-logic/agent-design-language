@@ -29,7 +29,11 @@ def check(data):
                  'product_qualified', 'product_launched', 'all_product_work_complete',
                  'all_tail_work_complete', 'release_approved', 'milestone_ready_for_closure', 'milestone_closed']:
         require(data[flag] is False, 'false completion: ' + flag)
-    require(data['stop_before_1309'] is True, 'next issue boundary')
+    require(data['stop_before_1309'] is False and data['stop_before_1312'] is True, 'next issue boundary')
+    decision = data['operator_followup']
+    require(decision == {'owner': 'Daniel', 'authorized_issues': [1309, 1310, 1311], 'stop_before_issue': 1312, 'old_issue_mutations_authorized': False, 'tag_release_or_milestone_closure_authorized': False}, 'operator boundary')
+    deferred = data['non_error_deferrals']
+    require(len(deferred) == 3 and {r['id'] for r in deferred} == {'external-review', 'product-successor-mapping', 'adr-revisit'} and all(r['owner'] == 'Daniel' and r['state'] == 'deferred_not_error' and r['reason'] and r['completion_claimed'] is False for r in deferred), 'non-error deferrals')
     rows = data['findings']
     require(len(rows) == 5 and {r['id'] for r in rows} == set(EXPECTED), 'missing or duplicate finding')
     reviews = {r['id']: r for r in data['review_sources']}
@@ -103,7 +107,7 @@ def main():
     text = document.read_text()
     normalized = ' '.join(text.lower().split())
     for boundary in ['internal review is not a replacement', 'codefriend is not qualified or launched',
-                     'pending owner acceptance', 'stop before 1309']:
+                     'pending owner acceptance', 'stop before 1312']:
         require(boundary in normalized, 'missing scope boundary')
     require(not re.search(r'/Users/|/Volumes/|/private/', text), 'private document')
     links = 0
@@ -115,7 +119,9 @@ def main():
         links += 1
     refused = 0
     if args.self_test:
-        mutations = [lambda d: d['findings'].pop(),
+        mutations = [lambda d: d['non_error_deferrals'][0].update(owner=''),
+                     lambda d: d['operator_followup'].update(old_issue_mutations_authorized=True),
+                     lambda d: d['findings'].pop(),
                      lambda d: d['findings'][0].update(state='unresolved'),
                      lambda d: d['findings'][1].update(requirement=''),
                      lambda d: d['carryover'][0].update(requirements_sha256='0' * 64),

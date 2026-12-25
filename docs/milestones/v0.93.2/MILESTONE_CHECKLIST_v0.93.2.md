@@ -4,7 +4,7 @@
 > unqualified with successor adoption pending; external review remains deferred
 > to Daniel for v0.93.3, not passed or replaced. Later gates and release approval
 > are still pending. Source proof/review/CI remain separate delivery gates for
-> this register. Stop before 1309, tags, releases or milestone closure for approval.
+> this register. 1309–1311 are authorized in order; stop before 1312, tags, releases or milestone closure.
 
 > **1307 deferral checkpoint:** 1303–1306 are merged and closed. The
 > [external-review disposition](EXTERNAL_REVIEW_DEFERRAL_1307.md) records

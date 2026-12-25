@@ -98,6 +98,22 @@ unresolved blocker, ownerless deferral, false passed external review, invented
 successor mapping, lost original criteria or private evidence in public records.
 Source/fixture proof remains distinct from installed product acceptance.
 
-**Stop before 1309**, tags, releases or milestone closure for operator approval.
+**Stop before 1312**, tags, releases or milestone closure for operator approval.
+The operator has authorized 1309–1311 in order; 1310 only records proposed
+replacement of old planning and must not change or close an old issue.
 No product implementation, provider/cloud spend, deployment, Runtime restart,
 shared executable replacement or new ADR acceptance is authorized here.
+
+## Non-error items deferred to Daniel
+
+These are deferred decisions, not errors to fix or evidence of acceptance:
+
+1. External review: Daniel owns reconsideration in v0.93.3, as already approved.
+2. CodeFriend successor mapping: Daniel owns the decision on mapping #92, #172
+   and #291 to codefriend-lite; original criteria and component owners remain intact.
+3. ADR revisits: Daniel owns scheduling the retained future/unimplemented choices;
+   the original decision owners and Proposed statuses remain unchanged.
+
+Release assets and later closeout gates remain required separate work, not
+non-error deferrals that waive delivery. No real accepted engineering error is
+deferred by this disposition.
