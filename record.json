@@ -550,6 +550,14 @@
       {
         "finding": "policy-3",
         "fixed_in": "e3fa6b862b67c24214d245896a183a1a659638ad"
+      },
+      {
+        "finding": "correctness-5",
+        "fixed_in": "fbd6ea39dc34d7bf9b583da829f9930623a2001f"
+      },
+      {
+        "finding": "security-2",
+        "fixed_in": "fbd6ea39dc34d7bf9b583da829f9930623a2001f"
       }
     ],
     "disagreements": null,
