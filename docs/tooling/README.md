@@ -31,8 +31,8 @@ The goal of this directory is to make ADL’s tooling surfaces understandable an
 - Structured prompt contracts: `structured-prompt-contracts.md`
 - Session coordination and root checkout policy:
   `SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md`
-- [Current subsystem boot paths](ACTIVE_BOOT_PATHS.md), including the sole
-  ordinary native v3 lifecycle entrypoint and retained rollback boundary
+- [Current subsystem boot paths](ACTIVE_BOOT_PATHS.md), including `tools/csdlc`,
+  the native v3 entrypoint for the issues that finish there, and the retained rollback boundary
 - Default contributor workflow: `../default_workflow.md`
 - Editor and authoring proof surfaces: `editor/README.md`
 - Root project overview: `../README.md`

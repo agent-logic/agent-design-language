@@ -28,7 +28,9 @@ Look at the issue first. It uses one of two processes, and never both.
   open ones were #1304 to #1313, which end v0.93.2, and #1352. Follow
   [the rules for them](docs/csdlc-v3/ISSUES_STARTED_ON_V3.md).
 - **Every other issue uses `tools/csdlc`** (C-SDLC v4), as described below. This includes old
-  issues that nobody has started, and the issues of v0.93.3 and later milestones.
+  issues that nobody has started, and the issues of v0.93.3 and later milestones. An issue that
+  was only prepared on v3, and never got a branch or a worktree there, was not started. #1226 is
+  one. Leave its v3 records in `.git/csdlc-v3` alone.
 
 This list is complete. No issue joins it, so do not prepare or bind another one with v3. If an
 issue that is not on it has a worktree with v3 cards in `.csdlc/issues`, stop and ask the owner.
@@ -65,10 +67,10 @@ it, which needs `cargo` with Rust 1.92 or newer, and `gh` with read access to th
 another program called `csdlc`, such as the one in `.adl/bin`, or a skill that was written for
 v3. They belong to the issues that finish on v3.
 
-**This repository is public, and so are the cards.** `tools/csdlc` saves the plan, the checks
-with the end of their output, and the reviews on GitHub, where everyone can read them. Keep
-credentials, account numbers, private paths and private product details out of the plan, the
-answers of reviewers and the output of checks. Put work that has to be described with such
+**This repository is public, and so are the cards.** `tools/csdlc` saves all cards on GitHub,
+where everyone can read them: the plan, the progress, the results of the checks, the reviews and
+the outcome. Keep credentials, account numbers, private paths and private product details out of
+the cards, the answers of reviewers and the output of checks. Put work that has to be described with such
 details into the private repository that owns it.
 
 ```sh
@@ -141,7 +143,8 @@ committed.
 - `tools/csdlc close 'TITLE'` only looks at a milestone. With `--into DIR/report.md`, it also
   writes its report to that new file and closes the milestone, so use that only when the owner
   asks for it. It refuses while an issue or a pull request of the milestone is open, or while CI
-  on main fails or still runs. It makes no tag, release or deployment, and does not check the
+  on main fails or still runs. The `ci` workflow does not run on main here, so also look at the
+  checks of the last pull requests. It makes no tag, release or deployment, and does not check the
   milestone's own checklist, which still holds. v0.93.2 ends on v3, with #1312.
 - Ask the owner before a release, before a change to who has access, and when the reviewers
   disagree. A decision that is known at the start belongs in the SIP card.

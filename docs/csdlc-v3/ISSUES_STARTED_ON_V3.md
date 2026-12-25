@@ -5,7 +5,7 @@ there. [AGENTS.md](../../AGENTS.md) says which issues those are. Every other iss
 `tools/csdlc`, and nothing below applies to it.
 
 The general rules of [AGENTS.md](../../AGENTS.md) also hold here: the core principles,
-credentials and accounts, the working style, and validation. The section "New issues: csdlc"
+credentials and accounts, the working style, validation, and the review rules. The section "New issues: csdlc"
 there does not. Do not run `tools/csdlc` for an issue that finishes on v3: it cannot read the
 records of v3, and it would start the issue again.
 

@@ -1,5 +1,9 @@
 # Operational Skills Guide
 
+> **Which process:** the C-SDLC v3 commands and rules on this page are only for the issues that were
+> started on v3 and finish there. Every other issue uses `tools/csdlc`.
+> [AGENTS.md](../../../../AGENTS.md#which-process-an-issue-uses) says which issue uses which.
+
 > Medium writer resources belong to [Runtime at the qualified source](https://github.com/agent-logic/agent-logic-runtime/tree/cadb48e496cf27a6011cd31752894438b772ae9c/adl/tools/skills/medium-article-writer). Select that complete source checkout with `ADL_MEDIUM_SKILL_SOURCE_ROOT` for the retained original contract test. The six pinned resources passed the unchanged original source contract; this is not installed, provider, publication, or demo acceptance. The full-layout installer retains its separate `ADL_OPERATIONAL_SKILLS_SOURCE_ROOT` input.
 
 > The remaining pr-finish, pr-closeout and sprint-review resource copies now belong to the authenticated Cognitive-SDLC distribution under `resources/adl/tools/skills/`. Sprint-review remains a findings-first review contract; its relocation does not retire review obligations. Finish/closeout input schemas and output inventories remain owner reporting contracts, not native wire formats. Read the owner `pr-finish/references/compatibility-v1.md` and `pr-closeout/references/compatibility-v1.md`: legacy root-card copying, automatic branch deletion and typed-v2 publication are not supported replacements for native review/publish/finish/clean. Original installer tests retain their explicitly selected complete historical fixture and every original assertion; mapped copy/symlink resource proof is not full native or installer acceptance.
