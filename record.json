@@ -367,13 +367,63 @@
     ]
   },
   "srp": {
-    "commit": null,
-    "verdicts": null,
-    "reviewers": null,
-    "findings": null,
+    "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
+    "verdicts": [
+      {
+        "perspective": "correctness",
+        "outcome": "block",
+        "evidence": "Read the change, the old and new AGENTS.md, the v3 document and the csdlc source at the pinned commit 7e4af24d. Ran tools/csdlc in a fresh clone: it built 7e4af24d in 27 s, and `help`, `help cards`, `status 1` and the read-only `close` of v0.93.2 and v0.93.3 behaved as AGENTS.md says. A sentence-by-sentence comparison found no operative v3 rule deleted from both files. All relative links and anchors in the 12 changed Markdown files resolve. test_cli_owner_command_guidance.sh passes. test_closeout_completed_issue_wave.sh fails; the sentence it looks for in CURRENT_AUTHORITY.md is also missing on the base. gh pr checks showed all 9 checks passing.",
+        "not_checked": "Did not run start, check, review, deliver, take-over or close --into, because they write to Git or GitHub; those claims were compared with the source, not all of them line by line. Did not test the sandbox text, the Codex and Claude Code tool settings, Rust 1.92 as the minimum, or a real ready_for_review run. Did not run the Rust tests of the repository. Did not read every older document under docs/tooling, nor milestone documents."
+      }
+    ],
+    "reviewers": [
+      {
+        "perspective": "correctness",
+        "reviewer": "Claude Code csdlc-reviewer (correctness)",
+        "model": "claude-opus-5-6",
+        "seconds": 359,
+        "tokens": 129010,
+        "tool_seconds": 255
+      }
+    ],
+    "findings": [
+      {
+        "id": "correctness-1",
+        "severity": "medium",
+        "location": "tools/csdlc:6",
+        "perspective": "correctness",
+        "summary": "AC1 does not hold as worded. It requires version 93b702d3e37239024a7e602a0fcc6601ef435542, but the script pins and builds 7e4af24dc5ddde7b2576b0c73840a481e6198832. The planned build check greps for 7e4af24d, so it passes while proving something other than the criterion, and the pull request body publishes the old hash as well. The newer pin looks intended, because 93b702d3 has no `close` command, which AGENTS.md uses. Correct AC1 in the plan and the pull request text, not the pin."
+      },
+      {
+        "id": "correctness-2",
+        "severity": "medium",
+        "location": "docs/tooling/ACTIVE_BOOT_PATHS.md:24",
+        "perspective": "correctness",
+        "summary": "AC4 does not hold for guides that the change left alone. This current map says native C-SDLC v3 'is the only ordinary lifecycle path', and docs/tooling/README.md:34, a file the change edits, still links to it as 'the sole ordinary native v3 lifecycle entrypoint'. CONTRIBUTING.md:64, in the section for maintainers and managed agents, sends all internal issue delivery to the native workflow with an issue-bound goal and native cards. adl/tools/README.md:13, 29 and 84-89 does the same with prepare and bind commands. None of them mentions tools/csdlc. Limit them to v3 issues, or point to AGENTS.md."
+      },
+      {
+        "id": "correctness-3",
+        "severity": "low",
+        "location": "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md:7",
+        "perspective": "correctness",
+        "summary": "The list of AGENTS.md sections that also hold for v3 issues leaves out 'Review rules' (AGENTS.md:267). Those three rules (findings before summary, fixes within scope, a follow-on issue for separate problems) were in the old review and publication section and are not in the v3 document, so a reader of the list can take them as not applying. Add the section to the list."
+      },
+      {
+        "id": "correctness-4",
+        "severity": "low",
+        "location": "AGENTS.md:69",
+        "perspective": "correctness",
+        "summary": "Not true for the pinned version: it says csdlc saves the checks 'with the end of their output' on GitHub. src/checks.rs saves only the outcome, the seconds and a line such as 'exit status: 0, and the output has the expected text'. The logs stay under .git/csdlc. The warning to keep secrets out of output can stay."
+      }
+    ],
     "resolutions": null,
-    "disagreements": null,
-    "remaining_risk": null
+    "disagreements": {
+      "none": true
+    },
+    "remaining_risk": [
+      "The list of v3 issues in AGENTS.md matches the open v0.93.2 issues today and has to be brought up to date before the merge, as the pull request says.",
+      "The ci workflow does not run on pushes to main, and `close` reported that no CI check passed or failed there. So the refusal to close while CI on main fails or runs gives little protection in this repository."
+    ]
   },
   "sor": {
     "summary": null,
