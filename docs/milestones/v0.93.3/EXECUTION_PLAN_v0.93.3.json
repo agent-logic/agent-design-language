@@ -54,7 +54,8 @@
     "codefriend": "private",
     "codefriend.ai": "private",
     "agent-logic-infrastructure": "private",
-    "agent-logic-enterprise-security": "private"
+    "agent-logic-enterprise-security": "private",
+    "adl-polis": "private"
   },
   "decisions_pending": [
     "Named issue owners and exact accepted artifact lockset",
@@ -97,12 +98,18 @@
         "milestone": "v0.93.3",
         "id": "WP-01",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
       }
     },
     {
       "id": "RV-01",
       "title": "Resolve plugin lifecycle design findings",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.1/RD-11",
         "WP-01"
@@ -135,12 +142,20 @@
         "milestone": "v0.93",
         "id": "RV-01",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          208,
+          210
+        ]
       }
     },
     {
       "id": "RV-02",
       "title": "Adapt built-in components to the native plugin contract",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-01"
       ],
@@ -171,12 +186,20 @@
         "milestone": "v0.93",
         "id": "RV-02",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
       }
     },
     {
       "id": "RV-03",
       "title": "Implement recoverable plugin generation transitions",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-02"
       ],
@@ -209,12 +232,19 @@
         "milestone": "v0.93",
         "id": "RV-03",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
       }
     },
     {
       "id": "RV-09",
       "title": "Migrate versioned plugin state",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-03"
       ],
@@ -247,12 +277,19 @@
         "milestone": "v0.93",
         "id": "RV-09",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
       }
     },
     {
       "id": "RV-10",
       "title": "Reconfigure a plugin atomically",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-09"
       ],
@@ -287,12 +324,19 @@
         "milestone": "v0.93",
         "id": "RV-10",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
       }
     },
     {
       "id": "RV-11",
       "title": "Remove a plugin without breaking dependents",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-10"
       ],
@@ -325,12 +369,19 @@
         "milestone": "v0.93",
         "id": "RV-11",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
       }
     },
     {
       "id": "RV-04",
       "title": "Run a governed process plugin",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-11"
       ],
@@ -363,12 +414,19 @@
         "milestone": "v0.93",
         "id": "RV-04",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          208
+        ]
       }
     },
     {
       "id": "RV-05",
       "title": "Run a bounded WASM component plugin",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-04"
       ],
@@ -400,12 +458,19 @@
         "milestone": "v0.93",
         "id": "RV-05",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          209
+        ]
       }
     },
     {
       "id": "RV-06",
       "title": "Prove cross-adapter module equivalence",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-05"
       ],
@@ -437,12 +502,19 @@
         "milestone": "v0.93",
         "id": "RV-06",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          209
+        ]
       }
     },
     {
       "id": "RV-07",
       "title": "Move provider instances to plugin configuration",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-06"
       ],
@@ -474,12 +546,20 @@
         "milestone": "v0.93",
         "id": "RV-07",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
       }
     },
     {
       "id": "RV-08",
       "title": "Qualify installed plugin recovery and operations",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-07"
       ],
@@ -513,6 +593,15 @@
         "milestone": "v0.93",
         "id": "RV-08",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          155,
+          214
+        ],
+        "exception": "The criterion about the CodeFriend API and artifact contract is not delivered, by decision of the owner. It stays in this plan."
       }
     },
     {
@@ -547,7 +636,14 @@
       "issue_repository": "agent-logic/agent-design-language",
       "issue_url": "https://github.com/agent-logic/agent-design-language/issues/1352",
       "disposition": "reuse_existing_carryover",
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/agent-design-language",
+        "issues": [
+          1352
+        ]
+      }
     },
     {
       "id": "FOUNDATION-REVIEW",
@@ -578,7 +674,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 3
+      "sprint": 3,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      }
     },
     {
       "id": "FOUNDATION-CLOSE",
@@ -608,12 +711,19 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 3
+      "sprint": 3,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      }
     },
     {
       "id": "GOV-01",
       "title": "Enforce citizen and guest actor boundaries",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-08",
         "WP-01"
@@ -651,12 +761,20 @@
       },
       "relocated_from": "v0.93.4/GOV-01",
       "program_sprint": 2,
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "GOV-02",
       "title": "Evaluate trace-grounded rights and duties",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GOV-01"
       ],
@@ -690,12 +808,20 @@
       },
       "relocated_from": "v0.93.4/GOV-02",
       "program_sprint": 2,
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "GOV-03",
       "title": "Apply evidence-backed standing transitions",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GOV-02"
       ],
@@ -730,12 +856,20 @@
       },
       "relocated_from": "v0.93.4/GOV-03",
       "program_sprint": 2,
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "GOV-11",
       "title": "Enforce delegated action authority",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GOV-03"
       ],
@@ -773,12 +907,19 @@
       },
       "relocated_from": "v0.93.4/GOV-11",
       "program_sprint": 2,
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          207
+        ]
+      }
     },
     {
       "id": "CM-01",
       "title": "Accept citizen migration and descendant identity contracts",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "RV-08",
         "GOV-01"
@@ -815,12 +956,20 @@
       },
       "relocated_from": "v0.93.4/CM-01",
       "program_sprint": 2,
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "CM-02",
       "title": "Migrate one citizen without conflicting active identity",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "CM-01",
         "v0.93.2/WP-S3"
@@ -859,12 +1008,20 @@
       },
       "relocated_from": "v0.93.4/CM-02",
       "program_sprint": 2,
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          156,
+          157
+        ]
+      }
     },
     {
       "id": "CM-03",
       "title": "Create a governed descendant with distinct identity",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "CM-01",
         "GOV-11",
@@ -903,12 +1060,22 @@
       },
       "relocated_from": "v0.93.4/CM-03",
       "program_sprint": 2,
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232,
+          158,
+          215
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "CM-04",
       "title": "Qualify citizen migration and reproduction recovery",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "CM-02",
         "CM-03"
@@ -946,7 +1113,15 @@
       },
       "relocated_from": "v0.93.4/CM-04",
       "program_sprint": 2,
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          158,
+          215
+        ]
+      }
     },
     {
       "id": "GHB-PROGRAM",
@@ -992,7 +1167,13 @@
         "v0.93.3/GHB-S2",
         "v0.93.3/GHB-S3"
       ],
-      "relationship": "containment; closes after all three sprints; never a child completion prerequisite"
+      "relationship": "containment; closes after all three sprints; never a child completion prerequisite",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     },
     {
       "id": "GHB-WP03",
@@ -1016,7 +1197,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP03] Belief update and experiment selection",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP02",
         "FOUNDATION-CLOSE",
@@ -1039,7 +1220,14 @@
       "relocated_from": "v0.93.5/GHB-WP03",
       "program_sprint": 2,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          211
+        ]
+      }
     },
     {
       "id": "GHB-WP04",
@@ -1063,7 +1251,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP04] Candidate generation and archive",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP02",
         "GHB-WP03"
@@ -1082,7 +1270,14 @@
       "relocated_from": "v0.93.5/GHB-WP04",
       "program_sprint": 2,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          211
+        ]
+      }
     },
     {
       "id": "GHB-WP05",
@@ -1106,7 +1301,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP05] Isolated body builder and experiment executor",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP02"
       ],
@@ -1124,7 +1319,14 @@
       "relocated_from": "v0.93.5/GHB-WP05",
       "program_sprint": 2,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          212
+        ]
+      }
     },
     {
       "id": "GHB-WP06",
@@ -1148,7 +1350,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP06] Independent evaluator and promotion decision",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP00",
         "v0.93.2/GHB-WP02",
@@ -1169,7 +1371,15 @@
       "relocated_from": "v0.93.5/GHB-WP06",
       "program_sprint": 2,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          212,
+          162
+        ]
+      }
     },
     {
       "id": "GHB-WP07",
@@ -1193,7 +1403,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[P1] Complete the governed resident-to-birthday activation path",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP00",
         "RV-09",
@@ -1214,7 +1424,15 @@
       "relocated_from": "v0.93.5/GHB-WP07",
       "program_sprint": 2,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "GHB-WP08",
@@ -1238,7 +1456,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP08] Successor activation and rollback",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP02",
         "GHB-WP05",
@@ -1262,7 +1480,14 @@
       "relocated_from": "v0.93.5/GHB-WP08",
       "program_sprint": 2,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S2"
+      "sprint_parent": "v0.93.3/GHB-S2",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          159
+        ]
+      }
     },
     {
       "id": "GHB-WP09",
@@ -1286,7 +1511,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP09] Live GHB resident loop and Gate A",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GHB-WP03",
         "GHB-WP04",
@@ -1309,7 +1534,14 @@
       "relocated_from": "v0.93.5/GHB-WP09",
       "program_sprint": 3,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S3"
+      "sprint_parent": "v0.93.3/GHB-S3",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          160
+        ]
+      }
     },
     {
       "id": "GHB-WP10",
@@ -1333,7 +1565,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP10] Bounded recursive improvement",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GHB-WP09"
       ],
@@ -1351,7 +1583,14 @@
       "relocated_from": "v0.93.5/GHB-WP10",
       "program_sprint": 3,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S3"
+      "sprint_parent": "v0.93.3/GHB-S3",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          161
+        ]
+      }
     },
     {
       "id": "GHB-WP11",
@@ -1375,7 +1614,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP11] Longitudinal qualification, fleet adoption and Gate B",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "GHB-WP10"
       ],
@@ -1393,7 +1632,15 @@
       "relocated_from": "v0.93.5/GHB-WP11",
       "program_sprint": 3,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S3"
+      "sprint_parent": "v0.93.3/GHB-S3",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          162,
+          213
+        ]
+      }
     },
     {
       "id": "GHB-WP12",
@@ -1417,7 +1664,7 @@
         "kind": "approved_ghb_scope"
       },
       "title": "[GHB][WP12] Research evidence and operator documentation",
-      "repository": "agent-logic-runtime",
+      "repository": "adl-polis",
       "depends_on": [
         "v0.93.2/GHB-WP01",
         "GHB-WP11"
@@ -1436,7 +1683,14 @@
       "relocated_from": "v0.93.5/GHB-WP12",
       "program_sprint": 3,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S3"
+      "sprint_parent": "v0.93.3/GHB-S3",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          213
+        ]
+      }
     },
     {
       "status": "planned",
@@ -1471,7 +1725,14 @@
       "relocated_from": "v0.93.5/GHB-REVIEW",
       "program_sprint": 3,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S3"
+      "sprint_parent": "v0.93.3/GHB-S3",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      }
     },
     {
       "status": "planned",
@@ -1505,7 +1766,14 @@
       "relocated_from": "v0.93.5/GHB-CLOSE",
       "program_sprint": 3,
       "parent": "v0.93.3/GHB-PROGRAM",
-      "sprint_parent": "v0.93.3/GHB-S3"
+      "sprint_parent": "v0.93.3/GHB-S3",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      }
     },
     {
       "id": "GHB-S2",
@@ -1544,7 +1812,13 @@
       "program_sprint": 2,
       "parent": "v0.93.3/GHB-PROGRAM",
       "issue_repository": "agent-logic/agent-logic-runtime",
-      "relationship": "containment; umbrella depends on its exit, children do not depend on umbrella completion"
+      "relationship": "containment; umbrella depends on its exit, children do not depend on umbrella completion",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     },
     {
       "id": "GHB-S3",
@@ -1582,7 +1856,13 @@
       "program_sprint": 3,
       "parent": "v0.93.3/GHB-PROGRAM",
       "issue_repository": "agent-logic/agent-logic-runtime",
-      "relationship": "containment; umbrella depends on its exit, children do not depend on umbrella completion"
+      "relationship": "containment; umbrella depends on its exit, children do not depend on umbrella completion",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     }
   ],
   "predecessor_reconciliation": {
@@ -1702,29 +1982,29 @@
       "wp": "GHB-PROGRAM",
       "repository": "agent-logic/agent-logic-runtime",
       "issue": 238,
-      "state": "OPEN",
-      "disposition": "reuse_existing_identity_without_duplicate_or_reopening"
+      "state": "CLOSED",
+      "disposition": "continues_in_adl_polis"
     },
     {
       "wp": "GHB-WP07",
       "repository": "agent-logic/agent-logic-runtime",
       "issue": 112,
       "state": "CLOSED",
-      "disposition": "reuse_existing_identity_without_duplicate_or_reopening"
+      "disposition": "continues_in_adl_polis"
     },
     {
       "wp": "GHB-S2",
       "repository": "agent-logic/agent-logic-runtime",
       "issue": 245,
-      "state": "OPEN",
-      "disposition": "reuse_existing_identity_without_duplicate_or_reopening"
+      "state": "CLOSED",
+      "disposition": "continues_in_adl_polis"
     },
     {
       "wp": "GHB-S3",
       "repository": "agent-logic/agent-logic-runtime",
       "issue": 246,
-      "state": "OPEN",
-      "disposition": "reuse_existing_identity_without_duplicate_or_reopening"
+      "state": "CLOSED",
+      "disposition": "continues_in_adl_polis"
     }
   ],
   "counts": {
@@ -1746,5 +2026,6 @@
   "prior_scope_amendment": {
     "decision": "../v0.93.3/REORGANIZATION_1405.md",
     "allocation": "../v0.93.3/REALLOCATION_1405.json"
-  }
+  },
+  "delivery_record": "REORGANIZATION_1439.md"
 }

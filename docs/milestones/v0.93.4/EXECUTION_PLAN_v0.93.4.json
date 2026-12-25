@@ -363,8 +363,8 @@
     "v0.93.2/DEMO-SEC": "Accepted v0.93.2 consumer contract and evidence, not inferred from planning.",
     "v0.93.2/WP-S3": "Accepted v0.93.2 consumer contract and evidence, not inferred from planning.",
     "v0.93.2/WP-S5": "Accepted v0.93.2 consumer contract and evidence, not inferred from planning.",
-    "v0.93.3/FOUNDATION-CLOSE": "Required accepted interface/evidence; planning does not establish acceptance.",
-    "v0.93.3/CM-04": "Required accepted interface/evidence; planning does not establish acceptance."
+    "v0.93.3/FOUNDATION-CLOSE": "Accepted in adl-polis issue 233, after issues 155, 208 to 210, 214 and 232 there and #1352 here. Planning does not establish acceptance.",
+    "v0.93.3/CM-04": "Delivered by adl-polis issues 158 and 215, and accepted there. Planning does not establish acceptance."
   },
   "existing_issue_routing": [],
   "counts": {
