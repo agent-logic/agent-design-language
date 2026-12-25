@@ -156,24 +156,7 @@
       }
     ],
     "progress": null,
-    "changed_files": [
-      ".github/workflows/ci.yaml",
-      "AGENTS.md",
-      "REVIEW.md",
-      "adl/README.md",
-      "adl/tools/test_cli_owner_command_guidance.sh",
-      "adl/tools/test_closeout_completed_issue_wave.sh",
-      "docs/README.md",
-      "docs/REPOSITORIES.md",
-      "docs/codex_playbook.md",
-      "docs/csdlc-v3/CURRENT_AUTHORITY.md",
-      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
-      "docs/default_workflow.md",
-      "docs/onboarding.md",
-      "docs/tooling/README.md",
-      "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
-      "tools/csdlc"
-    ],
+    "changed_files": null,
     "departures": null
   },
   "vpp": {
@@ -183,7 +166,7 @@
         "command": [
           "sh",
           "-c",
-          "set -e; d=$(mktemp -d); trap 'rm -rf \"$d\"' EXIT; git clone -q . \"$d/repo\"; cd \"$d/repo\"; grep -q '^commit=93b702d3e37239024a7e602a0fcc6601ef435542$' tools/csdlc; tools/csdlc help | grep -q 'csdlc deliver'; echo built the version"
+          "set -e; d=$(mktemp -d); trap 'rm -rf \"$d\"' EXIT; git clone -q . \"$d/repo\"; cd \"$d/repo\"; grep -q '^commit=7e4af24dc5ddde7b2576b0c73840a481e6198832$' tools/csdlc; tools/csdlc help | grep -q 'csdlc close'; echo built the version"
         ],
         "proves": "csdlc builds in a fresh clone",
         "covers": [
@@ -197,7 +180,7 @@
         "command": [
           "sh",
           "-c",
-          "set -e; head -40 AGENTS.md | grep -q 'ISSUES_STARTED_ON_V3.md'; head -40 AGENTS.md | grep -q 'tools/csdlc'; ! grep -nE 'csdlc (bind|publish|finish|clean|prepare)|native-v3' AGENTS.md; grep -q 'native-v3' docs/csdlc-v3/ISSUES_STARTED_ON_V3.md; echo split is plain"
+          "set -e; head -40 AGENTS.md | grep -q 'ISSUES_STARTED_ON_V3.md'; head -40 AGENTS.md | grep -q 'tools/csdlc'; ! grep -nE 'csdlc (bind|publish|finish|clean|prepare)|native-v3' AGENTS.md; grep -q 'native-v3' docs/csdlc-v3/ISSUES_STARTED_ON_V3.md; grep -q 'tools/csdlc close' AGENTS.md; echo split is plain"
         ],
         "proves": "AGENTS.md names both ways at the top and gives commands only for csdlc",
         "covers": [
@@ -295,57 +278,7 @@
         "why_safe": "No product file changes, and CI runs them if it selects them"
       }
     ],
-    "results": [
-      {
-        "check": "build",
-        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
-        "outcome": "passed",
-        "seconds": 138,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "split",
-        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "links",
-        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "guidance",
-        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
-        "outcome": "passed",
-        "seconds": 1,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "boundary",
-        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
-        "outcome": "passed",
-        "seconds": 1,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "whitespace",
-        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "ci",
-        "commit": "862f031fce97a7cc1aab61c2ced023cb87cef9b1",
-        "outcome": "passed",
-        "seconds": 6,
-        "evidence": "exit status: 0, and the output has the expected text"
-      }
-    ]
+    "results": null
   },
   "srp": {
     "commit": null,
