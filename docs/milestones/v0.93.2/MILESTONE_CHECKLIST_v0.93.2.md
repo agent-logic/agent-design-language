@@ -1,3 +1,8 @@
+> **1310 proposal checkpoint:** [Old planning replacements](PLANNING_REPLACEMENT_PROPOSAL_1310.md)
+> are documented only, pending Daniel. No old issue or historical plan is changed
+> or closed. Original criteria/latest accepted owner routing remain; #1311 review
+> and #1312 release/closure approval are separate.
+
 > **1309 owner handoff:** [Repository-owned planning](REPOSITORY_HANDOFF_1309.md)
 > preserves all original obligations and latest #1439 routing. Detailed successor
 > milestones and unaccepted product mapping remain Daniel-owned decisions. No
