@@ -1,3 +1,8 @@
+> **1309 owner handoff:** [Repository-owned planning](REPOSITORY_HANDOFF_1309.md)
+> preserves all original obligations and latest #1439 routing. Detailed successor
+> milestones and unaccepted product mapping remain Daniel-owned decisions. No
+> product qualification, launch or future activation; stop before #1312 and release.
+
 > **1308 findings checkpoint:** the [scoped register](FINDINGS_AND_CARRYOVER_1308.md)
 > records two historical accepted review findings and three delivery corrections,
 > all resolved at their accepted source revisions. Product carryover remains

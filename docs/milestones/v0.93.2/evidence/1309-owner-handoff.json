@@ -1,0 +1,827 @@
+{
+  "schema": "adl.v0932.owner_handoff.v1",
+  "issue": 1309,
+  "input_revision": "1835721d96b962a166fa8af4084e21bfdf254132",
+  "predecessor": {
+    "issue": 1308,
+    "pr": 1446,
+    "head": "d76465af76bb01988c68bedbbef17625889c8fa3",
+    "merge": "1835721d96b962a166fa8af4084e21bfdf254132",
+    "state": "merged",
+    "pending": null
+  },
+  "scope": "Repository-owned planning handoff under approved ADL engineering amendment; no product qualification or future activation.",
+  "retained_current_identities": [
+    {
+      "identity": "WP-01",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1296",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CSDLC-296",
+      "original_source": "https://github.com/agent-logic/cognitive-sdlc/issues/296",
+      "original_owner": "agent-logic/cognitive-sdlc",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CSDLC-297",
+      "original_source": "https://github.com/agent-logic/cognitive-sdlc/issues/297",
+      "original_owner": "agent-logic/cognitive-sdlc",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CSDLC-298",
+      "original_source": "https://github.com/agent-logic/cognitive-sdlc/issues/298",
+      "original_owner": "agent-logic/cognitive-sdlc",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CSDLC-299",
+      "original_source": "https://github.com/agent-logic/cognitive-sdlc/issues/299",
+      "original_owner": "agent-logic/cognitive-sdlc",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CF-B1-01",
+      "original_source": "https://github.com/agent-logic/codefriend/issues/120",
+      "original_owner": "agent-logic/codefriend",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "WP-S1",
+      "original_source": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/9",
+      "original_owner": "agent-logic/agent-logic-enterprise-security",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CF-B1-02",
+      "original_source": "https://github.com/agent-logic/codefriend/issues/121",
+      "original_owner": "agent-logic/codefriend",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CF-B1-03",
+      "original_source": "https://github.com/agent-logic/codefriend/issues/123",
+      "original_owner": "agent-logic/codefriend",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "WP-S2",
+      "original_source": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/10",
+      "original_owner": "agent-logic/agent-logic-enterprise-security",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "WP-S3",
+      "original_source": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/12",
+      "original_owner": "agent-logic/agent-logic-enterprise-security",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "WP-S4",
+      "original_source": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/14",
+      "original_owner": "agent-logic/agent-logic-enterprise-security",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "WP-S5",
+      "original_source": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/15",
+      "original_owner": "agent-logic/agent-logic-enterprise-security",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CF-B1-04",
+      "original_source": "https://github.com/agent-logic/codefriend/issues/125",
+      "original_owner": "agent-logic/codefriend",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CF-B1-05",
+      "original_source": "https://github.com/agent-logic/codefriend/issues/126",
+      "original_owner": "agent-logic/codefriend",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "WP-S6",
+      "original_source": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/16",
+      "original_owner": "agent-logic/agent-logic-enterprise-security",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "DEMO-SEC",
+      "original_source": "https://github.com/agent-logic/agent-logic-enterprise-security/issues/17",
+      "original_owner": "agent-logic/agent-logic-enterprise-security",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CI-205",
+      "original_source": "https://github.com/agent-logic/cognitive-sdlc/issues/205",
+      "original_owner": "agent-logic/cognitive-sdlc",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "INTEGRATE",
+      "original_source": "https://github.com/agent-logic/codefriend/issues/127",
+      "original_owner": "agent-logic/codefriend",
+      "retained_disposition": "carried_product",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "QUALIFY",
+      "original_source": "https://github.com/agent-logic/codefriend/issues/128",
+      "original_owner": "agent-logic/codefriend",
+      "retained_disposition": "carried_product",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CF-92",
+      "original_source": "https://github.com/agent-logic/codefriend/issues/92",
+      "original_owner": "agent-logic/codefriend",
+      "retained_disposition": "carried_product",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-01",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1303",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-02",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1304",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-03",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1305",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-04",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1306",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-05",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1307",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-06",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1308",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-07",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1309",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-08",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1310",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-09",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1311",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "TAIL-10",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1312",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "pending_tail",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "GHB-PREP",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1413",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "GHB-WP00",
+      "original_source": "https://github.com/agent-logic/agent-logic-runtime/issues/239",
+      "original_owner": "agent-logic/agent-logic-runtime",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "GHB-WP01",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1414",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "GHB-WP02",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1415",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "GHB-S1",
+      "original_source": "https://github.com/agent-logic/agent-logic-runtime/issues/244",
+      "original_owner": "agent-logic/agent-logic-runtime",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "ADL-1275",
+      "original_source": "https://github.com/agent-logic/agent-design-language/issues/1275",
+      "original_owner": "agent-logic/agent-design-language",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    },
+    {
+      "identity": "CSDLC-304",
+      "original_source": "https://github.com/agent-logic/cognitive-sdlc/issues/304",
+      "original_owner": "agent-logic/cognitive-sdlc",
+      "retained_disposition": "retained_source",
+      "requirements_reference": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+    }
+  ],
+  "product_carryover": [
+    {
+      "issue": 92,
+      "source": "https://github.com/agent-logic/codefriend/issues/92",
+      "source_body_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "requirements_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "destination_repository": "agent-logic/codefriend-lite",
+      "destination_issue": null,
+      "adoption": "pending_Daniel_decision",
+      "criteria_waived": false
+    },
+    {
+      "issue": 172,
+      "source": "https://github.com/agent-logic/codefriend/issues/172",
+      "source_body_sha256": "65f9030f9ddabb83f4fd513cb9d66c9f835f67e6e0838d0a1785dd91ba4da61d",
+      "requirements_sha256": "89740dff10153dd2bb80f5f7d6164b01b6feb65c4d5e4c8962c3f9fa2dc68ba8",
+      "destination_repository": "agent-logic/codefriend-lite",
+      "destination_issue": null,
+      "adoption": "pending_Daniel_decision",
+      "criteria_waived": false
+    },
+    {
+      "issue": 291,
+      "source": "https://github.com/agent-logic/codefriend/issues/291",
+      "source_body_sha256": "1fc0e49e8c35204784fcc0d36431b508d857141d26457373942db5735ef62bf6",
+      "requirements_sha256": "52ec64966d78d48df5916461ff8e1c93d192a7bbc26868beae0d5c0a88795bfc",
+      "destination_repository": "agent-logic/codefriend-lite",
+      "destination_issue": null,
+      "adoption": "pending_Daniel_decision",
+      "criteria_waived": false
+    }
+  ],
+  "source_files": [
+    {
+      "path": "docs/REPOSITORIES.md",
+      "sha256": "4b18b0b526951686a1eed08c0b702f661a5c33f716412f3946d911304c066b0a",
+      "bytes": 5372
+    },
+    {
+      "path": "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md",
+      "sha256": "cdc4614bf8471d493206cdc1a5a94f459477ea62e4340e1f91ab3504f5ba8e3e",
+      "bytes": 21571
+    },
+    {
+      "path": "docs/architecture/adr/issue-1429/REVISIT_REGISTER.md",
+      "sha256": "c9dd49e8e27905da4018ca64645bd82441050abe593de9b7568d004febb5d675",
+      "bytes": 4755
+    },
+    {
+      "path": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json",
+      "sha256": "00edfd36818868ebd11f508e2b0453657e0bf3f24813b8d2c7193eeaa9efea4f",
+      "bytes": 84822,
+      "work_packages": 38
+    },
+    {
+      "path": "docs/milestones/v0.93.4/EXECUTION_PLAN_v0.93.4.json",
+      "sha256": "30ea7f27e645952495c2078d7a0fcdbd9bf198427be2ba01f3d1effd12e608ec",
+      "bytes": 18173,
+      "work_packages": 9
+    },
+    {
+      "path": "docs/milestones/v0.93.5/EXECUTION_PLAN_v0.93.5.json",
+      "sha256": "c0e1d183153153f497557470643ffc5b43cfaf1075645ccc204fe76ed9372070",
+      "bytes": 2611,
+      "work_packages": 0
+    },
+    {
+      "path": "docs/milestones/v0.93.6/EXECUTION_PLAN_v0.93.6.json",
+      "sha256": "0952bfe887c450bae07e843ca1f4b56ea2fe757f12365ad640e840b23db49a87",
+      "bytes": 31696,
+      "work_packages": 17
+    },
+    {
+      "path": "docs/milestones/v0.93.7/EXECUTION_PLAN_v0.93.7.json",
+      "sha256": "f7c28987e557500fdb1e6bb67fbb73fdc1c761fd804a8d284162a2612c87b7f7",
+      "bytes": 45348,
+      "work_packages": 25
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1403.md",
+      "sha256": "eff6024922e887fa8e2355304d32cfc87f9c172d2d90a258515cb9adf4c176b0",
+      "bytes": 2160
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1405.md",
+      "sha256": "42defa5bd6089079f73dfc0b657f95e9f9a6cf5330be2363b10e29a8aa3ec1bb",
+      "bytes": 2337
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1416.md",
+      "sha256": "1409cf6cd8db0fcd8641f86814ea075488f8ca224cdc04ec6bfc8b2f1618af6f",
+      "bytes": 2906
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1439.md",
+      "sha256": "585ad0cc20ac198ead995ac7d7e52236cadbb3e784f0d03af6d6cfa65ef87288",
+      "bytes": 2750
+    }
+  ],
+  "latest_route_source": "docs/milestones/v0.93.3/REORGANIZATION_1439.md",
+  "latest_future_routes": [
+    {
+      "identity": "WP-01",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-01",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          208,
+          210
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-02",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-03",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-09",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-10",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-11",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          210
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-04",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          208
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-05",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          209
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-06",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          209
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-07",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "RV-08",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          155,
+          214
+        ],
+        "exception": "The criterion about the CodeFriend API and artifact contract is not delivered, by decision of the owner. It stays in this plan."
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "ADL-1352",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/agent-design-language",
+        "issues": [
+          1352
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "FOUNDATION-REVIEW",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "FOUNDATION-CLOSE",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GOV-01",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GOV-02",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GOV-03",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GOV-11",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          207
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "CM-01",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "CM-02",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          156,
+          157
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "CM-03",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232,
+          158,
+          215
+        ],
+        "installed_proof": "open"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "CM-04",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          158,
+          215
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-PROGRAM",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP03",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          211
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP04",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          211
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP05",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          212
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP06",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          212,
+          162
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP07",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          232
+        ],
+        "installed_proof": "open"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP08",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          159
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP09",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          160
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP10",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          161
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP11",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          162,
+          213
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-WP12",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          213
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-REVIEW",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-CLOSE",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          233
+        ]
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-S2",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    },
+    {
+      "identity": "GHB-S3",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      },
+      "requirements_reference": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+    }
+  ],
+  "route_observation": "Retained accepted planning record, not fresh installed/product acceptance or live issue-state proof.",
+  "decision_owner": "Daniel",
+  "next_milestone_selection": "deferred_until_engineering_closeout",
+  "new_owner_issues_created": false,
+  "destination_adoption_claimed": false,
+  "future_milestone_activated": false,
+  "product_qualified": false,
+  "product_launched": false,
+  "old_issue_mutations_performed": false,
+  "release_approved": false,
+  "milestone_closed": false,
+  "stop_before_issue": 1312
+}
