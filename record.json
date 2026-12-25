@@ -412,6 +412,12 @@
         "outcome": "pass",
         "evidence": "Read the diff of AGENTS.md, tools/csdlc, ci.yaml, CONTRIBUTING.md, REVIEW.md, docs/codex_playbook.md and the two test scripts, the new v3 rules document, and the removed AGENTS.md text. Provider and AWS account rules are kept word for word, and the token and force, bypass, permission, credential, bulk and repository limits hold for every issue under 'Credentials and accounts', so the answer to security-2 holds. Read the parts of the pinned csdlc source that publish cards and check results: check output stays in local logs that only the user can read, and only the outcome, time and a status line go into the cards, so the answer to security-1 holds. The answers to the other earlier findings are outside this perspective except as covered by that text. The ci change only adds ready_for_review to a pull_request trigger and adds no secret or permission. A pattern search of the published cards of issue 1435 found no home or temporary paths, tokens or account numbers, and the commits of this change use GitHub no-reply addresses. gh pr checks: adl-path-policy passed, five jobs still pending.",
         "not_checked": "Did not run tools/csdlc, a build or any test. Did not wait for the pending CI jobs. Did not read all of the pinned csdlc source. Did not review the link and pointer edits in the other guides line by line. The pattern search of the cards was not a full reading of them."
+      },
+      {
+        "perspective": "adversarial",
+        "outcome": "pass",
+        "evidence": "Read the whole change. Placed the open issues of the repository with only AGENTS.md, and compared with the real worktrees and v3 records on this machine (read only). #1305 and #1352 have v3 cards in a worktree and are on the v3 list; #1306 to #1313 are on it by number; #251, #1434 and #1226 go to tools/csdlc (#1226 has only a prepared record in .git/csdlc-v3 and is named); #84 is open, not on the list, and has v3-style cards in .csdlc/issues/84 of a worktree, so the stop-and-ask rule catches it. Read parts of the source of csdlc at the pinned 7e4af24 (start, close, and the paths it uses): branches csdlc/N-*, cards in refs/csdlc/N, logs in .git/csdlc/N/<commit>. The v3 state looked at is in codex/* branches, .csdlc/issues and .git/csdlc-v3, and the issue-32-*.json files already in .git/csdlc have other names, so no overlap was found. start refuses a folder that exists. Compared the old AGENTS.md line by line with the new one plus the v3 document: only headings and reworded introductions are missing. A script found 190 relative links and anchors in the changed documents, none broken. Ran adl/tools/test_cli_owner_command_guidance.sh: PASS. The pointers named in the earlier findings are in CONTRIBUTING.md, ACTIVE_BOOT_PATHS.md, docs/tooling/README.md, adl/tools/README.md and worktree_governance.md; the list of general rules in the v3 document has the review rules; AGENTS.md names the prepared-only case and has the limits for every issue; the PR body names 7e4af24. ready_for_review is in the ci trigger.",
+        "not_checked": "Did not build or run tools/csdlc, and did not run start, deliver or close, because they write to GitHub. The separation of state is from reading source, not from a trial. Did not read or run the v3 program, so whether v3 doctor or clean reacts to csdlc/* worktrees is open. CI was still running when last looked at: adl-tooling-contracts, public-adl-coverage and public-adl-validation were pending. The plan card itself, and the other planned checks, were not looked at. Skills on the owner's computer were not looked at."
       }
     ],
     "reviewers": [
@@ -430,6 +436,14 @@
         "seconds": 136,
         "tokens": 82854,
         "tool_seconds": 63
+      },
+      {
+        "perspective": "adversarial",
+        "reviewer": "Claude Code csdlc-reviewer (adversarial)",
+        "model": "claude-opus-5-6",
+        "seconds": 204,
+        "tokens": 104186,
+        "tool_seconds": 111
       }
     ],
     "findings": [
@@ -604,7 +618,11 @@
       "adl/tools/test_closeout_completed_issue_wave.sh fails on this commit as it did on the base, because CURRENT_AUTHORITY.md lacks the sentence that it looks for. CI does not run it. Repair or retire it in a follow-up.",
       "docs/tooling/C_SDLC_V2_ISSUE_CREATION_AND_BINDING_RUNBOOK.md still says that current work uses native v3, and docs/tooling/editor/README.md names the v3 workflow as the current one. Both are legacy pages, and the pages they link to correct the reader.",
       "The rule not to put sensitive request bodies in command arguments, and to pass authored content in a private file, now stands only in the v3 rules. The general rule to keep secrets out of output still holds.",
-      "Nothing but the written warning keeps private paths, account numbers or private product details out of public cards, and the tool's secret scan covers only some token shapes."
+      "Nothing but the written warning keeps private paths, account numbers or private product details out of public cards, and the tool's secret scan covers only some token shapes.",
+      "#269 is hard to place: it has an old worktree on codex/269-release-qualification-policy-prep with uncommitted prepared cards in .csdlc/prepared/issues/269. The stop-and-ask rule names only .csdlc/issues, and the prepared-only rule speaks of issues without a worktree, so neither fits exactly. An agent most likely starts it with tools/csdlc, on another branch and folder, so nothing is overwritten, but it can miss the earlier preparation.",
+      "The choice of process is only text. In the source that was read, tools/csdlc start does not look for v3 cards, so a mistaken start on #1305 or #1352 would make a second branch and public cards. For #84, the agent has to look through git worktree list itself; AGENTS.md does not say so.",
+      "docs/tooling/ISSUE_BOUND_GOAL_TERMINAL_STATE_POLICY.md and docs/templates/prompts/README.md describe v3-era goals and cards without the pointer. AGENTS.md overrides them by naming goals and card editor skills as v3.",
+      "v0.93.2 is still open (#1305 to #1313), and only text stops an early merge. deliver must wait until it has closed."
     ]
   },
   "sor": {
