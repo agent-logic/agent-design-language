@@ -399,9 +399,25 @@
     ]
   },
   "srp": {
-    "commit": null,
-    "verdicts": null,
-    "reviewers": null,
+    "commit": "fbd6ea39dc34d7bf9b583da829f9930623a2001f",
+    "verdicts": [
+      {
+        "perspective": "correctness",
+        "outcome": "pass",
+        "evidence": "Read the whole change. Compared every line of the old AGENTS.md with the new AGENTS.md plus docs/csdlc-v3/ISSUES_STARTED_ON_V3.md by script: the only lines not found word for word are reworded applicability text, two headings, a relinked manual link and introductory prose, so no v3 rule is lost. A script found no broken relative link or heading anchor in the changed Markdown files. In a fresh scratch clone, tools/csdlc built 7e4af24d and ran help, help cards, 'status 1' (says issue 1 was not started) and 'close v0.93.2' without --into (lists what is in the way, changes nothing). Compared the csdlc statements in AGENTS.md with the source at that commit (main, start, check, checks, review, packets, deliver, close, builds, and parts of github, repo and store): command forms, worktree place, saved results without output, draft and ready handling, build folders, name rules and Rust 1.92 agree. The ci workflow has ready_for_review. The answers to the earlier findings hold: AC1 in the pull request names 7e4af24d, the guides have the pointer, the review rules are in the list, the text on check output is corrected, #1226 is covered, docs/tooling/README.md names the v3 workflow, and the safety limits are under 'Credentials and accounts'. test_cli_owner_command_guidance.sh passed. test_closeout_completed_issue_wave.sh fails (exit 1) on a sentence missing from CURRENT_AUTHORITY.md; that sentence is also missing at the base commit, and the pull request says so.",
+        "not_checked": "CI had not finished: adl-path-policy passed and five jobs were pending when I looked. I did not run start, check, review, deliver, take-over or close --into, so those statements rest on reading the source. Statements about Codex and Claude Code settings and sandboxes, the no-reply address refusal by GitHub, token counting in logs.rs, and whether other open issues have v3 worktrees on the owner's computer were not checked. External links were not opened. The other planned checks were not run again."
+      }
+    ],
+    "reviewers": [
+      {
+        "perspective": "correctness",
+        "reviewer": "Claude Code csdlc-reviewer (correctness)",
+        "model": "claude-opus-5-6",
+        "seconds": 207,
+        "tokens": 148346,
+        "tool_seconds": 128
+      }
+    ],
     "findings": [
       {
         "id": "correctness-1",
@@ -560,8 +576,13 @@
         "fixed_in": "fbd6ea39dc34d7bf9b583da829f9930623a2001f"
       }
     ],
-    "disagreements": null,
-    "remaining_risk": null
+    "disagreements": {
+      "none": true
+    },
+    "remaining_risk": [
+      "adl/tools/test_closeout_completed_issue_wave.sh fails on this commit as it did on the base, because CURRENT_AUTHORITY.md lacks the sentence that it looks for. CI does not run it. Repair or retire it in a follow-up.",
+      "docs/tooling/C_SDLC_V2_ISSUE_CREATION_AND_BINDING_RUNBOOK.md still says that current work uses native v3, and docs/tooling/editor/README.md names the v3 workflow as the current one. Both are legacy pages, and the pages they link to correct the reader."
+    ]
   },
   "sor": {
     "summary": null,
