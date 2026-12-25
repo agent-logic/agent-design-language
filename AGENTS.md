@@ -24,8 +24,8 @@ This file is the repository-local operating contract for coding agents working i
 
 Look at the issue first. It uses one of two processes, and never both.
 
-- **Issues that were started on C-SDLC v3 finish on v3.** When this section was written, the
-  open ones were #1304 to #1313, which end v0.93.2, and #1352. Follow
+- **Issues that were started on C-SDLC v3 finish on v3.** These are #1352, and those
+  of #1304 to #1313, the end of v0.93.2, that are still open. Follow
   [the rules for them](docs/csdlc-v3/ISSUES_STARTED_ON_V3.md).
 - **Every other issue uses `tools/csdlc`** (C-SDLC v4), as described below. This includes old
   issues that nobody has started, and the issues of v0.93.3 and later milestones. An issue that
@@ -33,7 +33,8 @@ Look at the issue first. It uses one of two processes, and never both.
   one. Leave its v3 records in `.git/csdlc-v3` alone.
 
 This list is complete. No issue joins it, so do not prepare or bind another one with v3. If an
-issue that is not on it has a worktree with v3 cards in `.csdlc/issues`, stop and ask the owner.
+issue that is not on it has a worktree with v3 cards in `.csdlc/issues`, or was closed on v3 and
+is open again, stop and ask the owner.
 A branch with the number of an issue in its name proves nothing, because the repository before
 this one used the same numbers.
 
@@ -190,7 +191,11 @@ and does not change its own permissions or look for a way around them.
 ## Credentials and accounts
 
 - Keep secrets out of files, cards, logs, pull requests and command output. Never print, copy,
-  commit or expose a token, also not the contents of a token file.
+  commit or expose a token, also not the contents of a token file, a dump of the environment,
+  or the body of a request or an answer with sensitive content.
+- Without the owner's word for that exact step, do not force a push or another operation, merge
+  past a failed rule with administrator rights, change permissions, security settings or
+  credentials, delete or change things in bulk, or administer another repository.
 - Provider credentials, when available, may also be sourced from
   operator-approved files outside the repo under `$HOME/keys/`. Do not scan,
   print, copy, commit, or expose that directory or file contents. Map the

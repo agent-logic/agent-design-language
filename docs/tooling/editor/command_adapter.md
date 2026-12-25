@@ -1,5 +1,9 @@
 # Editor Command Adapter Surface
 
+> **Which process:** the C-SDLC v3 commands and rules on this page are only for the issues that were
+> started on v3 and finish there. Every other issue uses `tools/csdlc`.
+> [AGENTS.md](../../../AGENTS.md#which-process-an-issue-uses) says which issue uses which.
+
 This document is the current editor command adapter contract for ADL task-bundle handoff.
 
 It defines what browser/editor surfaces may prepare, what remains human-run through repo tooling and workflow skills, and what is explicitly out of scope for direct browser invocation.
