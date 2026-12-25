@@ -1,3 +1,10 @@
+> **1307 deferral checkpoint:** 1303–1306 are merged and closed. The
+> [external-review disposition](EXTERNAL_REVIEW_DEFERRAL_1307.md) records
+> **deferred**, owner **Daniel**, reconsideration **v0.93.3**. External review was
+> not performed or passed; internal review is not a replacement. Closing 1307
+> records that disposition only. Its source proof/review/CI remain separate
+> delivery gates. Stop before 1308, tags, releases or milestone closure for approval.
+
 > **1306 internal review checkpoint:** 1303–1305 are merged and closed.
 > [1305 / PR1442](https://github.com/agent-logic/agent-design-language/pull/1442)
 > merged at `fc2a7dc59459fb3822f6a11dd84d60a66b24b6d8`, after all eight CI jobs passed.
