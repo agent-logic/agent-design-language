@@ -155,7 +155,24 @@
         "model": "claude-opus-5-6"
       }
     ],
-    "progress": null,
+    "progress": [
+      {
+        "step": "S1",
+        "status": "done"
+      },
+      {
+        "step": "S2",
+        "status": "done"
+      },
+      {
+        "step": "S3",
+        "status": "done"
+      },
+      {
+        "step": "S4",
+        "status": "done"
+      }
+    ],
     "changed_files": [
       ".github/workflows/ci.yaml",
       "AGENTS.md",
@@ -174,7 +191,9 @@
       "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
       "tools/csdlc"
     ],
-    "departures": null
+    "departures": {
+      "none": true
+    }
   },
   "vpp": {
     "checks": [
