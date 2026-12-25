@@ -48,7 +48,7 @@
     "acceptance_criteria": [
       {
         "id": "AC1",
-        "text": "tools/csdlc builds version 93b702d3e37239024a7e602a0fcc6601ef435542 in a clone that has not built it before"
+        "text": "tools/csdlc builds version 7e4af24dc5ddde7b2576b0c73840a481e6198832 in a clone that has not built it before"
       },
       {
         "id": "AC2",
@@ -131,22 +131,33 @@
       }
     ],
     "planned_files": [
-      "tools/csdlc",
+      ".github/workflows/ci.yaml",
       "AGENTS.md",
-      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
-      "docs/csdlc-v3/CURRENT_AUTHORITY.md",
-      "docs/default_workflow.md",
-      "docs/codex_playbook.md",
-      "docs/README.md",
-      "docs/REPOSITORIES.md",
-      "docs/onboarding.md",
-      "docs/tooling/README.md",
-      "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
+      "CONTRIBUTING.md",
       "REVIEW.md",
       "adl/README.md",
+      "adl/tools/README.md",
+      "adl/tools/skills/docs/OPERATIONAL_SKILLS_GUIDE.md",
       "adl/tools/test_cli_owner_command_guidance.sh",
       "adl/tools/test_closeout_completed_issue_wave.sh",
-      ".github/workflows/ci.yaml"
+      "docs/README.md",
+      "docs/REPOSITORIES.md",
+      "docs/architecture/ADL_ARCHITECTURE.md",
+      "docs/codex_playbook.md",
+      "docs/csdlc-v3/CURRENT_AUTHORITY.md",
+      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
+      "docs/default_workflow.md",
+      "docs/onboarding.md",
+      "docs/tooling/ACTIVE_BOOT_PATHS.md",
+      "docs/tooling/ADL_PLATFORM_CLI_BINARY_TAXONOMY.md",
+      "docs/tooling/DEVELOPER_THROUGHPUT_FAST_LANE.md",
+      "docs/tooling/OWNER_BINARY_INSTALLATION.md",
+      "docs/tooling/PREP_SCOUT_NEXT_ISSUE_READINESS_LANE.md",
+      "docs/tooling/README.md",
+      "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
+      "docs/tooling/card-lifecycle.md",
+      "docs/tooling/worktree_governance.md",
+      "tools/csdlc"
     ],
     "workers": [
       {
@@ -173,24 +184,7 @@
         "status": "done"
       }
     ],
-    "changed_files": [
-      ".github/workflows/ci.yaml",
-      "AGENTS.md",
-      "REVIEW.md",
-      "adl/README.md",
-      "adl/tools/test_cli_owner_command_guidance.sh",
-      "adl/tools/test_closeout_completed_issue_wave.sh",
-      "docs/README.md",
-      "docs/REPOSITORIES.md",
-      "docs/codex_playbook.md",
-      "docs/csdlc-v3/CURRENT_AUTHORITY.md",
-      "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md",
-      "docs/default_workflow.md",
-      "docs/onboarding.md",
-      "docs/tooling/README.md",
-      "docs/tooling/SESSION_COORDINATION_AND_ROOT_CHECKOUT_POLICY.md",
-      "tools/csdlc"
-    ],
+    "changed_files": null,
     "departures": {
       "none": true
     }
@@ -314,120 +308,12 @@
         "why_safe": "No product file changes, and CI runs them if it selects them"
       }
     ],
-    "results": [
-      {
-        "check": "build",
-        "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
-        "outcome": "passed",
-        "seconds": 25,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "split",
-        "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "links",
-        "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "guidance",
-        "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
-        "outcome": "passed",
-        "seconds": 1,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "boundary",
-        "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
-        "outcome": "passed",
-        "seconds": 1,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "whitespace",
-        "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
-        "outcome": "passed",
-        "seconds": 0,
-        "evidence": "exit status: 0, and the output has the expected text"
-      },
-      {
-        "check": "ci",
-        "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
-        "outcome": "passed",
-        "seconds": 2,
-        "evidence": "exit status: 0, and the output has the expected text"
-      }
-    ]
+    "results": null
   },
   "srp": {
-    "commit": "9c8025c1dde1fcef5361c46e3b83da17cc57670f",
-    "verdicts": [
-      {
-        "perspective": "correctness",
-        "outcome": "block",
-        "evidence": "Read the change, the old and new AGENTS.md, the v3 document and the csdlc source at the pinned commit 7e4af24d. Ran tools/csdlc in a fresh clone: it built 7e4af24d in 27 s, and `help`, `help cards`, `status 1` and the read-only `close` of v0.93.2 and v0.93.3 behaved as AGENTS.md says. A sentence-by-sentence comparison found no operative v3 rule deleted from both files. All relative links and anchors in the 12 changed Markdown files resolve. test_cli_owner_command_guidance.sh passes. test_closeout_completed_issue_wave.sh fails; the sentence it looks for in CURRENT_AUTHORITY.md is also missing on the base. gh pr checks showed all 9 checks passing.",
-        "not_checked": "Did not run start, check, review, deliver, take-over or close --into, because they write to Git or GitHub; those claims were compared with the source, not all of them line by line. Did not test the sandbox text, the Codex and Claude Code tool settings, Rust 1.92 as the minimum, or a real ready_for_review run. Did not run the Rust tests of the repository. Did not read every older document under docs/tooling, nor milestone documents."
-      },
-      {
-        "perspective": "security",
-        "outcome": "pass",
-        "evidence": "Read the diff (tools/csdlc, ci.yaml, AGENTS.md old and new, the v3 rules document, the other guides). gh pr checks: all listed checks pass. Compared the credential, provider-key and AWS rules before and after: all kept, and the v3 GitHub token and gh transport rules are in ISSUES_STARTED_ON_V3.md. A secret and private-path pattern search of the added lines matched nothing. The script pins a full commit SHA with --locked, the pin is an ancestor of csdlc main, and Git is told to ask only gh for the sign-in. ci.yaml only adds the pull_request type ready_for_review; a search of that file found no pull_request_target and no secrets reference. Cloned agent-logic/csdlc read-only into a temporary folder (since removed) and read parts of checks.rs, store.rs, github.rs and usage.rs at 7e4af24: cards are committed under a fixed neutral author, a few secret shapes are refused, check logs stay local in a private folder, saved check evidence is only the exit status, and the PR body is the goal and acceptance criteria. Fetched refs/csdlc/1435 and searched record.json for private paths, addresses, token shapes and 12-digit numbers: the only hit was the word secret in this review's own question. Did not run tools/csdlc or Cargo. My copy is clean.",
-        "not_checked": "The behaviour of the sandbox and Codex instructions was not tried. Most of the csdlc source (handover, review packets, deliver, close, logs.rs) was not audited, and csdlc was not built or run. Its dependency tree was not reviewed. Links, tests and the completeness of the v3 rules apart from credential rules were left to other reviewers. GitHub repository settings and the CI run logs were not read."
-      },
-      {
-        "perspective": "adversarial",
-        "outcome": "block",
-        "evidence": "Read the whole change, the old AGENTS.md, and the source of csdlc at 7e4af24 (start, branch and worktree lookup, deliver, close). Compared the old AGENTS.md line by line with the new file plus ISSUES_STARTED_ON_V3.md: only introductions and headings differ, so no v3 rule is lost. Placed the open issues of the repository against the rule, and looked read-only at the v3 state on this machine: #1304 and #1352 are bound on v3 and listed; #1305 to #1313 are listed; #84 is not listed but has v3 cards in its worktree, so the stop-and-ask rule catches it; #251, #269 and #1434 have no v3 cards and go to tools/csdlc; #1226 has v3 cards only in Git metadata and is not caught. State of the two is separate by design: v4 uses refs/csdlc/N, branches csdlc/N-* and .git/csdlc-tool, v3 uses .git/csdlc-v3/local, .csdlc/issues and codex/ branches, and start refuses a folder that already exists. Searched the other current guides for v3 instructions. Read the saved plan on GitHub. gh pr checks: all listed checks pass.",
-        "not_checked": "I did not run tools/csdlc, build it, or run any test or v3 command. I did not read the source of v3, so that v3 doctor, bind and clean ignore the worktrees, branches and refs of csdlc is inferred from where each keeps its state. I did not check whether v3 binds to a hash of AGENTS.md. Milestone documents, the skills on the owner's computer and the behaviour of CI on ready_for_review were not examined beyond the trigger."
-      },
-      {
-        "perspective": "policy",
-        "outcome": "block",
-        "evidence": "Read the whole diff, the old and new AGENTS.md, issue 1435, PR 1436 and its public cards. The owner's decision is kept: the issue text records the order, the PR is an open draft while v0.93.2 has 10 open issues (1304 to 1313), and AGENTS.md keeps those and 1352 on v3 and sends the rest to tools/csdlc. GitHub shows 1302, 1303 and 1425 closed, so leaving them off the list is right. git diff --name-only shows 16 files, exactly the planned ones, none under docs/milestones, docs/archives or the historical v3 notices. A line comparison of the old AGENTS.md with the new one plus ISSUES_STARTED_ON_V3.md found only headings, introductions, reworded applicability and one adjusted link missing, no rule. The owner's later addition, milestone closeout, is described as owner-only, and v0.93.2 is said to end on v3. gh pr checks: all 9 pass. The block is for two things: git grep shows that the pinned commit is not the one that AC1 names, and that a current guide changed here still calls v3 the sole ordinary entrypoint.",
-        "not_checked": "Did not build or run tools/csdlc, run any repository test or Cargo, or test its statements about csdlc behaviour, sandboxes or Codex. Did not review the 35 csdlc commits between the two versions. Did not read every untouched guide in full, or the v0.93.3 and later milestone plans. Did not check the skills on the owner's computer. The owner's decision was checked in the issue, the cards and local notes, not with the owner."
-      }
-    ],
-    "reviewers": [
-      {
-        "perspective": "correctness",
-        "reviewer": "Claude Code csdlc-reviewer (correctness)",
-        "model": "claude-opus-5-6",
-        "seconds": 359,
-        "tokens": 129010,
-        "tool_seconds": 255
-      },
-      {
-        "perspective": "security",
-        "reviewer": "Claude Code csdlc-reviewer (security)",
-        "model": "claude-sonnet-5-6",
-        "seconds": 121,
-        "tokens": 82470,
-        "tool_seconds": 43
-      },
-      {
-        "perspective": "adversarial",
-        "reviewer": "Claude Code csdlc-reviewer (adversarial)",
-        "model": "claude-opus-5-6",
-        "seconds": 195,
-        "tokens": 126937,
-        "tool_seconds": 78
-      },
-      {
-        "perspective": "policy",
-        "reviewer": "Claude Code csdlc-reviewer (policy)",
-        "model": "claude-opus-5-6",
-        "seconds": 237,
-        "tokens": 107391,
-        "tool_seconds": 152
-      }
-    ],
+    "commit": null,
+    "verdicts": null,
+    "reviewers": null,
     "findings": [
       {
         "id": "correctness-1",
@@ -515,21 +401,8 @@
       }
     ],
     "resolutions": null,
-    "disagreements": [
-      "The verdicts on 9c8025c1dde1 differ"
-    ],
-    "remaining_risk": [
-      "The list of v3 issues in AGENTS.md matches the open v0.93.2 issues today and has to be brought up to date before the merge, as the pull request says.",
-      "The ci workflow does not run on pushes to main, and `close` reported that no CI check passed or failed there. So the refusal to close while CI on main fails or runs gives little protection in this repository.",
-      "The secret refusal in csdlc knows only a few shapes (GitHub, Anthropic, Slack, AWS key id, PEM private key). It would not stop, for example, an OpenAI or Google key, an account number or a private path, so the written rule is the main protection.",
-      "Not a security matter, but seen on the way: AC1 and the PR body name csdlc version 93b702d3, while tools/csdlc pins the later 7e4af24d. The correctness or policy reviewer should confirm that this is intended and recorded.",
-      "The body of PR 1436 carries a claude.ai project thread link and a requester name that this change's text does not produce. It is publicly readable; the owner may want to remove it.",
-      "The list in AGENTS.md is a snapshot. #1304 to #1313 are still open, and v3 stays in use on main until the merge, so the list has to be compared with the v3 state again right before it. Nothing in the tool enforces the limit that v0.93.2 closes first.",
-      "tools/csdlc start has no guard against an issue on v3. Run by mistake for #1304 or #1352, it would make a second branch, worktree and record beside the v3 ones. Only the text prevents that.",
-      "Nothing in the change enforces the owner's condition. The PR must stay unmerged until v0.93.2 has closed, and the list of v3 issues has to be checked again then.",
-      "Open issue 84 is not on the v3 list, but a local worktree holds v3 cards for it. AGENTS.md then says to stop and ask the owner, so the owner will have to decide.",
-      "Other untouched guides, such as docs/tooling/card-lifecycle.md, worktree_governance.md and structured-prompt-contracts.md, still describe v3 as current. AGENTS.md overrides them only for a reader who starts there."
-    ]
+    "disagreements": null,
+    "remaining_risk": null
   },
   "sor": {
     "summary": null,
