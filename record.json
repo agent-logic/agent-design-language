@@ -408,6 +408,12 @@
         "outcome": "pass",
         "evidence": "Read the full diff, AGENTS.md, tools/csdlc, the v3 document, and start/repo/store code of the pinned csdlc 7e4af24. Compared every paragraph and list item of the old AGENTS.md with the new AGENTS.md plus the v3 document: only the applicability paragraph, a relative link, one descriptive sentence and two headings differ, no rule is lost. Placed all open issues, using read-only looks at the owner's checkout: #1304 to #1313 and #1352 go to v3 by the list; #1434, #251 and #269 go to tools/csdlc; #1226 has only a prepared v3 record and is named; #84 has a worktree with .csdlc/issues/84 and is not on the list, so the stop-and-ask rule fires. State is separate: csdlc uses refs/csdlc/N, csdlc/N-* branches, .git/csdlc and .git/csdlc-tool, v3 uses .git/csdlc-v3 and .csdlc in its worktree. csdlc start has no check for v3 records, so the written rule is the only guard; a wrong start adds a second branch and record but overwrites no v3 state. Relative links and anchors of the 23 changed Markdown files resolve. test_cli_owner_command_guidance.sh passes. test_closeout_completed_issue_wave.sh fails on a sentence missing from CURRENT_AUTHORITY.md; the pull request says so and says it failed before. All CI checks pass on this commit. Earlier findings: the pointers, the #1226 rule, and AC1 in the pull request hold; one line named in adversarial-2 was not changed, see remaining_risk.",
         "not_checked": "Did not run tools/csdlc or build it in a fresh clone (AC1), did not run start on a v3 issue or any v3 command, did not observe a ready_for_review run (AC5), and did not review credentials handling, the csdlc source beyond start and its storage, or the milestone documents. The failure of the closeout test on main was taken from the pull request, not rerun there."
+      },
+      {
+        "perspective": "policy",
+        "outcome": "pass",
+        "evidence": "Read the diff (27 files): no file under docs/milestones, docs/reviews or docs/archives, and no product source, is touched. AGENTS.md puts #1304-#1313 and #1352 on v3 and everything else on tools/csdlc, says v0.93.2 ends on v3 with #1312, and leaves the v3 records of #1226 alone. That matches the owner's decision in issue #1435. A sorted line comparison of the old AGENTS.md with the new AGENTS.md plus ISSUES_STARTED_ON_V3.md showed only rewrapped or reworded introduction, heading and link lines missing, no rule. Live state, read only: PR #1436 is an open draft; v0.93.2 is open; #1304 is closed; #1352 has a worktree and branch, #1226 only a v3 preparation record. Earlier findings: the public plan and the PR body now name 7e4af24 in AC1, same as the script; ACTIVE_BOOT_PATHS.md, docs/tooling/README.md, CONTRIBUTING.md, adl/tools/README.md and worktree_governance.md now limit v3 to its issues; the v3 document lists the review rules; AGENTS.md names all cards and handles issues that were only prepared on v3. Ran adl/tools/test_cli_owner_command_guidance.sh: PASS.",
+        "not_checked": "Did not build csdlc or run it, did not test its close, check or deliver behaviour against the text of AGENTS.md, and did not run a link checker or the other planned checks. CI was still running when I looked: adl-tooling-contracts, public-adl-coverage and public-adl-validation were pending. The owner's decision was read only as recorded in issue #1435 and the plan. Skills on the owner's computer were not looked at."
       }
     ],
     "reviewers": [
@@ -434,6 +440,14 @@
         "seconds": 573,
         "tokens": 109129,
         "tool_seconds": 489
+      },
+      {
+        "perspective": "policy",
+        "reviewer": "Claude Code csdlc-reviewer (policy)",
+        "model": "claude-opus-5-6",
+        "seconds": 173,
+        "tokens": 79505,
+        "tool_seconds": 103
       }
     ],
     "findings": [
@@ -599,7 +613,11 @@
       "docs/tooling/issue-prompts/README.md:54 and docs/cognitive-sdlc/README.md:9 give the v3 workflow as the current one without a pointer of their own. The pages they link to correct the reader.",
       "A closed v3 issue that is reopened later is hard to place: 'started on v3 finish on v3' says v3, but 'This list is complete' says tools/csdlc, and if its worktree is gone the stop-and-ask rule does not fire. No open issue is in this state now.",
       "tools/csdlc start does not refuse an issue with v3 records, so only the text keeps the two processes apart.",
-      "The list in AGENTS.md must be brought up to date after v0.93.2 closes and before the merge, as the pull request says."
+      "The list in AGENTS.md must be brought up to date after v0.93.2 closes and before the merge, as the pull request says.",
+      "Nothing in the change enforces the limit that it is merged only after v0.93.2 has closed. v0.93.2 was still open at review time, so whoever runs deliver must check it first.",
+      "The list of open v3 issues in AGENTS.md is already out of date: #1304 has closed. The PR body promises to refresh the list before the merge and to have that change reviewed again.",
+      "docs/tooling/structured-prompt-validator-binary-resolution.md still says that current card validation is owned by the native v3 executable, without a pointer to AGENTS.md. AGENTS.md overrides it for new issues, so a one-line pointer can follow later.",
+      "The PR body lists AC1 to AC4 but not AC5, which the plan has. The body does describe the ready_for_review trigger in prose."
     ]
   },
   "sor": {
