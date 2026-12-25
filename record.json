@@ -418,6 +418,12 @@
         "outcome": "pass",
         "evidence": "Read the whole change. Placed the open issues of the repository with only AGENTS.md, and compared with the real worktrees and v3 records on this machine (read only). #1305 and #1352 have v3 cards in a worktree and are on the v3 list; #1306 to #1313 are on it by number; #251, #1434 and #1226 go to tools/csdlc (#1226 has only a prepared record in .git/csdlc-v3 and is named); #84 is open, not on the list, and has v3-style cards in .csdlc/issues/84 of a worktree, so the stop-and-ask rule catches it. Read parts of the source of csdlc at the pinned 7e4af24 (start, close, and the paths it uses): branches csdlc/N-*, cards in refs/csdlc/N, logs in .git/csdlc/N/<commit>. The v3 state looked at is in codex/* branches, .csdlc/issues and .git/csdlc-v3, and the issue-32-*.json files already in .git/csdlc have other names, so no overlap was found. start refuses a folder that exists. Compared the old AGENTS.md line by line with the new one plus the v3 document: only headings and reworded introductions are missing. A script found 190 relative links and anchors in the changed documents, none broken. Ran adl/tools/test_cli_owner_command_guidance.sh: PASS. The pointers named in the earlier findings are in CONTRIBUTING.md, ACTIVE_BOOT_PATHS.md, docs/tooling/README.md, adl/tools/README.md and worktree_governance.md; the list of general rules in the v3 document has the review rules; AGENTS.md names the prepared-only case and has the limits for every issue; the PR body names 7e4af24. ready_for_review is in the ci trigger.",
         "not_checked": "Did not build or run tools/csdlc, and did not run start, deliver or close, because they write to GitHub. The separation of state is from reading source, not from a trial. Did not read or run the v3 program, so whether v3 doctor or clean reacts to csdlc/* worktrees is open. CI was still running when last looked at: adl-tooling-contracts, public-adl-coverage and public-adl-validation were pending. The plan card itself, and the other planned checks, were not looked at. Skills on the owner's computer were not looked at."
+      },
+      {
+        "perspective": "policy",
+        "outcome": "pass",
+        "evidence": "Read the whole diff, both AGENTS.md versions and the v3 rules document, and issue #1435 with the owner's decision. No file under docs/milestones and no historical evidence record is changed; docs/cognitive-sdlc/README.md, a historical design page with a section on current operations, only gets a pointer. A line-by-line comparison of the old AGENTS.md with the new one plus ISSUES_STARTED_ON_V3.md found only reworded introductions, headings, one adjusted link and a sentence on the file's style missing, so no v3 rule is lost. On GitHub, #1305 to #1313 and #1352 are open, #1302 to #1304 and #1425 are closed, and v0.93.2 is still open; the list in AGENTS.md agrees with this. The PR is a draft and says not to merge before v0.93.2 has closed. The commands in AGENTS.md's process section are only for tools/csdlc, and close with --into is left to the owner. The external contributor section is unchanged. Earlier findings: AC1 in the PR body names 7e4af24d, as the script does; CONTRIBUTING.md, ACTIVE_BOOT_PATHS.md, docs/tooling/README.md, adl/tools/README.md and worktree_governance.md point to AGENTS.md; the review rules are in the v3 list; the rule on prepared-only issues names #1226; the limits on force, admin merge, credentials, bulk and other-repository actions apply to every issue under Credentials and accounts. Relative link targets of the changed Markdown files exist (own script, files only, not anchors). Ran adl/tools/test_cli_owner_command_guidance.sh: PASS. The copy is clean afterwards.",
+        "not_checked": "CI had not finished when I last looked: public-adl-coverage and public-adl-validation were pending, the other listed jobs passed. I did not build or run tools/csdlc, did not read the csdlc source at the pinned version, did not check heading anchors, did not run the other planned checks, and did not read the plan card itself, only the criteria in the PR body and the brief."
       }
     ],
     "reviewers": [
@@ -444,6 +450,14 @@
         "seconds": 204,
         "tokens": 104186,
         "tool_seconds": 111
+      },
+      {
+        "perspective": "policy",
+        "reviewer": "Claude Code csdlc-reviewer (policy)",
+        "model": "claude-opus-5-6",
+        "seconds": 230,
+        "tokens": 87556,
+        "tool_seconds": 165
       }
     ],
     "findings": [
@@ -622,7 +636,10 @@
       "#269 is hard to place: it has an old worktree on codex/269-release-qualification-policy-prep with uncommitted prepared cards in .csdlc/prepared/issues/269. The stop-and-ask rule names only .csdlc/issues, and the prepared-only rule speaks of issues without a worktree, so neither fits exactly. An agent most likely starts it with tools/csdlc, on another branch and folder, so nothing is overwritten, but it can miss the earlier preparation.",
       "The choice of process is only text. In the source that was read, tools/csdlc start does not look for v3 cards, so a mistaken start on #1305 or #1352 would make a second branch and public cards. For #84, the agent has to look through git worktree list itself; AGENTS.md does not say so.",
       "docs/tooling/ISSUE_BOUND_GOAL_TERMINAL_STATE_POLICY.md and docs/templates/prompts/README.md describe v3-era goals and cards without the pointer. AGENTS.md overrides them by naming goals and card editor skills as v3.",
-      "v0.93.2 is still open (#1305 to #1313), and only text stops an early merge. deliver must wait until it has closed."
+      "v0.93.2 is still open (#1305 to #1313), and only text stops an early merge. deliver must wait until it has closed.",
+      "v0.93.2 is still open (#1305 to #1313). Nothing in the change enforces the merge limit, so deliver must wait for the owner's milestone close. Look at the list of v3 issues once more then.",
+      "Backlog issue #84 is open, was started on the older C-SDLC (cards of August 2026 in a bound worktree, schema csdlc.issue.index.v1) and is not on the list. The stop-and-ask rule catches it if the agent looks through the worktrees, but the owner could decide its process in advance.",
+      "Some older pages without a pointer still name native v3 as current, for example docs/tooling/C_SDLC_V2_ISSUE_CREATION_AND_BINDING_RUNBOOK.md, docs/csdlc-v3/INTENT_COMMANDS.md and docs/templates/prompts/README.md. They are v2 or v3 pages, or link to pages that correct the reader, so this can wait."
     ]
   },
   "sor": {
