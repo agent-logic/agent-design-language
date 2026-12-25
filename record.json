@@ -386,6 +386,12 @@
         "outcome": "block",
         "evidence": "Read the whole change, the old AGENTS.md, and the source of csdlc at 7e4af24 (start, branch and worktree lookup, deliver, close). Compared the old AGENTS.md line by line with the new file plus ISSUES_STARTED_ON_V3.md: only introductions and headings differ, so no v3 rule is lost. Placed the open issues of the repository against the rule, and looked read-only at the v3 state on this machine: #1304 and #1352 are bound on v3 and listed; #1305 to #1313 are listed; #84 is not listed but has v3 cards in its worktree, so the stop-and-ask rule catches it; #251, #269 and #1434 have no v3 cards and go to tools/csdlc; #1226 has v3 cards only in Git metadata and is not caught. State of the two is separate by design: v4 uses refs/csdlc/N, branches csdlc/N-* and .git/csdlc-tool, v3 uses .git/csdlc-v3/local, .csdlc/issues and codex/ branches, and start refuses a folder that already exists. Searched the other current guides for v3 instructions. Read the saved plan on GitHub. gh pr checks: all listed checks pass.",
         "not_checked": "I did not run tools/csdlc, build it, or run any test or v3 command. I did not read the source of v3, so that v3 doctor, bind and clean ignore the worktrees, branches and refs of csdlc is inferred from where each keeps its state. I did not check whether v3 binds to a hash of AGENTS.md. Milestone documents, the skills on the owner's computer and the behaviour of CI on ready_for_review were not examined beyond the trigger."
+      },
+      {
+        "perspective": "policy",
+        "outcome": "block",
+        "evidence": "Read the whole diff, the old and new AGENTS.md, issue 1435, PR 1436 and its public cards. The owner's decision is kept: the issue text records the order, the PR is an open draft while v0.93.2 has 10 open issues (1304 to 1313), and AGENTS.md keeps those and 1352 on v3 and sends the rest to tools/csdlc. GitHub shows 1302, 1303 and 1425 closed, so leaving them off the list is right. git diff --name-only shows 16 files, exactly the planned ones, none under docs/milestones, docs/archives or the historical v3 notices. A line comparison of the old AGENTS.md with the new one plus ISSUES_STARTED_ON_V3.md found only headings, introductions, reworded applicability and one adjusted link missing, no rule. The owner's later addition, milestone closeout, is described as owner-only, and v0.93.2 is said to end on v3. gh pr checks: all 9 pass. The block is for two things: git grep shows that the pinned commit is not the one that AC1 names, and that a current guide changed here still calls v3 the sole ordinary entrypoint.",
+        "not_checked": "Did not build or run tools/csdlc, run any repository test or Cargo, or test its statements about csdlc behaviour, sandboxes or Codex. Did not review the 35 csdlc commits between the two versions. Did not read every untouched guide in full, or the v0.93.3 and later milestone plans. Did not check the skills on the owner's computer. The owner's decision was checked in the issue, the cards and local notes, not with the owner."
       }
     ],
     "reviewers": [
@@ -412,6 +418,14 @@
         "seconds": 195,
         "tokens": 126937,
         "tool_seconds": 78
+      },
+      {
+        "perspective": "policy",
+        "reviewer": "Claude Code csdlc-reviewer (policy)",
+        "model": "claude-opus-5-6",
+        "seconds": 237,
+        "tokens": 107391,
+        "tool_seconds": 152
       }
     ],
     "findings": [
@@ -477,6 +491,27 @@
         "location": "AGENTS.md:33",
         "perspective": "adversarial",
         "summary": "The stop-and-ask rule looks only for v3 cards in a worktree, but v3 keeps the cards of a prepared issue that is not bound yet in .git/csdlc-v3/local/issues/N. Open issue #1226 is in that state (phase ready, no worktree, not on the list), so an agent starts it on csdlc without noticing the v3 record. Nothing is overwritten, but two records for one issue remain. Name that folder in the rule too, or say that an issue that was only prepared on v3 uses tools/csdlc."
+      },
+      {
+        "id": "policy-1",
+        "severity": "medium",
+        "location": "tools/csdlc:5",
+        "perspective": "policy",
+        "summary": "AC1 says that tools/csdlc builds version 93b702d3e37239024a7e602a0fcc6601ef435542, but the script pins 7e4af24dc5ddde7b2576b0c73840a481e6198832. The newer pin is what the issue asks for, because it has the milestone closeout, and the build check already looks for it. The criterion in the plan and in the PR body was not updated, so it is false as worded and cannot truthfully be recorded as met. Correct AC1 in the plan and the PR body; the script itself needs no change for this."
+      },
+      {
+        "id": "policy-2",
+        "severity": "medium",
+        "location": "docs/tooling/README.md:34",
+        "perspective": "policy",
+        "summary": "This guide, changed here, still points to the current boot paths as 'including the sole ordinary native v3 lifecycle entrypoint'. The linked docs/tooling/ACTIVE_BOOT_PATHS.md:22-24, not changed here, says that native C-SDLC v3 is the only ordinary lifecycle path. That contradicts the owner's decision and the new entry at line 136 of the same README, and misses AC4. Limit both to issues that finish on v3 and point to AGENTS.md, keeping any wording that a contract test needs."
+      },
+      {
+        "id": "policy-3",
+        "severity": "low",
+        "location": "CONTRIBUTING.md:64",
+        "perspective": "policy",
+        "summary": "The section for maintainers and managed agents still sends all internal issue delivery to the native workflow, an issue-bound goal and the six native cards. The excluded scope is the workflow of external contributors, not this section. Its links lead to pages that correct the reader, so a short pointer is enough."
       }
     ],
     "resolutions": null,
@@ -490,7 +525,10 @@
       "Not a security matter, but seen on the way: AC1 and the PR body name csdlc version 93b702d3, while tools/csdlc pins the later 7e4af24d. The correctness or policy reviewer should confirm that this is intended and recorded.",
       "The body of PR 1436 carries a claude.ai project thread link and a requester name that this change's text does not produce. It is publicly readable; the owner may want to remove it.",
       "The list in AGENTS.md is a snapshot. #1304 to #1313 are still open, and v3 stays in use on main until the merge, so the list has to be compared with the v3 state again right before it. Nothing in the tool enforces the limit that v0.93.2 closes first.",
-      "tools/csdlc start has no guard against an issue on v3. Run by mistake for #1304 or #1352, it would make a second branch, worktree and record beside the v3 ones. Only the text prevents that."
+      "tools/csdlc start has no guard against an issue on v3. Run by mistake for #1304 or #1352, it would make a second branch, worktree and record beside the v3 ones. Only the text prevents that.",
+      "Nothing in the change enforces the owner's condition. The PR must stay unmerged until v0.93.2 has closed, and the list of v3 issues has to be checked again then.",
+      "Open issue 84 is not on the v3 list, but a local worktree holds v3 cards for it. AGENTS.md then says to stop and ask the owner, so the owner will have to decide.",
+      "Other untouched guides, such as docs/tooling/card-lifecycle.md, worktree_governance.md and structured-prompt-contracts.md, still describe v3 as current. AGENTS.md overrides them only for a reader who starts there."
     ]
   },
   "sor": {
