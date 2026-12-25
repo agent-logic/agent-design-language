@@ -1,3 +1,9 @@
+> **1305 finalized engineering text:** use the [publication packet](PUBLICATION_FINALIZATION_1305.md)
+> and [exact source/artifact manifest](evidence/1305-publication-manifest.json).
+> This finalizes the text and references only; no tag or release has been created,
+> no milestone closure is claimed, and CodeFriend is not qualified or launched.
+> 1304 is accepted through merged PR1441; 1306/1307 remain separate gates.
+
 # Current ADL engineering closeout — December 24, 2026
 
 The [approved scope amendment](SCOPE_AMENDMENT_v0.93.2.md) supersedes the
