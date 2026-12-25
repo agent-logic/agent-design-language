@@ -25,7 +25,7 @@ This file is the repository-local operating contract for coding agents working i
 Look at the issue first. It uses one of two processes, and never both.
 
 - **Issues that were started on C-SDLC v3 finish on v3.** When this section was written, the
-  open ones were #1302 to #1313, #1352 and #1425. Follow
+  open ones were #1304 to #1313, which end v0.93.2, and #1352. Follow
   [the rules for them](docs/csdlc-v3/ISSUES_STARTED_ON_V3.md).
 - **Every other issue uses `tools/csdlc`** (C-SDLC v4), as described below. This includes old
   issues that nobody has started, and the issues of v0.93.3 and later milestones.
@@ -84,6 +84,8 @@ tools/csdlc review --cards DIR/progress.json --into DIR/reviewers
 tools/csdlc review correctness --from DIR/reviewers/correctness/answer.json --reviewer 'NAME' --model 'MODEL'
 # Merge, and record the outcome.
 tools/csdlc deliver --cards DIR/outcome.json
+# Look at what a milestone did, and what is still in the way of its end.
+tools/csdlc close 'v0.93.3'
 ```
 
 The words in capitals are yours to fill in. Give your own name and model each time you run
@@ -136,6 +138,11 @@ committed.
 - To go on with an issue that was last worked on elsewhere, run
   `tools/csdlc start 7 --take-over`. If csdlc refuses cards with a field that it does not
   know, merge `origin/main` into the branch, which brings the newer version.
+- `tools/csdlc close 'TITLE'` only looks at a milestone. With `--into DIR/report.md`, it also
+  writes its report to that new file and closes the milestone, so use that only when the owner
+  asks for it. It refuses while an issue or a pull request of the milestone is open, or while CI
+  on main fails or still runs. It makes no tag, release or deployment, and does not check the
+  milestone's own checklist, which still holds. v0.93.2 ends on v3, with #1312.
 - Ask the owner before a release, before a change to who has access, and when the reviewers
   disagree. A decision that is known at the start belongs in the SIP card.
 

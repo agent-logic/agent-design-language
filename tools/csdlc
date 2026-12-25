@@ -3,7 +3,7 @@
 # AGENTS.md. Everyone here uses the version below. The first run builds it into the
 # Git folder, which all worktrees share. To use a newer one, change the commit.
 set -eu
-commit=93b702d3e37239024a7e602a0fcc6601ef435542
+commit=7e4af24dc5ddde7b2576b0c73840a481e6198832
 # Variables that would make `cd` and `git` look in another place.
 unset CDPATH GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE
 
