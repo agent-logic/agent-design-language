@@ -1,0 +1,80 @@
+{
+  "schema": "adl.v0932.engineering_publication_manifest.v1",
+  "issue": 1305,
+  "milestone": "v0.93.2",
+  "scope": "ADL engineering closeout; product work remains with owner repositories",
+  "source": {
+    "engineering_revision": "1dd652deec47b60fed459d192898181eb99f298b",
+    "documentation_revision": "1b52c435499323a908541f01ee4585726df4584c",
+    "accepted_merge": "1e372a064d53f74afa70b92baec6707c0be166f4"
+  },
+  "producer": {
+    "repository": "agent-logic/agent-design-language",
+    "workflow": "ci",
+    "run": 51705701337,
+    "attempt": 1,
+    "head": "1b52c435499323a908541f01ee4585726df4584c",
+    "conclusion": "success",
+    "url": "https://github.com/agent-logic/agent-design-language/actions/runs/51705701337"
+  },
+  "artifacts": [
+    {
+      "id": 17817700382,
+      "name": "public-adl-coverage-51705701337-1",
+      "bytes": 119138,
+      "sha256": "ea638513dc54429336d3a184b74009297f41a69cedd23ea3e4009e2770e38378",
+      "url": "https://github.com/agent-logic/agent-design-language/actions/runs/51705701337/artifacts/17817700382",
+      "expires_at": "2027-01-01T02:05:01Z",
+      "role": "engineering CI evidence, not published release asset"
+    },
+    {
+      "id": 17817296947,
+      "name": "transpiler-demo-ubuntu-latest",
+      "bytes": 1769483,
+      "sha256": "6217b697a8fab4bdf2a1a7041e815188c304734f8a8f75e7fb86cd4ab43c0f38",
+      "url": "https://github.com/agent-logic/agent-design-language/actions/runs/51705701337/artifacts/17817296947",
+      "expires_at": "2027-03-25T01:58:43Z",
+      "role": "engineering CI evidence, not published release asset"
+    },
+    {
+      "id": 17816821999,
+      "name": "transpiler-demo-macos-15",
+      "bytes": 284098,
+      "sha256": "793d27b6a7f1aea82d401b2f70ec4c5a970bf61211e4c244d7df6d59fb35a892",
+      "url": "https://github.com/agent-logic/agent-design-language/actions/runs/51705701337/artifacts/17816821999",
+      "expires_at": "2027-03-25T01:58:43Z",
+      "role": "engineering CI evidence, not published release asset"
+    },
+    {
+      "id": 17815949607,
+      "name": "public-adl-qualification-51705701337-1",
+      "bytes": 181418,
+      "sha256": "26b202d0aa5352c586a8ce4a3506565b429a1a79a2550a8d9232df8a7cfbf9e5",
+      "url": "https://github.com/agent-logic/agent-design-language/actions/runs/51705701337/artifacts/17815949607",
+      "expires_at": "2027-01-01T02:05:21Z",
+      "role": "engineering CI evidence, not published release asset"
+    }
+  ],
+  "scenario_counts": {
+    "source_revision": "1dd652deec47b60fed459d192898181eb99f298b",
+    "public_packages": 5,
+    "consumer_cases": 8,
+    "uts_fixtures": 21,
+    "canonical_cases": 23,
+    "sandbox_negatives": 5,
+    "scope": "1303 accepted public-source proof; no product or managed service acceptance"
+  },
+  "external_review": {
+    "status": "deferred",
+    "owner": "Daniel",
+    "reconsider_in": "v0.93.3",
+    "internal_replacement": false
+  },
+  "product_qualified": false,
+  "product_launched": false,
+  "release_approved": false,
+  "release_published": false,
+  "tag_created": false,
+  "milestone_closed": false,
+  "destination_issue_mapping": "pending; original CodeFriend92/172/291 acceptance preserved in CARRYOVER_v0.93.2.md"
+}

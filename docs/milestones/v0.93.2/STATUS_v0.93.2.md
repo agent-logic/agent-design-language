@@ -1,3 +1,8 @@
+> **1305 checkpoint:** 1304 is merged and closed through PR1441, merge
+> `1e372a064d53f74afa70b92baec6707c0be166f4`. The [1305 publication packet](PUBLICATION_FINALIZATION_1305.md)
+> finalizes engineering release text and evidence references; its publication,
+> independent review and CI remain separate delivery gates. No release or tag.
+
 # Current ADL engineering closeout — December 24, 2026
 
 The [approved scope amendment](SCOPE_AMENDMENT_v0.93.2.md) supersedes the
