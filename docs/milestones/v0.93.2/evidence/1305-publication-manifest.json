@@ -15,7 +15,14 @@
     "attempt": 1,
     "head": "1b52c435499323a908541f01ee4585726df4584c",
     "conclusion": "success",
-    "url": "https://github.com/agent-logic/agent-design-language/actions/runs/51705701337"
+    "url": "https://github.com/agent-logic/agent-design-language/actions/runs/51705701337",
+    "tested_revision": "4750f0eb54760e2cc40928508b137c5eaa16d823",
+    "tested_tree": "296d1b0d645ba9ac29e3c34994f2dea04e51d34a",
+    "tested_parents": [
+      "afc1f7e4868f4e0e3cd1cd8ae0bcfce73ed3a07b",
+      "1b52c435499323a908541f01ee4585726df4584c"
+    ],
+    "accepted_merge_same_tree": true
   },
   "artifacts": [
     {

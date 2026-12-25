@@ -10,7 +10,12 @@ is merged at `1e372a064d53f74afa70b92baec6707c0be166f4`; its reviewed head is
 `1b52c435499323a908541f01ee4585726df4584c`.
 
 The [producer run](https://github.com/agent-logic/agent-design-language/actions/runs/51705701337)
-executed all eight jobs successfully on that head. Artifact digests are from
+executed all eight jobs successfully for that PR head. The qualification report
+records actual checkout `4750f0eb54760e2cc40928508b137c5eaa16d823`, a
+GitHub synthetic merge of base `afc1f7e4868f4e0e3cd1cd8ae0bcfce73ed3a07b`
+and reviewed head `1b52c435499323a908541f01ee4585726df4584c`. Its tree
+`296d1b0d645ba9ac29e3c34994f2dea04e51d34a` equals the accepted merge
+tree; producer PR identity and actual checkout are kept distinct. Artifact digests are from
 that authenticated producer, not a reconstruction or a newer mutable build.
 The four original archives are retained and verified outside the public source;
 no private custody paths, credentials or transcripts are published here. GitHub

@@ -33,6 +33,10 @@ def check(data):
             and producer['run'] == 51705701337, 'producer')
     require(producer['head'] == data['source']['documentation_revision']
             == '1b52c435499323a908541f01ee4585726df4584c', 'producer attribution')
+    require(producer['tested_revision'] == '4750f0eb54760e2cc40928508b137c5eaa16d823'
+            and producer['tested_tree'] == '296d1b0d645ba9ac29e3c34994f2dea04e51d34a'
+            and producer['tested_parents'] == ['afc1f7e4868f4e0e3cd1cd8ae0bcfce73ed3a07b', producer['head']]
+            and producer['accepted_merge_same_tree'] is True, 'tested comparison')
     require(data['source']['accepted_merge'] == '1e372a064d53f74afa70b92baec6707c0be166f4', 'predecessor merge')
     require(data['source']['engineering_revision'] == data['scenario_counts']['source_revision']
             == '1dd652deec47b60fed459d192898181eb99f298b', 'scenario source')
@@ -86,7 +90,8 @@ def main():
                      lambda d: d.update(release_published=True),
                      lambda d: d['external_review'].update(status='passed'),
                      lambda d: d['scenario_counts'].update(consumer_cases=7),
-                     lambda d: d.update(scope='/Users/private/source')]
+                     lambda d: d.update(scope='/Users/private/source'),
+                     lambda d: d['producer'].update(tested_revision='0' * 40)]
         for mutate in mutations:
             candidate = copy.deepcopy(data)
             mutate(candidate)
