@@ -648,10 +648,78 @@
   },
   "sor": {
     "summary": "New issues use csdlc through tools/csdlc, and the issues that were started on C-SDLC v3 finish there. AGENTS.md decides it at the top, and the guides point to the right one. The version here can also close a milestone",
-    "acceptance_results": null,
-    "delivery": null,
-    "actual_cost": null,
-    "decisions_asked": null,
+    "acceptance_results": [
+      {
+        "criterion": "AC1",
+        "met": true,
+        "proof": "Passed: build, and four reviews"
+      },
+      {
+        "criterion": "AC2",
+        "met": true,
+        "proof": "Passed: split, and four reviews"
+      },
+      {
+        "criterion": "AC3",
+        "met": true,
+        "proof": "Passed: guidance, and four reviews"
+      },
+      {
+        "criterion": "AC4",
+        "met": true,
+        "proof": "Passed: links, and four reviews"
+      },
+      {
+        "criterion": "AC5",
+        "met": true,
+        "proof": "Passed: ci, and four reviews"
+      }
+    ],
+    "delivery": {
+      "pull_request": "https://github.com/agent-logic/agent-design-language/pull/1436",
+      "merge_commit": "8143b39e133bcca199c53cbb135bcab8e16ce5de",
+      "ci": "passed",
+      "issue_state": "closed"
+    },
+    "actual_cost": {
+      "elapsed_seconds": 123561,
+      "active_seconds": {
+        "unknown": "Agents do not report it yet"
+      },
+      "work_tokens": 1722414,
+      "review_tokens": 1331262,
+      "ci_wait_seconds": 208,
+      "commands": 30,
+      "failures": 1,
+      "phases": [
+        {
+          "phase": "writing",
+          "seconds": 26733,
+          "work_tokens": 707462
+        },
+        {
+          "phase": "reviews",
+          "seconds": 2039,
+          "work_tokens": 186302
+        },
+        {
+          "phase": "fixes",
+          "seconds": 80,
+          "work_tokens": 4781
+        },
+        {
+          "phase": "delivery",
+          "seconds": 94709,
+          "work_tokens": 823869
+        }
+      ],
+      "forecasts": {
+        "unknown": "`start` showed none here between the plan and the first check"
+      }
+    },
+    "decisions_asked": {
+      "none": true
+    },
     "follow_ups": [
       "Issue 1443: minor findings of the reviews"
     ],
