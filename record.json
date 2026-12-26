@@ -222,9 +222,25 @@
     ]
   },
   "srp": {
-    "commit": null,
-    "verdicts": null,
-    "reviewers": null,
+    "commit": "604beb05206192eb66aa31527db6313c5bc59fac",
+    "verdicts": [
+      {
+        "perspective": "correctness",
+        "outcome": "pass",
+        "evidence": "Read the full diff (7 files, all in scope; git diff --check clean). Resolved every CodeFriend link in the seven documents with the GitHub API: both repository links and all 22 codefriend-archive file/folder links exist at the given ref (21 at e93a457, 1 on main). e93a457 does not exist in the new codefriend, so the old links would have failed. The remaining links to agent-logic/codefriend in the seven documents are the map row and the current-product link in docs/codefriend/README.md, both correct (AC1). agent-logic/codefriend-lite now resolves to agent-logic/codefriend, whose description and readme are the CodeFriend Lite product; codefriend-archive has the earlier CLI, agent and server. Issues 92, 172 and 291 exist in codefriend-archive with the titles in the carryover register. A comment in the archive at 2026-12-26T04:37:35Z (20:37 Pacific on December 25) says the rename is about to happen, which fits 'evening of December 25'. Finding adversarial-1 is fixed: the rule now goes by 'before the rename' and covers all records of milestones up to v0.93.2 whatever their date, so it covers 1309-owner-handoff.json; #92 and #120 are the intended issues in the archive and unrelated ones in the new repository. CI when last read: 4 checks passed, public-adl-validation and public-adl-coverage pending.",
+        "not_checked": "Did not run tests or Cargo builds. Did not see the final result of public-adl-validation and public-adl-coverage, which were pending. Did not confirm the exact minute of the rename; no rename event was looked up. Did not check non-CodeFriend links, artifact 11804671827, or every older record that uses the old name."
+      }
+    ],
+    "reviewers": [
+      {
+        "perspective": "correctness",
+        "reviewer": "Claude Code csdlc-reviewer (correctness, round 2)",
+        "model": "claude-opus-5-6",
+        "seconds": 224,
+        "tokens": 63693,
+        "tool_seconds": 167
+      }
+    ],
     "findings": [
       {
         "id": "adversarial-1",
@@ -240,8 +256,12 @@
         "fixed_in": "604beb05206192eb66aa31527db6313c5bc59fac"
       }
     ],
-    "disagreements": null,
-    "remaining_risk": null
+    "disagreements": {
+      "none": true
+    },
+    "remaining_risk": [
+      "Files outside the scope still use the old name for the earlier repository, for example docs/repository-split/DOCUMENTATION_DELIVERY_1269.md:27 (PR #117), docs/codefriend/RUST_PARSER_BOUNDS.md:7 and adl/tools/skills/docs/OPERATIONAL_SKILLS_GUIDE.md:17. The rule in docs/REPOSITORIES.md covers them, but a reader who opens such a link directly does not see the rule."
+    ]
   },
   "sor": {
     "summary": null,
