@@ -10,7 +10,7 @@
 
 The ADL launcher and dispatch workflow are retired by #1223. The commands below
 are historical migration context and must not be run from this repository.
-Standalone [CodeFriend configuration](https://github.com/agent-logic/codefriend/blob/main/deployment/workflows/aws-codefriend-build.v1.json)
+Standalone [CodeFriend configuration](https://github.com/agent-logic/codefriend-archive/blob/main/deployment/workflows/aws-codefriend-build.v1.json)
 records the disabled successor route. Its [infrastructure helper package](https://github.com/agent-logic/agent-logic-infrastructure/tree/main/tools/codefriend-build)
 is a separate source dependency. Neither migration nor source packaging activates
 a cloud build; successor activation requires a separate decision.
