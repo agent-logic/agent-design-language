@@ -234,7 +234,12 @@
         "summary": "The rule covers only records 'from before December 25, 2026', but records written on December 25 before the rename use the old name too. docs/milestones/v0.93.2/evidence/1309-owner-handoff.json was added that day (f5640d3) and links to agent-logic/codefriend/issues/92 and /120. Those now open unrelated issues in the new repository without an error, and the rule does not send the reader to the archive. Include that day, for example 'up to and including December 25, 2026', or name the rename instead of the date."
       }
     ],
-    "resolutions": null,
+    "resolutions": [
+      {
+        "finding": "adversarial-1",
+        "fixed_in": "604beb05206192eb66aa31527db6313c5bc59fac"
+      }
+    ],
     "disagreements": null,
     "remaining_risk": null
   },
