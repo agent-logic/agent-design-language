@@ -224,6 +224,12 @@
         "outcome": "block",
         "evidence": "Read the diff and the three documents. gh api: agent-logic/codefriend-lite resolves to agent-logic/codefriend, and codefriend-archive exists; all 19 pinned file links in docs/codefriend/README.md resolve in codefriend-archive. Issue numbers collide: codefriend #45, #46, #92 and #120 now exist as different items from codefriend-archive #45, #46, #92 and #120; #172 and #291 are 404 in codefriend. git log: commit f5640d3 (2026-12-25 12:31 -0800) added docs/milestones/v0.93.2/evidence/1309-owner-handoff.json with 19 lines that use the old name, including issues/92 and issues/120. codefriend-archive was last updated 2026-12-26T04:37:56Z, which is 20:37 -0800 on December 25. That fits a rename in the evening, but I could not read the rename time itself. gh pr checks: adl-path-policy passed, adl-coverage and adl-tooling-contracts were pending, the other three were skipped.",
         "not_checked": "Did not run Cargo or any local test, did not wait for the pending CI jobs, did not find the exact rename time, and did not open every old link in the milestone records. Did not check the other repositories' own documents or the code that names agent-logic/codefriend beyond listing it."
+      },
+      {
+        "perspective": "policy",
+        "outcome": "pass",
+        "evidence": "Ran git diff (--stat, --raw and full) for the range: only adl/README.md, docs/REPOSITORIES.md and docs/codefriend/README.md change, exactly the files in scope; no milestone, ADR, evidence or code file. In docs/codefriend/README.md, the text from line 5 on equals the old text with only the repository name replaced, so the pinned commit and paths are unchanged. git grep found no tracked file that holds the old SHA-256 or Git blob id of the three documents. All 19 rewritten links resolve in codefriend-archive at e93a457a through gh api. gh repo view shows that both names exist, and codefriend-lite redirects to codefriend. The carryover section still names #92/#172/#291 and says that acceptance is pending; CARRYOVER_v0.93.2.md is unchanged. The change adds no private detail beyond repository names and the rename date.",
+        "not_checked": "Ran no tests or builds. At my look, the CI jobs adl-coverage and adl-tooling-contracts were still pending; adl-path-policy had passed. Did not open the links inside older records one by one, and did not look for records that pin these documents by something other than SHA-256 or blob id."
       }
     ],
     "reviewers": [
@@ -250,6 +256,14 @@
         "seconds": 186,
         "tokens": 52666,
         "tool_seconds": 132
+      },
+      {
+        "perspective": "policy",
+        "reviewer": "Claude Code csdlc-reviewer (policy)",
+        "model": "claude-opus-5-6",
+        "seconds": 95,
+        "tokens": 42373,
+        "tool_seconds": 65
       }
     ],
     "findings": [
@@ -272,7 +286,9 @@
       "adl/src/cli/codefriend_owner.rs:60 (code, out of scope) accepts only builder_context GITHUB_REPOSITORY 'agent-logic/codefriend', a name that now belongs to the replacement product, while adl/README.md:40 says product builds belong to codefriend-archive. A new build from the archive would presumably record the new name and be refused, and a build from the current codefriend would pass this one check. The external archive SHA-256 and candidate pins still select what runs, so this is not an authority bypass; a follow-up should decide which repository the check means.",
       "The rule sits under 'v0.93.2 carryover' in docs/REPOSITORIES.md, and the old records do not point to it. A reader who follows an old #92 link gets a plausible wrong issue and no hint. A heading of its own would be easier to find.",
       "Current documents outside the three in scope still send readers to old code by the old name: adl/tools/README.md:9, adl/tools/skills/docs/OPERATIONAL_SKILLS_GUIDE.md:17, tools/codefriend_host/README.md:1, tools/codefriend_host/ci/README.md:1 and docs/tooling/AWS_CODEFRIEND_BUILD_LANE.md:13. Their targets fail in codefriend and exist in codefriend-archive. This needs a follow-up issue.",
-      "Code still names agent-logic/codefriend as the owner of the earlier product, for example adl/src/cli/codefriend_owner.rs:60. Code is out of scope here; I did not check the effect of the rename on it."
+      "Code still names agent-logic/codefriend as the owner of the earlier product, for example adl/src/cli/codefriend_owner.rs:60. Code is out of scope here; I did not check the effect of the rename on it.",
+      "Outside the three documents in scope, adl/tools/README.md:9 and adl/tools/skills/docs/OPERATIONAL_SKILLS_GUIDE.md:17 still link to old CodeFriend code by the name codefriend. They read as current guidance, not as records, so a follow-up should point them at codefriend-archive.",
+      "adl/src/cli/codefriend_owner.rs:60 compares GITHUB_REPOSITORY with agent-logic/codefriend, which now names the other product. Code is out of scope here; its owner should decide whether that is still right."
     ]
   },
   "sor": {
