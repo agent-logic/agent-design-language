@@ -1,5 +1,9 @@
 # Worktree Governance
 
+> **Which process:** the C-SDLC v3 commands and rules on this page are only for the issues that were
+> started on v3 and finish there. Every other issue uses `tools/csdlc`.
+> [AGENTS.md](../../AGENTS.md#which-process-an-issue-uses) says which issue uses which.
+
 This policy separates issue-worktree closeout from reclaiming build output.
 Directory location, a familiar name, or a cleanup helper's recommendation alone
 never authorizes deletion. Preserve active work, unpublished changes, lifecycle

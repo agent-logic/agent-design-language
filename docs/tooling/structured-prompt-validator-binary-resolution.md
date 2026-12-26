@@ -1,5 +1,9 @@
 # Structured Prompt Validation Boundary
 
+> **Which process:** the C-SDLC v3 commands and rules on this page are only for the issues that were
+> started on v3 and finish there. Every other issue uses `tools/csdlc`.
+> [AGENTS.md](../../AGENTS.md#which-process-an-issue-uses) says which issue uses which.
+
 `adl/tools/validate_structured_prompt.sh` and the former
 `adl-validate-structured-prompt` binary are deleted v1-era surfaces. They must
 not be used by current bootstrap, review, or publication flows, and the wrapper

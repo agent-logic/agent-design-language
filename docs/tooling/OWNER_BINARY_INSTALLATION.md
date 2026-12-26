@@ -1,5 +1,9 @@
 # ADL owner binary installation
 
+> **Which process:** the C-SDLC v3 commands and rules on this page are only for the issues that were
+> started on v3 and finish there. Every other issue uses `tools/csdlc`.
+> [AGENTS.md](../../AGENTS.md#which-process-an-issue-uses) says which issue uses which.
+
 ADL operational owner binaries are generated tools. They are not committed to
 Git, and Cargo `target/` directories are disposable build/cache output rather
 than operational authority.

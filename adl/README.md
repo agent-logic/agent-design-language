@@ -39,7 +39,8 @@ for its installation, qualification and operational instructions.
 [CodeFriend selector contract](src/cli/codefriend_owner.rs). Product source builds
 and product validation belong to [CodeFriend](https://github.com/agent-logic/codefriend).
 
-Issue and PR lifecycle work uses native C-SDLC v3 with its authenticated authority
+New issues use `tools/csdlc`, as [AGENTS.md](../AGENTS.md#which-process-an-issue-uses)
+describes. Issues that were started on C-SDLC v3 finish with its authenticated authority
 and repository binding. See [current authority](../docs/csdlc-v3/CURRENT_AUTHORITY.md)
 and [installed manual lookup](../docs/csdlc-v3/man/README.md).
 The removed `adl pr` and `adl tooling` routes are not fallbacks.

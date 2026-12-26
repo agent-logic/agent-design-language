@@ -1,4 +1,8 @@
-# Current C-SDLC authority
+# Current C-SDLC v3 authority
+
+This page covers the issues that were started on C-SDLC v3 and finish there. New issues use
+`tools/csdlc`, which needs none of the authority below. See
+[AGENTS.md](../../AGENTS.md#which-process-an-issue-uses).
 
 C-SDLC v3 ordinary authority comes from the authenticated installed owner package
 and its repository binding. The owner verifies package integrity and retained

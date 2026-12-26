@@ -7,6 +7,7 @@ cd "$repo_root"
 required_surfaces=(
   "AGENTS.md"
   "CONTRIBUTING.md"
+  "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md"
   "docs/default_workflow.md"
   "adl/tools/generate_active_command_reference_scan.py"
   "adl/tools/generate_tool_surface_registry.sh"
@@ -27,6 +28,7 @@ required_surfaces=(
 forbidden_guidance_surfaces=(
   "AGENTS.md"
   "CONTRIBUTING.md"
+  "docs/csdlc-v3/ISSUES_STARTED_ON_V3.md"
   "docs/default_workflow.md"
   "adl/src/cli/public_dispatch.rs"
   "adl/tools/editor_action.sh"
@@ -84,6 +86,7 @@ for pattern in "${forbidden_patterns[@]}"; do
 done
 
 required_patterns=(
+  "tools/csdlc start"
   ".adl/bin/native-v3/csdlc"
   "csdlc bind"
   "csdlc review"
@@ -96,4 +99,4 @@ for pattern in "${required_patterns[@]}"; do
   fi
 done
 
-echo "PASS: live CLI owner command guidance is aligned with current native C-SDLC v3 authority"
+echo "PASS: live CLI owner command guidance is aligned with csdlc and with native C-SDLC v3"
