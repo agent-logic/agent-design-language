@@ -37,7 +37,8 @@ for its installation, qualification and operational instructions.
 
 `adl codefriend` uses the separately qualified CodeFriend installation and the
 [CodeFriend selector contract](src/cli/codefriend_owner.rs). Product source builds
-and product validation belong to [CodeFriend](https://github.com/agent-logic/codefriend).
+and product validation belong to the earlier CodeFriend, now
+[codefriend-archive](https://github.com/agent-logic/codefriend-archive).
 
 New issues use `tools/csdlc`, as [AGENTS.md](../AGENTS.md#which-process-an-issue-uses)
 describes. Issues that were started on C-SDLC v3 finish with its authenticated authority
