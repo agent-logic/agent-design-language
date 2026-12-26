@@ -61,7 +61,11 @@
     ]
   },
   "spp": {
-    "risk": null,
+    "risk": {
+      "level": "small",
+      "kind_of_work": "documentation",
+      "reason": "Only documentation"
+    },
     "raised_risk": null,
     "steps": [
       {
@@ -84,9 +88,19 @@
       "docs/codefriend/README.md",
       "adl/README.md"
     ],
-    "workers": null,
+    "workers": [
+      {
+        "part": "Implementation",
+        "agent": "Claude Code",
+        "model": "claude-opus-5-6"
+      }
+    ],
     "progress": null,
-    "changed_files": null,
+    "changed_files": [
+      "adl/README.md",
+      "docs/REPOSITORIES.md",
+      "docs/codefriend/README.md"
+    ],
     "departures": null
   },
   "vpp": {
@@ -155,7 +169,29 @@
         "why_safe": "Only documents change, and CI decides what else to run"
       }
     ],
-    "results": null
+    "results": [
+      {
+        "check": "links",
+        "commit": "fb528fd43d7302343fdedb3d4cc87401007d505d",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "map",
+        "commit": "fb528fd43d7302343fdedb3d4cc87401007d505d",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "scope",
+        "commit": "fb528fd43d7302343fdedb3d4cc87401007d505d",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      }
+    ]
   },
   "srp": {
     "commit": null,
