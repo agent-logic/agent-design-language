@@ -1,0 +1,58 @@
+{
+  "schema": "csdlc.record.v1",
+  "sip": {
+    "issue": {
+      "repository": "agent-logic/agent-design-language",
+      "number": 1452,
+      "title": "Point CodeFriend links at the renamed repositories",
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1452"
+    },
+    "goal": null,
+    "required_outcome": null,
+    "scope": null,
+    "constraints": null,
+    "decisions_for_person": null
+  },
+  "stp": {
+    "deliverables": null,
+    "acceptance_criteria": null,
+    "approach": null,
+    "dependencies": null,
+    "tools_and_permissions": null,
+    "risks": null
+  },
+  "spp": {
+    "risk": null,
+    "raised_risk": null,
+    "steps": null,
+    "planned_files": null,
+    "workers": null,
+    "progress": null,
+    "changed_files": null,
+    "departures": null
+  },
+  "vpp": {
+    "checks": null,
+    "review_questions": null,
+    "left_out": null,
+    "results": null
+  },
+  "srp": {
+    "commit": null,
+    "verdicts": null,
+    "reviewers": null,
+    "findings": null,
+    "resolutions": null,
+    "disagreements": null,
+    "remaining_risk": null
+  },
+  "sor": {
+    "summary": null,
+    "acceptance_results": null,
+    "delivery": null,
+    "actual_cost": null,
+    "decisions_asked": null,
+    "follow_ups": null,
+    "lesson": null
+  }
+}
