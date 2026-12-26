@@ -623,6 +623,10 @@
       {
         "finding": "security-2",
         "fixed_in": "fbd6ea39dc34d7bf9b583da829f9930623a2001f"
+      },
+      {
+        "finding": "security-3",
+        "no_change_because": "It can wait, and issue 1443 has it. AGENTS.md already says to keep private details out of the answers"
       }
     ],
     "disagreements": {
@@ -643,12 +647,14 @@
     ]
   },
   "sor": {
-    "summary": null,
+    "summary": "New issues use csdlc through tools/csdlc, and the issues that were started on C-SDLC v3 finish there. AGENTS.md decides it at the top, and the guides point to the right one. The version here can also close a milestone",
     "acceptance_results": null,
     "delivery": null,
     "actual_cost": null,
     "decisions_asked": null,
-    "follow_ups": null,
-    "lesson": null
+    "follow_ups": [
+      "Issue 1443: minor findings of the reviews"
+    ],
+    "lesson": "When a process changes, search all guides for the old one, not only those named in the plan"
   }
 }
