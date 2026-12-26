@@ -7,34 +7,154 @@
       "title": "Point CodeFriend links at the renamed repositories",
       "url": "https://github.com/agent-logic/agent-design-language/issues/1452"
     },
-    "goal": null,
-    "required_outcome": null,
-    "scope": null,
-    "constraints": null,
-    "decisions_for_person": null
+    "goal": "Lead readers to the right CodeFriend repository after the rename",
+    "required_outcome": "The current documents name codefriend and codefriend-archive correctly, and say how to read older links",
+    "scope": {
+      "included": [
+        "docs/REPOSITORIES.md",
+        "docs/codefriend/README.md",
+        "adl/README.md"
+      ],
+      "excluded": [
+        "Records of milestones, decisions and evidence",
+        "Code"
+      ]
+    },
+    "constraints": [
+      {
+        "text": "This repository is public, so no private detail beyond the names of the repositories is added",
+        "source": "AGENTS.md"
+      }
+    ],
+    "decisions_for_person": {
+      "none": true
+    }
   },
   "stp": {
-    "deliverables": null,
-    "acceptance_criteria": null,
-    "approach": null,
-    "dependencies": null,
-    "tools_and_permissions": null,
-    "risks": null
+    "deliverables": [
+      "docs/REPOSITORIES.md",
+      "docs/codefriend/README.md",
+      "adl/README.md"
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "text": "No link in the three documents leads to old CodeFriend code by the name codefriend"
+      },
+      {
+        "id": "AC2",
+        "text": "docs/REPOSITORIES.md lists both repositories and says how to read links in older records"
+      }
+    ],
+    "approach": "Replace the links in current documents, and add one explanation for the records instead of rewriting them",
+    "dependencies": [
+      "Both repositories have their new names"
+    ],
+    "tools_and_permissions": [
+      "git"
+    ],
+    "risks": [
+      {
+        "risk": "A record is changed",
+        "mitigation": "Only three current documents are touched"
+      }
+    ]
   },
   "spp": {
     "risk": null,
     "raised_risk": null,
-    "steps": null,
-    "planned_files": null,
+    "steps": [
+      {
+        "id": "S1",
+        "action": "Update the repository map",
+        "serves": [
+          "AC2"
+        ]
+      },
+      {
+        "id": "S2",
+        "action": "Update the links in the other two documents",
+        "serves": [
+          "AC1"
+        ]
+      }
+    ],
+    "planned_files": [
+      "docs/REPOSITORIES.md",
+      "docs/codefriend/README.md",
+      "adl/README.md"
+    ],
     "workers": null,
     "progress": null,
     "changed_files": null,
     "departures": null
   },
   "vpp": {
-    "checks": null,
-    "review_questions": null,
-    "left_out": null,
+    "checks": [
+      {
+        "id": "links",
+        "command": [
+          "sh",
+          "-c",
+          "set -e\n! grep -nE 'agent-logic/codefriend/(blob|tree|pull|issues)/' docs/REPOSITORIES.md docs/codefriend/README.md adl/README.md\n! grep -n 'codefriend/blob' adl/README.md\necho links are right"
+        ],
+        "proves": "Old code is linked under codefriend-archive",
+        "covers": [
+          "AC1"
+        ],
+        "perspective": "correctness",
+        "expect": "links are right"
+      },
+      {
+        "id": "map",
+        "command": [
+          "sh",
+          "-c",
+          "set -e\ngrep -q '^| .codefriend.(https://github.com/agent-logic/codefriend) ' docs/REPOSITORIES.md\ngrep -q '^| .codefriend-archive.(https://github.com/agent-logic/codefriend-archive) ' docs/REPOSITORIES.md\ngrep -q 'before December 25, 2026' docs/REPOSITORIES.md\necho map is right"
+        ],
+        "proves": "The map has both and the explanation",
+        "covers": [
+          "AC2"
+        ],
+        "perspective": "adversarial",
+        "expect": "map is right"
+      },
+      {
+        "id": "scope",
+        "command": [
+          "sh",
+          "-c",
+          "test -z \"$(git diff --name-only origin/main...HEAD | grep -vxE 'docs/REPOSITORIES.md|docs/codefriend/README.md|adl/README.md')\" && git diff --check origin/main...HEAD && echo only three documents"
+        ],
+        "proves": "No record or code changes",
+        "perspective": "policy",
+        "expect": "only three documents"
+      }
+    ],
+    "review_questions": [
+      {
+        "perspective": "correctness",
+        "question": "Does every changed link and sentence match the two repositories as they are now?"
+      },
+      {
+        "perspective": "security",
+        "question": "Does the text reveal anything private in this public repository?"
+      },
+      {
+        "perspective": "adversarial",
+        "question": "Can a reader of an older record still find the right repository?"
+      },
+      {
+        "perspective": "policy",
+        "question": "Are records of earlier work unchanged?"
+      }
+    ],
+    "left_out": [
+      {
+        "what": "The Rust tests on this Mac",
+        "why_safe": "Only documents change, and CI decides what else to run"
+      }
+    ],
     "results": null
   },
   "srp": {
