@@ -241,6 +241,12 @@
         "outcome": "pass",
         "evidence": "Read the full diff and docs/REPOSITORIES.md. adversarial-1 holds: the rule now covers everything written before the rename and all milestone records up to v0.93.2 whatever their date; f5640d3 (Dec 25, 12:31 Pacific) is covered. Queried GitHub: codefriend is the repository created Dec 18 (the codefriend-lite name redirects to it), codefriend-archive the one created in September. Archive issues 92, 120, 172, 291 are the ones the older records mean; in the new codefriend 92 and 120 are unrelated and 172 and 291 return 404. All 22 distinct archive file and folder links in the changed documents resolve through the API. A search of the seven documents finds the name agent-logic/codefriend only in the repository table, in the reading rule and as the current product in docs/codefriend/README.md, so none leads to old code. No older record found uses a codefriend-lite issue number, so the number rule is not ambiguous.",
         "not_checked": "Ran no test suites or Cargo. When I looked, one CI check had passed and five were pending; I did not wait for them. Did not open each older record, or test access as a reader without rights to the private repositories. Did not check the exact time of the rename."
+      },
+      {
+        "perspective": "policy",
+        "outcome": "pass",
+        "evidence": "Read the full diff: exactly the seven in-scope documents change, nothing under docs/milestones, docs/architecture, docs/reviews, docs/repository-split, evidence, code or adl/tools/skills. In docs/codefriend/README.md only the repository name in the pinned links and one sentence change; commit SHAs and paths are the same. Listed all CodeFriend links in the seven documents: the only two to agent-logic/codefriend describe the current product. The GitHub API shows codefriend-archive has commit e93a457 and all 21 distinct pinned paths, plus the build configuration on its default branch; the new codefriend does not have that commit. Earlier finding adversarial-1 holds: docs/REPOSITORIES.md:28-34 now goes by the rename rather than by a day before December 25, and names all v0.93.2 records whatever their date, which covers 1309-owner-handoff.json. No private detail was added to the public repository beyond repository names and the rename date.",
+        "not_checked": "No tests or Cargo builds run. When gh pr checks was read, adl-path-policy had passed and five CI checks were still pending. The exact hour of the rename was not verified. Older records that use the old name were searched, not each read."
       }
     ],
     "reviewers": [
@@ -267,6 +273,14 @@
         "seconds": 176,
         "tokens": 44261,
         "tool_seconds": 124
+      },
+      {
+        "perspective": "policy",
+        "reviewer": "Claude Code csdlc-reviewer (policy, round 2)",
+        "model": "claude-opus-5-6",
+        "seconds": 86,
+        "tokens": 40836,
+        "tool_seconds": 49
       }
     ],
     "findings": [
@@ -293,7 +307,9 @@
       "Outside the commit: the public PR body carries a claude.ai project thread link (internal identifiers; access presumably needs a login), and its AC1 still says three documents where the issue and brief say seven.",
       "Living documents outside the seven still use the old name: docs/tooling/TOOL_SURFACE_REGISTRY.md:52, docs/planning/codefriend/README.md:8 and docs/codefriend/RUST_PARSER_BOUNDS.md:7. The rule covers them as text from before the rename, but a reader who does not open docs/REPOSITORIES.md gets the new repository.",
       "The rule goes by when a text was written. For records after v0.93.2, such as docs/milestones/v0.93.3/REALLOCATION_1416.json, a reader needs the Git history to tell on which side of the rename they fall.",
-      "docs/REPOSITORIES.md, v0.93.2 carryover: 'This direction does not qualify or launch either product' referred to the removed sentence about the replacement and now has no clear reference."
+      "docs/REPOSITORIES.md, v0.93.2 carryover: 'This direction does not qualify or launch either product' referred to the removed sentence about the replacement and now has no clear reference.",
+      "The pull request description still says 'three documents' in AC1, while the change and the brief cover seven.",
+      "adl/tools/skills/docs/OPERATIONAL_SKILLS_GUIDE.md:17 still has a pinned link under the old name, which fails in the new repository. This is declared out of scope and the rule in docs/REPOSITORIES.md covers it."
     ]
   },
   "sor": {
