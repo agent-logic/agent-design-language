@@ -111,6 +111,53 @@ def historical_gate(accepted, script):
         return p.stdout.strip()
 
 
+def canonical_links(data, ledger):
+    require(data['schema'] == 'adl.v0932.legacy_codefriend_link_resolution.v1'
+            and data['issue'] == 1312, 'link resolution identity')
+    require(data['archive_repository'] ==
+            {'name': 'agent-logic/codefriend-archive', 'id': 1388432185},
+            'wrong historical repository')
+    require(data['replacement_repository'] ==
+            {'name': 'agent-logic/codefriend', 'id': 1502526054,
+             'former_name': 'agent-logic/codefriend-lite',
+             'adoption_of_legacy_acceptance': 'deferred_to_Daniel'},
+            'replacement is not legacy acceptance')
+    require(data['website_repository'] ==
+            {'name': 'agent-logic/codefriend.ai', 'id': 1251566536, 'renamed': False}
+            and data['website_link'] ==
+            'https://github.com/agent-logic/codefriend.ai/issues/21',
+            'website identity changed')
+    require(data['historical_evidence_json_unchanged'] is True
+            and data['current_codefriend_issue_92_is_legacy_launch_issue'] is False
+            and data['qualification_or_launch_inferred_from_closed_historical_issues'] is False,
+            'false alias or historical acceptance')
+    rows = data['verified_legacy_links']
+    require(len(rows) == 17 and {r['issue'] for r in rows} ==
+            {45, 46, 92, 128, 129, 139, 161, 162, 165, 166, 167, 168,
+             169, 170, 171, 172, 291}, 'legacy link denominator')
+    for row in rows:
+        n = row['issue']
+        require(row['original_url'] == f'https://github.com/agent-logic/codefriend/issues/{n}'
+                and row['canonical_url'] ==
+                f'https://github.com/agent-logic/codefriend-archive/issues/{n}'
+                and bool(row['title']) and row['observed_state'] in ['OPEN', 'CLOSED'],
+                'wrong canonical issue')
+    carry = data['carryovers']
+    require([r['issue'] for r in carry] == [92, 172, 291], 'lost canonical carryover')
+    for row, original in zip(carry, ledger['carryover']):
+        require(row['repository'] == 'agent-logic/codefriend-archive'
+                and row['repository_id'] == 1388432185
+                and row['canonical_url'] ==
+                f"https://github.com/agent-logic/codefriend-archive/issues/{row['issue']}"
+                and row['observed_state'] == 'OPEN'
+                and row['title'] == original['title']
+                and row['source_body_sha256'] == original['source_body_sha256']
+                and row['requirements_sha256'] == original['requirements_sha256']
+                and row['criteria_changed'] is False
+                and row['product_qualified'] is False
+                and row['product_launched'] is False, 'legacy carryover changed')
+
+
 def current_record():
     docs = [ROOT / 'docs/releases/milestones/v0.93.2.md',
             ROOT / BASE / 'CLOSEOUT_APPROVAL_1312.md']
@@ -139,6 +186,14 @@ def current_record():
     for row in ledger['carryover']:
         require(hashlib.sha256(row['requirements'].encode()).hexdigest()
                 == row['requirements_sha256'], 'carryover criteria changed')
+    links = json.loads((ROOT / BASE / 'evidence/1312-codefriend-link-resolution.json').read_text())
+    canonical_links(links, ledger)
+    for doc in docs:
+        require('https://github.com/agent-logic/codefriend-archive/issues/92'
+                in doc.read_text(), 'missing canonical launch issue')
+        require('https://github.com/agent-logic/codefriend/issues/' not in doc.read_text(),
+                'reused product repository URL')
+    return links, ledger
 
 
 def main():
@@ -161,7 +216,7 @@ def main():
         if first is None:
             first = (data, input_rev, raw)
     require(total == 51, 'historical denominator')
-    current_record()
+    links, ledger = current_record()
     refused = 0
     if args.self_test:
         data, rev, raw = first
@@ -176,6 +231,16 @@ def main():
                  lambda: accepted_record(raw + b' ', raw),
                  lambda: source_pins(wrong_hash, rev),
                  lambda: source_pins(missing, rev)]
+        for mutate in [lambda d: d['archive_repository'].update(name='agent-logic/codefriend'),
+                       lambda d: d['archive_repository'].update(id=1502526054),
+                       lambda d: d['verified_legacy_links'][0].update(canonical_url='https://github.com/agent-logic/codefriend/issues/45'),
+                       lambda d: d['carryovers'].pop(),
+                       lambda d: d['carryovers'][0].update(source_body_sha256='0' * 64),
+                       lambda d: d['carryovers'][0].update(product_qualified=True),
+                       lambda d: d.update(current_codefriend_issue_92_is_legacy_launch_issue=True)]:
+            changed = copy.deepcopy(links)
+            mutate(changed)
+            tests.append(lambda changed=changed: canonical_links(changed, ledger))
         for test in tests:
             try:
                 test()
@@ -184,7 +249,8 @@ def main():
             else:
                 raise ValueError('unsafe historical control admitted')
     print(f'v0932 release record checks PASS: 51 historical pins, 3 complete '
-          f'accepted snapshots, 2 current documents, {refused} adverse controls; '
+          f'accepted snapshots, 2 current documents, 17 canonical legacy links, '
+          f'{refused} adverse controls; '
           'no current-plan, product or release approval claim')
 
 
