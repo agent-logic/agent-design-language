@@ -23,13 +23,22 @@ qualification claim. Each repository owns its current setup and validation guide
 | [godel-hadamard-bayes-paper](https://github.com/agent-logic/godel-hadamard-bayes-paper) | Gödel-Hadamard-Bayes manuscript and supporting research artifacts. |
 | [cognitive-sdlc-paper](https://github.com/agent-logic/cognitive-sdlc-paper) | Cognitive software development lifecycle manuscript and supporting research artifacts. |
 
+## Links to CodeFriend in older records
+
+In the evening of December 25, 2026 (Pacific time), codefriend was renamed to
+codefriend-archive, and codefriend-lite, its replacement, took the name codefriend.
+In everything written before the rename, a link to agent-logic/codefriend, and a CodeFriend
+issue or pull request number, means agent-logic/codefriend-archive. This includes all records
+of milestones up to v0.93.2, whatever their date. Links with the old name open the new
+repository, where the same number can be something else.
+
 ## Dependency and workflow boundaries
 
 Public ADL builds its retained public packages. Private owners build and qualify
 their own products. A consumer uses the reviewed versioned package/interface and
 its authenticated identity; sibling checkouts and mutable latest artifacts are
 not substitutes. Runtime produces the shared product library and policy interface;
-CodeFriend and Enterprise Security document their respective acquisition contracts.
+the earlier CodeFriend and Enterprise Security document their respective acquisition contracts.
 
 For issues that finish on C-SDLC v3, Cognitive-SDLC supplies the lifecycle executable and
 matching manuals. Use the
@@ -58,9 +67,7 @@ all 13 PRs, retained-document decisions, validation and adapter follow-up.
 
 ## v0.93.2 carryover
 
-codefriend-lite has replaced CodeFriend and taken its name. The earlier repository is now
-codefriend-archive. In records from before December 25, 2026, a link to agent-logic/codefriend,
-and a CodeFriend issue or pull request number, means agent-logic/codefriend-archive. The ADL engineering closeout
+The ADL engineering closeout
 preserves the earlier CodeFriend's #92/#172/#291 in the [carryover register](milestones/v0.93.2/CARRYOVER_v0.93.2.md)
 with their original criteria; destination issue assignment and acceptance are
 pending. This direction does not qualify or launch either product. Subsequent
