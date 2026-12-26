@@ -314,10 +314,73 @@
   },
   "sor": {
     "summary": "The current documents name codefriend and codefriend-archive correctly after the rename, and the repository map says how to read CodeFriend links in older records",
-    "acceptance_results": null,
-    "delivery": null,
-    "actual_cost": null,
-    "decisions_asked": null,
+    "acceptance_results": [
+      {
+        "criterion": "AC1",
+        "met": true,
+        "proof": "Passed: links, and four reviews"
+      },
+      {
+        "criterion": "AC2",
+        "met": true,
+        "proof": "Passed: map, and four reviews"
+      }
+    ],
+    "delivery": {
+      "pull_request": "https://github.com/agent-logic/agent-design-language/pull/1453",
+      "merge_commit": "e9f699236ee601666a1a1084c05853b79a3be628",
+      "ci": "passed",
+      "issue_state": "closed"
+    },
+    "actual_cost": {
+      "elapsed_seconds": 1901,
+      "active_seconds": {
+        "unknown": "Agents do not report it yet"
+      },
+      "work_tokens": {
+        "unknown": "CSDLC_TOKENS was not set. The log of this conversation shows no work before the reviews"
+      },
+      "review_tokens": 342482,
+      "ci_wait_seconds": 1108,
+      "commands": 16,
+      "failures": 1,
+      "phases": [
+        {
+          "phase": "writing",
+          "seconds": 4,
+          "work_tokens": {
+            "unknown": "The log of this conversation shows no work before the reviews"
+          }
+        },
+        {
+          "phase": "reviews",
+          "seconds": 576,
+          "work_tokens": {
+            "unknown": "The log of this conversation shows no work before the reviews"
+          }
+        },
+        {
+          "phase": "fixes",
+          "seconds": 27,
+          "work_tokens": {
+            "unknown": "The log of this conversation shows no work before the reviews"
+          }
+        },
+        {
+          "phase": "delivery",
+          "seconds": 1294,
+          "work_tokens": {
+            "unknown": "The log of this conversation shows no work before the reviews"
+          }
+        }
+      ],
+      "forecasts": {
+        "unknown": "`start` showed none here between the plan and the first check"
+      }
+    },
+    "decisions_asked": {
+      "none": true
+    },
     "follow_ups": {
       "none": true
     },
