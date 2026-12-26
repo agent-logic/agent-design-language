@@ -118,7 +118,15 @@
         "status": "done"
       }
     ],
-    "changed_files": null,
+    "changed_files": [
+      "adl/README.md",
+      "adl/tools/README.md",
+      "docs/REPOSITORIES.md",
+      "docs/codefriend/README.md",
+      "docs/tooling/AWS_CODEFRIEND_BUILD_LANE.md",
+      "tools/codefriend_host/README.md",
+      "tools/codefriend_host/ci/README.md"
+    ],
     "departures": {
       "none": true
     }
@@ -189,7 +197,29 @@
         "why_safe": "Only documents change, and CI decides what else to run"
       }
     ],
-    "results": null
+    "results": [
+      {
+        "check": "links",
+        "commit": "604beb05206192eb66aa31527db6313c5bc59fac",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "map",
+        "commit": "604beb05206192eb66aa31527db6313c5bc59fac",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      },
+      {
+        "check": "scope",
+        "commit": "604beb05206192eb66aa31527db6313c5bc59fac",
+        "outcome": "passed",
+        "seconds": 0,
+        "evidence": "exit status: 0, and the output has the expected text"
+      }
+    ]
   },
   "srp": {
     "commit": null,
