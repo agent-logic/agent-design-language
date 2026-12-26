@@ -313,12 +313,14 @@
     ]
   },
   "sor": {
-    "summary": null,
+    "summary": "The current documents name codefriend and codefriend-archive correctly after the rename, and the repository map says how to read CodeFriend links in older records",
     "acceptance_results": null,
     "delivery": null,
     "actual_cost": null,
     "decisions_asked": null,
-    "follow_ups": null,
-    "lesson": null
+    "follow_ups": {
+      "none": true
+    },
+    "lesson": "After a rename, say how to read old links by the event and not by a date, because records can be written on the same day"
   }
 }
