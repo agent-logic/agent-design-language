@@ -17,7 +17,7 @@ Hand off #1352 to [v0.93.4](../v0.93.4/README.md). The plan of v0.93.4 also name
 - FOUNDATION-CLOSE: the plugin foundations, accepted as a whole in [#233](https://github.com/agent-logic/adl-polis/issues/233), after [#155](https://github.com/agent-logic/adl-polis/issues/155), [#208](https://github.com/agent-logic/adl-polis/issues/208), [#209](https://github.com/agent-logic/adl-polis/issues/209), [#210](https://github.com/agent-logic/adl-polis/issues/210), [#214](https://github.com/agent-logic/adl-polis/issues/214), [#232](https://github.com/agent-logic/adl-polis/issues/232) and #1352
 - CM-04: the proof of moves and descendants on installed nodes, in [#158](https://github.com/agent-logic/adl-polis/issues/158), [#215](https://github.com/agent-logic/adl-polis/issues/215)
 
-v0.93.6 and v0.93.7 also depend on packages of v0.93.3. The record that [#233](https://github.com/agent-logic/adl-polis/issues/233) asks for says what they may rely on.
+v0.93.6 and v0.93.7 also depend on packages of v0.93.3. The record that [#233](https://github.com/agent-logic/adl-polis/issues/233) asks for says what they may rely on. For GHB, [#339](https://github.com/agent-logic/adl-polis/issues/339) completes that record.
 
 The original setup authorized planning only. Subsequent issue-level delivery is recorded in the [current status ledger](STATUS_v0.93.3.md); this page adds no execution or release authority.
 

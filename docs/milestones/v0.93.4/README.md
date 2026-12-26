@@ -1,3 +1,5 @@
+> **What is left (2026-12-25):** C-SDLC v4 tooling. Of the 9 planned work packages, 2 are built in csdlc, 5 are open, 1 only coordinated the others and is replaced and 1 is not delivered, by decision of the owner. [The status](STATUS_v0.93.4.md) lists what is still missing, with its issues. Acceptance, negative cases and dependencies are unchanged, and [the record](REORGANIZATION_1450.md) says what changed.
+
 > **Current #1416 routing (2026-11-04):** Governance/continuity GOV-01/02/03/11 and CM-01..04 moved to v0.93.3 with unchanged acceptance, negative cases and resource limits. Only the nine C-SDLC v4 setup/tooling/review/release packages remain here. C-SDLC release is not a prerequisite for the current GHB audit/spec baseline. See [lossless relocation register](../v0.93.3/REALLOCATION_1416.json) and [three-sprint decision](../v0.93.3/REORGANIZATION_1416.md). Planning is not execution, spend, installed qualification or release authority.
 
 > **Inputs from v0.93.3 (2026-12-24):** Two dependencies of this plan are delivered in adl-polis now: FOUNDATION-CLOSE by issue 233, which accepts 155, 208 to 210, 214 and 232 together with #1352, and CM-04 by issues 158 and 215. See [the record](../v0.93.3/REORGANIZATION_1439.md).
@@ -14,10 +16,17 @@ First-pass successor plan; not opened for implementation or release. Planning on
 
 ## Purpose
 
-C-SDLC v4 tooling. 9 active planned work-package identities across 3 dependency streams. Governance/continuity prerequisites now belong to v0.93.3 GHB Sprint 2; no forward dependency from GHB audit/spec to this release.
+C-SDLC v4 tooling. Of the 9 planned work packages, 2 are built in csdlc, 5 are open, 1 only coordinated the others and is replaced and 1 is not delivered, by decision of the owner.
+
+Still missing:
+
+- The measurement of the overhead that this plan asks for, and an independent test of the whole path. A first pilot with 20 merged issues has run, and did not measure this (csdlc 5).
+- The reuse of proof after a small change, and a check on macOS (csdlc 5).
+- The switch of this repository to csdlc, after v0.93.2 closes (#1435).
 
 ## Document Map
 
+- [Status](STATUS_v0.93.4.md)
 - [Vision](VISION_v0.93.4.md)
 - [Design](DESIGN_v0.93.4.md)
 - [Decisions](DECISIONS_v0.93.4.md)

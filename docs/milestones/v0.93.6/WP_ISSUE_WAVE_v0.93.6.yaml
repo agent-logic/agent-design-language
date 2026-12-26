@@ -20,7 +20,13 @@
       "sprint": 1,
       "status": "planned",
       "wp": "WP-01",
-      "outcome": "Consume accepted GHB and foundation interfaces, then activate the bounded governance/social-cognition wave independently of later affect/humour."
+      "outcome": "Consume accepted GHB and foundation interfaces, then activate the bounded governance/social-cognition wave independently of later affect/humour.",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     },
     {
       "title": "Produce constitutional review from evidence",
@@ -42,7 +48,14 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-04",
-      "outcome": "A review consumer emits findings over trace/outcome/policy evidence without raw private-state access."
+      "outcome": "A review consumer emits findings over trace/outcome/policy evidence without raw private-state access.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          330
+        ]
+      }
     },
     {
       "title": "Resolve challenges and appeals",
@@ -63,7 +76,15 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-05",
-      "outcome": "A challenged finding progresses through appeal and recorded disposition without destroying original evidence."
+      "outcome": "A challenged finding progresses through appeal and recorded disposition without destroying original evidence.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "title": "Persist governed private ToM updates",
@@ -85,7 +106,16 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-06",
-      "outcome": "Signed evidence-backed model updates replay under standing, consent/scope and projection controls."
+      "outcome": "Signed evidence-backed model updates replay under standing, consent/scope and projection controls.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332,
+          334
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "title": "Preserve ToM conflict and temporal decay",
@@ -106,7 +136,15 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-07",
-      "outcome": "Conflicting and stale entries change a bounded consumer decision through explicit uncertainty/decay events."
+      "outcome": "Conflicting and stale entries change a bounded consumer decision through explicit uncertainty/decay events.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "title": "Persist governed relationship context",
@@ -126,7 +164,15 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-08",
-      "outcome": "Relationship records preserve evidence and permitted scope across restart without becoming standing verdicts."
+      "outcome": "Relationship records preserve evidence and permitted scope across restart without becoming standing verdicts.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "title": "Publish challengeable reputation projections",
@@ -149,7 +195,15 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-09",
-      "outcome": "Authorized redacted projections can inform review while retaining challenge and source lineage."
+      "outcome": "Authorized redacted projections can inform review while retaining challenge and source lineage.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "title": "Consume redacted shared social memory",
@@ -170,7 +224,15 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-10",
-      "outcome": "Two governed consumers share evidence projections with preserved uncertainty, access rules and freshness."
+      "outcome": "Two governed consumers share evidence projections with preserved uncertainty, access rules and freshness.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "title": "Execute governed upstream cognition",
@@ -192,7 +254,15 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-12",
-      "outcome": "A selected/rejected upstream call retains citizen identity, policy, provenance and verification; ToM may inform selection but cannot override authority."
+      "outcome": "A selected/rejected upstream call retains citizen identity, policy, provenance and verification; ToM may inform selection but cannot override authority.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "title": "Communicate without private inspection",
@@ -213,7 +283,14 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-13",
-      "outcome": "A governed exchange succeeds while an associated unauthorized private-state/ToM inspection is denied."
+      "outcome": "A governed exchange succeeds while an associated unauthorized private-state/ToM inspection is denied.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          331
+        ]
+      }
     },
     {
       "title": "Evaluate bounded social-contract obligations",
@@ -239,7 +316,14 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-14",
-      "outcome": "A policy consumer evaluates explicit polis/citizen obligations and emits reviewable evidence."
+      "outcome": "A policy consumer evaluates explicit polis/citizen obligations and emits reviewable evidence.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
+      }
     },
     {
       "title": "Operate governed guild membership and action",
@@ -261,7 +345,15 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-15",
-      "outcome": "Guild identity, membership, scoped resources and delegated actions persist with trace and challenge support."
+      "outcome": "Guild identity, membership, scoped resources and delegated actions persist with trace and challenge support.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "title": "Produce redacted polis governance health",
@@ -282,7 +374,14 @@
       "sprint": 1,
       "status": "planned",
       "wp": "GOV-16",
-      "outcome": "The operator receives evidence-linked standing, appeals and social-memory summaries without private-state leaks or scalar moral ranking."
+      "outcome": "The operator receives evidence-linked standing, appeals and social-memory summaries without private-state leaks or scalar moral ranking.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          330
+        ]
+      }
     },
     {
       "title": "Run integrated governance demonstrations",
@@ -302,7 +401,14 @@
       "sprint": 2,
       "status": "planned",
       "wp": "DEMO-GOV",
-      "outcome": "Execute D1-D8 and guild D13 through installed Runtime consumers with accepted and refused paths."
+      "outcome": "Execute D1-D8 and guild D13 through installed Runtime consumers with accepted and refused paths.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
+      }
     },
     {
       "title": "Integrate the governance baseline",
@@ -325,7 +431,14 @@
       "sprint": 2,
       "status": "planned",
       "wp": "GOV-INTEGRATE",
-      "outcome": "Installed governance integrates identity, appeals, private cognition, social memory, delegated action and plugin recovery; affect/humour is not an entry or exit dependency."
+      "outcome": "Installed governance integrates identity, appeals, private cognition, social memory, delegated action and plugin recovery; affect/humour is not an entry or exit dependency.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
+      }
     },
     {
       "title": "Independently accept governance",
@@ -345,7 +458,14 @@
       "sprint": 2,
       "status": "planned",
       "wp": "GOV-REVIEW",
-      "outcome": "Independently exercise the installed governance success/refusal/recovery denominator and resolve actionable findings on the exact candidate; do not infer qualification from source or CI."
+      "outcome": "Independently exercise the installed governance success/refusal/recovery denominator and resolve actionable findings on the exact candidate; do not infer qualification from source or CI.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
+      }
     },
     {
       "title": "Hand off accepted governance",
@@ -365,7 +485,14 @@
       "sprint": 2,
       "status": "planned",
       "wp": "GOV-CLOSE",
-      "outcome": "Record accepted governance interfaces, redaction and consent boundaries, limitations and source/artifact lockset for later affect/humour integration; no release from planning."
+      "outcome": "Record accepted governance interfaces, redaction and consent boundaries, limitations and source/artifact lockset for later affect/humour integration; no release from planning.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
+      }
     }
   ],
   "sprint_plan": {

@@ -37,12 +37,14 @@ A closed issue does not establish installed qualification, deployment or a relea
 | GHB-WP08 | [GHB][WP08] Successor activation and rollback | [#159](https://github.com/agent-logic/adl-polis/issues/159) |
 | GHB-WP09 | [GHB][WP09] Live GHB resident loop and Gate A | [#160](https://github.com/agent-logic/adl-polis/issues/160) |
 | GHB-WP10 | [GHB][WP10] Bounded recursive improvement | [#161](https://github.com/agent-logic/adl-polis/issues/161) |
-| GHB-WP11 | [GHB][WP11] Longitudinal qualification, fleet adoption and Gate B | [#162](https://github.com/agent-logic/adl-polis/issues/162), [#213](https://github.com/agent-logic/adl-polis/issues/213) |
-| GHB-WP12 | [GHB][WP12] Research evidence and operator documentation | [#213](https://github.com/agent-logic/adl-polis/issues/213) |
+| GHB-WP11 | [GHB][WP11] Longitudinal qualification, fleet adoption and Gate B | [#162](https://github.com/agent-logic/adl-polis/issues/162), [#213](https://github.com/agent-logic/adl-polis/issues/213), [#338](https://github.com/agent-logic/adl-polis/issues/338) |
+| GHB-WP12 | [GHB][WP12] Research evidence and operator documentation | [#213](https://github.com/agent-logic/adl-polis/issues/213), [#338](https://github.com/agent-logic/adl-polis/issues/338) |
 | FOUNDATION-REVIEW | Accept Runtime foundation evidence | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
 | FOUNDATION-CLOSE | Close foundations and hand off | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
-| GHB-REVIEW | Accept GHB and its prerequisites | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
-| GHB-CLOSE | Hand off the GHB baseline | [#233](https://github.com/agent-logic/adl-polis/issues/233) |
+| GHB-REVIEW | Accept GHB and its prerequisites | [#339](https://github.com/agent-logic/adl-polis/issues/339) |
+| GHB-CLOSE | Hand off the GHB baseline | [#339](https://github.com/agent-logic/adl-polis/issues/339) |
+
+On 2026-12-25, #213 and #233 were split, so that work which can start now does not wait for Gate B. #338 has the final claims about GHB, and #339 the acceptance of GHB as a whole.
 
 ## Built in adl-polis, with the proof on an installed node still open
 

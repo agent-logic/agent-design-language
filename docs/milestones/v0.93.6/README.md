@@ -1,3 +1,5 @@
+> **What is left (2026-12-25):** Governance and social cognition. Of the 17 planned work packages, 8 are built in adl-polis, 8 are open and 1 only coordinated the others and is replaced. [The status](STATUS_v0.93.6.md) lists what is still missing, with its issues. Acceptance, negative cases and dependencies are unchanged, and [the record](../v0.93.4/REORGANIZATION_1450.md) says what changed.
+
 # v0.93.6 Readme
 
 ## Metadata
@@ -10,10 +12,18 @@ First-pass successor plan; not opened for implementation or release. Planning on
 
 ## Purpose
 
-Governance and social cognition. 17 planned work-package identities across 2 dependency waves. Counts include coordination/review/release gates; no one-PR-per-row requirement. Use GOV-CLOSE to hand off independently accepted governance interfaces and limitations to [affect/humour v0.93.7](../v0.93.7/README.md). Governance can complete before affect/humour exists.
+Governance and social cognition. Of the 17 planned work packages, 8 are built in adl-polis, 8 are open and 1 only coordinated the others and is replaced.
+
+Still missing:
+
+- The review of the Polis against its constitution, and the health report for operators (330).
+- GOV-13, communication without private inspection (331).
+- The rest of the obligations between a resident and its Polis (332).
+- The proof of the whole on an installed node, with demos, review and acceptance (332).
 
 ## Document Map
 
+- [Status](STATUS_v0.93.6.md)
 - [Vision](VISION_v0.93.6.md)
 - [Design](DESIGN_v0.93.6.md)
 - [Decisions](DECISIONS_v0.93.6.md)

@@ -68,7 +68,13 @@
         "supporting_work": "Reuse accepted exact-input proof; no duplicate qualification.",
         "completion_rule": "Independent acceptance of named outcomes; no completion from preparation."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     },
     {
       "id": "GOV-04",
@@ -106,6 +112,13 @@
         "milestone": "v0.93",
         "id": "GOV-04",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          330
+        ]
       }
     },
     {
@@ -143,6 +156,14 @@
         "milestone": "v0.93",
         "id": "GOV-05",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
       }
     },
     {
@@ -181,6 +202,15 @@
         "milestone": "v0.93",
         "id": "GOV-06",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332,
+          334
+        ],
+        "installed_proof": "open"
       }
     },
     {
@@ -218,6 +248,14 @@
         "milestone": "v0.93",
         "id": "GOV-07",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
       }
     },
     {
@@ -254,6 +292,14 @@
         "milestone": "v0.93",
         "id": "GOV-08",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
       }
     },
     {
@@ -293,6 +339,14 @@
         "milestone": "v0.93",
         "id": "GOV-09",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
       }
     },
     {
@@ -330,6 +384,14 @@
         "milestone": "v0.93",
         "id": "GOV-10",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
       }
     },
     {
@@ -368,6 +430,14 @@
         "milestone": "v0.93",
         "id": "GOV-12",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
       }
     },
     {
@@ -405,6 +475,13 @@
         "milestone": "v0.93",
         "id": "GOV-13",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          331
+        ]
       }
     },
     {
@@ -447,6 +524,13 @@
         "milestone": "v0.93",
         "id": "GOV-14",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
       }
     },
     {
@@ -485,6 +569,14 @@
         "milestone": "v0.93",
         "id": "GOV-15",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ],
+        "installed_proof": "open"
       }
     },
     {
@@ -522,6 +614,13 @@
         "milestone": "v0.93",
         "id": "GOV-16",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          330
+        ]
       }
     },
     {
@@ -558,6 +657,13 @@
         "milestone": "v0.93",
         "id": "DEMO-GOV",
         "kind": "retained_work"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
       }
     },
     {
@@ -591,7 +697,14 @@
         "supporting_work": "Reuse valid exact-input proof; no duplicate qualification or closeout-only PR.",
         "completion_rule": "Accept the named installed governance result independently of later affect/humour."
       },
-      "sprint": 2
+      "sprint": 2,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
+      }
     },
     {
       "status": "planned",
@@ -621,7 +734,14 @@
         "supporting_work": "Reuse valid exact-input proof; no duplicate qualification or closeout-only PR.",
         "completion_rule": "Accept the named installed governance result independently of later affect/humour."
       },
-      "sprint": 2
+      "sprint": 2,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
+      }
     },
     {
       "status": "planned",
@@ -651,7 +771,14 @@
         "supporting_work": "Reuse valid exact-input proof; no duplicate qualification or closeout-only PR.",
         "completion_rule": "Accept the named installed governance result independently of later affect/humour."
       },
-      "sprint": 2
+      "sprint": 2,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          332
+        ]
+      }
     }
   ],
   "predecessor_reconciliation": {

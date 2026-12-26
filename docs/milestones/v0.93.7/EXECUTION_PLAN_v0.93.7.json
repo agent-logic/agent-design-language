@@ -76,7 +76,13 @@
         "supporting_work": "Reuse accepted exact-input proof; no duplicate qualification.",
         "completion_rule": "Independent acceptance of named outcomes; no completion from preparation."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [],
+        "by": "the milestones of adl-polis"
+      }
     },
     {
       "id": "AF-01",
@@ -109,7 +115,15 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "AF-02",
@@ -141,7 +155,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ]
+      }
     },
     {
       "id": "AF-03",
@@ -173,7 +194,15 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "AF-04",
@@ -206,7 +235,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ]
+      }
     },
     {
       "id": "AF-05",
@@ -238,7 +274,15 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "AF-06",
@@ -271,7 +315,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ]
+      }
     },
     {
       "id": "AF-07",
@@ -303,7 +354,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ]
+      }
     },
     {
       "id": "AF-08",
@@ -335,7 +393,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ]
+      }
     },
     {
       "id": "HU-01",
@@ -368,7 +433,15 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "HU-02",
@@ -400,7 +473,15 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "HU-03",
@@ -434,7 +515,15 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "HU-04",
@@ -467,7 +556,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          333
+        ]
+      }
     },
     {
       "id": "INTEGRATE",
@@ -510,6 +606,13 @@
         "milestone": "v0.93.3",
         "id": "INTEGRATE",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ]
       }
     },
     {
@@ -547,6 +650,13 @@
         "milestone": "v0.93.3",
         "id": "QUALIFY",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ]
       }
     },
     {
@@ -584,6 +694,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-01",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -621,6 +739,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-02",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -658,6 +784,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-03",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -695,6 +829,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-04",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -732,6 +874,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-05",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -769,6 +919,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-06",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -806,6 +964,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-07",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -843,6 +1009,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-08",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -880,6 +1054,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-09",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     },
     {
@@ -917,6 +1099,14 @@
         "milestone": "v0.93.3",
         "id": "TAIL-10",
         "kind": "version_specific_gate"
+      },
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/adl-polis",
+        "issues": [
+          337
+        ],
+        "by": "the review in adl-polis issue 337 and the releases of adl-polis"
       }
     }
   ],

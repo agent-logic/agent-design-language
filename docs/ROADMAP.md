@@ -32,16 +32,20 @@ it is not a new product release or a replacement for the existing sprint plan.
 
 Only #1352 is still delivered in this repository, and v0.93.3 closes here when it is done. [The status](milestones/v0.93.3/STATUS_v0.93.3.md) lists where each of the 38 packages is delivered: 25 are open in adl-polis, 8 are built there with their installed proof still open, and 4 that only coordinated the others are replaced. This checkpoint does not activate work or approve a release.
 
+## What is left of v0.93.4 to v0.94.1 — 2026-12-25
+
+Much of these plans is built in adl-polis and csdlc now. Of their 66 packages, 21 are built, with nearly all their proof still open, 27 are open, 17 are replaced and 1 is not delivered. [The record](milestones/v0.93.4/REORGANIZATION_1450.md) has the numbers for each milestone. This opens no milestone and accepts nothing.
+
 ## Current allocation — 2026-11-04
 
 | Milestone | Scope | Planned WPs |
 | --- | --- | --- |
 | [v0.93.2](milestones/v0.93.2/README.md) | Existing Beta Sprints 1–5 plus separate GHB program Sprint 1 | 36 |
 | [v0.93.3](milestones/v0.93.3/README.md) | Interpreter-free public delivery (#1352). The Runtime v4, standing, continuity and GHB packages are delivered in adl-polis | 38 |
-| [v0.93.4](milestones/v0.93.4/README.md) | C-SDLC v4 tooling | 9 |
+| [v0.93.4](milestones/v0.93.4/README.md) | C-SDLC v4 tooling. 2 built, 5 open. [What is left](milestones/v0.93.4/STATUS_v0.93.4.md) | 9 |
 | [v0.93.5](milestones/v0.93.5/README.md) | Superseded/vacated GHB schedule; historical feature sources retained | 0 |
-| [v0.93.6](milestones/v0.93.6/README.md) | Governance and social cognition | 17 |
-| [v0.93.7](milestones/v0.93.7/README.md) | Affect and humour | 25 |
+| [v0.93.6](milestones/v0.93.6/README.md) | Governance and social cognition. 8 built, 8 open. [What is left](milestones/v0.93.6/STATUS_v0.93.6.md) | 17 |
+| [v0.93.7](milestones/v0.93.7/README.md) | Affect and humour. 6 built, 8 open. [What is left](milestones/v0.93.7/STATUS_v0.93.7.md) | 25 |
 
 [Move of v0.93.3 to adl-polis](milestones/v0.93.3/REORGANIZATION_1439.md), and before it [the allocation of #1416](milestones/v0.93.3/REORGANIZATION_1416.md). Runtime #238 and its three GHB sprint umbrellas, #244/#245/#246, are closed. Existing Beta sprint numbering stays intact. Current GHB audit/spec work uses installed Runtime #232 without waiting for future foundation acceptance; later activation still requires actual accepted Runtime v4, standing/continuity and installed Gate A/B proof. Remaining governance and affect/humour retain their milestone boundaries. Counts include setup/review/release gates. Child issues/cards are created per activated sprint; planning authorizes no implementation or release.
 
