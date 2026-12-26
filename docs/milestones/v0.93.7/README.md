@@ -1,3 +1,5 @@
+> **What is left (2026-12-25):** Affect and humour. Of the 25 planned work packages, 6 are built in adl-polis, 8 are open and 11 only coordinated or closed the others and are replaced. [The status](STATUS_v0.93.7.md) lists what is still missing, with its issues. Acceptance, negative cases and dependencies are unchanged, and [the record](../v0.93.4/REORGANIZATION_1450.md) says what changed.
+
 # v0.93.7 Readme
 
 ## Metadata
@@ -10,10 +12,17 @@ First-pass successor plan; not opened for implementation or release. Planning on
 
 ## Purpose
 
-Affect and humour. 25 planned work-package identities across 3 dependency waves. Counts include coordination/review/release gates; no one-PR-per-row requirement. Retain the original integrated qualification and final review/release tail. Record accepted product lockset, limitations and unscheduled work; another milestone requires its own decision.
+Affect and humour. Of the 25 planned work packages, 6 are built in adl-polis, 8 are open and 11 only coordinated or closed the others and are replaced.
+
+Still missing:
+
+- The use of affect in the choices of GHB, a source for urgency, and scoping per task (333).
+- The comparison with plain retry on unseen tasks, and a description that claims only what it shows (333).
+- One installed Polis where everything works together, accepted by an independent reviewer (337).
 
 ## Document Map
 
+- [Status](STATUS_v0.93.7.md)
 - [Vision](VISION_v0.93.7.md)
 - [Design](DESIGN_v0.93.7.md)
 - [Decisions](DECISIONS_v0.93.7.md)

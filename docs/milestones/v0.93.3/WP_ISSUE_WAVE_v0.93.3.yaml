@@ -1491,7 +1491,7 @@
     },
     {
       "id": "GHB-WP09",
-      "result": "Owner: Runtime resident integration. Dependencies: WP03\u2013WP08.",
+      "result": "Owner: Runtime resident integration. Dependencies: WP03–WP08.",
       "phase": "ghb-program",
       "status": "planned",
       "resources": "Issue-specific authorization required for provider spend, experiments, deployment and publication.",
@@ -1536,7 +1536,7 @@
       "parent": "v0.93.3/GHB-PROGRAM",
       "sprint_parent": "v0.93.3/GHB-S3",
       "wp": "GHB-WP09",
-      "outcome": "Owner: Runtime resident integration. Dependencies: WP03\u2013WP08.",
+      "outcome": "Owner: Runtime resident integration. Dependencies: WP03–WP08.",
       "delivery": {
         "state": "open",
         "repository": "agent-logic/adl-polis",
@@ -1644,7 +1644,8 @@
         "repository": "agent-logic/adl-polis",
         "issues": [
           162,
-          213
+          213,
+          338
         ]
       }
     },
@@ -1696,7 +1697,8 @@
         "state": "open",
         "repository": "agent-logic/adl-polis",
         "issues": [
-          213
+          213,
+          338
         ]
       }
     },
@@ -1740,7 +1742,7 @@
         "state": "open",
         "repository": "agent-logic/adl-polis",
         "issues": [
-          233
+          339
         ]
       }
     },
@@ -1783,7 +1785,7 @@
         "state": "open",
         "repository": "agent-logic/adl-polis",
         "issues": [
-          233
+          339
         ]
       }
     },

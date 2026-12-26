@@ -1,3 +1,5 @@
+> **What is left (2026-12-25):** Affect and humour. Of the 25 planned work packages, 6 are built in adl-polis, 8 are open and 11 only coordinated or closed the others and are replaced. [The status](STATUS_v0.93.7.md) lists what is still missing, with its issues. The text below is the plan as it was made, and [the record](../v0.93.4/REORGANIZATION_1450.md) says what changed.
+
 # v0.93.7 Release Plan
 
 ## Metadata

@@ -32,7 +32,13 @@
       },
       "sprint": 1,
       "wp": "WP-01",
-      "outcome": "Approve one bounded issue-to-delivery workflow and measurable overhead/compatibility denominator before implementation."
+      "outcome": "Approve one bounded issue-to-delivery workflow and measurable overhead/compatibility denominator before implementation.",
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/csdlc",
+        "issues": [],
+        "by": "the design of csdlc"
+      }
     },
     {
       "id": "CS4-01",
@@ -66,7 +72,14 @@
       },
       "sprint": 1,
       "wp": "CS4-01",
-      "outcome": "Map create/start, implementation/proof, review, publish/deliver and optional closeout to source-backed sequence diagrams; measure wall/internal/external-tool/network time and identify steps to remove."
+      "outcome": "Map create/start, implementation/proof, review, publish/deliver and optional closeout to source-backed sequence diagrams; measure wall/internal/external-tool/network time and identify steps to remove.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ]
+      }
     },
     {
       "id": "CS4-02",
@@ -100,7 +113,12 @@
       },
       "sprint": 1,
       "wp": "CS4-02",
-      "outcome": "One editable issue source, one canonical installation, minimal command transitions and precise remote identity replace duplicate projections/attestations/receipts. Define bounded recovery and explicit compatibility; retain only independently justified integrity checks."
+      "outcome": "One editable issue source, one canonical installation, minimal command transitions and precise remote identity replace duplicate projections/attestations/receipts. Define bounded recovery and explicit compatibility; retain only independently justified integrity checks.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/csdlc",
+        "issues": []
+      }
     },
     {
       "id": "CS4-03",
@@ -134,7 +152,15 @@
       },
       "sprint": 1,
       "wp": "CS4-03",
-      "outcome": "Prototype ordinary operations and interrupted recovery against the approved denominator; demonstrate whether each sample stays below 30 seconds internal overhead and a ten-operation path below 300 seconds, reporting cold/warm and external costs separately."
+      "outcome": "Prototype ordinary operations and interrupted recovery against the approved denominator; demonstrate whether each sample stays below 30 seconds internal overhead and a ten-operation path below 300 seconds, reporting cold/warm and external costs separately.",
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "CS4-04",
@@ -168,7 +194,13 @@
       },
       "sprint": 2,
       "wp": "CS4-04",
-      "outcome": "Read existing v3 issue/proof/review state without rewriting history; preserve exact repository/issue/head and uncertain-effect recovery. Prove rollback and a staged cutover with one canonical installed tool set; no automatic authority fallback."
+      "outcome": "Read existing v3 issue/proof/review state without rewriting history; preserve exact repository/issue/head and uncertain-effect recovery. Prove rollback and a staged cutover with one canonical installed tool set; no automatic authority fallback.",
+      "delivery": {
+        "state": "not_delivered",
+        "repository": "agent-logic/csdlc",
+        "issues": [],
+        "by": "decision of the owner: issues that began on v3 finish there"
+      }
     },
     {
       "id": "CS4-05",
@@ -202,7 +234,14 @@
       },
       "sprint": 2,
       "wp": "CS4-05",
-      "outcome": "Implement only the reviewed workflow with changed-input validation and reusable proof/review, no repeated binary hashing or duplicate builds/CI, and asynchronous optional administrative closeout. Prove supported native macOS/Linux behavior."
+      "outcome": "Implement only the reviewed workflow with changed-input validation and reusable proof/review, no repeated binary hashing or duplicate builds/CI, and asynchronous optional administrative closeout. Prove supported native macOS/Linux behavior.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ]
+      }
     },
     {
       "id": "CS4-06",
@@ -236,7 +275,14 @@
       },
       "sprint": 2,
       "wp": "CS4-06",
-      "outcome": "Independent installed end-to-end acceptance covers creation through delivery, metadata-only edits, unchanged proof reuse, conflicts, lost/uncertain responses, crash recovery and optional cleanup. Every ordinary sample meets the internal-overhead goals; failed or ambiguous effects are not silently replayed."
+      "outcome": "Independent installed end-to-end acceptance covers creation through delivery, metadata-only edits, unchanged proof reuse, conflicts, lost/uncertain responses, crash recovery and optional cleanup. Every ordinary sample meets the internal-overhead goals; failed or ambiguous effects are not silently replayed.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ]
+      }
     },
     {
       "id": "REVIEW",
@@ -269,7 +315,14 @@
       },
       "sprint": 4,
       "wp": "REVIEW",
-      "outcome": "Resolve actionable tooling correctness, compatibility/performance and installed governance/continuity findings on the exact accepted candidates, reusing unchanged proof."
+      "outcome": "Resolve actionable tooling correctness, compatibility/performance and installed governance/continuity findings on the exact accepted candidates, reusing unchanged proof.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ]
+      }
     },
     {
       "id": "RELEASE",
@@ -302,7 +355,14 @@
       },
       "sprint": 4,
       "wp": "RELEASE",
-      "outcome": "Obtain explicit operator cutover decision, preserve recoverable v3 state, then record one canonical admitted installation and the supported migration/rollback outcome. No cutover is authorized by this plan."
+      "outcome": "Obtain explicit operator cutover decision, preserve recoverable v3 state, then record one canonical admitted installation and the supported migration/rollback outcome. No cutover is authorized by this plan.",
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/agent-design-language",
+        "issues": [
+          1435
+        ]
+      }
     }
   ],
   "sprint_plan": {
