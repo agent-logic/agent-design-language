@@ -205,13 +205,37 @@
     ]
   },
   "srp": {
-    "commit": null,
-    "verdicts": null,
-    "reviewers": null,
-    "findings": null,
+    "commit": "fb528fd43d7302343fdedb3d4cc87401007d505d",
+    "verdicts": [
+      {
+        "perspective": "correctness",
+        "outcome": "pass",
+        "evidence": "Read the full diff. GitHub API: agent-logic/codefriend-lite now resolves to agent-logic/codefriend (created 2026-12-18, the Beta 1 service); agent-logic/codefriend-archive (created 2026-09-26) has the earlier CLI, agent and server. All 19 pinned links in docs/codefriend/README.md resolve as files in codefriend-archive at e93a457ad6325017627a66a2abe31a3376fa28fd; that commit does not exist in the new codefriend. Apart from the opening paragraph, that file differs from the base only in the repository name in the URLs. Issues #92, #172 and #291 in codefriend-archive match the titles in the carryover register; in the new codefriend, #92 is a different issue and #172 and #291 return 404. The register was last committed on 2026-12-24, so the reading rule covers it. The builder link in adl/README.md fits adl/src/cli/codefriend_owner.rs, which selects the earlier product's distribution format. AC1 and AC2 hold.",
+        "not_checked": "No tests or Cargo builds were run. The exact rename time was not read from an event log; only the updated_at times (2026-12-26T04:37Z and 04:38Z, the evening of December 25 Pacific) were seen. adl-coverage and adl-tooling-contracts were still pending in CI when I looked. Links were checked with an authenticated account; both repositories are private, so public readers cannot open them. Documents out of scope were only searched for the old name, not reviewed."
+      }
+    ],
+    "reviewers": [
+      {
+        "perspective": "correctness",
+        "reviewer": "Claude Code csdlc-reviewer (correctness)",
+        "model": "claude-opus-5-6",
+        "seconds": 187,
+        "tokens": 35611,
+        "tool_seconds": 145
+      }
+    ],
+    "findings": {
+      "none": true
+    },
     "resolutions": null,
-    "disagreements": null,
-    "remaining_risk": null
+    "disagreements": {
+      "none": true
+    },
+    "remaining_risk": [
+      "docs/REPOSITORIES.md:62 covers records from before December 25, 2026, but the rename was that evening. docs/milestones/v0.93.2/evidence/1309-owner-handoff.json, committed at 12:31 Pacific that day, uses the old name and falls just outside the literal rule. 'Up to and including December 25' would cover it.",
+      "docs/REPOSITORIES.md:31-32 (unchanged) says CodeFriend documents its acquisition contract for the shared Runtime library. That is true of codefriend-archive; the new codefriend README says the product does not depend on ADL or Runtime.",
+      "docs/planning/codefriend/README.md:8 (unchanged, not in scope) names the owner of current product instructions by the codefriend link. It now opens the new product, which may or may not be what is meant there."
+    ]
   },
   "sor": {
     "summary": null,
