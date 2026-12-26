@@ -229,6 +229,12 @@
         "outcome": "pass",
         "evidence": "Read the full diff (7 files, all in scope; git diff --check clean). Resolved every CodeFriend link in the seven documents with the GitHub API: both repository links and all 22 codefriend-archive file/folder links exist at the given ref (21 at e93a457, 1 on main). e93a457 does not exist in the new codefriend, so the old links would have failed. The remaining links to agent-logic/codefriend in the seven documents are the map row and the current-product link in docs/codefriend/README.md, both correct (AC1). agent-logic/codefriend-lite now resolves to agent-logic/codefriend, whose description and readme are the CodeFriend Lite product; codefriend-archive has the earlier CLI, agent and server. Issues 92, 172 and 291 exist in codefriend-archive with the titles in the carryover register. A comment in the archive at 2026-12-26T04:37:35Z (20:37 Pacific on December 25) says the rename is about to happen, which fits 'evening of December 25'. Finding adversarial-1 is fixed: the rule now goes by 'before the rename' and covers all records of milestones up to v0.93.2 whatever their date, so it covers 1309-owner-handoff.json; #92 and #120 are the intended issues in the archive and unrelated ones in the new repository. CI when last read: 4 checks passed, public-adl-validation and public-adl-coverage pending.",
         "not_checked": "Did not run tests or Cargo builds. Did not see the final result of public-adl-validation and public-adl-coverage, which were pending. Did not confirm the exact minute of the rename; no rename event was looked up. Did not check non-CodeFriend links, artifact 11804671827, or every older record that uses the old name."
+      },
+      {
+        "perspective": "security",
+        "outcome": "pass",
+        "evidence": "Read the full three-dot diff (seven documentation files). gh repo view: agent-design-language is PUBLIC; agent-logic/codefriend and codefriend-archive are PRIVATE. The text adds only the repository names, their former names, the rename date and evening time, and one-line roles, which stays within the issue's limit; codefriend-lite was already named in docs at the base. The diff adds no credential, account, host or private content; SHA e93a457 and artifact id 11804671827 were already there, and e93a457 resolves in codefriend-archive. grep of the seven documents: the only links left by the old name are the two that mean the current product. Earlier finding adversarial-1 holds: the rule now says 'everything written before the rename' and gives the evening of December 25; f5640d3 is dated 12:31 Pacific that day and so is covered. Both commit messages carry nothing private. Read adl/src/cli/codefriend_owner.rs around the GITHUB_REPOSITORY check. git status of the copy was clean.",
+        "not_checked": "No tests or Cargo run (documentation-only change). CI was not complete: adl-path-policy passed, the other five checks were pending. The exact time of the rename was not verified against an audit log. Did not open every linked file in codefriend-archive, or read the contents or history of either private repository beyond that one commit lookup. Did not check the claude.ai link in the PR body for who can open it."
       }
     ],
     "reviewers": [
@@ -239,6 +245,14 @@
         "seconds": 224,
         "tokens": 63693,
         "tool_seconds": 167
+      },
+      {
+        "perspective": "security",
+        "reviewer": "Claude Code csdlc-reviewer (security, round 2)",
+        "model": "claude-sonnet-5-6",
+        "seconds": 72,
+        "tokens": 32782,
+        "tool_seconds": 37
       }
     ],
     "findings": [
@@ -260,7 +274,9 @@
       "none": true
     },
     "remaining_risk": [
-      "Files outside the scope still use the old name for the earlier repository, for example docs/repository-split/DOCUMENTATION_DELIVERY_1269.md:27 (PR #117), docs/codefriend/RUST_PARSER_BOUNDS.md:7 and adl/tools/skills/docs/OPERATIONAL_SKILLS_GUIDE.md:17. The rule in docs/REPOSITORIES.md covers them, but a reader who opens such a link directly does not see the rule."
+      "Files outside the scope still use the old name for the earlier repository, for example docs/repository-split/DOCUMENTATION_DELIVERY_1269.md:27 (PR #117), docs/codefriend/RUST_PARSER_BOUNDS.md:7 and adl/tools/skills/docs/OPERATIONAL_SKILLS_GUIDE.md:17. The rule in docs/REPOSITORIES.md covers them, but a reader who opens such a link directly does not see the rule.",
+      "Outside this change (code is out of scope): adl/src/cli/codefriend_owner.rs:60 accepts an installation whose builder_context names agent-logic/codefriend, a name that now belongs to a different repository. The externally supplied archive SHA-256 and candidate revision still have to match, but the repository-name check no longer identifies the earlier producer; worth a follow-up.",
+      "Outside the commit: the public PR body carries a claude.ai project thread link (internal identifiers; access presumably needs a login), and its AC1 still says three documents where the issue and brief say seven."
     ]
   },
   "sor": {
