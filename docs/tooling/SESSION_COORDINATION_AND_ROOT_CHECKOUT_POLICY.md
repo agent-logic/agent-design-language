@@ -10,6 +10,12 @@ branch, overwrite active work, or hide important workflow state in memory.
 
 ## Current Authority
 
+The rules about the root checkout, the work of others and handoffs hold for every issue. Where
+this document names native commands, v3 state or the `gh` transport receipts, it means issues
+that were started on C-SDLC v3. For every other issue, `tools/csdlc` takes their place, and
+it may run from the primary checkout, which it leaves as it is. See
+[which process an issue uses](../../AGENTS.md#which-process-an-issue-uses).
+
 This document clarifies the existing workflow rules in:
 
 - `AGENTS.md`

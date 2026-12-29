@@ -14,6 +14,11 @@ work_packages:
     deliverables:
       - "Opened GitHub issue wave"
       - "SIP/STP/SPP/VPP/SRP/SOR cards for each opened issue"
+    delivery:
+      state: replaced
+      repository: agent-logic/adl-polis
+      issues: []
+      by: "the milestones of adl-polis"
   - wp: WP-02
     title: Payment adapter boundary
     outcome: Define the adapter interface and authority boundary for payments.
@@ -21,6 +26,10 @@ work_packages:
       - "WP-01"
     deliverables:
       - "Payment adapter contract"
+    delivery:
+      state: open
+      repository: agent-logic/adl-polis
+      issues: [336, 337]
   - wp: WP-03
     title: x402 and Lightning adapter surfaces
     outcome: Define protocol-specific adapter contracts and non-goals.
@@ -29,6 +38,10 @@ work_packages:
     deliverables:
       - "x402 adapter specification"
       - "Lightning adapter specification"
+    delivery:
+      state: open
+      repository: agent-logic/adl-polis
+      issues: [336]
   - wp: WP-04
     title: Settlement rules and accounting trace
     outcome: Make settlement, accounting, and ledger evidence explicit and reviewable.
@@ -37,6 +50,11 @@ work_packages:
     deliverables:
       - "Settlement contract"
       - "Accounting and trace schema"
+    delivery:
+      state: built
+      repository: agent-logic/adl-polis
+      issues: [337]
+      installed_proof: open
   - wp: WP-05
     title: Economic agency boundary
     outcome: Define bounded economic-agency and performance-position surfaces.
@@ -44,6 +62,11 @@ work_packages:
       - "WP-04"
     deliverables:
       - "Economic agency contract"
+    delivery:
+      state: built
+      repository: agent-logic/adl-polis
+      issues: [337, 336]
+      installed_proof: open
   - wp: WP-06
     title: Demo matrix and payment/economic proof candidates
     outcome: Build bounded payment and economic proof demos.
@@ -52,6 +75,10 @@ work_packages:
     deliverables:
       - "Demo matrix"
       - "Runnable proof candidates"
+    delivery:
+      state: open
+      repository: agent-logic/adl-polis
+      issues: [337, 336]
   - wp: WP-07
     title: Quality gate, review, release tail, and handoff
     outcome: Align review, docs, release truth, and next-milestone handoff.
@@ -61,6 +88,11 @@ work_packages:
       - "Quality gate"
       - "Review packets"
       - "Release-tail packet"
+    delivery:
+      state: replaced
+      repository: agent-logic/adl-polis
+      issues: [337]
+      by: "the review in adl-polis issue 337 and the releases of adl-polis"
 
 reconciliation_1407:
   status: candidate_not_activated

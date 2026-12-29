@@ -1,0 +1,192 @@
+{
+  "schema": "adl.v0932.planning_replacement_proposal.v1",
+  "issue": 1310,
+  "predecessor": {
+    "issue": 1309,
+    "pr": 1447,
+    "head": "f5640d3dcb1cb1e62948068397f39301b3e689d6",
+    "merge": "7dd681f90938904df1aa9eb686fb11178113cb01",
+    "state": "merged",
+    "pending": null
+  },
+  "handoff_reference": "docs/milestones/v0.93.2/evidence/1309-owner-handoff.json",
+  "handoff_sha256": "60c4d3cd9fd1bb06f6e5cf794e5a983e06a43ff5d1b3efab75e0d1c5549d7533",
+  "old_planning_records": [
+    {
+      "issue": 1302,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1302",
+      "title": "[v0.93.2][Sprint 4] Candidate integration and qualification",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "updated_at": "2026-12-23T19:08:04Z",
+      "body_sha256": "4cb2fec30bedc8c56e2ffb062d5a8a611113937524da1cbb623e27112a0d28eb",
+      "would_replace": "The former combined product integration/qualification scheduling umbrella",
+      "proposed_replacement": "Repository-owned planning chosen by Daniel after engineering closeout; no new schedule is selected here.",
+      "preserve": "Keep its closed-not-planned disposition and the original product gates now carried through CodeFriend92/172/291; do not relabel product acceptance.",
+      "decision_owner": "Daniel",
+      "proposal_status": "pending_owner_decision",
+      "replacement_applied": false,
+      "old_issue_write_performed": false
+    },
+    {
+      "issue": 1313,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1313",
+      "title": "[v0.93.2][Sprint 5] Authorized launch and release review",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-10-31T03:54:00Z",
+      "body_sha256": "a085bb0c165b2dae92c6cfaf539a48d82fd522095bcd457636e703f1cec4ba12",
+      "would_replace": "The combined product-launch and ADL-release sequencing umbrella",
+      "proposed_replacement": "Repository-owned planning chosen by Daniel after engineering closeout; no new schedule is selected here.",
+      "preserve": "Retain historical eleven-child requirements and explicit separate launch authority. Future engineering-only umbrella reconciliation must wait for its own approval and1312; do not close it here.",
+      "decision_owner": "Daniel",
+      "proposal_status": "pending_owner_decision",
+      "replacement_applied": false,
+      "old_issue_write_performed": false
+    },
+    {
+      "issue": 1403,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1403",
+      "title": "[v0.93.3][planning] Set up Runtime v4 and plan v0.93.4\u2013v0.93.6",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-10-31T04:40:08Z",
+      "body_sha256": "253ba9fbc631f243d32565cd323560b7941e104dd26ebe63ad86a272df13fcb2",
+      "would_replace": "The earlier cross-repository multi-version calendar",
+      "proposed_replacement": "Repository-owned planning chosen by Daniel after engineering closeout; no new schedule is selected here.",
+      "preserve": "Retain original identities, acceptance, negative cases and budgets through all subsequent accepted relocations; do not reactivate or duplicate packages.",
+      "decision_owner": "Daniel",
+      "proposal_status": "pending_owner_decision",
+      "replacement_applied": false,
+      "old_issue_write_performed": false
+    },
+    {
+      "issue": 1405,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1405",
+      "title": "[v0.93.4][planning] Balance foundations and split governance from affect and humour",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-10-31T06:34:24Z",
+      "body_sha256": "130f4d9fdabc3b4cd5e6ac6fb92edce5f30d91f98f3153b5d592fc3c095251ad",
+      "would_replace": "The intermediate cross-repository allocation calendar",
+      "proposed_replacement": "Repository-owned planning chosen by Daniel after engineering closeout; no new schedule is selected here.",
+      "preserve": "Retain its exact original-to-destination lineage and all scoped work; replace only future coordination after owner decision.",
+      "decision_owner": "Daniel",
+      "proposal_status": "pending_owner_decision",
+      "replacement_applied": false,
+      "old_issue_write_performed": false
+    },
+    {
+      "issue": 1416,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1416",
+      "title": "[v0.93.2][Planning] Organize three GHB sprints and activate the baseline sprint",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-04T21:19:30Z",
+      "body_sha256": "326f412f6c174322585cbe330b46ce705b44706eabcb5c663e3a890350567ba2",
+      "would_replace": "The intermediate ADL-centric GHB sprint calendar",
+      "proposed_replacement": "Repository-owned planning chosen by Daniel after engineering closeout; no new schedule is selected here.",
+      "preserve": "Retain80original rows/83active rows and full requirements in its unchanged register. Keep dependencies, GateA/B, resource bounds and no duplicate Runtime112 qualification.",
+      "decision_owner": "Daniel",
+      "proposal_status": "pending_owner_decision",
+      "replacement_applied": false,
+      "old_issue_write_performed": false
+    },
+    {
+      "issue": 1439,
+      "url": "https://github.com/agent-logic/agent-design-language/issues/1439",
+      "title": "[v0.93.3] Point the plan to adl-polis",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-12-24T23:01:28Z",
+      "body_sha256": "425ec771ee05d641e1c1c18a24ef0f5c036ff137eec076291fb528359cdb5e28",
+      "would_replace": "The remaining ADL milestone scheduling labels around already accepted adl-polis delivery routes",
+      "proposed_replacement": "Repository-owned planning chosen by Daniel after engineering closeout; no new schedule is selected here.",
+      "preserve": "Keep every accepted destination issue, installed-proof232 and whole-plan233 gates, retainedADL1352 and explicit unconsumedRV08criterion. This proposal does not undo or reapply the accepted move.",
+      "decision_owner": "Daniel",
+      "proposal_status": "pending_owner_decision",
+      "replacement_applied": false,
+      "old_issue_write_performed": false
+    }
+  ],
+  "source_files": [
+    {
+      "path": "docs/REPOSITORIES.md",
+      "sha256": "4b18b0b526951686a1eed08c0b702f661a5c33f716412f3946d911304c066b0a"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md",
+      "sha256": "cdc4614bf8471d493206cdc1a5a94f459477ea62e4340e1f91ab3504f5ba8e3e"
+    },
+    {
+      "path": "docs/architecture/adr/issue-1429/REVISIT_REGISTER.md",
+      "sha256": "c9dd49e8e27905da4018ca64645bd82441050abe593de9b7568d004febb5d675"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json",
+      "sha256": "00edfd36818868ebd11f508e2b0453657e0bf3f24813b8d2c7193eeaa9efea4f"
+    },
+    {
+      "path": "docs/milestones/v0.93.4/EXECUTION_PLAN_v0.93.4.json",
+      "sha256": "30ea7f27e645952495c2078d7a0fcdbd9bf198427be2ba01f3d1effd12e608ec"
+    },
+    {
+      "path": "docs/milestones/v0.93.5/EXECUTION_PLAN_v0.93.5.json",
+      "sha256": "c0e1d183153153f497557470643ffc5b43cfaf1075645ccc204fe76ed9372070"
+    },
+    {
+      "path": "docs/milestones/v0.93.6/EXECUTION_PLAN_v0.93.6.json",
+      "sha256": "0952bfe887c450bae07e843ca1f4b56ea2fe757f12365ad640e840b23db49a87"
+    },
+    {
+      "path": "docs/milestones/v0.93.7/EXECUTION_PLAN_v0.93.7.json",
+      "sha256": "f7c28987e557500fdb1e6bb67fbb73fdc1c761fd804a8d284162a2612c87b7f7"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1403.md",
+      "sha256": "eff6024922e887fa8e2355304d32cfc87f9c172d2d90a258515cb9adf4c176b0"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1405.md",
+      "sha256": "42defa5bd6089079f73dfc0b657f95e9f9a6cf5330be2363b10e29a8aa3ec1bb"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1416.md",
+      "sha256": "1409cf6cd8db0fcd8641f86814ea075488f8ca224cdc04ec6bfc8b2f1618af6f"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1439.md",
+      "sha256": "585ad0cc20ac198ead995ac7d7e52236cadbb3e784f0d03af6d6cfa65ef87288"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/SPRINT_v0.93.2.md",
+      "sha256": "e29371f390c57341e3f712086b891e7e989cd94a17e93d193692694e01e6b55c"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/EXECUTION_PLAN_v0.93.2.json",
+      "sha256": "9cb0c7e81aa1e066f8af0b0f5ee25fbb413bffae26f197bf39086d52001ddee2"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/WP_EXECUTION_SPECIFICATIONS_v0.93.2.yaml",
+      "sha256": "2ad415b383e3395f194f20135efd5eccec7996133e2e422af19445ea5fd608e3"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REALLOCATION_1416.json",
+      "sha256": "1c34739921f8f66c9c166c591e2948a0261a37ea3db40dac3b9f0e86f65d9e97"
+    }
+  ],
+  "decision_owner": "Daniel",
+  "scope": "Proposal only: identify old planning that would be replaced; do not change or close any old issue.",
+  "old_issues_changed": false,
+  "old_issues_closed": false,
+  "historical_plans_edited": false,
+  "replacement_applied": false,
+  "new_milestones_created": false,
+  "future_activation_authorized": false,
+  "criteria_waived": false,
+  "product_qualified": false,
+  "product_launched": false,
+  "release_approved": false,
+  "milestone_closed": false,
+  "stop_before_issue": 1312
+}

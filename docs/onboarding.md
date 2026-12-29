@@ -33,8 +33,9 @@ run `git diff --check`. Do not build private owners for a public docs edit.
 
 ## Maintainer sessions
 
-Managed agents and internal maintainers use [AGENTS.md](../AGENTS.md) and the
-[native workflow](default_workflow.md). Native preparation writes Git metadata;
+Managed agents and internal maintainers use [AGENTS.md](../AGENTS.md). New issues go through
+`tools/csdlc`, as it describes. Issues that were started on C-SDLC v3 finish with the
+[native workflow](default_workflow.md). There, native preparation writes Git metadata;
 binding creates the registered issue worktree. Generated cards and receipts are
 not hand-edited. This section applies to the maintainer environment, not an
 external contributor's fork.

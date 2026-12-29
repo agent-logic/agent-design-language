@@ -1,0 +1,186 @@
+{
+  "schema": "adl.v0932.legacy_codefriend_link_resolution.v1",
+  "issue": 1312,
+  "observed_at": "2026-12-26T06:27:03.461810+00:00",
+  "archive_repository": {
+    "name": "agent-logic/codefriend-archive",
+    "id": 1388432185
+  },
+  "replacement_repository": {
+    "name": "agent-logic/codefriend",
+    "id": 1502526054,
+    "former_name": "agent-logic/codefriend-lite",
+    "adoption_of_legacy_acceptance": "deferred_to_Daniel"
+  },
+  "website_repository": {
+    "name": "agent-logic/codefriend.ai",
+    "id": 1251566536,
+    "renamed": false
+  },
+  "carryovers": [
+    {
+      "issue": 92,
+      "repository": "agent-logic/codefriend-archive",
+      "repository_id": 1388432185,
+      "title": "[v0.93.2 or later] Deploy and launch the qualified CodeFriend service",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/92",
+      "observed_state": "OPEN",
+      "source_body_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "requirements_sha256": "744ce453559f9ebb6933d5a0518761b482f0d952a745531db090a09d647d4a91",
+      "criteria_changed": false,
+      "product_qualified": false,
+      "product_launched": false
+    },
+    {
+      "issue": 172,
+      "repository": "agent-logic/codefriend-archive",
+      "repository_id": 1388432185,
+      "title": "[Beta 1][CF-G08] Qualify website-only Beta 1 at 100 active accounts",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/172",
+      "observed_state": "OPEN",
+      "source_body_sha256": "65f9030f9ddabb83f4fd513cb9d66c9f835f67e6e0838d0a1785dd91ba4da61d",
+      "requirements_sha256": "89740dff10153dd2bb80f5f7d6164b01b6feb65c4d5e4c8962c3f9fa2dc68ba8",
+      "criteria_changed": false,
+      "product_qualified": false,
+      "product_launched": false
+    },
+    {
+      "issue": 291,
+      "repository": "agent-logic/codefriend-archive",
+      "repository_id": 1388432185,
+      "title": "Deliver first whole-repository analysis within 15 minutes and incremental source-free reuse",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/291",
+      "observed_state": "OPEN",
+      "source_body_sha256": "1fc0e49e8c35204784fcc0d36431b508d857141d26457373942db5735ef62bf6",
+      "requirements_sha256": "52ec64966d78d48df5916461ff8e1c93d192a7bbc26868beae0d5c0a88795bfc",
+      "criteria_changed": false,
+      "product_qualified": false,
+      "product_launched": false
+    }
+  ],
+  "verified_legacy_links": [
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/45",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/45",
+      "issue": 45,
+      "title": "[v0.93.1][INTEGRATE] Accept the installed CodeFriend launch lockset",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/46",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/46",
+      "issue": 46,
+      "title": "[v0.93.1][CF-07] Complete deployment readiness and waiting-list mechanism",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/92",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/92",
+      "issue": 92,
+      "title": "[v0.93.2 or later] Deploy and launch the qualified CodeFriend service",
+      "observed_state": "OPEN"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/128",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/128",
+      "issue": 128,
+      "title": "[v0.93.2][QUALIFY] Independently qualify the installed milestone",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/129",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/129",
+      "issue": 129,
+      "title": "[v0.93.2] Add updateable Repository Journal as template 26",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/139",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/139",
+      "issue": 139,
+      "title": "[v0.93.2][INTEGRATE] Integrate the CodeFriend Beta 1 candidate and enterprise security",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/161",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/161",
+      "issue": 161,
+      "title": "Consume cancellable Bedrock library for AWS hosted reviews",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/162",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/162",
+      "issue": 162,
+      "title": "Provide create-only production secure custody bootstrap",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/165",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/165",
+      "issue": 165,
+      "title": "[Beta 1][CF-G01] Account model and 100-active-account admission",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/166",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/166",
+      "issue": 166,
+      "title": "[Beta 1][CF-G02] Browser repository setup and authorized worker acquisition",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/167",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/167",
+      "issue": 167,
+      "title": "[Beta 1][CF-G03] Durable analysis jobs and queue dispatch",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/168",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/168",
+      "issue": 168,
+      "title": "[Beta 1][CF-G04] Isolated AWS worker fleet and interruption recovery",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/169",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/169",
+      "issue": 169,
+      "title": "[Beta 1][CF-G05] Private S3 result lifecycle and website delivery",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/170",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/170",
+      "issue": 170,
+      "title": "[Beta 1][CF-G06] GitHub-triggered subsequent analysis and journal updates",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/171",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/171",
+      "issue": 171,
+      "title": "[Beta 1][CF-G07] Complete signup-to-invitation, help and withdrawal journeys",
+      "observed_state": "CLOSED"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/172",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/172",
+      "issue": 172,
+      "title": "[Beta 1][CF-G08] Qualify website-only Beta 1 at 100 active accounts",
+      "observed_state": "OPEN"
+    },
+    {
+      "original_url": "https://github.com/agent-logic/codefriend/issues/291",
+      "canonical_url": "https://github.com/agent-logic/codefriend-archive/issues/291",
+      "issue": 291,
+      "title": "Deliver first whole-repository analysis within 15 minutes and incremental source-free reuse",
+      "observed_state": "OPEN"
+    }
+  ],
+  "website_link": "https://github.com/agent-logic/codefriend.ai/issues/21",
+  "historical_evidence_json_unchanged": true,
+  "current_codefriend_issue_92_is_legacy_launch_issue": false,
+  "qualification_or_launch_inferred_from_closed_historical_issues": false
+}

@@ -30,7 +30,13 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "replaced",
+        "repository": "agent-logic/csdlc",
+        "issues": [],
+        "by": "the design of csdlc"
+      }
     },
     {
       "id": "CS4-01",
@@ -62,7 +68,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ]
+      }
     },
     {
       "id": "CS4-02",
@@ -94,7 +107,12 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/csdlc",
+        "issues": []
+      }
     },
     {
       "id": "CS4-03",
@@ -126,7 +144,15 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 1
+      "sprint": 1,
+      "delivery": {
+        "state": "built",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ],
+        "installed_proof": "open"
+      }
     },
     {
       "id": "CS4-04",
@@ -158,7 +184,13 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 2
+      "sprint": 2,
+      "delivery": {
+        "state": "not_delivered",
+        "repository": "agent-logic/csdlc",
+        "issues": [],
+        "by": "decision of the owner: issues that began on v3 finish there"
+      }
     },
     {
       "id": "CS4-05",
@@ -190,7 +222,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 2
+      "sprint": 2,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ]
+      }
     },
     {
       "id": "CS4-06",
@@ -222,7 +261,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 2
+      "sprint": 2,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ]
+      }
     },
     {
       "id": "REVIEW",
@@ -253,7 +299,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 4
+      "sprint": 4,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/csdlc",
+        "issues": [
+          5
+        ]
+      }
     },
     {
       "id": "RELEASE",
@@ -284,7 +337,14 @@
         "supporting_work": "Only the focused documentation, code, tests and recovery behavior needed for this result.",
         "completion_rule": "Accept the result and adverse cases; preparation alone is insufficient."
       },
-      "sprint": 4
+      "sprint": 4,
+      "delivery": {
+        "state": "open",
+        "repository": "agent-logic/agent-design-language",
+        "issues": [
+          1435
+        ]
+      }
     }
   ],
   "sprint_plan": {

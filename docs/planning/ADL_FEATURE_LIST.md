@@ -28,12 +28,12 @@ MVP v0.95 is convergence, not universal subsystem completion. Every retained roa
 | --- | --- | --- |
 | [v0.93.2](../milestones/v0.93.2/README.md) | Existing Beta Sprints 1–5 plus separate GHB program Sprint 1 | 36 |
 | [v0.93.3](../milestones/v0.93.3/README.md) | Runtime v4 foundations, eight standing/continuity prerequisites and GHB program Sprints 2/3 | 38 |
-| [v0.93.4](../milestones/v0.93.4/README.md) | C-SDLC v4 tooling | 9 |
+| [v0.93.4](../milestones/v0.93.4/README.md) | C-SDLC v4 tooling. 2 built, 5 open. [What is left](../milestones/v0.93.4/STATUS_v0.93.4.md) | 9 |
 | [v0.93.5](../milestones/v0.93.5/README.md) | Superseded/vacated GHB schedule; historical feature sources retained | 0 |
-| [v0.93.6](../milestones/v0.93.6/README.md) | Remaining governance/social cognition | 17 |
-| [v0.93.7](../milestones/v0.93.7/README.md) | Affect8/humour4 plus integrated qualification/tail | 25 |
-| [v0.94](../milestones/v0.94/README.md) | Secure execution/trust, signed/queryable trace, reasoning graph and mental time travel | Candidate wave8 |
-| [v0.94.1](../milestones/v0.94.1/README.md) | Payments/settlement/economic follow-on; MVP subset unresolved | Candidate wave7 |
+| [v0.93.6](../milestones/v0.93.6/README.md) | Remaining governance/social cognition. 8 built, 8 open. [What is left](../milestones/v0.93.6/STATUS_v0.93.6.md) | 17 |
+| [v0.93.7](../milestones/v0.93.7/README.md) | Affect8/humour4 plus integrated qualification/tail. 6 built, 8 open. [What is left](../milestones/v0.93.7/STATUS_v0.93.7.md) | 25 |
+| [v0.94](../milestones/v0.94/README.md) | Secure execution/trust, signed/queryable trace, reasoning graph and mental time travel. 3 built, 3 open. [What is left](../milestones/v0.94/STATUS_v0.94.md) | Candidate wave8 |
+| [v0.94.1](../milestones/v0.94.1/README.md) | Payments/settlement/economic follow-on; MVP subset unresolved. 2 built, 3 open. [What is left](../milestones/v0.94.1/STATUS_v0.94.1.md) | Candidate wave7 |
 | [v0.95](../milestones/v0.95/README.md) | MVP convergence, bounded operator/editor/evaluation surfaces and feature freeze | Candidate wave13 |
 
 Counts include coordination/acceptance gates and are not work estimates or one-PR-per-row requirements. Preserve the current allocation; no further split or one-day feasibility claim is made. Create child issues/cards only per separately activated sprint. Unity #84 and TLS #251 retain their explicit backlog disposition; no revival from historical feature prose.

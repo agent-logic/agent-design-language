@@ -8,6 +8,9 @@ package's manifest and validation entrypoints.
 External contributors use the [public contribution route](CONTRIBUTING.md#external-contributors).
 The native publication and closeout duties below belong to maintainers and managed
 agent sessions; contributors provide changes and honest validation evidence.
+They are the duties for issues that finish on C-SDLC v3. For an issue that uses `tools/csdlc`,
+the reviewer follows the brief that it prepares, as [AGENTS.md](AGENTS.md#new-issues-csdlc)
+describes. The questions and the evidence rules of this guide hold for both.
 
 ## Scope and evidence
 

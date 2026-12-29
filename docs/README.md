@@ -28,7 +28,8 @@ and a CLI that dispatches product execution to separately installed owners.
 
 ## Maintainer operations
 
-Internal sessions use [agent guidance](../AGENTS.md), the [native issue workflow](default_workflow.md),
+Internal sessions use [agent guidance](../AGENTS.md). It says which issues use `tools/csdlc`, and
+which finish on C-SDLC v3 with the [native issue workflow](default_workflow.md),
 [review expectations](../REVIEW.md) and the selected owner's [package manuals](csdlc-v3/man/README.md).
 External contributors do not need these private lifecycle tools to submit a PR.
 

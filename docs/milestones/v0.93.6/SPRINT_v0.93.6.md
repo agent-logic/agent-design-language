@@ -1,3 +1,5 @@
+> **What is left (2026-12-25):** Governance and social cognition. Of the 17 planned work packages, 8 are built in adl-polis, 8 are open and 1 only coordinated the others and is replaced. [The status](STATUS_v0.93.6.md) lists what is still missing, with its issues. The text below is the plan as it was made, and [the record](../v0.93.4/REORGANIZATION_1450.md) says what changed.
+
 # v0.93.6 Sprint
 
 ## Metadata

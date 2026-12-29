@@ -93,6 +93,8 @@ current C-SDLC lifecycle authority. The `pr init`, `pr ready`, `pr run`,
 orientation only and must not be presented as the default route for current
 C-SDLC work.
 
+New issues use `tools/csdlc`, as `AGENTS.md` says. The rest of this section is for the issues that finish on C-SDLC v3.
+
 C-SDLC v3 is operational after V3-F/#505 and merged PR #591. Authority requires the native selector and authenticated reconciliation proof against canonical `origin/main`. Use `.adl/bin/native-v3/csdlc`; inspect its help and typed request contracts before invoking a lifecycle route. Missing or stale proof suspends authority. V2 is retained only for an explicitly authorized rollback or bounded transition remediation.
 
 The current lifecycle and native command mapping are documented in

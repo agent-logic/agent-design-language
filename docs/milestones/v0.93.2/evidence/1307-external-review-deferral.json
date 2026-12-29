@@ -1,0 +1,40 @@
+{
+  "schema": "adl.v0932.external_review_deferral.v1",
+  "issue": 1307,
+  "source_issue": "https://github.com/agent-logic/agent-design-language/issues/1307",
+  "source_body_sha256": "1669726541199bebd1094bc45565d5380ed8767e1b9b9a07ac37673c3bda020b",
+  "original_sections_sha256": "4248632704ec29726b1b4725b78364510aec25d8d8d410956879579b918c441d",
+  "original_obligation": {
+    "required_outcome": "Deliver the complete external or third-party review result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.",
+    "acceptance_criteria": "- Deliver the complete external or third-party review result over the qualified product lockset, with exact artifact links and truthful approval/deferral status.\n- Installed consumer evidence identifies exact source/artifact versions and actual scenario counts; review resolves actionable findings.",
+    "required_negative_cases": "- Missing predecessor acceptance\n- Private evidence in public report",
+    "dependencies": "Sprint 5 \u2014 Authorized launch and release review.\n- https://github.com/agent-logic/agent-design-language/issues/1306 \u2014 TAIL-04"
+  },
+  "approved_scope": "ADL engineering closeout under SCOPE_AMENDMENT_v0.93.2.md; original product requirements remain with owning repositories",
+  "status": "deferred",
+  "owner": "Daniel",
+  "reconsider_in": "v0.93.3",
+  "external_review_performed": false,
+  "external_review_passed": false,
+  "internal_review_substituted": false,
+  "external_reviewer": null,
+  "external_review_output": null,
+  "documentation_disposition_only": true,
+  "closing_issue_means": "Operator-approved deferral recorded; external review remains unperformed and not passed.",
+  "destination_issue": null,
+  "predecessor": {
+    "issue": 1306,
+    "pull_request": 1444,
+    "reviewed_head": "d6f02ba98107a640901ec4ab982ddbce2f5d9a6e",
+    "merge_commit": "7cef743cc4aea759882beced45e9e1e6926aecd5",
+    "accepted": true,
+    "CI_run": 51710729899,
+    "CI_jobs_passed": 8
+  },
+  "original_criteria_preserved": true,
+  "product_qualified": false,
+  "product_launched": false,
+  "release_approved": false,
+  "milestone_closed": false,
+  "next_boundary": "Stop before1308, tag, release or milestone closure for explicit operator approval."
+}

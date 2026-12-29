@@ -1,0 +1,357 @@
+{
+  "schema": "adl.v0932.independent_planning_review.v1",
+  "issue": 1311,
+  "review_kind": "independent_internal_planning",
+  "reviewer": "codex/planning_assessment_1311",
+  "input_revision": "34c19fa72d679624d215d8e11026d3432e4cc6e3",
+  "observed_at": "2026-12-25T21:13:18.250451+00:00",
+  "scope": "Accepted1309 repository-owned handoff and1310 documentation-only proposed replacements, under the ADL engineering scope amendment. This is not review or qualification of all unfinished products.",
+  "inputs": [
+    {
+      "issue": 1309,
+      "pull_request": 1447,
+      "head": "f5640d3dcb1cb1e62948068397f39301b3e689d6",
+      "merge": "7dd681f90938904df1aa9eb686fb11178113cb01",
+      "state": "accepted",
+      "proof_validators": 7,
+      "ci_run": 51844350407,
+      "actual_ci_jobs": 8,
+      "observed_checks_including_codecov": 9
+    },
+    {
+      "issue": 1310,
+      "pull_request": 1448,
+      "head": "448dfb24c44fa51393d5b7d50223b368154be7cb",
+      "merge": "34c19fa72d679624d215d8e11026d3432e4cc6e3",
+      "state": "accepted",
+      "proof_validators": 8,
+      "ci_run": 51846590609,
+      "actual_ci_jobs": 8,
+      "observed_checks_including_codecov": 9
+    }
+  ],
+  "source_files": [
+    {
+      "path": "docs/REPOSITORIES.md",
+      "sha256": "4b18b0b526951686a1eed08c0b702f661a5c33f716412f3946d911304c066b0a"
+    },
+    {
+      "path": "docs/architecture/adr/issue-1429/REVISIT_REGISTER.md",
+      "sha256": "c9dd49e8e27905da4018ca64645bd82441050abe593de9b7568d004febb5d675"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md",
+      "sha256": "cdc4614bf8471d493206cdc1a5a94f459477ea62e4340e1f91ab3504f5ba8e3e"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/EXECUTION_PLAN_v0.93.2.json",
+      "sha256": "9cb0c7e81aa1e066f8af0b0f5ee25fbb413bffae26f197bf39086d52001ddee2"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/PLANNING_REPLACEMENT_PROPOSAL_1310.md",
+      "sha256": "8718cb3822fdaa308b69ac64b3d5f2f520402716839e14d83430e660daa16c94"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/REPOSITORY_HANDOFF_1309.md",
+      "sha256": "e28e105c7ed667f496cd58ac2e847352884f1505e1cf9f80cb4520d1d14cbca7"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/SCOPE_AMENDMENT_v0.93.2.md",
+      "sha256": "d85c620b8a73716faaea3e19a41603b63222569e87292237443947b5b6d9b2da"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/SPRINT_v0.93.2.md",
+      "sha256": "e29371f390c57341e3f712086b891e7e989cd94a17e93d193692694e01e6b55c"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/WP_EXECUTION_SPECIFICATIONS_v0.93.2.yaml",
+      "sha256": "2ad415b383e3395f194f20135efd5eccec7996133e2e422af19445ea5fd608e3"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json",
+      "sha256": "d8707a77a4913475fabd78cf60b2341f7c6a3e2e0cec9a58b9aa12a1a57e5ae8"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/evidence/1308-findings-register.json",
+      "sha256": "fbcda556d5530ef2293f603d67edf7aa68496fd823346c5d62b7a96a07d69ed9"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/evidence/1309-owner-handoff.json",
+      "sha256": "60c4d3cd9fd1bb06f6e5cf794e5a983e06a43ff5d1b3efab75e0d1c5549d7533"
+    },
+    {
+      "path": "docs/milestones/v0.93.2/evidence/1310-planning-replacement-proposal.json",
+      "sha256": "625cc5b810dd0510b55e256ee5b75756a5d21ec784fcc1481fb2551dc0d80765"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json",
+      "sha256": "00edfd36818868ebd11f508e2b0453657e0bf3f24813b8d2c7193eeaa9efea4f"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REALLOCATION_1416.json",
+      "sha256": "1c34739921f8f66c9c166c591e2948a0261a37ea3db40dac3b9f0e86f65d9e97"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1403.md",
+      "sha256": "eff6024922e887fa8e2355304d32cfc87f9c172d2d90a258515cb9adf4c176b0"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1405.md",
+      "sha256": "42defa5bd6089079f73dfc0b657f95e9f9a6cf5330be2363b10e29a8aa3ec1bb"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1416.md",
+      "sha256": "1409cf6cd8db0fcd8641f86814ea075488f8ca224cdc04ec6bfc8b2f1618af6f"
+    },
+    {
+      "path": "docs/milestones/v0.93.3/REORGANIZATION_1439.md",
+      "sha256": "585ad0cc20ac198ead995ac7d7e52236cadbb3e784f0d03af6d6cfa65ef87288"
+    },
+    {
+      "path": "docs/milestones/v0.93.4/EXECUTION_PLAN_v0.93.4.json",
+      "sha256": "30ea7f27e645952495c2078d7a0fcdbd9bf198427be2ba01f3d1effd12e608ec"
+    },
+    {
+      "path": "docs/milestones/v0.93.5/EXECUTION_PLAN_v0.93.5.json",
+      "sha256": "c0e1d183153153f497557470643ffc5b43cfaf1075645ccc204fe76ed9372070"
+    },
+    {
+      "path": "docs/milestones/v0.93.6/EXECUTION_PLAN_v0.93.6.json",
+      "sha256": "0952bfe887c450bae07e843ca1f4b56ea2fe757f12365ad640e840b23db49a87"
+    },
+    {
+      "path": "docs/milestones/v0.93.7/EXECUTION_PLAN_v0.93.7.json",
+      "sha256": "f7c28987e557500fdb1e6bb67fbb73fdc1c761fd804a8d284162a2612c87b7f7"
+    }
+  ],
+  "source_file_scope": "Handoff/proposal content and the engineering amendment reviewed; retained source files joined byte-for-byte to accepted pins, not re-qualified as implementations.",
+  "retained_evidence_digests": [
+    {
+      "issue": 1309,
+      "kind": "native_proof",
+      "sha256": "5602671538048b62ee246bbf2d93c30b097b624a5b38ba24881edcaadf71bd20"
+    },
+    {
+      "issue": 1309,
+      "kind": "independent_review",
+      "sha256": "be32551a717fff04e9c2d7738589f4b5c4b7f8e5a6153377021b021f01318aa5"
+    },
+    {
+      "issue": 1309,
+      "kind": "terminal_ci",
+      "sha256": "28519a4ed6e59fa76fe286509111b2d655d03486828fbde27b9c94f80633aaf5"
+    },
+    {
+      "issue": 1309,
+      "kind": "performed_merge",
+      "sha256": "7314a5ab54d2c85012934279984b1a24887d6d9b27edd72999cb8d43cb328a5b"
+    },
+    {
+      "issue": 1310,
+      "kind": "native_proof",
+      "sha256": "42e466b5266b5a4c0149714d01d7d00f1656ebaaa4ca9e9194a331ead028a2e5"
+    },
+    {
+      "issue": 1310,
+      "kind": "independent_review",
+      "sha256": "4a715504b5a182f34fa80a38321387c8678cbbaea239eb85d23159a9954e1de0"
+    },
+    {
+      "issue": 1310,
+      "kind": "terminal_ci",
+      "sha256": "500ac4b55b9241a23628e58a559b0e7d4a86404c8d9e4ab2555a61130775a529"
+    },
+    {
+      "issue": 1310,
+      "kind": "performed_merge",
+      "sha256": "84be07b42bf734d25abcafda5e7f1804d61938a3effa7a7405fdf8e22b9e12de"
+    },
+    {
+      "issue": 1310,
+      "kind": "old_record_readback",
+      "sha256": "4e8737ea34a2ea7b4df72c765f3c2539e5cc768875d69e9b18bd7eb694f56e64"
+    },
+    {
+      "issue": 1310,
+      "kind": "retained_watcher_transport_failure",
+      "sha256": "d2e31825a64a1ca32089d02bd86eae68b699bcd30282ee2d3cefe74bcb350337"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "P01",
+      "requirement": "Accepted exact-head predecessors",
+      "result": "pass",
+      "observation": "Both raw accepted input sets join committed head, current canonical native proof, independent judgment, eight actual successful CI jobs plus Codecov, authenticated performed merge, closed issue and merged/no-pending lifecycle state.",
+      "evidence": [
+        "https://github.com/agent-logic/agent-design-language/pull/1447",
+        "https://github.com/agent-logic/agent-design-language/pull/1448"
+      ]
+    },
+    {
+      "id": "P02",
+      "requirement": "Historical identity/disposition preservation",
+      "result": "pass",
+      "observation": "All 38 handoff identities and their original owner/source/disposition projections equal the retained engineering ledger; historical tail dispositions are not presented as new product completion.",
+      "evidence": [
+        "docs/milestones/v0.93.2/evidence/1309-owner-handoff.json",
+        "docs/milestones/v0.93.2/evidence/1303-engineering-ledger.json"
+      ]
+    },
+    {
+      "id": "P03",
+      "requirement": "Original CodeFriend acceptance retained",
+      "result": "pass",
+      "observation": "The three raw original body hashes match the accepted ledger; stored requirement hashes match exact requirement strings and the rendered substantive text. The 100-active-account/101st-refusal, 23-hosted-journey/J11 exclusion and under-900-second obligations remain, with no destination adoption or waiver.",
+      "evidence": [
+        "docs/milestones/v0.93.2/CARRYOVER_v0.93.2.md",
+        "docs/milestones/v0.93.2/evidence/1309-owner-handoff.json"
+      ]
+    },
+    {
+      "id": "P04",
+      "requirement": "Latest accepted Runtime route and unfinished gates",
+      "result": "pass",
+      "observation": "All 38 latest route entries equal the accepted execution plan: 26 open, eight built, four replaced coordination entries. ADL1352, installed proof232, whole-plan233 and the explicit RV08 non-consumption remain visible rather than accepted by inference.",
+      "evidence": [
+        "docs/milestones/v0.93.3/REORGANIZATION_1439.md",
+        "docs/milestones/v0.93.3/EXECUTION_PLAN_v0.93.3.json"
+      ]
+    },
+    {
+      "id": "P05",
+      "requirement": "Source and planning lineage unchanged",
+      "result": "pass",
+      "observation": "All 16 proposal source-file hashes match current accepted bytes; neither accepted input diff edits those files. The future manifests and original acceptance/negatives/bounds remain intact. The 80-original/83-active reallocation counts remain historical denominators.",
+      "evidence": [
+        "docs/milestones/v0.93.2/evidence/1310-planning-replacement-proposal.json",
+        "docs/milestones/v0.93.3/REALLOCATION_1416.json"
+      ]
+    },
+    {
+      "id": "P06",
+      "requirement": "Six old issue records unchanged at readback",
+      "result": "pass",
+      "observation": "For1302/1313/1403/1405/1416/1439, all six raw authenticated before/after responses join unchanged body text, title, state and state reason. The observed1313 remains open;1302 remains closed not-planned. This comparison does not assert all intervening history or unrelated comments.",
+      "evidence": [
+        "docs/milestones/v0.93.2/evidence/1310-planning-replacement-proposal.json",
+        "https://github.com/agent-logic/agent-design-language/issues/1313"
+      ]
+    },
+    {
+      "id": "P07",
+      "requirement": "Proposed-only replacement decision",
+      "result": "pass",
+      "observation": "Each of six proposals is pending Daniel and replacement_applied=false. The text does not undo or reapply the accepted1439 move, retire an old issue, or substitute a simpler replacement for original acceptance.",
+      "evidence": [
+        "docs/milestones/v0.93.2/PLANNING_REPLACEMENT_PROPOSAL_1310.md",
+        "docs/milestones/v0.93.2/evidence/1310-planning-replacement-proposal.json"
+      ]
+    },
+    {
+      "id": "P08",
+      "requirement": "No duplicate identity or activation introduced",
+      "result": "pass",
+      "observation": "The two scoped accepted diffs add only their five intended documentary/checker paths each. No source execution graph is changed, no new owner issue/milestone is created by the planning outputs, and no owner adoption or product activation is claimed.",
+      "evidence": [
+        "docs/milestones/v0.93.2/REPOSITORY_HANDOFF_1309.md",
+        "docs/milestones/v0.93.2/PLANNING_REPLACEMENT_PROPOSAL_1310.md"
+      ]
+    },
+    {
+      "id": "P09",
+      "requirement": "Dependency direction and no implicit resume",
+      "result": "pass",
+      "observation": "The new documentary predecessor chain is1308 accepted before1309, then1309 accepted before1310;1311 consumes both. Existing executable dependency graphs are unchanged, so these edits introduce no executable cycle or child-to-parent completion dependency. Paused owner work is not resumed.",
+      "evidence": [
+        "docs/milestones/v0.93.2/evidence/1309-owner-handoff.json",
+        "docs/milestones/v0.93.2/evidence/1310-planning-replacement-proposal.json"
+      ]
+    },
+    {
+      "id": "P10",
+      "requirement": "Daniel-owned deferred decisions",
+      "result": "pass",
+      "observation": "The exact three non-error deferral identities retain Daniel as owner with no completion claim. Detailed per-repository milestone selection and unaccepted product mapping remain deferred decisions, not engineering defects or product PASS.",
+      "evidence": [
+        "docs/milestones/v0.93.2/evidence/1308-findings-register.json",
+        "docs/milestones/v0.93.2/REPOSITORY_HANDOFF_1309.md"
+      ]
+    },
+    {
+      "id": "P11",
+      "requirement": "Review, ADR and qualification boundaries",
+      "result": "pass",
+      "observation": "The retained ADR revisit register selects no new future implementation detail and does not resume stopped work. Proposed decisions remain Proposed; internal planning review is not the deferred external review, and source/built results are not installed/product qualification or launch.",
+      "evidence": [
+        "docs/architecture/adr/issue-1429/REVISIT_REGISTER.md",
+        "docs/milestones/v0.93.2/PLANNING_REPLACEMENT_PROPOSAL_1310.md"
+      ]
+    },
+    {
+      "id": "P12",
+      "requirement": "Remaining approval and privacy gates",
+      "result": "pass",
+      "observation": "Both outputs stop before1312, tags, releases and milestone closure. No release/closure approval is inferred, and the inspected public handoff/proposal evidence contains no private absolute paths or credential values. Retained source evidence is separate from release assets and ceremony.",
+      "evidence": [
+        "docs/milestones/v0.93.2/REPOSITORY_HANDOFF_1309.md",
+        "docs/milestones/v0.93.2/PLANNING_REPLACEMENT_PROPOSAL_1310.md"
+      ]
+    }
+  ],
+  "counts": {
+    "historical_identities": 38,
+    "product_carryovers": 3,
+    "latest_routing_entries": 38,
+    "old_planning_records": 6,
+    "retained_source_pins": 16,
+    "reviewed_source_files": 23,
+    "assertions": 12,
+    "new_installed_scenarios_executed": 0
+  },
+  "findings": [],
+  "non_error_deferrals": [
+    {
+      "id": "external-review",
+      "owner": "Daniel",
+      "state": "deferred_not_error",
+      "reason": "Approved external review deferral; reconsider in v0.93.3, not an engineering error or internal-review replacement.",
+      "completion_claimed": false
+    },
+    {
+      "id": "product-successor-mapping",
+      "owner": "Daniel",
+      "state": "deferred_not_error",
+      "reason": "Original CodeFriend92/172/291 acceptance remains live; assignment to a simpler replacement requires a separate owner decision, not remediation of an ADL error.",
+      "completion_claimed": false
+    },
+    {
+      "id": "adr-revisit",
+      "owner": "Daniel",
+      "state": "deferred_not_error",
+      "reason": "Future or unimplemented architecture choices remain with their original criteria and decision owners; no present ADL engineering defect inferred.",
+      "completion_claimed": false
+    }
+  ],
+  "detailed_milestone_selection": {
+    "owner": "Daniel",
+    "state": "deferred_until_engineering_closeout"
+  },
+  "assessment_source_mutations_performed": false,
+  "external_review_performed": false,
+  "external_review_passed": false,
+  "internal_review_substituted": false,
+  "product_qualified": false,
+  "product_launched": false,
+  "future_activation_authorized": false,
+  "old_issue_mutations_performed": false,
+  "release_approved": false,
+  "milestone_closed": false,
+  "stop_before_issue": 1312,
+  "review_limitations": [
+    "Retained exact-head execution evidence was verified; no broad product build, installed run or unchanged review campaign was repeated.",
+    "Old-issue comparison covers the named authenticated snapshots, not every intervening event or unrelated comment.",
+    "Detailed successor milestone adoption, product qualification/launch, external review, release assets and ceremony remain separate owner decisions or execution gates."
+  ],
+  "verdict": "pass"
+}

@@ -1,5 +1,9 @@
 # Developer Throughput Fast Lane
 
+> **Which process:** the C-SDLC v3 commands and rules on this page are only for the issues that were
+> started on v3 and finish there. Every other issue uses `tools/csdlc`.
+> [AGENTS.md](../../AGENTS.md#which-process-an-issue-uses) says which issue uses which.
+
 ADL small fixes should move quickly without pretending that a narrow check proves
 a broad change. This policy defines a proportional fast lane for tiny,
 low-risk work while preserving typed C-SDLC v3, exact-head review, and truthful

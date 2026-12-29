@@ -1,5 +1,9 @@
 # Issue Prompt Templates
 
+> **Which process:** the C-SDLC v3 commands and rules on this page are only for the issues that were
+> started on v3 and finish there. Every other issue uses `tools/csdlc`.
+> [AGENTS.md](../../../AGENTS.md#which-process-an-issue-uses) says which issue uses which.
+
 This directory is the tracked home for reusable issue-prompt templates and authoring guidance.
 
 The intended model is:

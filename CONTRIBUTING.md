@@ -61,13 +61,14 @@ See [onboarding](docs/onboarding.md) for the first provider-free example and
 
 ## Maintainers and managed agents
 
-Internal issue delivery continues to follow [AGENTS.md](AGENTS.md) and the
-[native maintainer workflow](docs/default_workflow.md). Keep primary `main` clean,
-use the registered issue worktree and an issue-bound goal, and preserve the six
-native lifecycle cards. Independently review the exact candidate before native
-publication. Required CI, merge admission, finish and cleanup remain separate.
-External fork contributions are reviewed and admitted by maintainers through this
-process; the public route does not authorize internal agents to bypass it.
+Internal issue delivery follows [AGENTS.md](AGENTS.md). It
+[says which process an issue uses](AGENTS.md#which-process-an-issue-uses): new issues use
+`tools/csdlc`, and the issues that were started on C-SDLC v3 finish there, with the
+[native maintainer workflow](docs/default_workflow.md), an issue-bound goal and the six native
+lifecycle cards. In both, keep primary `main` clean, work in the issue's own worktree, and have
+the exact candidate reviewed independently before it is merged. External fork contributions are
+reviewed and admitted by maintainers through this process; the public route does not authorize
+internal agents to bypass it.
 
 Review expectations for everyone are in [REVIEW.md](REVIEW.md). Record what ran,
 what was inspected and what remains unproved. A source change or green public

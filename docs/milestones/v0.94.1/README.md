@@ -1,3 +1,5 @@
+> **What is left (2026-12-25):** Payments, settlement and economic agency. Of the 7 planned work packages, 2 are built in adl-polis, 3 are open and 2 only coordinated or closed the others and are replaced. [The status](STATUS_v0.94.1.md) lists what is still missing, with its issues. Acceptance, negative cases and dependencies are unchanged, and [the record](../v0.93.4/REORGANIZATION_1450.md) says what changed.
+
 # v0.94.1 Milestone README
 
 > **Current planning boundary (#1407, 2026-10-31):** Follow the [feature acceptance crosswalk](../../planning/v095-reconciliation/FEATURE_CROSSWALK_1407.md) and [decision register](../../planning/v095-reconciliation/DECISIONS_AND_DEFERRALS_1407.md). Runtime v4 is v0.93.3; tooling/foundations v0.93.4; GHB v0.93.5; remaining governance v0.93.6; affect/humour v0.93.7. Private implementations remain in their owner repositories. Earlier milestone names, source paths and proposed operations in retained source inputs are historical, not current execution authority. No feature is accepted or scope changed by this candidate document.
@@ -14,6 +16,14 @@
 
 Forward planning. `v0.94.1` is not yet an active implementation milestone and
 has a candidate issue-wave package but no final opened issue wave.
+
+## Still missing
+
+- An interface for payment rails (336).
+- The decision whether to connect a real payment rail, x402 or Lightning. Nobody starts it before the owner decides (336).
+- The proof with test credits on an installed node (337).
+
+[The status](STATUS_v0.94.1.md) has every package. The sections below describe the milestone as it was planned.
 
 ## Purpose
 

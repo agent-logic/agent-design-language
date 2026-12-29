@@ -2,12 +2,17 @@
 
 # Active boot paths
 
+> **Which process:** the C-SDLC v3 commands and rules on this page are only for the issues that were
+> started on v3 and finish there. Every other issue uses `tools/csdlc`.
+> [AGENTS.md](../../AGENTS.md#which-process-an-issue-uses) says which issue uses which.
+
 This table is the current subsystem map. It separates lifecycle authority from
 ADL product commands and Runtime processes; the presence of several Rust
 binaries does not imply several C-SDLC control planes.
 
 | Subsystem | Ordinary entrypoint | Installed/generated location | Source owner | Selector or configuration authority | Classification |
 |---|---|---|---|---|---|
+| Issue process of every other issue (C-SDLC v4) | `tools/csdlc` | `.git/csdlc-tool` | [csdlc](https://github.com/agent-logic/csdlc) | the version in `tools/csdlc` and the cards on GitHub | active for all issues that do not finish on v3 |
 | C-SDLC issue preparation, binding, editing, validation, diagnosis, scheduling, and eligibility | `.adl/bin/native-v3/csdlc <route> --request <file>` | authenticated repository launcher: `.adl/bin/native-v3/csdlc`; canonical stable install destination: `.adl/bin/csdlc` | Cognitive-SDLC owner repository | authenticated installed owner package, repository binding, lifecycle evidence and worktree registration | active lifecycle authority |
 | C-SDLC review, GitHub issue/PR operations, publication, finish, and cleanup | `.adl/bin/native-v3/csdlc review`, `github-issue`, `github-pr`, `publish`, `finish`, and `clean` | authenticated repository launcher: `.adl/bin/native-v3/csdlc`; canonical stable install destination: `.adl/bin/csdlc` | Cognitive-SDLC owner repository | the same installed package and binding plus exact-head remote or terminal evidence | active lifecycle authority |
 | ADL language/compiler CLI | `adl` | `.adl/bin/adl` | `adl/src/main.rs` and `adl/src/cli/` | ADL source/configuration supplied to the requested product command | product surface, not C-SDLC authority |
@@ -21,7 +26,7 @@ binaries does not imply several C-SDLC control planes.
 
 `ordinary_lifecycle_entrypoint: .adl/bin/native-v3/csdlc`
 
-Native C-SDLC v3 is the only ordinary lifecycle path. A missing or stale
+For the issues that finish on v3, native C-SDLC v3 is the only ordinary lifecycle path. A missing or stale
 selector, receipt, exact-head proof, or reconciliation suspends authority; it
 does not authorize fallback to v2. Retained v2 may be invoked only after the
 explicit exception named above. Historical examples remain evidence and must
