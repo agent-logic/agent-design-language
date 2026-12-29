@@ -53,6 +53,14 @@ pub(crate) fn interpreter_header(line: &str) -> bool {
 }
 /// Detect executable language entrypoints without interpreting documentary prose.
 pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
+    violations_with_cargo(path, executable, bytes, None)
+}
+fn violations_with_cargo(
+    path: &str,
+    executable: bool,
+    bytes: &[u8],
+    cargo: Option<&crate::language_cargo::DeclaredBins>,
+) -> Vec<String> {
     let mut out = Vec::new();
     let lower = path.to_ascii_lowercase();
     if lower.ends_with(".rb") || lower.ends_with(".py") {
@@ -88,7 +96,11 @@ pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
         return out;
     }
     if lower.ends_with(".rs") {
-        out.extend(crate::language_rust::inspect(&text));
+        out.extend(if cargo.is_some() {
+            crate::language_rust::inspect_with_cargo(&text, cargo)
+        } else {
+            crate::language_rust::inspect(&text)
+        });
         return out;
     }
     if lower.ends_with(".js") || lower.ends_with(".mjs") || lower.ends_with(".cjs") {
@@ -124,6 +136,8 @@ pub fn violations(path: &str, executable: bool, bytes: &[u8]) -> Vec<String> {
     out
 }
 pub fn check(root: &Path) -> Result<(), String> {
+    let canonical_root = fs::canonicalize(root).map_err(|e| e.to_string())?;
+    let root = canonical_root.as_path();
     let git = Command::new("git")
         .args(["ls-files", "--stage", "-z"])
         .current_dir(root)
@@ -132,6 +146,17 @@ pub fn check(root: &Path) -> Result<(), String> {
     if !git.status.success() {
         return Err("tracked source enumeration failed".into());
     }
+    let tracked = git
+        .stdout
+        .split(|b| *b == 0)
+        .filter(|r| !r.is_empty())
+        .map(|r| {
+            let row = std::str::from_utf8(r).map_err(|_| "non-UTF8 Git path")?;
+            let (_, path) = row.split_once('\t').ok_or("invalid Git entry")?;
+            Ok(root.join(path))
+        })
+        .collect::<Result<std::collections::BTreeSet<_>, String>>()?;
+    let mut cargo_models = crate::language_cargo::Models::new(root, tracked);
     let mut failures = Vec::new();
     for row in git.stdout.split(|b| *b == 0).filter(|r| !r.is_empty()) {
         let row = std::str::from_utf8(row).map_err(|_| "non-UTF8 Git path")?;
@@ -175,8 +200,19 @@ pub fn check(root: &Path) -> Result<(), String> {
             }
             continue;
         }
-        let bytes = fs::read(file).map_err(|e| format!("{path}: {e}"))?;
-        for finding in violations(path, identity.starts_with("100755"), &bytes) {
+        let bytes = fs::read(&file).map_err(|e| format!("{path}: {e}"))?;
+        let cargo = if path.ends_with(".rs")
+            && bytes
+                .windows(b"CARGO_BIN_EXE_".len())
+                .any(|v| v == b"CARGO_BIN_EXE_")
+        {
+            cargo_models.for_source(&file)
+        } else {
+            None
+        };
+        for finding in
+            violations_with_cargo(path, identity.starts_with("100755"), &bytes, cargo.as_ref())
+        {
             failures.push(format!("{path}: {finding}"));
         }
     }

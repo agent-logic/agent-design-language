@@ -138,3 +138,20 @@ parser; unsupported cmd/PowerShell script types require review. Opaque ELF,
 thin/fat Mach-O (both fat widths), and PE signatures require inspection even
 when renamed or non-executable. No opaque executable is classified as proven
 Ruby merely from its container signature.
+
+
+The tracked-source Rust guard can classify a direct integration-test launch of
+`::std::env!("CARGO_BIN_EXE_name")` as a declared Cargo target. This requires
+explicit, contained binary/test declarations with automatic discovery disabled;
+the manifest model runs no Cargo subprocess. Unknown manifests, build scripts,
+conditional targets, source reuse, include macros and namespace ambiguity retain
+refusal. Direct sources omitted from the declarations also refuse classification.
+The CI-contract manifest enumerates the same twelve targets as before this change.
+
+This classification establishes a source declaration only: it does not authenticate
+compiler output or executable bytes, prove availability, or qualify a platform.
+Context-free and unpacked-package checks still refuse the dynamic expression.
+Interpreter names, shell arguments, nested launches and stored builders retain
+their existing checks. Local-contract fixtures are deterministic source/refusal
+proof, with bounded local manifest and Git reads and no candidate execution;
+installed and CI integration acceptance remain separate gates.

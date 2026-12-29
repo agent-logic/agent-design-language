@@ -1,6 +1,7 @@
 pub mod actions;
 pub mod ci;
 pub mod coverage;
+mod language_cargo;
 mod language_js;
 mod language_rust;
 mod language_shell;

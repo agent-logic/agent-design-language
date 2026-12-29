@@ -2,7 +2,10 @@ use std::collections::BTreeSet;
 use syn::{ext::IdentExt, visit::Visit, Expr, ExprCall, ExprMethodCall, Lit, UseTree};
 
 #[derive(Default)]
-struct CommandTypes(BTreeSet<String>);
+struct CommandTypes {
+    aliases: BTreeSet<String>,
+    namespace_shadowed: bool,
+}
 impl CommandTypes {
     fn contains_type(&self, ty: &syn::Type) -> bool {
         match ty {
@@ -18,7 +21,7 @@ impl CommandTypes {
             .is_some_and(|s| self.named(&s.ident.unraw().to_string()))
     }
     fn named(&self, name: &str) -> bool {
-        name == "Command" || self.0.contains(name)
+        name == "Command" || self.aliases.contains(name)
     }
     fn constructor(&self, expr: &Expr) -> bool {
         match expr {
@@ -46,6 +49,14 @@ impl CommandTypes {
         }
     }
     fn imports(&mut self, tree: &UseTree) {
+        if matches!(tree, UseTree::Glob(_)) {
+            self.namespace_shadowed = true;
+        }
+        if matches!(tree,UseTree::Name(v) if v.ident.unraw()=="std")
+            || matches!(tree,UseTree::Rename(v) if v.rename.unraw()=="std")
+        {
+            self.namespace_shadowed = true;
+        }
         match tree {
             UseTree::Path(value) => self.imports(&value.tree),
             UseTree::Group(value) => {
@@ -54,25 +65,42 @@ impl CommandTypes {
                 }
             }
             UseTree::Rename(value) if self.named(&value.ident.unraw().to_string()) => {
-                self.0.insert(value.rename.unraw().to_string());
+                self.aliases.insert(value.rename.unraw().to_string());
             }
             _ => {}
         }
     }
 }
 impl<'ast> Visit<'ast> for CommandTypes {
+    fn visit_item_mod(&mut self, item: &'ast syn::ItemMod) {
+        if item.ident.unraw() == "std" {
+            self.namespace_shadowed = true;
+        }
+        syn::visit::visit_item_mod(self, item);
+    }
+    fn visit_item_extern_crate(&mut self, item: &'ast syn::ItemExternCrate) {
+        if item
+            .rename
+            .as_ref()
+            .is_some_and(|(_, n)| n.unraw() == "std")
+        {
+            self.namespace_shadowed = true;
+        }
+    }
     fn visit_item_use(&mut self, item: &'ast syn::ItemUse) {
         self.imports(&item.tree);
     }
     fn visit_item_type(&mut self, item: &'ast syn::ItemType) {
         if self.contains_type(&item.ty) {
-            self.0.insert(item.ident.unraw().to_string());
+            self.aliases.insert(item.ident.unraw().to_string());
         }
         syn::visit::visit_item_type(self, item);
     }
 }
 fn literal(expr: &Expr) -> Option<String> {
     match expr {
+        Expr::Paren(v) => literal(&v.expr),
+        Expr::Group(v) => literal(&v.expr),
         Expr::Lit(x) => match &x.lit {
             Lit::Str(x) => Some(x.value()),
             _ => None,
@@ -80,18 +108,58 @@ fn literal(expr: &Expr) -> Option<String> {
         _ => None,
     }
 }
-fn command(expr: &Expr, types: &CommandTypes) -> Option<Vec<Option<String>>> {
+fn program(
+    expr: &Expr,
+    types: &CommandTypes,
+    cargo: Option<&crate::language_cargo::DeclaredBins>,
+) -> Option<String> {
+    if let Some(s) = literal(expr) {
+        return Some(s);
+    }
     match expr {
-        Expr::Paren(value) => command(&value.expr, types),
-        Expr::Group(value) => command(&value.expr, types),
+        Expr::Paren(v) => program(&v.expr, types, cargo),
+        Expr::Group(v) => program(&v.expr, types, cargo),
+        Expr::Macro(v) if !types.namespace_shadowed => {
+            let path = &v.mac.path;
+            if path.leading_colon.is_none()
+                || path.segments.len() != 2
+                || path.segments[0].ident.unraw() != "std"
+                || path.segments[1].ident.unraw() != "env"
+                || path
+                    .segments
+                    .iter()
+                    .any(|s| !matches!(s.arguments, syn::PathArguments::None))
+            {
+                return None;
+            }
+            let name = syn::parse2::<syn::LitStr>(v.mac.tokens.clone())
+                .ok()?
+                .value();
+            let name = name.strip_prefix("CARGO_BIN_EXE_")?;
+            cargo.filter(|c| c.contains(name)).map(|_| name.to_owned())
+        }
+        _ => None,
+    }
+}
+fn command(
+    expr: &Expr,
+    types: &CommandTypes,
+    cargo: Option<&crate::language_cargo::DeclaredBins>,
+) -> Option<Vec<Option<String>>> {
+    match expr {
+        Expr::Paren(value) => command(&value.expr, types, cargo),
+        Expr::Group(value) => command(&value.expr, types, cargo),
         Expr::Call(call) => {
             if types.constructor(&call.func) {
-                return Some(vec![call.args.first().and_then(literal)]);
+                return Some(vec![call
+                    .args
+                    .first()
+                    .and_then(|v| program(v, types, cargo))]);
             }
             None
         }
         Expr::MethodCall(call) => {
-            let mut args = command(&call.receiver, types)?;
+            let mut args = command(&call.receiver, types, cargo)?;
             let method = call.method.unraw().to_string();
             if method == "args_clear" {
                 args.truncate(1);
@@ -116,6 +184,7 @@ fn command(expr: &Expr, types: &CommandTypes) -> Option<Vec<Option<String>>> {
 struct Guard<'a> {
     findings: Vec<String>,
     types: &'a CommandTypes,
+    cargo: Option<&'a crate::language_cargo::DeclaredBins>,
 }
 impl Guard<'_> {
     fn stored_builder(&mut self, expr: &Expr) {
@@ -135,7 +204,7 @@ impl Guard<'_> {
         if terminal(expr) {
             return;
         }
-        if command(expr, self.types).is_some() {
+        if command(expr, self.types, self.cargo).is_some() {
             self.findings
                 .push("stored Rust process builder requires classification".into());
             return;
@@ -277,7 +346,7 @@ impl<'ast> Visit<'ast> for Guard<'_> {
         syn::visit::visit_field_value(self, field);
     }
     fn visit_expr_call(&mut self, call: &'ast ExprCall) {
-        if let Some(args) = command(&Expr::Call(call.clone()), self.types) {
+        if let Some(args) = command(&Expr::Call(call.clone()), self.types, self.cargo) {
             self.findings
                 .extend(crate::language_shell::inspect_process(&args));
             for arg in &call.args {
@@ -299,7 +368,7 @@ impl<'ast> Visit<'ast> for Guard<'_> {
     }
     fn visit_expr_method_call(&mut self, call: &'ast ExprMethodCall) {
         let expr = Expr::MethodCall(call.clone());
-        if let Some(args) = command(&expr, self.types) {
+        if let Some(args) = command(&expr, self.types, self.cargo) {
             self.findings
                 .extend(crate::language_shell::inspect_process(&args));
             self.chain_arguments(&expr);
@@ -312,21 +381,28 @@ impl<'ast> Visit<'ast> for Guard<'_> {
     }
 }
 pub fn inspect(source: &str) -> Vec<String> {
+    inspect_with_cargo(source, None)
+}
+pub(crate) fn inspect_with_cargo(
+    source: &str,
+    cargo: Option<&crate::language_cargo::DeclaredBins>,
+) -> Vec<String> {
     match syn::parse_file(source) {
         Ok(file) => {
             let mut types = CommandTypes::default();
             // Monotone aliases are bounded by the finite declarations in this file.
             // Scope shadowing may require review; it never grants an exemption.
             loop {
-                let before = types.0.len();
+                let before = types.aliases.len();
                 types.visit_file(&file);
-                if types.0.len() == before {
+                if types.aliases.len() == before {
                     break;
                 }
             }
             let mut guard = Guard {
                 findings: Vec::new(),
                 types: &types,
+                cargo,
             };
             guard.visit_file(&file);
             guard.findings

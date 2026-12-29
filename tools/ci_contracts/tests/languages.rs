@@ -680,3 +680,19 @@ fn packaged_documentation_is_data_but_headers_and_opaque_programs_refuse() {
     .is_empty());
     assert!(!violations("tool.ps1", false, b"Write-Output 'data'").is_empty());
 }
+
+#[test]
+fn parenthesized_string_literals_keep_their_execution_positions() {
+    for source in [
+        r#"fn main(){Command::new(("git")).args([("status")]).status();}"#,
+        r#"fn main(){Command::new("echo").arg((("ruby"))).output();}"#,
+    ] {
+        assert!(violations("source.rs", false, source.as_bytes()).is_empty());
+    }
+    for source in [
+        r#"fn main(){Command::new(("python3")).status();}"#,
+        r#"fn main(){Command::new(("bash")).args([("-c"),("ruby -e 'puts 1'")]).status();}"#,
+    ] {
+        assert!(!violations("source.rs", false, source.as_bytes()).is_empty());
+    }
+}
