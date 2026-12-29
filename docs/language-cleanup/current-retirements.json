@@ -2,7 +2,7 @@
   "schema": "adl.language_cleanup.current_retirements.v1",
   "issue": 1352,
   "status": "candidate_retirements_not_full_issue_acceptance",
-  "source_revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+  "source_revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
   "retired_sources": [
     {
       "path": "tools/check_v0932_closeout.py",
@@ -11,7 +11,7 @@
       "bytes": 7157,
       "sha256": "ba030f83f3d3bdb4f3e75b12f01242ecc2caa774a08d6177015545906b165edd",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_closeout.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -24,7 +24,7 @@
       "bytes": 4822,
       "sha256": "78044fb19429f484e16f76b853ebbff7dcbca35636c0fd2ed103eee91246ae2d",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_external_deferral.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -37,7 +37,7 @@
       "bytes": 9764,
       "sha256": "ef3dcf338c6ae12118b48168de6ad8d9f1ce1061e5ec5ac883e9893c5935e69e",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_findings.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -50,7 +50,7 @@
       "bytes": 5250,
       "sha256": "41e35c9ae9a7cbafafad8713acf16951aa2a1f2e3af74446bf422adda24a75fb",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_handoff.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -63,7 +63,7 @@
       "bytes": 5159,
       "sha256": "b60e92ab5dd7b317292f4308bd625b5c31e6430ab29529eb9059f46ea5aba50a",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_internal_review.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -76,7 +76,7 @@
       "bytes": 5549,
       "sha256": "44da0b659c640237cd4feaa37b5ebaa2274c4c58064cffb88940e41d00f580f4",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_planning_proposal.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -89,7 +89,7 @@
       "bytes": 6097,
       "sha256": "f5493ed3f27f61ad4f0a8605002bdf51edc0c5009571edaa65b6d2ba6918abaa",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_planning_review.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -102,7 +102,7 @@
       "bytes": 5826,
       "sha256": "bc605e15c631af0a7df2fa51a246298c51f36ac1eb09ad133c93188157876324",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_publication.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -115,7 +115,7 @@
       "bytes": 11888,
       "sha256": "a83230074f0a18270612545fe771041b9d3ddff6e88c073cb7c6cced5e94dece",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/check_v0932_release_record.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -128,7 +128,7 @@
       "bytes": 1298,
       "sha256": "3db4b6597c7b723c35588af062ca12238e1c35fc29707d3464af418633e83cb5",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "tools/csm_contracts/validate_visibility.py"
       },
       "disposition": "retired_current_executable_surface",
@@ -148,7 +148,7 @@
       "bytes": 31022,
       "sha256": "232c568bd69a97fa6f6510cf2c59fcc75391d29930c9f4bb32bf9d43c820fd21",
       "preservation": {
-        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
         "path": "adl/tools/run_v0914_multi_agent_workcell_proof.sh"
       },
       "disposition": "retired_current_executable_surface",
@@ -157,5 +157,6 @@
   ],
   "preserved": "All original milestone JSON, proof, ADR, release and review records remain unchanged. Historical sources remain retrievable from exact Git identities; no original gate was rerun or relabeled.",
   "consumer_review": "Independent source review found no current public build, CI, install or selector caller for these eleven retired sources. Other historical-looking helpers with real executable consumers remain supported; the registered Sprint aggregate is excluded pending its supported-surface disposition.",
-  "qualification_or_launch_claimed": false
+  "qualification_or_launch_claimed": false,
+  "source_revision_role": "accepted_default_branch_before_retirement"
 }
