@@ -141,10 +141,10 @@ fn linux_memory_fallback_retains_sysconf_mib_units() {
 /// fails before APT/Git; this is not Linux, SSH or provider qualification.
 #[cfg(unix)]
 #[test]
-fn generated_guest_refuses_bad_pin_before_effects_and_preserves_toolchain_failure() {
+fn generated_guest_checks_pin_and_ancestor_custody_before_toolchain() {
     use adl_public_contracts::{executable, root};
     use sha2::{Digest, Sha256};
-    use std::os::unix::fs::PermissionsExt;
+    use std::os::unix::fs::{MetadataExt, PermissionsExt};
     let tmp = tempfile::tempdir().unwrap();
     let base = tmp.path().canonicalize().unwrap();
     fs::set_permissions(&base, fs::Permissions::from_mode(0o700)).unwrap();
@@ -152,6 +152,13 @@ fn generated_guest_refuses_bad_pin_before_effects_and_preserves_toolchain_failur
     fs::copy(env!("CARGO_BIN_EXE_adl-public-contracts"), &helper).unwrap();
     fs::set_permissions(&helper, fs::Permissions::from_mode(0o700)).unwrap();
     let digest = format!("{:x}", Sha256::digest(fs::read(&helper).unwrap()));
+    // Native validators may place TMPDIR below a writable volume mount. Do not
+    // weaken the real guard or escape their custody just to reach tool execution.
+    let trusted_ancestors = helper.ancestors().all(|p| {
+        let m = fs::symlink_metadata(p).unwrap();
+        !m.file_type().is_symlink()
+            && (m.mode() & 0o022 == 0 || (m.uid() == 0 && m.mode() & 0o1000 != 0))
+    });
     let wrapper =
         fs::read_to_string(root().join("adl/tools/run_nessus_remote_validation.sh")).unwrap();
     let script = wrapper
@@ -176,7 +183,10 @@ fn generated_guest_refuses_bad_pin_before_effects_and_preserves_toolchain_failur
     }
     let home = base.join("home");
     fs::create_dir(&home).unwrap();
-    for (name, pin, expected) in [("bad", "0".repeat(64), 2), ("good", digest, 23)] {
+    for (name, pin, expected) in [
+        ("bad", "0".repeat(64), 2),
+        ("good", digest, if trusted_ancestors { 23 } else { 2 }),
+    ] {
         let remote = base.join(name);
         let output = Command::new("/bin/bash")
             .arg(&script_path)
@@ -217,7 +227,7 @@ fn generated_guest_refuses_bad_pin_before_effects_and_preserves_toolchain_failur
             "{}",
             String::from_utf8_lossy(&output.stderr)
         );
-        if name == "bad" {
+        if expected == 2 {
             assert!(!remote.exists());
         } else {
             let summary: serde_json::Value =
