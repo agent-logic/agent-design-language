@@ -239,8 +239,66 @@ pub fn rewrite(command: &str, changed: &Path) -> Result<String> {
         crate::validation_manager::shell_quote(&payload)
     ))
 }
+/// Fixed public Nessus-manager consumer contract. Reads data only and emits no
+/// packet contents or host paths. This does not execute or qualify a remote run.
+pub fn verify_manager_run(profile: &Value, summary: &Value, changed: &str) -> Result<()> {
+    let run = profile
+        .get("run")
+        .and_then(Value::as_array)
+        .context("Nessus run must be an array")?;
+    let first = run.first().context("Nessus run must not be empty")?;
+    ensure!(
+        first
+            .get("local_run")
+            .and_then(Value::as_array)
+            .is_some_and(|v| !v.is_empty()),
+        "Nessus local run must be a nonempty array"
+    );
+    for (pointer, expected) in [
+        ("/run_status", "passed"),
+        ("/remote_runner/requested", "nessus"),
+        ("/remote_runner/decision", "selected"),
+        ("/run/0/lane_id", "nessus_remote_validation"),
+        ("/run/0/local_run/0/lane_id", "public_source"),
+        (
+            "/run/0/local_run/0/command",
+            "bash adl/tools/batched_checks.sh",
+        ),
+    ] {
+        ensure!(
+            profile.pointer(pointer).and_then(Value::as_str) == Some(expected),
+            "Nessus manager profile contract mismatch at {pointer}"
+        );
+    }
+    // The retained indexed checks already require a nonempty local_run array.
+    for (field, expected) in [
+        ("command", "bash adl/tools/batched_checks.sh"),
+        ("git_ref", "origin/main"),
+        ("runner", "nessus"),
+        ("status", "passed"),
+    ] {
+        ensure!(
+            summary.get(field).and_then(Value::as_str) == Some(expected),
+            "Nessus summary contract mismatch at {field}"
+        );
+    }
+    let command = summary["command"]
+        .as_str()
+        .context("Nessus command is not text")?;
+    ensure!(
+        !command.contains(".adl/tmp/validation-manager-nessus-changed-files.txt")
+            && !command.contains(changed),
+        "Nessus command retained local changed-file input"
+    );
+    Ok(())
+}
+
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action, profile, summary, changed] if action == "verify-manager-run" => {
+            verify_manager_run(&serde_json::from_slice(&fs::read(profile)?)?,
+                &serde_json::from_slice(&fs::read(summary)?)?, changed)?;
+        }
         [action, request, summary, root] if action == "write-portable-artifact" => {
             crate::nessus_portable_data::write_artifact(Path::new(request), Path::new(summary), Path::new(root))?;
         }
@@ -284,7 +342,7 @@ pub fn cli(args: &[String]) -> Result<()> {
             println!("{}", rewrite(command, Path::new(path))?)
         }
         _ => anyhow::bail!(
-            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | write-transport-failure OUTPUT 11_FIELDS | write-portable-artifact REQUEST SUMMARY PRIVATE_ROOT | write-portable-execution OUTPUT 9_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
+            "usage: nessus-lane-data verify-manager-run PROFILE SUMMARY CHANGED_FILES | selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | write-transport-failure OUTPUT 11_FIELDS | write-portable-artifact REQUEST SUMMARY PRIVATE_ROOT | write-portable-execution OUTPUT 9_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
         ),
     }
     Ok(())

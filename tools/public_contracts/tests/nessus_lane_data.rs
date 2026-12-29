@@ -344,3 +344,64 @@ fn portable_field_cli_reads_json_data_and_keeps_output_streams_separate() {
         assert!(!output.stderr.is_empty());
     }
 }
+
+#[test]
+fn manager_consumer_contract_preserves_every_original_json_assertion() {
+    use adl_public_contracts::nessus_lane_data::verify_manager_run;
+    let profile = json!({"run_status":"passed","remote_runner":{"requested":"nessus","decision":"selected"},"run":[{"lane_id":"nessus_remote_validation","local_run":[{"lane_id":"public_source","command":"bash adl/tools/batched_checks.sh"}]}]});
+    let summary = json!({"command":"bash adl/tools/batched_checks.sh","git_ref":"origin/main","runner":"nessus","status":"passed"});
+    assert!(verify_manager_run(&profile, &summary, "/fixture/changed").is_ok());
+    for pointer in [
+        "/run_status",
+        "/remote_runner/requested",
+        "/remote_runner/decision",
+        "/run/0/lane_id",
+        "/run/0/local_run/0/lane_id",
+        "/run/0/local_run/0/command",
+    ] {
+        let mut bad = profile.clone();
+        *bad.pointer_mut(pointer).unwrap() = json!("wrong");
+        assert!(verify_manager_run(&bad, &summary, "/fixture/changed").is_err());
+    }
+    for field in ["command", "git_ref", "runner", "status"] {
+        let mut bad = summary.clone();
+        bad.as_object_mut().unwrap().remove(field);
+        assert!(verify_manager_run(&profile, &bad, "/fixture/changed").is_err());
+        bad[field] = json!(true);
+        assert!(verify_manager_run(&profile, &bad, "/fixture/changed").is_err());
+    }
+    let mut indexed_object = profile.clone();
+    indexed_object["run"] = json!({"0":profile["run"][0]});
+    assert!(verify_manager_run(&indexed_object, &summary, "/fixture/changed").is_err());
+    let mut bad = profile.clone();
+    bad["run"][0]["local_run"] = json!([]);
+    assert!(verify_manager_run(&bad, &summary, "/fixture/changed").is_err());
+    assert!(verify_manager_run(&profile, &summary, "batched_checks").is_err());
+    assert!(verify_manager_run(&profile, &summary, "").is_err());
+    let tmp = tempfile::tempdir().unwrap();
+    let p = tmp.path().join("profile");
+    let s = tmp.path().join("summary");
+    fs::write(&p, serde_json::to_vec(&profile).unwrap()).unwrap();
+    fs::write(&s, serde_json::to_vec(&summary).unwrap()).unwrap();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
+        .args(["nessus-lane-data", "verify-manager-run"])
+        .arg(&p)
+        .arg(&s)
+        .arg("/fixture/changed")
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    assert!(output.stdout.is_empty());
+    assert!(output.stderr.is_empty());
+    fs::write(&s, b"malformed").unwrap();
+    let refused = std::process::Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))
+        .args(["nessus-lane-data", "verify-manager-run"])
+        .arg(&p)
+        .arg(&s)
+        .arg("/fixture/changed")
+        .output()
+        .unwrap();
+    assert_eq!(refused.status.code(), Some(2));
+    assert!(refused.stdout.is_empty());
+    assert!(!String::from_utf8_lossy(&refused.stderr).contains(tmp.path().to_str().unwrap()));
+}

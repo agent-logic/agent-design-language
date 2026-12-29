@@ -506,3 +506,22 @@ pre-APT toolchain failure, and exercise both failure-path corrections. Fake SSH
 controller tests still consume rather than execute guest bytes. These tests do
 not qualify SSH, WSL/Linux, actual APT restoration, remote cancellation or an
 installed helper. Those platform and final denominator gates remain open.
+
+### Nessus-manager consumer assertions
+
+`test_run_validation_manager_nessus_lane.sh` now uses the fixed native
+`nessus-lane-data verify-manager-run PROFILE SUMMARY CHANGED_FILES` action for
+its JSON assertions. It preserves the original first-row semantics, selected
+Nessus routing, retained public-source lane/command, summary runner/ref/status,
+and both exclusions of local changed-file inputs from the remote command.
+Actual arrays are required where the original indexed lists. The checker reads
+only data, emits no output on success and identifies fixed field names rather
+than packet contents or caller paths on failure.
+
+Twenty-four retained original/native cases agree on acceptance, including every
+field mutation, wrong types, empty or object-shaped runs and changed-path
+collisions. Twelve native lane-data groups pass and focused strict Clippy is
+clean. This establishes only the assertion port, not a completed shell/guest
+integration or platform acceptance. The full consumer still needs the explicit
+qualified guest helper selection described above; the historical Python-backed
+owner fixtures remain separate from this port.

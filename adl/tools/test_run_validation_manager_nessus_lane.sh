@@ -117,26 +117,9 @@ if [[ -e "$TMP/remote-root/agent-design-language/.adl/tmp/validation-manager-nes
   echo "full public command unexpectedly materialized a changed-files manifest" >&2
   exit 1
 fi
-python3 - "$TMP/report.json" "$TMP/artifacts/summary.json" "$changed" <<'PY'
-import json
-import sys
-
-profile = json.load(open(sys.argv[1], encoding="utf-8"))
-summary = json.load(open(sys.argv[2], encoding="utf-8"))
-assert profile["run_status"] == "passed"
-assert profile["remote_runner"]["requested"] == "nessus"
-assert profile["remote_runner"]["decision"] == "selected"
-assert profile["run"][0]["lane_id"] == "nessus_remote_validation"
-assert profile["run"][0]["local_run"], "remote lane should retain consumed local lane evidence"
-assert profile["run"][0]["local_run"][0]["lane_id"] == "public_source"
-assert profile["run"][0]["local_run"][0]["command"] == "bash adl/tools/batched_checks.sh"
-assert summary["command"] == "bash adl/tools/batched_checks.sh"
-assert ".adl/tmp/validation-manager-nessus-changed-files.txt" not in summary["command"]
-assert sys.argv[3] not in summary["command"], "remote command must not keep local temp changed-files path"
-assert summary["git_ref"] == "origin/main"
-assert summary["runner"] == "nessus"
-assert summary["status"] == "passed"
-PY
+cargo run --locked --quiet --manifest-path "$ROOT/tools/public_contracts/Cargo.toml" \
+  --bin adl-public-contracts -- nessus-lane-data verify-manager-run \
+  "$TMP/report.json" "$TMP/artifacts/summary.json" "$changed"
 
 docs_only="$TMP/docs-only.txt"
 printf 'M\tdocs/README.md\n' >"$docs_only"
