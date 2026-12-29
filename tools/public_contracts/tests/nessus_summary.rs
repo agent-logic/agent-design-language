@@ -98,6 +98,9 @@ fn summary_cli_writes_json_only_to_requested_file_and_refuses_bad_fields() {
         "{}",
         String::from_utf8_lossy(&result.stderr)
     );
+    let written = fs::read(&out).unwrap();
+    assert!(written.is_ascii());
+    assert!(written.windows(6).any(|w| w == b"\\u03bb"));
     assert!(result.stdout.is_empty());
     assert!(result.stderr.is_empty());
     let bytes = fs::read(&out).unwrap();

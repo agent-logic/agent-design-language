@@ -136,10 +136,12 @@ pub fn write_summary(path: &Path, fields: &[String]) -> Result<()> {
     } else {
         None
     };
-    let value = summary(fields, stats.as_deref())?;
-    let mut bytes = serde_json::to_vec_pretty(&value)?;
-    bytes.push(b'\n');
-    fs::write(path, bytes)?;
+    let mut value = summary(fields, stats.as_deref())?;
+    value.sort_all_objects();
+    fs::write(
+        path,
+        format!("{}\n", crate::merge_gate_data::ascii_json(&value, true)?),
+    )?;
     Ok(())
 }
 

@@ -471,3 +471,38 @@ fetch (native fallback retaining the transport exit). Eighteen helper/controller
 groups pass under interpreter denial and strict Clippy. Independent review
 found no actionable findings. These fake-SSH cases do not execute remote script
 bytes or qualify remote cleanup, portable execution or a Linux bootstrap.
+
+## Remote Nessus bootstrap migration (not platform qualification)
+
+The remote wrapper now uses native data actions for summary encoding, log
+redaction, APT text masking and the Linux physical-memory fallback. It requires
+an explicit pre-existing guest helper via `--remote-data-helper` and
+`--remote-data-helper-sha256` (or their documented environment variables).
+The helper is a data utility, never C-SDLC lifecycle authority. An artifact's
+hash and ELF header alone do not qualify it: the operator must select a Linux
+artifact whose exact producer, source, checksums and platform acceptance were
+independently qualified. No such installed Linux acceptance is claimed here.
+The wrapper neither downloads nor installs a helper and has no interpreter
+fallback. Its bounded effect-free protocol probe precedes guest run-directory,
+APT, Git and provider effects. Helper paths/ancestors must be real, root- or
+current-user-owned and not group/world writable. The selected bytes and path
+must remain stable; hostile privileged or same-UID replacement is outside this
+cooperative custody contract. Explicit local fixtures additionally permit a
+root-owned sticky scratch ancestor and the local native executable format.
+
+Shell remains responsible for explicitly selected execution, APT changes and
+restoration. APT masking itself is a bounded stdin/stdout data transformation.
+The summary writer preserves sorted ASCII JSON; original/native semantic
+comparisons remain the established field-contract evidence. Redaction uses the
+retained ordering and Unicode behavior and excludes the three control markers.
+No raw log publication follows a redaction or restoration failure. Failure of
+restoration, publication-directory creation, copying or summary writing keeps
+private run custody; an original nonzero exit is preserved, while a previously
+successful run becomes failed. A failed restore cannot delete its backup.
+
+Local component tests execute the generated script against an owned temporary
+fixture, refuse a false helper hash before effects, preserve a synthetic
+pre-APT toolchain failure, and exercise both failure-path corrections. Fake SSH
+controller tests still consume rather than execute guest bytes. These tests do
+not qualify SSH, WSL/Linux, actual APT restoration, remote cancellation or an
+installed helper. Those platform and final denominator gates remain open.

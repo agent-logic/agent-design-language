@@ -147,6 +147,9 @@ esac
                 "fixture-run",
             ])
             .env_clear()
+            // Fake SSH consumes but never executes the selected guest helper.
+            .env("ADL_NESSUS_DATA_HELPER", "/qualified-fixture/helper")
+            .env("ADL_NESSUS_DATA_HELPER_SHA256", "0".repeat(64))
             .env("HOME", &home)
             .env("TMPDIR", &scratch)
             .env(
@@ -300,6 +303,9 @@ esac
             "fixture-run",
         ])
         .env_clear()
+        // Fake SSH consumes but never executes the selected guest helper.
+        .env("ADL_NESSUS_DATA_HELPER", "/qualified-fixture/helper")
+        .env("ADL_NESSUS_DATA_HELPER_SHA256", "0".repeat(64))
         .env("HOME", tmp.path())
         .env("TMPDIR", &scratch)
         .env(

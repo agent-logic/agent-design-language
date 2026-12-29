@@ -196,6 +196,7 @@ pub mod module_navigability;
 pub mod quality_gate_status;
 
 pub mod demo_server;
+pub mod nessus_bootstrap;
 pub mod nessus_lane_data;
 pub mod nessus_portable_data;
 pub mod nessus_summary;

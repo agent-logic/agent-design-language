@@ -31,6 +31,13 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "nessus-bootstrap" {
+        if let Err(error) = adl_public_contracts::nessus_bootstrap::cli(&a[1..]) {
+            eprintln!("nessus-bootstrap: {error:#}");
+            std::process::exit(2);
+        }
+        return Ok(());
+    }
     if action == "signed-remote-steps" {
         if a.len() != 2 {
             bail!("usage: signed-remote-steps STEPS.json");

@@ -29,6 +29,8 @@ Options:
   --run-id <id>                    Deterministic run id. Defaults to UTC timestamp.
   --local-artifact-dir <path>      Optional local artifact directory for fetched summary + log tarball.
   --summary-name <name>            Remote summary filename. Defaults to summary.json.
+  --remote-data-helper <path>      Pre-existing qualified native guest data helper.
+  --remote-data-helper-sha256 <hex> Exact SHA-256 of that helper artifact.
   --builder-image <image>          Optional ADL builder image used to execute the command.
   --builder-runtime <auto|docker|podman>
                                    Container runtime for --builder-image. Defaults to auto.
@@ -39,6 +41,8 @@ Options:
 
 Environment overrides:
   ADL_NESSUS_REMOTE_EXECUTOR
+  ADL_NESSUS_DATA_HELPER
+  ADL_NESSUS_DATA_HELPER_SHA256
   ADL_NESSUS_REMOTE_HOST
   ADL_NESSUS_REMOTE_SSH_USER
   ADL_NESSUS_REMOTE_WSL_USER
@@ -87,6 +91,8 @@ BUILDER_IMAGE="${ADL_NESSUS_BUILDER_IMAGE:-}"
 BUILDER_RUNTIME="${ADL_NESSUS_BUILDER_RUNTIME:-auto}"
 BUILDER_PULL_POLICY="${ADL_NESSUS_BUILDER_PULL_POLICY:-missing}"
 SSH_BIN="${SSH_BIN:-ssh}"
+REMOTE_DATA_HELPER="${ADL_NESSUS_DATA_HELPER:-}"
+REMOTE_DATA_HELPER_SHA256="${ADL_NESSUS_DATA_HELPER_SHA256:-}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -101,6 +107,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     --portable-runner)
       PORTABLE_RUNNER="${2:-}"
+      shift 2
+      ;;
+    --remote-data-helper)
+      REMOTE_DATA_HELPER="${2:-}"
+      shift 2
+      ;;
+    --remote-data-helper-sha256)
+      REMOTE_DATA_HELPER_SHA256="${2:-}"
       shift 2
       ;;
     --executor)
@@ -211,6 +225,12 @@ if [[ "$BUILDER_PULL_POLICY" != "missing" && "$BUILDER_PULL_POLICY" != "always" 
   exit 2
 fi
 
+if [[ "$REMOTE_DATA_HELPER" != /* || "$REMOTE_DATA_HELPER" == *$'\n'* || "$REMOTE_DATA_HELPER" == *\\* ||
+      ! "$REMOTE_DATA_HELPER_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+  echo "run_nessus_remote_validation: select an absolute qualified native data helper and exact SHA-256" >&2
+  exit 2
+fi
+
 if [[ -z "$RUN_ID" ]]; then
   RUN_ID="$(timestamp_id)"
 fi
@@ -242,6 +262,10 @@ REQUIRED_CPU_CORES="${10}"
 REQUIRED_MEMORY_MIB="${11}"
 TIMEOUT_SECONDS="${12}"
 EXPECTED_REVISION="${13}"
+REMOTE_NATIVE_HELPER="${14}"
+REMOTE_NATIVE_HELPER_SHA256="${15}"
+EXECUTION_KIND="${16}"
+RUN_ROOT_OWNED=false
 APT_SOURCES_LIST="${ADL_NESSUS_APT_SOURCES_LIST:-/etc/apt/sources.list}"
 APT_KUBERNETES_LIST="${ADL_NESSUS_APT_KUBERNETES_LIST:-/etc/apt/sources.list.d/kubernetes.list}"
 COMMAND_STRING="$(printf '%s' "$COMMAND_B64" | base64 -d)"
@@ -275,33 +299,16 @@ CANCELLATION_MARKER="$RUN_ROOT/cancel.request"
 TIMEOUT_MARKER="$RUN_ROOT/timeout.request"
 RUNNER_PID_FILE="$RUN_ROOT/runner.pid"
 
-mkdir -p "$RUN_ROOT" "$CACHE_ROOT" "$TARGET_DIR" "$SCCACHE_DIR"
-printf '%s\n' "$$" >"$RUNNER_PID_FILE"
-
-if [[ -n "$REQUIRED_CPU_CORES" ]]; then
-  if command -v nproc >/dev/null 2>&1; then
-    AVAILABLE_CPU="$(nproc)"
-  else
-    AVAILABLE_CPU="$(getconf _NPROCESSORS_ONLN)"
-  fi
-  if [[ -r /proc/meminfo ]]; then
-    AVAILABLE_MEMORY_MIB="$(awk '/MemTotal:/ { print int($2 / 1024) }' /proc/meminfo)"
-  else
-    AVAILABLE_MEMORY_MIB="$(python3 -c 'import os; print(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") // 1024 // 1024)')"
-  fi
-  if (( AVAILABLE_CPU < REQUIRED_CPU_CORES || AVAILABLE_MEMORY_MIB < REQUIRED_MEMORY_MIB )); then
-    echo "remote machine does not satisfy portable CPU/memory request" >&2
-    exit 2
-  fi
-fi
 
 restore_apt_sources() {
+  local restore_failed=false
   if [[ -n "$KUBERNETES_BACKUP" && -f "$KUBERNETES_BACKUP" ]]; then
-    mv "$KUBERNETES_BACKUP" "$APT_KUBERNETES_LIST"
+    mv "$KUBERNETES_BACKUP" "$APT_KUBERNETES_LIST" || restore_failed=true
   fi
   if [[ -n "$SOURCES_BACKUP" && -f "$SOURCES_BACKUP" ]]; then
-    mv "$SOURCES_BACKUP" "$APT_SOURCES_LIST"
+    mv "$SOURCES_BACKUP" "$APT_SOURCES_LIST" || restore_failed=true
   fi
+  [[ "$restore_failed" == false ]]
 }
 
 write_summary() {
@@ -310,143 +317,13 @@ write_summary() {
   end_epoch="$(date +%s)"
   elapsed="$((end_epoch - START_EPOCH))"
   end_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  python3 - <<'PY' \
+  "$REMOTE_NATIVE_HELPER" nessus-lane-data write-summary \
     "$SUMMARY_PATH" "$RUN_ID" "$STATUS" "$exit_code" "$START_ISO" "$end_iso" "$elapsed" \
     "$REPO_URL" "$GIT_REF" "$RESOLVED_COMMIT" "$COMMAND_STRING" "$REMOTE_ROOT" "$PUBLISH_ROOT" \
     "$REPO_DIR" "$TARGET_DIR" "$SCCACHE_DIR" "$BUILDER_IMAGE" "$BUILDER_RUNTIME" "$RESOLVED_BUILDER_RUNTIME" \
     "$BUILDER_PULL_POLICY" "$BUILDER_IMAGE_LOCAL_PRESENT" "$BUILDER_IMAGE_PULL_ATTEMPTED" \
     "$APT_SOURCES_LIST" "$APT_KUBERNETES_LIST" "$FAILURE_CLASS" \
     "$COMMAND_CLEANUP_ATTEMPTED" "$COMMAND_CLEANUP_COMPLETE"
-import json
-import os
-import sys
-from pathlib import Path
-
-(
-    summary_path,
-    run_id,
-    status,
-    exit_code,
-    started_at,
-    finished_at,
-    elapsed_seconds,
-    repo_url,
-    git_ref,
-    resolved_commit,
-    command,
-    remote_root,
-    run_root,
-    repo_dir,
-    target_dir,
-    sccache_dir,
-    builder_image,
-    builder_runtime,
-    resolved_builder_runtime,
-    builder_pull_policy,
-    builder_image_local_present,
-    builder_image_pull_attempted,
-    apt_sources_list,
-    apt_kubernetes_list,
-    failure_class,
-    cleanup_attempted,
-    cleanup_complete,
-) = sys.argv[1:]
-
-run_root_path = Path(run_root)
-sccache_stats_path = run_root_path / "sccache-stats.log"
-cache_status = {
-    "target_dir": target_dir,
-    "sccache_dir": sccache_dir,
-    "sccache_stats_log": str(sccache_stats_path),
-}
-if sccache_stats_path.exists():
-    for raw_line in sccache_stats_path.read_text(encoding="utf-8", errors="replace").splitlines():
-        normalized = " ".join(raw_line.split())
-        if normalized.startswith("Compile requests "):
-            cache_status["compile_requests"] = normalized.split()[-1]
-        elif normalized.startswith("Compile requests executed "):
-            cache_status["compile_requests_executed"] = normalized.split()[-1]
-        elif normalized.startswith("Cache hits ") and not normalized.startswith("Cache hits rate "):
-            cache_status["cache_hits"] = normalized.split()[-1]
-        elif normalized.startswith("Cache misses ") and not normalized.startswith("Cache misses ("):
-            cache_status["cache_misses"] = normalized.split()[-1]
-
-def redact(value):
-    import re
-    if isinstance(value, dict):
-        return {key: redact(item) for key, item in value.items()}
-    if isinstance(value, list):
-        return [redact(item) for item in value]
-    if isinstance(value, str):
-        value = re.sub(
-            r"/(?:Users|Volumes|private|tmp|root|home|var/folders)/[^\s,\"]*",
-            lambda match: f"<machine-path-redacted>/{Path(match.group(0)).name}",
-            value,
-        )
-        value = re.sub(r"arn:aws:[^\s,\"]*", "<aws-arn-redacted>", value)
-        value = re.sub(r"\b\d{12}\b", "<account-id-redacted>", value)
-        value = re.sub(r"\bi-[0-9a-f]{8,17}\b", "<instance-id-redacted>", value)
-        value = re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "<ip-address-redacted>", value)
-        value = re.sub(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b", "<aws-access-key-redacted>", value)
-        value = re.sub(r"(?i)\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+", r"\1 <credential-redacted>", value)
-        value = re.sub(r"\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\b", "<github-token-redacted>", value)
-        value = re.sub(r"(?i)\b(?:AWS_SECRET_ACCESS_KEY|GITHUB_TOKEN|OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY)\s*[:=]\s*[^\s,\"']+", "<secret-assignment-redacted>", value)
-        value = re.sub(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", "<private-key-redacted>", value, flags=re.DOTALL)
-        return value
-    return value
-
-payload = redact({
-    "schema_version": "adl.remote_validation_run.v1",
-    "runner": "nessus",
-    "run_id": run_id,
-    "status": status,
-    "exit_code": int(exit_code),
-    "failure_class": failure_class,
-    "cleanup": {
-        "attempted": cleanup_attempted == "true",
-        "complete": cleanup_complete == "true",
-        "detail": None if cleanup_complete == "true" else "remote command termination was not observed",
-    },
-    "started_at": started_at,
-    "finished_at": finished_at,
-    "elapsed_seconds": int(elapsed_seconds),
-    "repo_url": repo_url,
-    "git_ref": git_ref,
-    "resolved_commit": resolved_commit,
-    "command": command,
-    "remote_root": remote_root,
-    "run_root": run_root,
-    "repo_dir": repo_dir,
-    "target_dir": target_dir,
-    "sccache_dir": sccache_dir,
-    "builder_image": builder_image,
-    "builder_runtime": builder_runtime,
-    "resolved_builder_runtime": resolved_builder_runtime,
-    "builder_pull_policy": builder_pull_policy,
-    "builder_image_local_present": builder_image_local_present == "true",
-    "builder_image_pull_attempted": builder_image_pull_attempted == "true",
-    "cache_status": cache_status,
-    "apt_sources_list": apt_sources_list,
-    "apt_kubernetes_list": apt_kubernetes_list,
-    "logs": {
-        "host_facts": os.path.join(run_root, "host-facts.log"),
-        "rustc_version": os.path.join(run_root, "rustc-version.log"),
-        "cargo_version": os.path.join(run_root, "cargo-version.log"),
-        "sccache_version": os.path.join(run_root, "sccache-version.log"),
-        "apt_update": os.path.join(run_root, "apt-update.log"),
-        "git_fetch": os.path.join(run_root, "git-fetch.log"),
-        "git_checkout": os.path.join(run_root, "git-checkout.log"),
-        "command": os.path.join(run_root, "command.log"),
-        "sccache_stats": os.path.join(run_root, "sccache-stats.log"),
-        "windows_identity": os.path.join(run_root, "windows-identity.txt"),
-        "wsl_identity": os.path.join(run_root, "wsl-identity.txt"),
-    },
-})
-
-with open(summary_path, "w", encoding="utf-8") as handle:
-    json.dump(payload, handle, indent=2, sort_keys=True)
-    handle.write("\n")
-PY
 }
 
 terminate_active_command() {
@@ -487,66 +364,125 @@ handle_control_signal() {
 }
 
 redact_retained_logs() {
-  python3 - "$RUN_ROOT" <<'PY'
-import re
-import sys
-from pathlib import Path
-
-root = Path(sys.argv[1])
-patterns = (
-    (re.compile(r"/(?:Users|Volumes|private|tmp|root|home|var/folders)/[^\s,\"]*"), "<machine-path-redacted>"),
-    (re.compile(r"arn:aws:[^\s,\"]*"), "<aws-arn-redacted>"),
-    (re.compile(r"\b\d{12}\b"), "<account-id-redacted>"),
-    (re.compile(r"\bi-[0-9a-f]{8,17}\b"), "<instance-id-redacted>"),
-    (re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"), "<ip-address-redacted>"),
-    (re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"), "<aws-access-key-redacted>"),
-    (re.compile(r"(?i)\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+"), r"\1 <credential-redacted>"),
-    (re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"), "<github-token-redacted>"),
-    (re.compile(r"(?i)\b(?:AWS_SECRET_ACCESS_KEY|GITHUB_TOKEN|OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY)\s*[:=]\s*[^\s,\"']+"), "<secret-assignment-redacted>"),
-    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", re.DOTALL), "<private-key-redacted>"),
-)
-for path in root.glob("*"):
-    if not path.is_file() or path.name in {"runner.pid", "cancel.request", "timeout.request"}:
-        continue
-    text = path.read_text(encoding="utf-8", errors="replace")
-    for pattern, replacement in patterns:
-        if replacement == "<machine-path-redacted>":
-            text = pattern.sub(
-                lambda match: f"<machine-path-redacted>/{Path(match.group(0)).name}",
-                text,
-            )
-        else:
-            text = pattern.sub(replacement, text)
-    path.write_text(text, encoding="utf-8")
-PY
+  "$REMOTE_NATIVE_HELPER" nessus-bootstrap redact-logs "$RUN_ROOT"
 }
 
 finish() {
-  local exit_code="$1"
+  local exit_code="$1" metadata_ok=true
+  trap - EXIT
   set +e
+  # Never touch a colliding or unowned original run directory.
+  if [[ "$RUN_ROOT_OWNED" != true ]]; then
+    (( exit_code != 0 )) || exit_code=2
+    exit "$exit_code"
+  fi
   if [[ -z "$BUILDER_IMAGE" ]] && command -v sccache >/dev/null 2>&1; then
     sccache --show-stats >"$RUN_ROOT/sccache-stats.log" 2>&1
   fi
-  restore_apt_sources
-  redact_retained_logs
-  mkdir -p "$PUBLISH_ROOT"
-  python3 - "$RUN_ROOT" "$PUBLISH_ROOT" <<'PY'
-import shutil
-import sys
-from pathlib import Path
-
-source, destination = map(Path, sys.argv[1:])
-for path in source.glob("*"):
-    if path.is_file() and path.name not in {"runner.pid", "cancel.request", "timeout.request"}:
-        shutil.copyfile(path, destination / path.name)
-PY
-  write_summary "$exit_code"
-  rm -rf "$RUN_ROOT"
+  if ! restore_apt_sources; then
+    metadata_ok=false
+    echo "APT restoration failed; private backups retained" >&2
+    if (( exit_code == 0 )); then STATUS=failed; FAILURE_CLASS=apt_restoration; exit_code=1; fi
+  fi
+  # A failed restore retains byte-exact private configuration backups.
+  if [[ "$metadata_ok" == true ]] && ! redact_retained_logs; then
+    metadata_ok=false
+    echo "native remote log redaction failed; private run data retained" >&2
+    if (( exit_code == 0 )); then STATUS=failed; FAILURE_CLASS=redaction; exit_code=1; fi
+  fi
+  if ! mkdir -m 700 -p "$PUBLISH_ROOT"; then
+    metadata_ok=false
+    echo "remote publication directory creation failed; private run data retained" >&2
+    if (( exit_code == 0 )); then STATUS=failed; FAILURE_CLASS=artifact_publication; exit_code=1; fi
+  fi
+  if [[ "$metadata_ok" == true ]]; then
+    if ! "$REMOTE_NATIVE_HELPER" nessus-lane-data publish-logs "$RUN_ROOT" "$PUBLISH_ROOT"; then
+      metadata_ok=false
+      echo "native remote log publication failed; private run data retained" >&2
+      if (( exit_code == 0 )); then STATUS=failed; FAILURE_CLASS=artifact_publication; exit_code=1; fi
+    fi
+  fi
+  if ! write_summary "$exit_code"; then
+    metadata_ok=false
+    echo "native remote summary failed; private run data retained" >&2
+    (( exit_code != 0 )) || exit_code=1
+  fi
+  if [[ "$metadata_ok" == true && ( -z "$COMMAND_PID" || "$COMMAND_CLEANUP_COMPLETE" == true ) ]]; then
+    rm -rf "$RUN_ROOT"
+  fi
   exit "$exit_code"
 }
 
+verify_native_helper() {
+  local candidate="$REMOTE_NATIVE_HELPER" owner mode actual probe
+  [[ -f "$candidate" && -x "$candidate" && ! -L "$candidate" ]] || return 2
+  while :; do
+    [[ ! -L "$candidate" ]] || return 2
+    if [[ "$EXECUTION_KIND" == local && "$(uname -s)" == Darwin ]]; then
+      read -r owner mode <<<"$(stat -f '%u %Lp' "$candidate")"
+    else
+      read -r owner mode <<<"$(stat -c '%u %a' "$candidate")"
+    fi
+    [[ "$owner" == 0 || "$owner" == "$(id -u)" ]] || return 2
+    [[ "$mode" =~ ^[0-7]{3,4}$ ]] || return 2
+    if (( (8#$mode & 0022) != 0 )); then
+      # Explicit local fixtures may use the OS's root-owned sticky scratch parent.
+      [[ "$EXECUTION_KIND" == local && "$owner" == 0 ]] && (( (8#$mode & 01000) != 0 )) || return 2
+    fi
+    [[ "$candidate" != / ]] || break
+    candidate="$(dirname "$candidate")"
+  done
+  if command -v sha256sum >/dev/null 2>&1; then
+    actual="$(sha256sum "$REMOTE_NATIVE_HELPER")"
+  elif [[ "$EXECUTION_KIND" == local ]] && command -v shasum >/dev/null 2>&1; then
+    actual="$(shasum -a 256 "$REMOTE_NATIVE_HELPER")"
+  else return 2
+  fi
+  [[ "${actual%% *}" == "$REMOTE_NATIVE_HELPER_SHA256" ]] || return 2
+  case "$(od -An -tx1 -N4 "$REMOTE_NATIVE_HELPER" | tr -d ' \n')" in
+    7f454c46) ;;
+    cffaedfe|cefaedfe|feedfacf|feedface|cafebabe|bebafeca|cafebabf|bfbafeca) [[ "$EXECUTION_KIND" == local ]] || return 2 ;;
+    *) return 2 ;;
+  esac
+  command -v timeout >/dev/null 2>&1 || return 2
+  probe="$(timeout 5 "$REMOTE_NATIVE_HELPER" nessus-bootstrap protocol)" || return 2
+  [[ "$probe" == adl.nessus.bootstrap_data.v1 ]] || return 2
+}
+
+if ! verify_native_helper; then
+  echo "native guest data helper identity or protocol refused before run effects" >&2
+  exit 2
+fi
+# Helper bytes/path must remain stable; hostile privileged or same-UID writers
+# are outside the selected-artifact custody contract. No install/download occurs.
+[[ ! -e "$RUN_ROOT" && ! -e "$PUBLISH_ROOT" ]] || { echo "original run path already exists; no replay" >&2; exit 2; }
+
 trap 'finish $?' EXIT
 trap 'handle_control_signal' TERM INT HUP
+
+umask 077
+mkdir -p "$REMOTE_ROOT/transient" "$CACHE_ROOT" "$TARGET_DIR" "$SCCACHE_DIR"
+mkdir -m 700 "$RUN_ROOT"
+RUN_ROOT_OWNED=true
+printf '%s\n' "$$" >"$RUNNER_PID_FILE"
+
+if [[ -n "$REQUIRED_CPU_CORES" ]]; then
+  if command -v nproc >/dev/null 2>&1; then
+    AVAILABLE_CPU="$(nproc)"
+  else
+    AVAILABLE_CPU="$(getconf _NPROCESSORS_ONLN)"
+  fi
+  if [[ -r /proc/meminfo ]]; then
+    AVAILABLE_MEMORY_MIB="$(awk '/MemTotal:/ { print int($2 / 1024) }' /proc/meminfo)"
+  else
+    AVAILABLE_MEMORY_MIB="$("$REMOTE_NATIVE_HELPER" nessus-bootstrap memory-mib)"
+  fi
+  if (( AVAILABLE_CPU < REQUIRED_CPU_CORES || AVAILABLE_MEMORY_MIB < REQUIRED_MEMORY_MIB )); then
+    echo "remote machine does not satisfy portable CPU/memory request" >&2
+    exit 2
+  fi
+fi
+
 
 printf '%s\n' "${ADL_NESSUS_WINDOWS_IDENTITY:-unknown}" >"$WINDOWS_IDENTITY_FILE"
 whoami >"$WSL_IDENTITY_FILE"
@@ -701,20 +637,8 @@ if [[ -z "$BUILDER_IMAGE" ]]; then
   if [[ -f "$APT_SOURCES_LIST" ]] && grep -q 'apt.releases.hashicorp.com' "$APT_SOURCES_LIST"; then
     SOURCES_BACKUP="$RUN_ROOT/sources.list.backup"
     cp "$APT_SOURCES_LIST" "$SOURCES_BACKUP"
-    python3 - <<'PY' "$APT_SOURCES_LIST"
-from pathlib import Path
-import sys
-
-path = Path(sys.argv[1])
-lines = path.read_text(encoding="utf-8").splitlines()
-rewritten = []
-for line in lines:
-    if "apt.releases.hashicorp.com" in line and not line.lstrip().startswith("#"):
-        rewritten.append(f"# ADL-temporarily-masked {line}")
-    else:
-        rewritten.append(line)
-path.write_text("\n".join(rewritten) + "\n", encoding="utf-8")
-PY
+    "$REMOTE_NATIVE_HELPER" nessus-bootstrap mask-apt-text <"$APT_SOURCES_LIST" >"$RUN_ROOT/masked-sources.list"
+    cat "$RUN_ROOT/masked-sources.list" >"$APT_SOURCES_LIST"
     HASHICORP_MASKED=true
   fi
   apt-get update >"$RUN_ROOT/apt-update.log" 2>&1
@@ -820,11 +744,11 @@ LOCAL_SUMMARY_PATH=""
 run_remote() {
   if [[ "$EXECUTOR" == "ssh" ]]; then
     local remote_cmd
-    remote_cmd="wsl.exe -u $WSL_USER -- bash -s -- '$(quote_remote_single "$REMOTE_ROOT")' '$(quote_remote_single "$REPO_URL")' '$(quote_remote_single "$GIT_REF")' '$(quote_remote_single "$RUN_ID")' '$(quote_remote_single "$COMMAND_B64")' '$(quote_remote_single "$SUMMARY_NAME")' '$(quote_remote_single "$BUILDER_IMAGE")' '$(quote_remote_single "$BUILDER_RUNTIME")' '$(quote_remote_single "$BUILDER_PULL_POLICY")' '$(quote_remote_single "$PORTABLE_CPU_CORES")' '$(quote_remote_single "$PORTABLE_MEMORY_MIB")' '$(quote_remote_single "$PORTABLE_TIMEOUT_SECONDS")' '$(quote_remote_single "$PORTABLE_EXPECTED_REVISION")'"
+    remote_cmd="wsl.exe -u $WSL_USER -- bash -s -- '$(quote_remote_single "$REMOTE_ROOT")' '$(quote_remote_single "$REPO_URL")' '$(quote_remote_single "$GIT_REF")' '$(quote_remote_single "$RUN_ID")' '$(quote_remote_single "$COMMAND_B64")' '$(quote_remote_single "$SUMMARY_NAME")' '$(quote_remote_single "$BUILDER_IMAGE")' '$(quote_remote_single "$BUILDER_RUNTIME")' '$(quote_remote_single "$BUILDER_PULL_POLICY")' '$(quote_remote_single "$PORTABLE_CPU_CORES")' '$(quote_remote_single "$PORTABLE_MEMORY_MIB")' '$(quote_remote_single "$PORTABLE_TIMEOUT_SECONDS")' '$(quote_remote_single "$PORTABLE_EXPECTED_REVISION")' '$(quote_remote_single "$REMOTE_DATA_HELPER")' '$(quote_remote_single "$REMOTE_DATA_HELPER_SHA256")' '$(quote_remote_single "$EXECUTOR")'"
     "$SSH_BIN" -o BatchMode=yes -o ConnectTimeout=15 "${SSH_USER}@${HOST}" "$remote_cmd" <"$REMOTE_SCRIPT"
   else
     ADL_NESSUS_WINDOWS_IDENTITY="local-executor" bash "$REMOTE_SCRIPT" \
-      "$REMOTE_ROOT" "$REPO_URL" "$GIT_REF" "$RUN_ID" "$COMMAND_B64" "$SUMMARY_NAME" "$BUILDER_IMAGE" "$BUILDER_RUNTIME" "$BUILDER_PULL_POLICY" "$PORTABLE_CPU_CORES" "$PORTABLE_MEMORY_MIB" "$PORTABLE_TIMEOUT_SECONDS" "$PORTABLE_EXPECTED_REVISION"
+      "$REMOTE_ROOT" "$REPO_URL" "$GIT_REF" "$RUN_ID" "$COMMAND_B64" "$SUMMARY_NAME" "$BUILDER_IMAGE" "$BUILDER_RUNTIME" "$BUILDER_PULL_POLICY" "$PORTABLE_CPU_CORES" "$PORTABLE_MEMORY_MIB" "$PORTABLE_TIMEOUT_SECONDS" "$PORTABLE_EXPECTED_REVISION" "$REMOTE_DATA_HELPER" "$REMOTE_DATA_HELPER_SHA256" "$EXECUTOR"
   fi
 }
 
