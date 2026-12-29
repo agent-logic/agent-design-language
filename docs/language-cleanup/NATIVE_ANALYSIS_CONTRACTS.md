@@ -1,5 +1,16 @@
 # Native bounded analysis contracts (#1352)
 
+## Retained D11 outcome check
+
+The `signed-remote-steps` native command replaces the inline Python outcome
+inspection in `demo_d11_signed_remote.sh`. It requires both `remote.mid` and
+`local.last` to have status `success`, preserves the original last-row-wins
+behavior for duplicate step identities, and refuses missing or malformed inputs.
+Successful inspection produces no output; failures are reported on stderr.
+Focused JSON fixtures establish this inspection contract only. The demo remains
+historical: this port does not restore its unavailable Runtime interfaces or
+claim an actual signed remote run or full #1352 acceptance.
+
 The `records-hygiene` and `pr-stack` subcommands of
 `tools/public_contracts` analyze supplied records and packets. They do not edit
 cards, bind issues, query GitHub, rebase branches, merge, or grant execution

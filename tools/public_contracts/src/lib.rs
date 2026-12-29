@@ -35,6 +35,7 @@ pub mod revision_inventory;
 pub mod runtime_owner;
 pub mod runtime_qualification;
 pub mod session;
+pub mod signed_remote_steps;
 pub mod tool_registry;
 pub mod transpiler;
 pub mod uts_install;

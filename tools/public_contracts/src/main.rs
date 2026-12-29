@@ -31,6 +31,12 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "signed-remote-steps" {
+        if a.len() != 2 {
+            bail!("usage: signed-remote-steps STEPS.json");
+        }
+        return adl_public_contracts::signed_remote_steps::verify(std::path::Path::new(&a[1]));
+    }
     if action == "worktree-issue-states" {
         return adl_public_contracts::worktree_issue_states::cli(&a[1..]);
     }

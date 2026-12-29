@@ -41,20 +41,8 @@ run_success() {
 
   # Prove remote step actually executed by checking run step outcomes.
   steps_file=".adl/runs/$RUN_ID/steps.json"
-  python3 - "$steps_file" <<'PY'
-import json
-import sys
-
-path = sys.argv[1]
-with open(path, "r", encoding="utf-8") as f:
-    steps = json.load(f)
-
-status = {item.get("step_id"): item.get("status") for item in steps}
-if status.get("remote.mid") != "success":
-    raise SystemExit(f"D11 ERROR: expected remote.mid success in {path}; got {status.get('remote.mid')!r}")
-if status.get("local.last") != "success":
-    raise SystemExit(f"D11 ERROR: expected local.last success in {path}; got {status.get('local.last')!r}")
-PY
+  cargo run --locked --quiet --manifest-path tools/public_contracts/Cargo.toml \
+    --bin adl-public-contracts -- signed-remote-steps "$steps_file"
 
   echo "D11 success complete"
   echo "  run_id=$RUN_ID"
