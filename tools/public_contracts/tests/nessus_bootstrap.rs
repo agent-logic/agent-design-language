@@ -154,9 +154,12 @@ fn generated_guest_checks_pin_and_ancestor_custody_before_toolchain() {
     let digest = format!("{:x}", Sha256::digest(fs::read(&helper).unwrap()));
     // Native validators may place TMPDIR below a writable volume mount. Do not
     // weaken the real guard or escape their custody just to reach tool execution.
+    // SAFETY: geteuid reads the current effective identity.
+    let uid = unsafe { libc::geteuid() };
     let trusted_ancestors = helper.ancestors().all(|p| {
         let m = fs::symlink_metadata(p).unwrap();
         !m.file_type().is_symlink()
+            && (m.uid() == 0 || m.uid() == uid)
             && (m.mode() & 0o022 == 0 || (m.uid() == 0 && m.mode() & 0o1000 != 0))
     });
     let wrapper =
