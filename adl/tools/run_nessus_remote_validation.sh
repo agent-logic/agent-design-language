@@ -958,132 +958,13 @@ if [[ -n "$PORTABLE_REQUEST" ]]; then
   PORTABLE_ARTIFACT_ROOT="${LOCAL_ARTIFACT_DIR:-$TMP_DIR}/portable-artifacts"
   PORTABLE_EXECUTION="${LOCAL_ARTIFACT_DIR:-$TMP_DIR}/portable-execution.json"
   PORTABLE_RESULT="${LOCAL_ARTIFACT_DIR:-$TMP_DIR}/portable-result.json"
-  mkdir -p "$PORTABLE_ARTIFACT_ROOT"
-  python3 - "$PORTABLE_REQUEST" "$LOCAL_SUMMARY_PATH" "$PORTABLE_ARTIFACT_ROOT" <<'PY'
-import json
-import re
-import sys
-from pathlib import Path
-
-request_path, summary_path, artifact_root = map(Path, sys.argv[1:])
-request = json.loads(request_path.read_text(encoding="utf-8"))
-summary = json.loads(summary_path.read_text(encoding="utf-8"))
-
-def redact(value):
-    if isinstance(value, dict):
-        return {key: redact(item) for key, item in value.items()}
-    if isinstance(value, list):
-        return [redact(item) for item in value]
-    if isinstance(value, str):
-        value = re.sub(r"/(?:Users|Volumes|private|tmp|root|home|var/folders)/[^\s,\"]*", "<machine-path-redacted>", value)
-        value = re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "<ip-address-redacted>", value)
-        value = re.sub(r"arn:aws:[^\s,\"]*", "<aws-arn-redacted>", value)
-        value = re.sub(r"\b\d{12}\b", "<account-id-redacted>", value)
-        value = re.sub(r"\bi-[0-9a-f]{8,17}\b", "<instance-id-redacted>", value)
-        value = re.sub(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b", "<aws-access-key-redacted>", value)
-        value = re.sub(r"(?i)\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+", r"\1 <credential-redacted>", value)
-        value = re.sub(r"\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\b", "<github-token-redacted>", value)
-        value = re.sub(r"(?i)\b(?:AWS_SECRET_ACCESS_KEY|GITHUB_TOKEN|OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY)\s*[:=]\s*[^\s,\"']+", "<secret-assignment-redacted>", value)
-        value = re.sub(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", "<private-key-redacted>", value, flags=re.DOTALL)
-        return value
-    return value
-
-summary = redact(summary)
-paths = request["artifact_policy"]["paths"]
-for index, relative in enumerate(paths):
-    destination = artifact_root / relative
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    if index == 0:
-        destination.write_text(json.dumps(summary, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
-PY
-  python3 - "$PORTABLE_EXECUTION" "$PORTABLE_REQUEST" "$PORTABLE_EXPECTED_REVISION" \
+  mkdir -m 700 -p "$PORTABLE_ARTIFACT_ROOT"
+  "$LOCAL_NATIVE_HELPER" nessus-lane-data write-portable-artifact \
+    "$PORTABLE_REQUEST" "$LOCAL_SUMMARY_PATH" "$PORTABLE_ARTIFACT_ROOT"
+  "$LOCAL_NATIVE_HELPER" nessus-lane-data write-portable-execution \
+    "$PORTABLE_EXECUTION" "$PORTABLE_REQUEST" "$PORTABLE_EXPECTED_REVISION" \
     "$STARTED_UNIX_MS" "$FINISHED_UNIX_MS" "$RUN_EXIT" "$SUMMARY_FETCH_OK" "$EXECUTOR" \
-    "$LOCAL_SUMMARY_PATH" "${LOCAL_ARTIFACT_DIR:-$TMP_DIR}/run-logs.tar.gz" <<'PY'
-import json
-import re
-import sys
-import tarfile
-from pathlib import Path
-
-path, request_path, revision, started, finished, exit_code, summary_fetch, executor, summary_path, archive_path = sys.argv[1:]
-request = json.load(open(request_path, encoding="utf-8"))
-summary = json.load(open(summary_path, encoding="utf-8"))
-exit_code = int(exit_code)
-passed = exit_code == 0 and summary_fetch == "true"
-failure_class = summary.get("failure_class", "unknown")
-cleanup = summary.get("cleanup") or {
-    "attempted": False,
-    "complete": False,
-    "detail": "provider cleanup was not observed",
-}
-if passed:
-    outcome = "passed"
-elif exit_code == 130 or failure_class == "cancelled":
-    outcome = "cancelled"
-elif exit_code == 124 or failure_class == "timeout":
-    outcome = "timed_out"
-elif failure_class in {"provider_availability", "authentication", "capacity"}:
-    outcome = "provider_unavailable"
-else:
-    outcome = "failed"
-fallback_allowed = (
-    outcome == "provider_unavailable"
-    and cleanup.get("complete") is True
-    and request["fallback"] != "disabled"
-)
-sensitive_patterns = tuple(re.compile(pattern) for pattern in (
-    r"/(?:Users|Volumes|private|tmp|root|home|var/folders)/",
-    r"arn:aws:",
-    r"\b\d{12}\b",
-    r"\bi-[0-9a-f]{8,17}\b",
-    r"\b(?:\d{1,3}\.){3}\d{1,3}\b",
-    r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b",
-    r"(?i)\b(?:Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+",
-    r"\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\b",
-    r"(?i)\b(?:AWS_SECRET_ACCESS_KEY|GITHUB_TOKEN|OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY)\s*[:=]\s*[^\s,\"']+",
-    r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
-))
-retained_text = [json.dumps(summary, sort_keys=True)]
-archive = Path(archive_path)
-if archive.is_file() and tarfile.is_tarfile(archive):
-    with tarfile.open(archive, "r:gz") as handle:
-        for member in handle.getmembers():
-            if not member.isfile():
-                continue
-            extracted = handle.extractfile(member)
-            if extracted is not None:
-                retained_text.append(extracted.read().decode("utf-8", errors="replace"))
-redaction_passed = not any(
-    pattern.search(text)
-    for text in retained_text
-    for pattern in sensitive_patterns
-)
-payload = {
-    "schema": "adl.remote_validation.adapter_execution.v1",
-    "adapter": "nessus",
-    "platform": {
-        "os": request["requested_platform"],
-        "architecture": "x86_64",
-        "native": executor == "ssh",
-        "qualification": "live" if executor == "ssh" else "fixture",
-    },
-    "revision": revision,
-    "started_unix_ms": int(started),
-    "finished_unix_ms": int(finished),
-    "exit_code": exit_code,
-    "outcome": outcome,
-    "redaction_passed": redaction_passed,
-    "cleanup": cleanup,
-    "fallback": {
-        "policy": request["fallback"],
-        "offered": fallback_allowed,
-        "ran": False,
-        "local_profile_digest": None,
-    },
-}
-with open(path, "w", encoding="utf-8") as handle:
-    json.dump(payload, handle, separators=(",", ":"))
-PY
+    "$LOCAL_SUMMARY_PATH" "${LOCAL_ARTIFACT_DIR:-$TMP_DIR}/run-logs.tar.gz"
   "$PORTABLE_RUNNER" canonical-result "$PORTABLE_REQUEST" "$PORTABLE_EXECUTION" "$PORTABLE_ARTIFACT_ROOT" >"$PORTABLE_RESULT"
   cat "$PORTABLE_RESULT"
 else

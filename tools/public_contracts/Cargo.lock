@@ -26,6 +26,7 @@ dependencies = [
  "anyhow",
  "flate2",
  "jsonschema",
+ "libc",
  "regex",
  "serde",
  "serde_json",

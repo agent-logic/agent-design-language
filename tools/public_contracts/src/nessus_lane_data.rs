@@ -241,6 +241,12 @@ pub fn rewrite(command: &str, changed: &Path) -> Result<String> {
 }
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action, request, summary, root] if action == "write-portable-artifact" => {
+            crate::nessus_portable_data::write_artifact(Path::new(request), Path::new(summary), Path::new(root))?;
+        }
+        [action, path, fields @ ..] if action == "write-portable-execution" => {
+            crate::nessus_portable_data::write_execution(Path::new(path), fields)?;
+        }
         [action, path, fields @ ..] if action == "write-transport-failure" => {
             crate::nessus_summary::write_transport_failure(Path::new(path), fields)?;
         }
@@ -278,7 +284,7 @@ pub fn cli(args: &[String]) -> Result<()> {
             println!("{}", rewrite(command, Path::new(path))?)
         }
         _ => anyhow::bail!(
-            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | write-transport-failure OUTPUT 11_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
+            "usage: nessus-lane-data selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | write-transport-failure OUTPUT 11_FIELDS | write-portable-artifact REQUEST SUMMARY PRIVATE_ROOT | write-portable-execution OUTPUT 9_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
         ),
     }
     Ok(())

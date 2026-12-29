@@ -200,3 +200,140 @@ esac
         assert_eq!(fs::read_dir(&scratch).unwrap().count(), 0);
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn actual_portable_controller_writes_native_metadata_without_running_remote_script() {
+    let tmp = tempfile::tempdir().unwrap();
+    let bin = tmp.path().join("bin");
+    fs::create_dir(&bin).unwrap();
+    let scratch = tmp.path().join("scratch");
+    fs::create_dir(&scratch).unwrap();
+    let artifacts = tmp.path().join("artifacts");
+    fs::create_dir(&artifacts).unwrap();
+    let request = tmp.path().join("request.json");
+    fs::write(&request,serde_json::to_vec(&json!({"requested_platform":"linux","fallback":"disabled","artifact_policy":{"paths":["result/summary.json"]}})).unwrap()).unwrap();
+    let plan = tmp.path().join("plan.json");
+    fs::write(&plan,serde_json::to_vec(&json!({"shell_command":"printf fixture","source_ref":"origin/main","revision":"fixture-revision","resource_budget":{"cpu_cores":1,"memory_mib":1,"timeout_seconds":60},"cancellation_file":null,"fallback":"disabled"})).unwrap()).unwrap();
+    let summary = tmp.path().join("summary.json");
+    fs::write(&summary,serde_json::to_vec(&json!({"status":"passed","failure_class":"none","cleanup":{"attempted":true,"complete":true,"detail":null}})).unwrap()).unwrap();
+    let log = tmp.path().join("logs.tar.gz");
+    let encoder = flate2::write::GzEncoder::new(
+        fs::File::create(&log).unwrap(),
+        flate2::Compression::default(),
+    );
+    let mut archive = tar::Builder::new(encoder);
+    let mut header = tar::Header::new_gnu();
+    header.set_size(4);
+    header.set_mode(0o600);
+    header.set_cksum();
+    archive
+        .append_data(&mut header, "command.log", &b"okay"[..])
+        .unwrap();
+    archive.into_inner().unwrap().finish().unwrap();
+    executable(
+        &bin.join("cargo"),
+        r#"#!/bin/sh
+set -eu
+while [ "$1" != -- ]; do
+  case "$1" in
+    run|--locked|--quiet) shift ;;
+    --manifest-path|--bin|--jobs) shift 2 ;;
+    *) exit 92 ;;
+  esac
+done
+shift
+exec "$NATIVE_FIXTURE_HELPER" "$@"
+"#,
+    )
+    .unwrap();
+    let runner = bin.join("portable-fixture");
+    executable(
+        &runner,
+        r#"#!/bin/sh
+set -eu
+case "$1" in
+  adapter-plan) cat "$PLAN_FIXTURE" ;;
+  canonical-result) cat "$3" ;;
+  *) exit 93 ;;
+esac
+"#,
+    )
+    .unwrap();
+    let transport = bin.join("ssh-fixture");
+    executable(
+        &transport,
+        r#"#!/bin/sh
+set -eu
+case "$*" in
+  *"tar -C"*) cat "$LOG_FIXTURE" ;;
+  *"cat "*) cat "$SUMMARY_FIXTURE" ;;
+  *) cat > "$SCRIPT_CAPTURE" ;;
+esac
+"#,
+    )
+    .unwrap();
+    for interpreter in ["python", "python3", "ruby"] {
+        executable(
+            &bin.join(interpreter),
+            "#!/bin/sh\nprintf x >> \"$INTERPRETER_COUNTER\"\nexit 97\n",
+        )
+        .unwrap();
+    }
+    let capture = tmp.path().join("remote-script");
+    let counter = tmp.path().join("interpreter-counter");
+    let repo = root().canonicalize().unwrap();
+    let output = Command::new("/bin/bash")
+        .arg(repo.join("adl/tools/run_nessus_remote_validation.sh"))
+        .args([
+            "--portable-request",
+            request.to_str().unwrap(),
+            "--portable-runner",
+            runner.to_str().unwrap(),
+            "--local-artifact-dir",
+            artifacts.to_str().unwrap(),
+            "--executor",
+            "ssh",
+            "--host",
+            "fixture.invalid",
+            "--run-id",
+            "fixture-run",
+        ])
+        .env_clear()
+        .env("HOME", tmp.path())
+        .env("TMPDIR", &scratch)
+        .env(
+            "PATH",
+            format!("{}:/usr/bin:/bin:/usr/sbin:/sbin", bin.display()),
+        )
+        .env("SSH_BIN", transport)
+        .env(
+            "NATIVE_FIXTURE_HELPER",
+            env!("CARGO_BIN_EXE_adl-public-contracts"),
+        )
+        .env("PLAN_FIXTURE", plan)
+        .env("SUMMARY_FIXTURE", summary)
+        .env("LOG_FIXTURE", log)
+        .env("SCRIPT_CAPTURE", &capture)
+        .env("INTERPRETER_COUNTER", &counter)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(output.stderr.is_empty());
+    let execution: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(execution["outcome"], "passed");
+    assert_eq!(execution["redaction_passed"], true);
+    assert_eq!(execution["fallback"]["ran"], false);
+    assert!(artifacts
+        .join("portable-artifacts/result/summary.json")
+        .is_file());
+    assert!(fs::read(&capture)
+        .unwrap()
+        .starts_with(b"#!/usr/bin/env bash"));
+    assert!(!counter.exists());
+    assert_eq!(fs::read_dir(&scratch).unwrap().count(), 0);
+}

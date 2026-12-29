@@ -11,6 +11,37 @@ Focused JSON fixtures establish this inspection contract only. The demo remains
 historical: this port does not restore its unavailable Runtime interfaces or
 claim an actual signed remote run or full #1352 acceptance.
 
+## Local Nessus portable metadata
+
+The portable controller uses native `nessus-lane-data write-portable-artifact`
+and `write-portable-execution` in place of its two local Python blocks. These
+commands encode local summary/result data; they do not submit, cancel, resume or
+qualify a remote job. Outcome precedence, cleanup-complete gating, disabled
+fallback and the distinction between SSH and fixture metadata are retained.
+The serialized `live` label alone does not prove a live executor ran.
+
+The controller owns the artifact workspace exclusively. Its root is resolved to
+a canonical, current-user-owned private directory and locked against cooperating
+metadata writers. Hostile writers with the same UID are outside this local-file
+contract. Artifact paths reject traversal and links; outputs are create-only
+0600 files. As before, only the first requested path receives summary bytes,
+while parent directories are created for every declared path. Existing outputs
+are now refused rather than overwritten. Invalid existing log archives are now
+refused rather than silently excluded from inspection. These are deliberate
+fail-closed differences, not claims of correspondence for malformed inputs.
+
+Archive inspection extracts no members. It bounds both the compressed input and
+the entire decompressed stream to 64 MiB, including headers and skipped entries,
+and inspects at most 100,000 members. Sensitive-text checks share the retained
+Python-compatible Unicode boundary rules with the native redactor; an incomplete
+private-key BEGIN marker still prevents a redaction-pass claim.
+
+Focused local fixtures cover outcomes, retained cleanup uncertainty, credential
+redaction, archive limits and private output ownership. A fake-transport test
+executes the actual portable controller with interpreter tripwires and captures
+the remote script without executing it. The remote pre-toolchain Python callers
+remain unresolved; none of this establishes remote or full-platform acceptance.
+
 The `records-hygiene` and `pr-stack` subcommands of
 `tools/public_contracts` analyze supplied records and packets. They do not edit
 cards, bind issues, query GitHub, rebase branches, merge, or grant execution
