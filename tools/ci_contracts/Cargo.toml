@@ -7,16 +7,12 @@ publish = false
 [workspace]
 
 [dependencies]
-tree-sitter = "0.25"
-tree-sitter-javascript = "0.23"
-syn = { version = "2", features = ["full", "visit"] }
 serde_json = "1"
 serde_yaml = "0.9"
 regex = "1"
 sha2 = "0.10"
 shell-words = "1"
 yaml-rust = "0.4.5"
-tree-sitter-bash = "0.25.1"
 
 [dev-dependencies]
 tempfile = "3"

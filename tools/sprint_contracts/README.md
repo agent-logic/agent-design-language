@@ -12,7 +12,8 @@ proofs keep their original scope; none is relabeled as installed acceptance.
 Exact revisions, Git blobs, modes, lengths and SHA-256 hashes for removed sources
 are in [the retirement registry](../../docs/language-cleanup/current-retirements.json).
 No current validation lane invokes this aggregate. Removed/unknown executable
-paths continue to require escalation; the language guard is unchanged.
+paths continue to require escalation. The new language guard is transferred to
+ADL #1455 and is not delivered here.
 
 Supported owner tooling and any unfinished caller ports require separate native
 qualification in their owning repository. No interpreter-free delivery, complete

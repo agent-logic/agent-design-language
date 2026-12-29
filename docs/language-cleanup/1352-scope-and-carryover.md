@@ -49,9 +49,31 @@ delivery, full supported-platform/install qualification, product qualification
 or launch. Original adverse reviews, failures and UNKNOWN outcomes remain in
 the existing history.
 
-The retained language guard implementation and enforcement are unchanged.
-A scope amendment cannot make red required CI green. #1352 remains open and
-blocked from merge until all required checks pass on the reviewed exact head;
-no skip, suppression, administrative bypass or platform waiver is authorized.
-Fresh v3 proof/review is required after this candidate change. Local component
-proof and independent review do not substitute for required CI.
+## Guard scope correction and source custody
+
+The owner verified that `origin/main` at
+`1078230c615cdd066881eb3fa5633a219724dc1e` does not contain the whole-tree
+language guard. #1352 introduced it; it is now moved with its enforcement,
+guard-only tests/dependencies and install-verifier hooks to #1455. The guard is
+**not delivered by #1352**. This is a scope transfer, not an exception or bypass
+of any check on main.
+
+[Exact source custody](1455-guard-custody.json) records Git revision, blob, mode,
+length and SHA-256 for the guard and containing integration files at
+`ad2fe719f576f5c111139660fe680287c52866e5`. Mixed containing files also include
+finished conversions; #1455 must apply the guard-specific delta rather than
+blindly replacing those files. The separate classifier-draft custody above is
+unchanged.
+
+Every check already on main must remain and pass. The CI workflow is restored
+byte-for-byte to main, including its Python-version prerequisite; the original
+schema-distribution check remains as its completed native equivalent, and all
+original package/CLI/install checks and denominators remain. Independent native
+frontmatter and utility conversions, retirements and their tests stay in #1352.
+Interpreter-denial sandbox tests remain as scoped component tests, not proof
+that all public delivery paths are interpreter-free.
+
+Fresh full proof and independent exact-head review are required before PR
+publication. After publication, CI must pass; the owner requires a final diff
+summary, review verdict and CI result, and separate approval before merge.
+No publication or merge has occurred at the time of this scope update.

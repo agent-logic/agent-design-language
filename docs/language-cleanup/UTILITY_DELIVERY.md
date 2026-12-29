@@ -8,7 +8,7 @@ and zero tracked `.csdlc` files; those are checkpoint counts, not current totals
 Its accepted disposition explicitly transferred unfinished Python and embedded
 interpreter callers to #1352. The continuation is authorized and documented in
 [the native analysis contracts](NATIVE_ANALYSIS_CONTRACTS.md) and
-[guard boundaries](NATIVE_GUARD_BOUNDARIES.md).
+[guard boundaries](1455-guard-custody.json).
 This is not an interpreter-free acceptance claim. Focused slice checks and
 independent reviews are recorded below. The committed source-retirement guard
 passed; final exact-head native proof, review and CI remain delivery gates.
@@ -565,3 +565,7 @@ caller custody. The canonical-result verifier still refuses this unaccepted
 receipt. Normal completed-archive inspection remains strict and bounded; a
 malformed completed archive is still an error. Six native portable-data groups
 include the original refusal and the new failed-transfer custody controls.
+
+The whole-tree guard and its enforcement are transferred to ADL #1455 and are
+not delivered by #1352. See [the approved scope](1352-scope-and-carryover.md)
+and [exact guard source custody](1455-guard-custody.json).

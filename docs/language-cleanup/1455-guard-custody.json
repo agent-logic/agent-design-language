@@ -1,0 +1,183 @@
+{
+  "schema": "adl.language_cleanup.guard_scope_move.v1",
+  "issue": 1455,
+  "split_from": 1352,
+  "base": "1078230c615cdd066881eb3fa5633a219724dc1e",
+  "revision": "ad2fe719f576f5c111139660fe680287c52866e5",
+  "status": "preserved_source_not_qualified",
+  "note": "Whole files and broad context diff preserve guard integration. Mixed files also contain finished independent conversions: successor must apply only guard-related changes, not blindly overwrite them. Both previous classifier drafts retain separate verified custody.",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yaml",
+      "mode": "100644",
+      "blob": "cee040e0c7ef9a3a1308293e4ef7b3584f899b42",
+      "bytes": 12711,
+      "sha256": "102a6a632b9e7eafe6c0b6a94741625a9ea98f5c2a863c07c23dcd9582cce900",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/public_adl/run_cli_ci.sh",
+      "mode": "100644",
+      "blob": "b56e46757026464949a7fca7132c09ff74b79aa1",
+      "bytes": 1974,
+      "sha256": "12917cce15f3908b62d191a99792f3b0b78cde7818145b0640ef550a68fefefa",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/public_adl/run_package_checks.sh",
+      "mode": "100644",
+      "blob": "30bfeec706a2fe69f7d666c5a152c0748cc4b204",
+      "bytes": 1060,
+      "sha256": "031c7d713f18f8472c61c0a7e575d4246971ed341d066e9d635fd7b4a2c8c732",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/Cargo.toml",
+      "mode": "100644",
+      "blob": "831e67cc90c5f2b017bf8e5aa9b1f4edbddf1257",
+      "bytes": 386,
+      "sha256": "2fbf35248a5fab692c1c388f4334183d2032230b4338886418c131003b00be1e",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/Cargo.lock",
+      "mode": "100644",
+      "blob": "702a523a027447fbce81b31f9726522ab6b32106",
+      "bytes": 12390,
+      "sha256": "9471d6fab2f08530af64246592d1f9ef6f80223f3801af293eca07cfef2b6584",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/src/lib.rs",
+      "mode": "100644",
+      "blob": "3a1513d309320856ddb4329a5b208fb820186331",
+      "bytes": 11916,
+      "sha256": "266da3201f0c5bf1164008b93a20ad471b34815d967609f8e8a848bf1cdfa487",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/src/main.rs",
+      "mode": "100644",
+      "blob": "5f11dafcb9776e3afa23a82c507bafa9540d7d2a",
+      "bytes": 3360,
+      "sha256": "947d5605e2e459e92f072e654c1731646ca1985e67a3ab61275209de9dc291c4",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/src/language_js.rs",
+      "mode": "100644",
+      "blob": "247328ddda4bd63bf31d92ae1d61960e810fae35",
+      "bytes": 20325,
+      "sha256": "7577b1d87bd2b21f1bf85139ba91dfd4a1f1f4870df11f17d7b5abc2d5081eb1",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/src/language_rust.rs",
+      "mode": "100644",
+      "blob": "d314b415ce4f4cfd16cafb1ca49edf83bfb2e555",
+      "bytes": 12831,
+      "sha256": "c4b4b29ba709b8488bb684ee868f7f6e12ee78e842421a460ac3e4f0a7094dd0",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/src/language_shell.rs",
+      "mode": "100644",
+      "blob": "4c5a5d94db906b0aac9c750c921b65f06c567225",
+      "bytes": 23801,
+      "sha256": "67829cb8a6ffc9d3ee8cae33755e113de5d48567ee2e44f2e2850f0ac36b7c00",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/src/language_workflow.rs",
+      "mode": "100644",
+      "blob": "45ed88c3dad874b8154102b2000d8b5e1be7fe53",
+      "bytes": 3771,
+      "sha256": "56e5a0960fa88b1f0c87db059c668b3c5189d55032a6807605e8a05ee82ae070",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/src/languages.rs",
+      "mode": "100644",
+      "blob": "6debcd2d4eca121cb768494105c62ef934954b73",
+      "bytes": 12100,
+      "sha256": "aaff77527a557197b8d2c5cc121b4445dc08670aef37ce18c37ce3ea74a75e7f",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/tests/languages.rs",
+      "mode": "100644",
+      "blob": "d88bb7c9571034148552308f3274d924d0945e70",
+      "bytes": 28064,
+      "sha256": "a80823782efbbca834e64259c3c9e746649f00d056a8dfa4f95d58fe718824cc",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/ci_contracts/tests/workflow.rs",
+      "mode": "100644",
+      "blob": "6a20ea0d0aecf351d2d261f5d13f1830f23f7194",
+      "bytes": 11178,
+      "sha256": "39b5e03a51f5d63b83c035a0be11e16dab69cf50d97fe8fc4b447a018c6ac2e1",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/public_contracts/Cargo.toml",
+      "mode": "100644",
+      "blob": "6a816901814e3be68f33c67d4546f71848216d23",
+      "bytes": 699,
+      "sha256": "293ca051bc5be5c3d9c5de126cdf807f542fdf356cf67bb87ff36f77c23fb95b",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/public_contracts/Cargo.lock",
+      "mode": "100644",
+      "blob": "cb3e03b4ff6d1ce5e331424ed71f9f78e0bfe110",
+      "bytes": 35618,
+      "sha256": "00f287d358e953caf89437b736cc3400fce04a60f6054c88851e643cbeb4ceb6",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/public_contracts/src/install.rs",
+      "mode": "100644",
+      "blob": "1c24f8ae585dc9a7bf4523813a4d63fa963f572c",
+      "bytes": 16423,
+      "sha256": "0d5a71e2331718b0fc7d060869beda11802521bcc9c9e4bc267fee6f96023a35",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/public_contracts/src/install_validator.rs",
+      "mode": "100644",
+      "blob": "7c0db85f0d6ef7a8137b73dbfd327934d6a0059e",
+      "bytes": 12627,
+      "sha256": "55a7bdf5caa60e0c0ac9b3d18112dd95de0a741edff0aead0e6c526ee10bff56",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/public_contracts/tests/install.rs",
+      "mode": "100644",
+      "blob": "b299d20067a092c181732f2a84f1d283686d4ba0",
+      "bytes": 7090,
+      "sha256": "ac82904ab1c036947701d82e8a9158a96c5546fa1c9126c41177db272fc4c2b1",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "docs/language-cleanup/NATIVE_GUARD_BOUNDARIES.md",
+      "mode": "100644",
+      "blob": "f64bdb91500af955e1793e0c855b32ced51dcc64",
+      "bytes": 9226,
+      "sha256": "19d0f01467d20be71aea439f29dc93e2809834ee8d63918c082ccf8fc0fe8140",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    },
+    {
+      "path": "tools/public_contracts/tests/public_helpers.rs",
+      "mode": "100644",
+      "blob": "79112e5e2cbd905b4740f587371a370d1cd1edbc",
+      "bytes": 6678,
+      "sha256": "823f4ad4b42bdcafe3a94bc727a226f5dac4d9882ceb6a2f62784d7b269ebbae",
+      "custody_revision": "ad2fe719f576f5c111139660fe680287c52866e5"
+    }
+  ],
+  "delivered_by_1352": false,
+  "successor_issue": 1455,
+  "source_archive_manifest_sha256": "ae21b16c6cc4b83665fcdd41f299d6dd7dd1c875c0108f69959958b47224a294",
+  "scope": "New whole-tree and package language guard, enforcement, guard-only tests/dependencies and integration hooks move to1455. Mixed files retain independent native conversions in1352. Main workflow is preserved exactly, including its Python version prerequisite; no interpreter-free delivery is claimed."
+}
