@@ -142,6 +142,7 @@ bash "$SCRIPT" \
   --changed-files "$changed" \
   --remote-artifact-dir "$TMP/artifacts" \
   --remote-git-ref origin/main \
+  --build-action-log-dir "$TMP/build-action-logs" \
   --run \
   --json \
   --report-out "$TMP/report.json" >"$TMP/out.json"

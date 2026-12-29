@@ -12,6 +12,7 @@ REMOTE_COMMAND=""
 REMOTE_ARTIFACT_DIR=""
 REMOTE_GIT_REF=""
 REPORT_OUT=""
+BUILD_ACTION_LOG_DIR=""
 RUN=false
 JSON=false
 
@@ -29,6 +30,7 @@ Options:
   --remote-artifact-dir <dir>  Local directory for fetched Nessus summary and log bundle.
   --remote-git-ref <ref>       Git ref checked out by the Nessus runner.
   --report-out <path>          Write validation-manager JSON report.
+  --build-action-log-dir <dir> Write manager action logs to the selected directory.
   --run                        Execute the selected Nessus lane.
   --json                       Print JSON instead of text.
   -h, --help                   Show this help.
@@ -67,6 +69,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --report-out)
       REPORT_OUT="${2:-}"
+      shift 2
+      ;;
+    --build-action-log-dir)
+      BUILD_ACTION_LOG_DIR="${2:-}"
       shift 2
       ;;
     --run)
@@ -129,6 +135,9 @@ if [[ -n "$REMOTE_ARTIFACT_DIR" ]]; then
 fi
 if [[ -n "$REPORT_OUT" ]]; then
   manager_args+=(--report-out "$REPORT_OUT")
+fi
+if [[ -n "$BUILD_ACTION_LOG_DIR" ]]; then
+  manager_args+=(--build-action-log-dir "$BUILD_ACTION_LOG_DIR")
 fi
 if [[ "$RUN" == true ]]; then
   manager_args+=(--run)
