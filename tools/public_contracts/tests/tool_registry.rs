@@ -104,3 +104,22 @@ fn freshness_refuses_stale_output_and_never_edits_history() {
         .unwrap();
     assert!(!output.status.success());
 }
+#[test]
+fn current_registry_retains_native_contract_navigation_after_historical_retirement() {
+    let output = adl_public_contracts::tool_registry::build(&adl_public_contracts::root()).unwrap();
+    for command in [
+        "-- ccc-v0",
+        "-- csm-gateway-proof SUMMARY.json",
+        "-- durable-history-parent",
+    ] {
+        assert!(output.contains(command), "{command}");
+    }
+    assert!(output.contains(
+        "Native manifest planning and explicit lane execution; a selected plan is not proof."
+    ));
+    assert!(!output.contains("`adl/tools/run_v0914_multi_agent_workcell_proof.sh`"));
+    assert!(output.contains("Read-only public declaration and validation-surface inventory; not executed-case or owner qualification."));
+    assert!(output.contains(
+        "Public validation profile, fail-closed routing advice and local private action logs."
+    ));
+}

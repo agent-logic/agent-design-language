@@ -31,7 +31,10 @@ fn retired_one_time_gates_and_orphan_adapter_keep_exact_original_git_custody() {
     ]
     .map(|name| format!("tools/check_v0932_{name}.py"))
     .into_iter()
-    .chain(["tools/csm_contracts/validate_visibility.py".into()])
+    .chain([
+        "tools/csm_contracts/validate_visibility.py".into(),
+        "adl/tools/run_v0914_multi_agent_workcell_proof.sh".into(),
+    ])
     .collect();
     let rows = manifest["retired_sources"].as_array().unwrap();
     let actual: BTreeSet<_> = rows

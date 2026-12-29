@@ -30,8 +30,10 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 
 - `primary`: 7
 - `supported shim`: 0
-- `internal helper`: 174
-- `historical evidence`: 14
+- `internal helper`: 161
+- `historical evidence`: 13
+- `historical audit`: 5
+- `native helper`: 2
 - `archive candidate`: 0
 - `remove candidate`: 0
 
@@ -65,7 +67,6 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/check_repo_quality_staleness.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/ci_path_policy.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/clean_coverage_artifacts.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
-| `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- ccc-v0` | tool surface | internal helper | Deterministic fixture CCC report generation; no pricing or capability ranking. |
 | `adl/tools/demo_d11_signed_remote.sh` | tool surface | historical evidence | Historical signed-remote contract; current public ADL does not supply its Runtime binary or test interfaces. |
 | `adl/tools/demo_v087_operational_skills.sh` | tool surface | historical evidence | Historical bundle-install and inventory contract; original recursive acceptance remains separate from owner resource proof. |
 | `adl/tools/demo_v0891_arxiv_manuscript_workflow.sh` | tool surface | internal helper | Demo/proof helper rather than a primary workflow entrypoint. |
@@ -105,12 +106,10 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/run_pvf_ci_release_policy_fixture.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/run_pvf_validation_lane.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/run_v0913_proof_validation_lane.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
-| `adl/tools/run_v0914_multi_agent_workcell_proof.sh` | tool surface | historical evidence | Historical model-backed v0.91.4 workcell rehearsal; retained manifest and review artifacts do not qualify a new execution, including its provider-active dry-run path. |
 | `adl/tools/run_validation_manager_nessus_lane.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/rust_cache_env.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/rust_validation_warm_cache.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/select_validation_lanes.sh` | tool surface | internal helper | Native manifest planning and explicit lane execution; a selected plan is not proof. |
-| `adl/tools/select_validation_lanes.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/suitability_specs` | tool surface | internal helper | Directory containing bounded helper assets, scripts, or proof inputs. |
 | `adl/tools/test_archive_run_artifacts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_arxiv_paper_writer_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
@@ -165,6 +164,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/test_product_report_writer_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_prompt_spec_lint.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_prompt_template_structure_schemas.sh` | tool surface | internal helper | Focused regression or contract test helper. |
+| `adl/tools/test_public_validation_inventory.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_pvf_ci_release_policy.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_readiness_prep_metrics_non_terminal.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_records_hygiene_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
@@ -219,22 +219,21 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/validate_skill_frontmatter.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/validate_transition_dag_packet.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/validate_v0913_quality_gate_review_surfaces.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
-| `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- csm-gateway-proof SUMMARY.json` | tool surface | historical audit | Offline retained Gateway summary, policy, route and redaction checks; no AWS or Runtime execution. |
 | `adl/tools/validate_v0922_runtime_qualification.sh` | tool surface | historical audit | Offline retained five-row evidence admission with fixed producer/review/archive pins and no release authority. |
 | `adl/tools/validate_v092_demo_proof_coverage.sh` | tool surface | historical audit | Native retained #308 metadata/reference checks; missing retained evidence refuses. |
-| `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- durable-history-parent` | tool surface | historical audit | Retained terminal-cache ancestry and historical fixture markers only; no current Runtime or lifecycle acceptance. |
 | `adl/tools/validate_v092_runtime_guardian_lifecycle.sh` | tool surface | historical evidence | Historical Runtime source-tree route retired by #1223; invocation fails before execution. Original assertions are preserved in Git and retirement custody, not qualified as passing. |
 | `adl/tools/validate_v0932_planning.test.mjs` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/validation_inventory.sh` | tool surface | native helper | Read-only public declaration and validation-surface inventory; not executed-case or owner qualification. |
-| `adl/tools/validation_inventory.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/validation_manager.sh` | tool surface | native helper | Public validation profile, fail-closed routing advice and local private action logs. |
-| `adl/tools/validation_manager.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/verify_external_git_baseline.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/verify_review_output_provenance.sh` | tool surface | internal helper | Bounded validation/generation helper used by primary workflow entrypoints. |
 | `adl/tools/warm_rust_dependency_cache.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/workflow_guardrails.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/worktree_doctor.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/worktree_prune.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
+| `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- ccc-v0` | tool surface | internal helper | Deterministic fixture CCC report generation; no pricing or capability ranking. |
+| `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- csm-gateway-proof SUMMARY.json` | tool surface | historical audit | Offline retained Gateway summary, policy, route and redaction checks; no AWS or Runtime execution. |
+| `cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- durable-history-parent` | tool surface | historical audit | Retained terminal-cache ancestry and historical fixture markers only; no current Runtime or lifecycle acceptance. |
 
 ## ADL Skills
 

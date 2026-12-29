@@ -3,8 +3,9 @@
 ## Current retirement supplement (#1352)
 
 [Current retirement custody](current-retirements.json) records the exact Git
-mode, blob, byte count and SHA-256 for nine closed v0.93.2 one-time gates and the
-orphan public CSM owner adapter. They have no current public build, CI, install
+mode, blob, byte count and SHA-256 for nine closed v0.93.2 one-time gates, the
+orphan public CSM owner adapter and the historical v0.91.4 model-backed workcell
+launcher. They have no current public build, CI, install
 or selector caller. Their executable copies are removed, while all historical
 milestone JSON, proof, ADR, release and review records remain unchanged. Sources
 remain retrievable from the pinned Git revisions; historical command references

@@ -140,9 +140,22 @@
         "sha256": "dc96475f3d505d840e0126f6c2d9d83025f2fd862525f490d3d6a041ba6c40ad",
         "mode": "100755"
       }
+    },
+    {
+      "path": "adl/tools/run_v0914_multi_agent_workcell_proof.sh",
+      "mode": "100755",
+      "blob": "7b890b50578126726cb4ddadc3c13c81bea406d2",
+      "bytes": 31022,
+      "sha256": "232c568bd69a97fa6f6510cf2c59fcc75391d29930c9f4bb32bf9d43c820fd21",
+      "preservation": {
+        "revision": "8f371c9944e0a1a31e97d0884071125a1612d185",
+        "path": "adl/tools/run_v0914_multi_agent_workcell_proof.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Historical model-backed v0.91.4 rehearsal with externally selected C-SDLC Python resources; no current public CI/build/install/selector caller found. Retain original manifest, state, timings and worker/reviewer artifacts unchanged. No new workcell execution or provider-active dry-run is qualified."
     }
   ],
   "preserved": "All original milestone JSON, proof, ADR, release and review records remain unchanged. Historical sources remain retrievable from exact Git identities; no original gate was rerun or relabeled.",
-  "consumer_review": "Independent source review found no current public build, CI, install or selector caller for these ten adapters/gates. The still-registered Sprint aggregate is excluded pending its supported-surface disposition.",
+  "consumer_review": "Independent source review found no current public build, CI, install or selector caller for these eleven retired sources. Other historical-looking helpers with real executable consumers remain supported; the registered Sprint aggregate is excluded pending its supported-surface disposition.",
   "qualification_or_launch_claimed": false
 }
