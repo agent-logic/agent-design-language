@@ -1,5 +1,17 @@
 # Ruby and Python cleanup inventory
 
+## Current retirement supplement (#1352)
+
+[Current retirement custody](current-retirements.json) records the exact Git
+mode, blob, byte count and SHA-256 for nine closed v0.93.2 one-time gates and the
+orphan public CSM owner adapter. They have no current public build, CI, install
+or selector caller. Their executable copies are removed, while all historical
+milestone JSON, proof, ADR, release and review records remain unchanged. Sources
+remain retrievable from the pinned Git revisions; historical command references
+are not current entrypoints. No native port is justified solely to rerun obsolete
+closeout mechanics. This does not close #1352 or retire the still-supported
+Sprint aggregate, whose disposition remains separate.
+
 Issue [#1345](https://github.com/agent-logic/agent-design-language/issues/1345)
 is the inventory and preservation gate for the v0.93.2 cleanup. The
 [inventory](inventory.json) pins commit
