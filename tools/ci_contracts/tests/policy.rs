@@ -213,7 +213,7 @@ fn policy_and_aggregation_do_not_execute_interpreters() {
     }
     let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap());
     for action in ["workflow-policy", "aggregation-contract"] {
-        let o = Command::new(::std::env!("CARGO_BIN_EXE_adl-ci-contracts"))
+        let o = Command::new(env!("CARGO_BIN_EXE_adl-ci-contracts"))
             .arg(action)
             .arg(f.root())
             .env("PATH", &path)

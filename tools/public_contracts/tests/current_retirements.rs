@@ -34,6 +34,14 @@ fn retired_one_time_gates_and_orphan_adapter_keep_exact_original_git_custody() {
     .chain([
         "tools/csm_contracts/validate_visibility.py".into(),
         "adl/tools/run_v0914_multi_agent_workcell_proof.sh".into(),
+        "tools/sprint_contracts/run_owner_correspondence.py".into(),
+        "adl/tools/install_adl_operational_skills.sh".into(),
+        "adl/tools/test_install_adl_operational_skills.sh".into(),
+        "adl/tools/demo_v087_operational_skills.sh".into(),
+        "adl/tools/test_multi_agent_repo_review_skill_suite_contracts.sh".into(),
+        "adl/tools/test_documentation_specialist_skill_contracts.sh".into(),
+        "adl/tools/test_records_hygiene_skill_contracts.sh".into(),
+        "adl/tools/test_use_case_writer_skill_contracts.sh".into(),
     ])
     .collect();
     let rows = manifest["retired_sources"].as_array().unwrap();
@@ -73,8 +81,8 @@ fn retired_one_time_gates_and_orphan_adapter_keep_exact_original_git_custody() {
         );
         assert_eq!(tree.stdout, expected.as_bytes());
     }
-    // Still-supported owner correspondence is deliberately not retired here.
+    // Historical owner-resource correspondence remains evidence, not an executable adapter.
     assert!(root
-        .join("tools/sprint_contracts/run_owner_correspondence.py")
+        .join("tools/sprint_contracts/owner_inputs.json")
         .is_file());
 }

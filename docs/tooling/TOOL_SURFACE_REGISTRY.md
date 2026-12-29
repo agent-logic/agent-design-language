@@ -68,7 +68,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/ci_path_policy.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/clean_coverage_artifacts.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/demo_d11_signed_remote.sh` | tool surface | historical evidence | Historical signed-remote contract; current public ADL does not supply its Runtime binary or test interfaces. |
-| `adl/tools/demo_v087_operational_skills.sh` | tool surface | historical evidence | Historical bundle-install and inventory contract; original recursive acceptance remains separate from owner resource proof. |
+| `adl/tools/demo_v087_operational_skills.sh` | retired source | exact Git custody | Owner-approved historical Sprint installer/conductor aggregate retirement; see `docs/language-cleanup/current-retirements.json`. |
 | `adl/tools/demo_v0891_arxiv_manuscript_workflow.sh` | tool surface | internal helper | Demo/proof helper rather than a primary workflow entrypoint. |
 | `adl/tools/demo_v090_architecture_document_generation.sh` | tool surface | internal helper | Demo/proof helper rather than a primary workflow entrypoint. |
 | `adl/tools/demo_v090_codebuddy_review_showcase.sh` | tool surface | internal helper | Demo/proof helper rather than a primary workflow entrypoint. |
@@ -84,7 +84,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/fixtures` | tool surface | internal helper | Directory containing bounded helper assets, scripts, or proof inputs. |
 | `adl/tools/generate_active_command_reference_scan.sh` | tool surface | internal helper | Native legacy-reference classification and check-only gate; historical strings are not executed. |
 | `adl/tools/generate_tool_surface_registry.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
-| `adl/tools/install_adl_operational_skills.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
+| `adl/tools/install_adl_operational_skills.sh` | retired source | exact Git custody | Owner-approved historical Sprint installer/conductor aggregate retirement; see `docs/language-cleanup/current-retirements.json`. |
 | `adl/tools/install_csdlc_man_pages.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/install_owner_binaries.sh` | tool surface | internal helper | Shell helper retained for bounded workflow support. |
 | `adl/tools/mock_ollama_v0_4.sh` | tool surface | internal helper | Mock helper used for focused testing or proof. |
@@ -137,7 +137,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/test_demo_v090_codebuddy_review_showcase.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_demo_v0913_quality_gate.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_developer_throughput_fast_lane.sh` | tool surface | internal helper | Focused regression or contract test helper. |
-| `adl/tools/test_documentation_specialist_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
+| `adl/tools/test_documentation_specialist_skill_contracts.sh` | retired source | exact Git custody | Owner-approved historical Sprint installer/conductor aggregate retirement; see `docs/language-cleanup/current-retirements.json`. |
 | `adl/tools/test_editor_action.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_ensure_csm_binary.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_ensure_final_merge_gate.sh` | tool surface | internal helper | Focused regression or contract test helper. |
@@ -149,14 +149,14 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/test_gap_analysis_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_generate_active_command_reference_scan.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_generate_tool_surface_registry.sh` | tool surface | internal helper | Focused regression or contract test helper. |
-| `adl/tools/test_install_adl_operational_skills.sh` | tool surface | internal helper | Focused regression or contract test helper. |
+| `adl/tools/test_install_adl_operational_skills.sh` | retired source | exact Git custody | Owner-approved historical Sprint installer/conductor aggregate retirement; see `docs/language-cleanup/current-retirements.json`. |
 | `adl/tools/test_issue_folding_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_issue_splitter_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_issue_watcher_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_merge_readiness_packet.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_milestone_dashboard.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_module_navigability_report.sh` | tool surface | internal helper | Focused regression or contract test helper. |
-| `adl/tools/test_multi_agent_repo_review_skill_suite_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
+| `adl/tools/test_multi_agent_repo_review_skill_suite_contracts.sh` | retired source | exact Git custody | Owner-approved historical Sprint installer/conductor aggregate retirement; see `docs/language-cleanup/current-retirements.json`. |
 | `adl/tools/test_multi_agent_repo_review_specialist_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_obsmem_handoff_packet.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_owner_binary_install.sh` | tool surface | internal helper | Focused regression or contract test helper. |
@@ -167,7 +167,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/test_public_validation_inventory.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_pvf_ci_release_policy.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_readiness_prep_metrics_non_terminal.sh` | tool surface | internal helper | Focused regression or contract test helper. |
-| `adl/tools/test_records_hygiene_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
+| `adl/tools/test_records_hygiene_skill_contracts.sh` | retired source | exact Git custody | Owner-approved historical Sprint installer/conductor aggregate retirement; see `docs/language-cleanup/current-retirements.json`. |
 | `adl/tools/test_refactoring_helper_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_release_ceremony.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_release_evidence_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
@@ -190,7 +190,7 @@ bash adl/tools/generate_tool_surface_registry.sh --check
 | `adl/tools/test_structured_prompt_validation.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_test_generator_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_transition_dag_packet.sh` | tool surface | internal helper | Focused regression or contract test helper. |
-| `adl/tools/test_use_case_writer_skill_contracts.sh` | tool surface | internal helper | Focused regression or contract test helper. |
+| `adl/tools/test_use_case_writer_skill_contracts.sh` | retired source | exact Git custody | Owner-approved historical Sprint installer/conductor aggregate retirement; see `docs/language-cleanup/current-retirements.json`. |
 | `adl/tools/test_v092_demo_proof_coverage.sh` | tool surface | internal helper | Focused regression or contract test helper. |
 | `adl/tools/test_validate_v0922_runtime_qualification.sh` | tool surface | internal helper | Native synthetic five-row admission contract regressions; no Runtime execution. |
 | `adl/tools/test_validation_inventory.sh` | tool surface | historical evidence | Historical Runtime source-tree route retired by #1223; invocation fails before execution. Original assertions are preserved in Git and retirement custody, not qualified as passing. |

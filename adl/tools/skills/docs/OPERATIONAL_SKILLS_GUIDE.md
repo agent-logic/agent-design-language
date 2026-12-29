@@ -259,23 +259,12 @@ Installed Codex skill bundles live under:
 
 - `$CODEX_HOME/skills`
 
-For the historical full-layout compatibility installer, explicitly select a complete reviewed `ADL_OPERATIONAL_SKILLS_SOURCE_ROOT`. The partial ADL tree is not an installation input:
-
-```bash
-bash adl/tools/install_adl_operational_skills.sh
-```
-
-To install that explicitly selected complete distribution as symlinks instead of copies:
-
-```bash
-ADL_OPERATIONAL_SKILLS_INSTALL_MODE=symlink bash adl/tools/install_adl_operational_skills.sh
-```
-
-To exercise the original installation assertions without mutating your real Codex home, explicitly select an authentic complete original `ADL_OPERATIONAL_SKILLS_SOURCE_ROOT`. This is historical contract proof, not full current owner acceptance:
-
-```bash
-bash adl/tools/test_install_adl_operational_skills.sh
-```
+The historical ADL full-layout compatibility installer, its installation aggregate,
+and dependent callers are retired by the owner under #1352. The original source
+and evidence remain in exact Git custody, recorded in
+`docs/language-cleanup/current-retirements.json`. This guide's historical skill
+matrix does not establish a current installable bundle. Owner-native installation
+and unfinished caller ports require their own qualification.
 
 To compare a deployed copy with authenticated installed owner resources, select
 `CSDLC_SKILL_CONTRACT_ROOT` as described above and compare the two directories:
@@ -2851,7 +2840,7 @@ surfaces:
 - input schema: `adl/tools/skills/docs/<SKILL>_SKILL_INPUT_SCHEMA.md`
 - output contract: `references/output-contract.md` or an explicitly named
   equivalent
-- install verification: covered by `test_install_adl_operational_skills.sh`
+- install verification: historical aggregate retired; current owner-native qualification is separate
 
 | Skill | Input Schema | Output Contract | Primary Stop Boundary |
 | --- | --- | --- | --- |

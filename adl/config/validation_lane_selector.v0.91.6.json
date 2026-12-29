@@ -636,27 +636,6 @@
       "reason": "validation_lane_selector_surface_requires_selector_contract_checks"
     },
     {
-      "id": "sprint_conductor_contracts",
-      "lane_class": "cli_workflow",
-      "default_surface": "tooling",
-      "owner": "tools",
-      "proof_role": "regression",
-      "requirement_ids": [
-        "sprint_conductor_contracts"
-      ],
-      "path_selectors": [
-        "tools/sprint_contracts/**",
-        "adl/tools/test_install_adl_operational_skills.sh"
-      ],
-      "path_hints": [
-        "tools/sprint_contracts/**",
-        "adl/tools/test_install_adl_operational_skills.sh"
-      ],
-      "command": "bash adl/tools/test_install_adl_operational_skills.sh",
-      "run_command": "bash adl/tools/test_install_adl_operational_skills.sh",
-      "reason": "sprint_conductor_surface_requires_explicit_mapped_owner_components_and_separate_original_installer_contract; no_full_original_or_native_acceptance"
-    },
-    {
       "id": "rust_dependency_cache_warmup_contracts",
       "lane_class": "cli_workflow",
       "default_surface": "tooling",

@@ -1,23 +1,19 @@
-# Retained Sprint owner contracts
+# Retired historical Sprint aggregate
 
-The six remaining ADL Sprint helper implementations now live in the reviewed
-C-SDLC owner package alongside the previously transferred conductor sources.
-`owner_inputs.json` pins all 43 resources and the 20-script composition. Five
-of these six helper bodies are unchanged. Parity now requires explicit tracked
-and installed roots and refuses canonical lifecycle state writes; its old
-implicit-root/write behavior is retired, not claimed equivalent.
+ADL #1352 retires the historical Sprint installer/conductor aggregate, its Python
+correspondence adapter, and its dependent ADL callers by explicit owner decision.
+It does not port the aggregate or establish complete owner-bundle equivalence.
 
-Select an authentic complete installed package with the absolute
-`CSDLC_CONDUCTOR_PACKAGE_ROOT` path. The public selector routes changes here
-through `adl/tools/test_install_adl_operational_skills.sh`, which also requires
-an absolute `ADL_OPERATIONAL_SKILLS_SOURCE_ROOT` selecting the complete original
-installer resource layout. It retains its copy/symlink/content assertions and
-invokes the mapped conductor adapter exactly once. The readiness-metrics test
-retains its separate explicitly pinned original source-root contract.
+`owner_inputs.json` is retained byte-for-byte as historical evidence: 43 resources
+and the 20-script composition. The original 421 assertion-bearing expressions
+are not independent tests or a full original-suite pass. Existing component
+proofs keep their original scope; none is relabeled as installed acceptance.
 
-Existing reports/metrics/parity and closeout component proofs are reused for
-unchanged inputs. The original 421 assertion-bearing expressions are not a
-count of independent tests or a full original-suite pass. Component fixtures
-use native transport doubles; native admission, live lifecycle operations and
-complete installed-bundle acceptance remain separate. No helper should be
-copied back into ADL to bypass package or source-root requirements.
+Exact revisions, Git blobs, modes, lengths and SHA-256 hashes for removed sources
+are in [the retirement registry](../../docs/language-cleanup/current-retirements.json).
+No current validation lane invokes this aggregate. Removed/unknown executable
+paths continue to require escalation; the language guard is unchanged.
+
+Supported owner tooling and any unfinished caller ports require separate native
+qualification in their owning repository. No interpreter-free delivery, complete
+platform proof, product qualification or launch is claimed by this retirement.

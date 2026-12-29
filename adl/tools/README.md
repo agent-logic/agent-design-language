@@ -59,14 +59,8 @@ establish complete owner coverage.
 From repo root:
 
 ```bash
-# Historical full-layout compatibility installer: requires explicit complete reviewed ADL_OPERATIONAL_SKILLS_SOURCE_ROOT; not the partial ADL tree
-bash adl/tools/install_adl_operational_skills.sh
-
-# Same explicit complete root, symlink mode; not the partial ADL source tree
-ADL_OPERATIONAL_SKILLS_INSTALL_MODE=symlink bash adl/tools/install_adl_operational_skills.sh
-
-# Original full-layout contract only: select authentic complete ADL_OPERATIONAL_SKILLS_SOURCE_ROOT first; not a current whole-owner acceptance claim
-bash adl/tools/test_install_adl_operational_skills.sh
+# The historical Sprint/operational-skills installer aggregate is retired.
+# See docs/language-cleanup/current-retirements.json for exact Git custody.
 
 # verify the multi-agent repo-review specialist skill contracts
 bash adl/tools/test_multi_agent_repo_review_specialist_skill_contracts.sh

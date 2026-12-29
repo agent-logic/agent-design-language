@@ -153,10 +153,114 @@
       },
       "disposition": "retired_current_executable_surface",
       "reason": "Historical model-backed v0.91.4 rehearsal with externally selected C-SDLC Python resources; no current public CI/build/install/selector caller found. Retain original manifest, state, timings and worker/reviewer artifacts unchanged. No new workcell execution or provider-active dry-run is qualified."
+    },
+    {
+      "path": "tools/sprint_contracts/run_owner_correspondence.py",
+      "mode": "100644",
+      "blob": "411da1d6e4eb77f088120a68b6d5100ffe5409af",
+      "bytes": 3671,
+      "sha256": "40f5c1c2e41fb6b45d60fc5711357d9ed0680183b532614a3f989e99b07d0e90",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "tools/sprint_contracts/run_owner_correspondence.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/install_adl_operational_skills.sh",
+      "mode": "100644",
+      "blob": "8a27be44d46928838422b93a4b01de1544cb7ee8",
+      "bytes": 2517,
+      "sha256": "957079f44e4d2d1b1330e314bd1e336a1e823955c588736333e065f4792c85ac",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/install_adl_operational_skills.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_install_adl_operational_skills.sh",
+      "mode": "100644",
+      "blob": "fc2eb7c149abc474e4a58486bba31ac4c882042b",
+      "bytes": 13941,
+      "sha256": "aeb74722fef3495a2ebfa1c72be426be19719bb359d0e1630e9ff00cf6b24466",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_install_adl_operational_skills.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/demo_v087_operational_skills.sh",
+      "mode": "100755",
+      "blob": "19d70fcb01fc9b4e8a68b57c14f51b3a7e58f59b",
+      "bytes": 1057,
+      "sha256": "a8647b3469a6adad9dae6d813631de7fb4a78aaafe8e9d20eccc4138ecf48177",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/demo_v087_operational_skills.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_multi_agent_repo_review_skill_suite_contracts.sh",
+      "mode": "100755",
+      "blob": "a48686041b69d20d50cf735395e67ad34264fc02",
+      "bytes": 3544,
+      "sha256": "d446f6dde3b96ab554d9d15ac69d9fe4e6686a4976f22db8c4ae590e9f09bb72",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_multi_agent_repo_review_skill_suite_contracts.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_documentation_specialist_skill_contracts.sh",
+      "mode": "100755",
+      "blob": "19bab6269e36048734778621916251f3a050edd1",
+      "bytes": 3433,
+      "sha256": "9fe1e7e844715bd29dc481067aeac42b09a6ff157e9c73b76a12578caa5db24b",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_documentation_specialist_skill_contracts.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_records_hygiene_skill_contracts.sh",
+      "mode": "100644",
+      "blob": "aca4fe4e6f48ee30618761d7c62b0c297e935e93",
+      "bytes": 3165,
+      "sha256": "2e07e4b20c8af54e55f0b20b1edd376f0b4db9debe5e193005e3e2a0af4aef08",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_records_hygiene_skill_contracts.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_use_case_writer_skill_contracts.sh",
+      "mode": "100755",
+      "blob": "b161edb8b271000d37e2d4b66c06572687918bf4",
+      "bytes": 5270,
+      "sha256": "60bfa27c1a9afae2993f152966283cb1310103236df6352e1ff064ff6f00fdec",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_use_case_writer_skill_contracts.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
     }
   ],
   "preserved": "All original milestone JSON, proof, ADR, release and review records remain unchanged. Historical sources remain retrievable from exact Git identities; no original gate was rerun or relabeled.",
-  "consumer_review": "Independent source review found no current public build, CI, install or selector caller for these eleven retired sources. Other historical-looking helpers with real executable consumers remain supported; the registered Sprint aggregate is excluded pending its supported-surface disposition.",
+  "consumer_review": "Original eleven retirements retain their prior review. The owner subsequently approved retirement of the eight historical Sprint aggregate/installer sources and dependent ADL callers. Exact Git identities remain here; owner_inputs.json remains unchanged as historical evidence. Current validation registration is removed; unknown removed paths must still escalate. This is not whole-tree interpreter-free acceptance.",
   "qualification_or_launch_claimed": false,
   "source_revision_role": "accepted_default_branch_before_retirement"
 }

@@ -72,16 +72,16 @@ fn current_inventory_owner_component_and_refusal_paths_keep_distinct_obligations
         "adl/tools/test_install_adl_operational_skills.sh",
     ];
     let p = profile(&owner, tmp.path(), &[]);
-    ready(&p);
-    assert_eq!(lanes(&p), BTreeSet::from(["sprint_conductor_contracts"]));
+    assert_eq!(p["pr_publication_sufficient"], false);
+    assert_eq!(p["escalation"]["required"], true);
+    assert!(!lanes(&p).contains("sprint_conductor_contracts"));
     let mut mixed = owner.to_vec();
     mixed.push("docs/milestones/v0.91.6/README.md");
     let p = profile(&mixed, tmp.path(), &[]);
-    ready(&p);
-    assert_eq!(
-        lanes(&p),
-        BTreeSet::from(["sprint_conductor_contracts", "public_docs"])
-    );
+    assert_eq!(p["pr_publication_sufficient"], false);
+    assert_eq!(p["escalation"]["required"], true);
+    assert!(lanes(&p).contains("public_docs"));
+    assert!(!lanes(&p).contains("sprint_conductor_contracts"));
     mixed.push("csdlc-v2/src/retired-unmapped-contract.rs");
     let p = profile(&mixed, tmp.path(), &[]);
     assert_ne!(p["status"], "ready_to_run");

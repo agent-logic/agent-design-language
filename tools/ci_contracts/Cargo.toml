@@ -3,54 +3,8 @@ name = "adl-ci-contracts"
 version = "0.1.0"
 edition = "2021"
 publish = false
-autobins = false
-autotests = false
 
 [workspace]
-
-[[bin]]
-name = "adl-ci-contracts"
-path = "src/main.rs"
-
-[[test]]
-name = "actions"
-path = "tests/actions.rs"
-
-[[test]]
-name = "cargo_context"
-path = "tests/cargo_context.rs"
-
-[[test]]
-name = "ci"
-path = "tests/ci.rs"
-
-[[test]]
-name = "coverage"
-path = "tests/coverage.rs"
-
-[[test]]
-name = "frontmatter"
-path = "tests/frontmatter.rs"
-
-[[test]]
-name = "interfaces"
-path = "tests/interfaces.rs"
-
-[[test]]
-name = "languages"
-path = "tests/languages.rs"
-
-[[test]]
-name = "planning"
-path = "tests/planning.rs"
-
-[[test]]
-name = "policy"
-path = "tests/policy.rs"
-
-[[test]]
-name = "workflow"
-path = "tests/workflow.rs"
 
 [dependencies]
 tree-sitter = "0.25"
@@ -63,7 +17,6 @@ sha2 = "0.10"
 shell-words = "1"
 yaml-rust = "0.4.5"
 tree-sitter-bash = "0.25.1"
-toml = "0.8"
 
 [dev-dependencies]
 tempfile = "3"

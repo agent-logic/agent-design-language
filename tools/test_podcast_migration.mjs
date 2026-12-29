@@ -42,7 +42,12 @@ test('active ADL entrypoints point at the migration contract',()=>{
  const config=JSON.parse(read('adl/config/validation_lane_selector.public.v1.json'));
  const lane=config.lanes.find(x=>x.id==='podcast_migration_contract');
  assert.equal(lane.run_command,'node --test tools/test_podcast_migration.mjs');
- for(const p of ['adl/tools/test_install_adl_operational_skills.sh','adl/tools/run_v0913_proof_validation_lane.sh']){
+ const retiredInstaller='adl/tools/test_install_adl_operational_skills.sh';
+ assert.equal(existsSync(new URL('../'+retiredInstaller,import.meta.url)),false);
+ const custody=JSON.parse(read('docs/language-cleanup/current-retirements.json')).retired_sources.find(x=>x.path===retiredInstaller);
+ assert.ok(custody);assert.equal(custody.disposition,'retired_current_executable_surface');
+ assert.equal(custody.preservation.path,retiredInstaller);
+ for(const p of ['adl/tools/run_v0913_proof_validation_lane.sh']){
   const t=read(p).toString();assert.match(t,/tools\/test_podcast_migration\.mjs/);
   assert.doesNotMatch(t,/adl\/tools\/(?:test_multiagent_podcast_audio_policy|test_podcast_studio_v2_packet|validate_podcast_studio_v2_packet)\.(?:sh|py)/);
  }

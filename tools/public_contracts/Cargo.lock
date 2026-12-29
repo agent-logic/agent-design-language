@@ -12,7 +12,6 @@ dependencies = [
  "sha2",
  "shell-words",
  "syn 2.0.119",
- "toml",
  "tree-sitter",
  "tree-sitter-bash",
  "tree-sitter-javascript",
