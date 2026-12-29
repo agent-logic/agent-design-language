@@ -44,7 +44,7 @@ pub fn mask_apt_text(text: &str) -> String {
     format!("{}\n", lines.join("\n"))
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub fn memory_mib() -> Result<u64> {
     // SAFETY: sysconf reads platform configuration and accepts these fixed names.
     let size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) };
@@ -57,9 +57,9 @@ pub fn memory_mib() -> Result<u64> {
         .context("physical memory exceeds supported integer range")
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 pub fn memory_mib() -> Result<u64> {
-    anyhow::bail!("Nessus physical memory fallback requires Linux");
+    anyhow::bail!("Nessus physical memory fallback requires Linux or macOS");
 }
 
 /// An exclusively owned run directory, after command drain. No hostile same-UID

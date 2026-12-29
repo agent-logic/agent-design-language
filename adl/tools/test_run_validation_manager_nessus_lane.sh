@@ -1,10 +1,25 @@
 #!/usr/bin/env bash
+# PVF local_contract: controlled native data/helper and temporary Git fixtures;
+# fake SSH/APT/Docker, bounded local CPU/disk, no provider/platform qualification.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SCRIPT="$ROOT/adl/tools/run_validation_manager_nessus_lane.sh"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
+
+# Local test artifacts only, never an installed/qualified guest selection.
+TMP="$(cd "$TMP" && pwd -P)"
+source_helper="$(cargo run --locked --quiet --manifest-path "$ROOT/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- nessus-lane-data self-executable "$ROOT")"
+fixture_helper="$TMP/native-data-helper"
+cp "$source_helper" "$fixture_helper"
+chmod 700 "$fixture_helper"
+cmp "$source_helper" "$fixture_helper"
+export ADL_NESSUS_DATA_HELPER="$fixture_helper"
+export ADL_NESSUS_DATA_HELPER_SHA256="$(shasum -a 256 "$fixture_helper" | cut -d ' ' -f 1)"
+export ADL_NESSUS_FIXTURE_NATIVE_HELPER="$fixture_helper"
+export ADL_NESSUS_FIXTURE_NATIVE_MANIFEST="$ROOT/tools/public_contracts/Cargo.toml"
+native=("$fixture_helper" nessus-fixture)
 
 assert_file() {
   local path="$1"
@@ -47,11 +62,24 @@ EOF
 cat >"$fake_bin/cargo" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ "${1:-}" == "--version" ]]; then
-  echo "cargo 1.96.0 (fixture)"
-else
-  echo "cargo fixture remote lane command ok"
-fi
+if [[ "${1:-}" == "--version" ]]; then echo "cargo 1.96.0 (fixture)"; exit 0; fi
+[[ "${1:-}" == run ]] || exit 92
+shift
+manifest_selected=false
+binary_selected=false
+while [[ "${1:-}" != -- ]]; do
+  case "${1:-}" in
+    --locked|--quiet) shift ;;
+    --manifest-path) [[ "$manifest_selected" == false && "${2:-}" == "$ADL_NESSUS_FIXTURE_NATIVE_MANIFEST" ]] || exit 92; manifest_selected=true; shift 2 ;;
+    --bin) [[ "$binary_selected" == false && "${2:-}" == adl-public-contracts ]] || exit 92; binary_selected=true; shift 2 ;;
+    --jobs) [[ "${2:-}" == 1 ]] || exit 92; shift 2 ;;
+    *) exit 92 ;;
+  esac
+done
+[[ "$manifest_selected" == true && "$binary_selected" == true ]] || exit 92
+shift
+case "${1:-}" in nessus-lane-data|validation-manager) ;; *) exit 92 ;; esac
+exec "$ADL_NESSUS_FIXTURE_NATIVE_HELPER" "$@"
 EOF
 cat >"$fake_bin/sccache" <<'EOF'
 #!/usr/bin/env bash
@@ -81,6 +109,13 @@ cat >"$fake_bin/apt-get" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 echo "apt-get update fixture ok"
+EOF
+cat >"$fake_bin/timeout" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "$#" == 4 && "$1" == 5 && "$2" == "$ADL_NESSUS_FIXTURE_NATIVE_HELPER" && "$3" == nessus-bootstrap && "$4" == protocol ]] || exit 92
+shift
+exec "$@"
 EOF
 chmod +x "$fake_bin/"*
 

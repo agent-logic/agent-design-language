@@ -867,6 +867,7 @@ if [[ "$SUMMARY_FETCH_RC" -ne 0 ]]; then
   fi
 fi
 
+PORTABLE_EXECUTION_ACTION=write-portable-execution
 if [[ -n "$LOCAL_ARTIFACT_DIR" ]]; then
   set +e
   fetch_logs_tarball "$LOCAL_ARTIFACT_DIR/run-logs.tar.gz"
@@ -875,6 +876,10 @@ if [[ -n "$LOCAL_ARTIFACT_DIR" ]]; then
   if [[ "$LOG_FETCH_RC" -ne 0 && "$RUN_EXIT" -eq 0 ]]; then
     echo "run_nessus_remote_validation: failed to fetch remote log tarball from $REMOTE_RUN_ROOT" >&2
     exit "$LOG_FETCH_RC"
+  fi
+  if [[ "$LOG_FETCH_RC" -ne 0 ]]; then
+    # Keep partial transfer bytes in caller custody, never as validated logs.
+    PORTABLE_EXECUTION_ACTION=write-portable-execution-after-log-fetch-failure
   fi
 fi
 
@@ -885,7 +890,7 @@ if [[ -n "$PORTABLE_REQUEST" ]]; then
   mkdir -m 700 -p "$PORTABLE_ARTIFACT_ROOT"
   "$LOCAL_NATIVE_HELPER" nessus-lane-data write-portable-artifact \
     "$PORTABLE_REQUEST" "$LOCAL_SUMMARY_PATH" "$PORTABLE_ARTIFACT_ROOT"
-  "$LOCAL_NATIVE_HELPER" nessus-lane-data write-portable-execution \
+  "$LOCAL_NATIVE_HELPER" nessus-lane-data "$PORTABLE_EXECUTION_ACTION" \
     "$PORTABLE_EXECUTION" "$PORTABLE_REQUEST" "$PORTABLE_EXPECTED_REVISION" \
     "$STARTED_UNIX_MS" "$FINISHED_UNIX_MS" "$RUN_EXIT" "$SUMMARY_FETCH_OK" "$EXECUTOR" \
     "$LOCAL_SUMMARY_PATH" "${LOCAL_ARTIFACT_DIR:-$TMP_DIR}/run-logs.tar.gz"

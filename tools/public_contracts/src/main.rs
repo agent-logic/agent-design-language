@@ -121,6 +121,9 @@ fn run() -> Result<()> {
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
     }
+    if action == "nessus-fixture" {
+        return adl_public_contracts::nessus_fixture::cli(&a[1..]);
+    }
     if action == "final-merge-gate-data" {
         match adl_public_contracts::merge_gate_data::cli(&a[1..]) {
             Ok(code) => std::process::exit(code),

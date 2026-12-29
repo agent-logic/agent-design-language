@@ -295,6 +295,9 @@ pub fn verify_manager_run(profile: &Value, summary: &Value, changed: &str) -> Re
 
 pub fn cli(args: &[String]) -> Result<()> {
     match args {
+        [action, path, fields @ ..] if action == "write-portable-execution-after-log-fetch-failure" => {
+            crate::nessus_portable_data::write_execution_after_log_fetch_failure(Path::new(path), fields)?;
+        }
         [action, profile, summary, changed] if action == "verify-manager-run" => {
             verify_manager_run(&serde_json::from_slice(&fs::read(profile)?)?,
                 &serde_json::from_slice(&fs::read(summary)?)?, changed)?;
@@ -342,7 +345,7 @@ pub fn cli(args: &[String]) -> Result<()> {
             println!("{}", rewrite(command, Path::new(path))?)
         }
         _ => anyhow::bail!(
-            "usage: nessus-lane-data verify-manager-run PROFILE SUMMARY CHANGED_FILES | selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | write-transport-failure OUTPUT 11_FIELDS | write-portable-artifact REQUEST SUMMARY PRIVATE_ROOT | write-portable-execution OUTPUT 9_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
+            "usage: nessus-lane-data verify-manager-run PROFILE SUMMARY CHANGED_FILES | selected PROFILE | rewrite COMMAND CHANGED_FILES | portable-field FIELD < PLAN_JSON | redact-text < LOG_BYTES | publish-logs SOURCE DESTINATION | write-summary OUTPUT 26_FIELDS | write-transport-failure OUTPUT 11_FIELDS | write-portable-artifact REQUEST SUMMARY PRIVATE_ROOT | write-portable-execution OUTPUT 9_FIELDS | write-portable-execution-after-log-fetch-failure OUTPUT 9_FIELDS | self-executable ROOT | unix-ms | format-summary FILE"
         ),
     }
     Ok(())

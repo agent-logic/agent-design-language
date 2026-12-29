@@ -271,3 +271,39 @@ fn entire_decompressed_archive_is_bounded_before_tar_entry_processing() {
         .contains("decompressed archive byte limit"));
     assert!(!output.exists());
 }
+
+#[test]
+fn failed_log_fetch_retains_nonaccepted_receipt_and_partial_bytes_without_fallback() {
+    use adl_public_contracts::nessus_portable_data::write_execution_after_log_fetch_failure;
+    let t = tempfile::tempdir().unwrap();
+    let output = t.path().join("execution.json");
+    put(
+        &t.path().join("request.json"),
+        &json!({"requested_platform":"windows","fallback":"offer_local"}),
+    );
+    let partial = b"partial untrusted transfer: synthetic bytes";
+    fs::write(t.path().join("logs.tar.gz"), partial).unwrap();
+    for complete in [false, true] {
+        put(
+            &t.path().join("summary.json"),
+            &json!({"failure_class":"provider_availability","cleanup":{"attempted":false,"complete":complete,"detail":"original cleanup observation"}}),
+        );
+        assert!(write_execution(&output, &arguments(t.path(), 255, false, "ssh")).is_err());
+        write_execution_after_log_fetch_failure(&output, &arguments(t.path(), 255, false, "ssh"))
+            .unwrap();
+        let receipt: Value = serde_json::from_slice(&fs::read(&output).unwrap()).unwrap();
+        assert_eq!(receipt["outcome"], "provider_unavailable");
+        assert_eq!(receipt["exit_code"], 255);
+        assert_eq!(receipt["redaction_passed"], false);
+        assert_eq!(receipt["fallback"]["offered"], false);
+        assert_eq!(receipt["fallback"]["ran"], false);
+        assert_eq!(receipt["cleanup"]["complete"], complete);
+        assert_eq!(fs::read(t.path().join("logs.tar.gz")).unwrap(), partial);
+    }
+    let before = fs::read(&output).unwrap();
+    assert!(
+        write_execution_after_log_fetch_failure(&output, &arguments(t.path(), 0, true, "ssh"))
+            .is_err()
+    );
+    assert_eq!(fs::read(&output).unwrap(), before);
+}

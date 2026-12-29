@@ -11,7 +11,7 @@ fn read_json(path: &Path) -> Result<Value> {
     Ok(serde_json::from_slice(&fs::read(path)?)?)
 }
 
-fn ascii_compact(value: &Value, sorted: bool) -> Result<String> {
+pub(crate) fn ascii_compact(value: &Value, sorted: bool) -> Result<String> {
     let mut value = value.clone();
     if sorted {
         value.sort_all_objects();
@@ -144,6 +144,14 @@ fn sensitive(text: &str) -> bool {
 }
 
 pub fn write_execution(path: &Path, fields: &[String]) -> Result<()> {
+    write_execution_inner(path, fields, false)
+}
+/// Preserve a receipt after a known nonzero log-fetch result. Partial bytes are
+/// never decoded or accepted as completed logs; redaction and fallback are false.
+pub fn write_execution_after_log_fetch_failure(path: &Path, fields: &[String]) -> Result<()> {
+    write_execution_inner(path, fields, true)
+}
+fn write_execution_inner(path: &Path, fields: &[String], failed_log_fetch: bool) -> Result<()> {
     let [request, revision, started, finished, exit_code, fetched, executor, summary, archive] =
         fields
     else {
@@ -154,6 +162,10 @@ pub fn write_execution(path: &Path, fields: &[String]) -> Result<()> {
     let exit_code: i64 = exit_code
         .parse()
         .context("portable exit code must be an integer")?;
+    ensure!(
+        !failed_log_fetch || exit_code != 0,
+        "failed log fetch receipt requires an already failed run"
+    );
     let outcome = if exit_code == 0 && fetched == "true" {
         "passed"
     } else if exit_code == 130 || summary["failure_class"] == "cancelled" {
@@ -177,8 +189,9 @@ pub fn write_execution(path: &Path, fields: &[String]) -> Result<()> {
     let fallback = request
         .get("fallback")
         .context("portable fallback missing")?;
-    let mut redaction_passed = !sensitive(&crate::merge_gate_data::ascii_json(&summary, false)?);
-    if Path::new(archive).is_file() {
+    let mut redaction_passed =
+        !failed_log_fetch && !sensitive(&crate::merge_gate_data::ascii_json(&summary, false)?);
+    if !failed_log_fetch && Path::new(archive).is_file() {
         let file = fs::File::open(archive)?;
         ensure!(
             file.metadata()?.len() <= 64 * 1024 * 1024,
@@ -210,7 +223,7 @@ pub fn write_execution(path: &Path, fields: &[String]) -> Result<()> {
         "platform":{"os":platform,"architecture":"x86_64","native":executor=="ssh","qualification":if executor=="ssh" {"live"} else {"fixture"}},
         "revision":revision,"started_unix_ms":started.parse::<i64>()?,"finished_unix_ms":finished.parse::<i64>()?,
         "exit_code":exit_code,"outcome":outcome,"redaction_passed":redaction_passed,"cleanup":cleanup,
-        "fallback":{"policy":fallback,"offered":outcome=="provider_unavailable" && cleanup["complete"]==true && fallback!="disabled","ran":false,"local_profile_digest":null}});
+        "fallback":{"policy":fallback,"offered":!failed_log_fetch && outcome=="provider_unavailable" && cleanup["complete"]==true && fallback!="disabled","ran":false,"local_profile_digest":null}});
     fs::write(path, ascii_compact(&value, false)?)?;
     Ok(())
 }

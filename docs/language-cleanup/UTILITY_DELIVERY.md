@@ -525,3 +525,43 @@ clean. This establishes only the assertion port, not a completed shell/guest
 integration or platform acceptance. The full consumer still needs the explicit
 qualified guest helper selection described above; the historical Python-backed
 owner fixtures remain separate from this port.
+
+### Complete local Nessus shell fixture migration
+
+All sixteen Python blocks in `test_run_nessus_remote_validation.sh` now use
+fixed `nessus-fixture` data actions. These generate the same request and four
+variants, retain the original ordered command-profile bytes and SHA-256, and
+check the same summary, builder, portable-result, transport, timeout and
+cancellation fields. Whole-container comparisons retain the original small
+numeric/boolean JSON equality; explicit boolean identity assertions stay strict.
+The request field order outside the command profile is not a byte-equality
+claim. New outputs are create-only mode 0600, and input/output data is bounded
+to 1 MiB. Unknown actions and unexpected profile shapes refuse. There is no
+command-evaluation, provider, signing or lifecycle interface in these actions.
+
+A total of 266 retained original/current-native cases agree on acceptance or
+request JSON/digest content. Five native fixture groups cover generation,
+negative field/type/shape cases, private output refusal and the exact shell
+fakes. Fake Cargo requires the mandatory source manifest/binary selections;
+fake timeout accepts only the selected helper's fixed protocol probe. Neither
+fake establishes a real toolchain, remote timeout or installed helper claim.
+
+The actual complete wrapper and manager shell fixtures both pass locally under
+Python/Ruby denial, with no intercepted interpreter attempts. They use temporary
+Git repositories and fake SSH, APT and Docker; the selected native helper is a
+source-bound private fixture copy. Scratch must have the trusted ancestry that
+the production helper check requires. These are controlled macOS local-executor
+proofs, including cancellation, timeout, redaction, builder and transport failure,
+not Linux/WSL/SSH qualification or provider acceptance. The initial macOS memory
+refusal and subsequent integration failure are retained separately. The memory
+fallback now uses the same original `sysconf` page-size times physical-pages
+conversion on Linux and macOS, without changing its units or requested budget.
+
+The failed-log-transfer case retains diagnostic truth without accepting a partial
+archive. A known nonzero log-fetch result on an already failed run selects an
+explicit receipt writer: outcome, exit and observed cleanup are preserved,
+redaction and fallback claims are false, and partial bytes remain untouched in
+caller custody. The canonical-result verifier still refuses this unaccepted
+receipt. Normal completed-archive inspection remains strict and bounded; a
+malformed completed archive is still an error. Six native portable-data groups
+include the original refusal and the new failed-transfer custody controls.

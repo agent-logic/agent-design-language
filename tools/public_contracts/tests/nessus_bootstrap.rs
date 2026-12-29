@@ -121,9 +121,9 @@ fn log_redaction_preserves_controls_modes_and_refuses_aliases_before_writes() {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 #[test]
-fn linux_memory_fallback_retains_sysconf_mib_units() {
+fn posix_memory_fallback_retains_sysconf_mib_units() {
     let value = adl_public_contracts::nessus_bootstrap::memory_mib().unwrap();
     assert!(value > 0);
     let output = Command::new(env!("CARGO_BIN_EXE_adl-public-contracts"))

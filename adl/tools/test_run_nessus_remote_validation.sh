@@ -1,10 +1,27 @@
 #!/usr/bin/env bash
+# PVF local_contract: controlled native data/helper and temporary Git fixtures;
+# fake SSH/APT/Docker, bounded local CPU/disk, no provider/platform qualification.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SCRIPT="$ROOT/adl/tools/run_nessus_remote_validation.sh"
+# Fixed native data fixtures; this does not select lifecycle or guest authority.
+native=(cargo run --locked --quiet --manifest-path "$ROOT/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- nessus-fixture)
 TMP="$(mktemp -d "${TMPDIR:?TMPDIR must name a bounded scratch root}/adl-nessus-test.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
+
+# Local test artifacts only, never an installed/qualified guest selection.
+TMP="$(cd "$TMP" && pwd -P)"
+source_helper="$(cargo run --locked --quiet --manifest-path "$ROOT/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- nessus-lane-data self-executable "$ROOT")"
+fixture_helper="$TMP/native-data-helper"
+cp "$source_helper" "$fixture_helper"
+chmod 700 "$fixture_helper"
+cmp "$source_helper" "$fixture_helper"
+export ADL_NESSUS_DATA_HELPER="$fixture_helper"
+export ADL_NESSUS_DATA_HELPER_SHA256="$(shasum -a 256 "$fixture_helper" | cut -d ' ' -f 1)"
+export ADL_NESSUS_FIXTURE_NATIVE_HELPER="$fixture_helper"
+export ADL_NESSUS_FIXTURE_NATIVE_MANIFEST="$ROOT/tools/public_contracts/Cargo.toml"
+native=("$fixture_helper" nessus-fixture)
 
 assert_file() {
   local path="$1"
@@ -41,12 +58,24 @@ EOF
 cat >"$fake_bin/cargo" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ "${1:-}" == "--version" ]]; then
-  echo "cargo 1.96.0 (fixture)"
-  exit 0
-fi
-echo "unexpected cargo invocation: $*" >&2
-exit 1
+if [[ "${1:-}" == "--version" ]]; then echo "cargo 1.96.0 (fixture)"; exit 0; fi
+[[ "${1:-}" == run ]] || exit 92
+shift
+manifest_selected=false
+binary_selected=false
+while [[ "${1:-}" != -- ]]; do
+  case "${1:-}" in
+    --locked|--quiet) shift ;;
+    --manifest-path) [[ "$manifest_selected" == false && "${2:-}" == "$ADL_NESSUS_FIXTURE_NATIVE_MANIFEST" ]] || exit 92; manifest_selected=true; shift 2 ;;
+    --bin) [[ "$binary_selected" == false && "${2:-}" == adl-public-contracts ]] || exit 92; binary_selected=true; shift 2 ;;
+    --jobs) [[ "${2:-}" == 1 ]] || exit 92; shift 2 ;;
+    *) exit 92 ;;
+  esac
+done
+[[ "$manifest_selected" == true && "$binary_selected" == true ]] || exit 92
+shift
+case "${1:-}" in nessus-lane-data|validation-manager) ;; *) exit 92 ;; esac
+exec "$ADL_NESSUS_FIXTURE_NATIVE_HELPER" "$@"
 EOF
 cat >"$fake_bin/sccache" <<'EOF'
 #!/usr/bin/env bash
@@ -84,7 +113,8 @@ EOF
 cat >"$fake_bin/timeout" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-while [[ "${1:-}" == --* || "${1:-}" == *s ]]; do shift; done
+[[ "$#" == 4 && "$1" == 5 && "$2" == "$ADL_NESSUS_FIXTURE_NATIVE_HELPER" && "$3" == nessus-bootstrap && "$4" == protocol ]] || exit 92
+shift
 exec "$@"
 EOF
 chmod +x "$fake_bin/"*
@@ -113,18 +143,7 @@ bash "$SCRIPT" \
 
 assert_file "$TMP/artifacts-pass/summary.json"
 assert_file "$TMP/artifacts-pass/run-logs.tar.gz"
-python3 - <<'PY' "$TMP/artifacts-pass/summary.json"
-import json
-import sys
-
-summary = json.load(open(sys.argv[1], encoding="utf-8"))
-assert summary["schema_version"] == "adl.remote_validation_run.v1"
-assert summary["runner"] == "nessus"
-assert summary["status"] == "passed"
-assert summary["resolved_commit"] != "unknown"
-assert summary["command"] == "printf remote-ok"
-assert summary["logs"]["command"].endswith("command.log")
-PY
+"${native[@]}" check passed "$TMP/artifacts-pass/summary.json"
 
 grep -F "apt.releases.hashicorp.com" "$sources_list" >/dev/null
 assert_file "$kubernetes_list"
@@ -277,20 +296,7 @@ bash "$SCRIPT" \
   >"$TMP/builder.json"
 
 assert_file "$TMP/artifacts-builder/summary.json"
-python3 - <<'PY' "$TMP/artifacts-builder/summary.json"
-import json
-import sys
-
-summary = json.load(open(sys.argv[1], encoding="utf-8"))
-assert summary["status"] == "passed"
-assert summary["builder_image"] == "example.invalid/adl-builder:test"
-assert summary["builder_runtime"] == "auto"
-assert summary["builder_pull_policy"] == "never"
-assert summary["builder_image_local_present"] is True
-assert summary["builder_image_pull_attempted"] is False
-assert summary["resolved_builder_runtime"] == "docker"
-assert summary["cache_status"]["cache_hits"] == "4"
-PY
+"${native[@]}" check builder "$TMP/artifacts-builder/summary.json"
 if [[ -s "$TMP/docker-pull.log" ]]; then
   echo "expected preloaded builder image run not to pull" >&2
   exit 1
@@ -315,16 +321,7 @@ bash "$SCRIPT" \
   >"$TMP/builder-pull.json"
 
 assert_file "$TMP/artifacts-builder-pull/summary.json"
-python3 - <<'PY' "$TMP/artifacts-builder-pull/summary.json"
-import json
-import sys
-
-summary = json.load(open(sys.argv[1], encoding="utf-8"))
-assert summary["status"] == "passed"
-assert summary["builder_pull_policy"] == "missing"
-assert summary["builder_image_local_present"] is True
-assert summary["builder_image_pull_attempted"] is True
-PY
+"${native[@]}" check builder-pull "$TMP/artifacts-builder-pull/summary.json"
 grep -F "pull example.invalid/adl-builder:test" "$TMP/docker-pull-missing.log" >/dev/null
 
 PATH="$fake_bin:$PATH" \
@@ -386,15 +383,7 @@ if PATH="$fake_bin:$PATH" \
 fi
 
 assert_file "$TMP/artifacts-fail/summary.json"
-python3 - <<'PY' "$TMP/artifacts-fail/summary.json"
-import json
-import sys
-
-summary = json.load(open(sys.argv[1], encoding="utf-8"))
-assert summary["status"] == "failed"
-assert summary["exit_code"] != 0
-assert summary["command"] == "printf should-not-run"
-PY
+"${native[@]}" check failed "$TMP/artifacts-fail/summary.json"
 
 cat >"$fake_bin/ssh-fail" <<'EOF'
 #!/usr/bin/env bash
@@ -418,54 +407,13 @@ if SSH_BIN="$fake_bin/ssh-fail" \
 fi
 
 assert_file "$TMP/artifacts-transport-fail/summary.json"
-python3 - <<'PY' "$TMP/artifacts-transport-fail/summary.json"
-import json
-import sys
-
-summary = json.load(open(sys.argv[1], encoding="utf-8"))
-assert summary["status"] == "failed"
-assert summary["transport_failure"]["summary_fetch_failed"] is True
-assert summary["transport_failure"]["executor"] == "ssh"
-assert summary["command"] == "printf no-transport"
-assert summary["cleanup"]["attempted"] is False
-assert summary["cleanup"]["complete"] is False
-assert summary["failure_class"] == "provider_availability"
-PY
+"${native[@]}" check transport "$TMP/artifacts-transport-fail/summary.json"
 grep -F "fallback summary written locally" "$TMP/transport-fail.err" >/dev/null
 
 portable_runner="${ADL_REMOTE_VALIDATION_BIN:?ADL_REMOTE_VALIDATION_BIN is required for portable adapter proof}"
 portable_request="$TMP/portable-nessus-request.json"
 fixture_revision="$(git -C "$origin_src" rev-parse HEAD)"
-python3 - "$portable_request" "$fixture_revision" <<'PY'
-import hashlib
-import json
-import sys
-
-path, revision = sys.argv[1:]
-profile = {
-    "argv": ["printf", "portable-ok"],
-    "working_directory": ".",
-    "environment_allowlist": ["PATH"],
-}
-digest = hashlib.sha256(json.dumps(profile, separators=(",", ":")).encode()).hexdigest()
-payload = {
-    "schema": "adl.remote_validation.request.v1",
-    "request_id": "wp-5823-nessus-shell-adapter",
-    "checkout": ".",
-    "revision": revision,
-    "source_ref": "refs/heads/main",
-    "command_profile": profile,
-    "command_profile_digest": digest,
-    "adapter": "nessus",
-    "requested_platform": "windows",
-    "resource_budget": {"cpu_cores": 4, "memory_mib": 4096, "timeout_seconds": 60, "estimated_max_cost_microusd": None},
-    "artifact_policy": {"paths": ["summary.json"], "required": True, "max_total_bytes": 1048576},
-    "cancellation_file": None,
-    "fallback": "offer_local",
-}
-with open(path, "w", encoding="utf-8") as handle:
-    json.dump(payload, handle, separators=(",", ":"))
-PY
+"${native[@]}" request "$portable_request" "$fixture_revision"
 
 PATH="$fake_bin:$PATH" \
   bash "$SCRIPT" \
@@ -476,22 +424,7 @@ PATH="$fake_bin:$PATH" \
     --repo-url "$origin_bare" \
     --run-id portable-nessus \
     --local-artifact-dir "$TMP/artifacts-portable" >"$TMP/portable-nessus.out"
-python3 - "$TMP/artifacts-portable/summary.json" "$TMP/artifacts-portable/portable-result.json" "$fixture_revision" <<'PY'
-import json
-import sys
-
-summary = json.load(open(sys.argv[1], encoding="utf-8"))
-result = json.load(open(sys.argv[2], encoding="utf-8"))
-assert summary["status"] == "passed"
-assert summary["resolved_commit"] == sys.argv[3]
-assert summary["command"] == "cd -- '.' && env -i PATH=\"${PATH-}\" 'printf' 'portable-ok'"
-assert result["revision"] == sys.argv[3]
-assert result["platform"] == {"os": "windows", "architecture": "x86_64", "native": False, "qualification": "fixture"}
-assert result["resource_budget"]["cpu_cores"] == 4
-assert result["artifact_policy"]["paths"] == ["summary.json"]
-assert result["fallback"]["policy"] == "offer_local"
-assert result["artifact_digests"][0]["path"] == "summary.json"
-PY
+"${native[@]}" check-portable "$TMP/artifacts-portable/summary.json" "$TMP/artifacts-portable/portable-result.json" "$fixture_revision"
 
 if SSH_BIN="$fake_bin/ssh-fail" bash "$SCRIPT" \
   --portable-request "$portable_request" --portable-runner "$portable_runner" \
@@ -502,31 +435,10 @@ if SSH_BIN="$fake_bin/ssh-fail" bash "$SCRIPT" \
   echo "expected portable transport failure with unknown cleanup to fail closed" >&2
   exit 1
 fi
-python3 - "$TMP/artifacts-portable-transport/portable-execution.json" <<'PY'
-import json
-import sys
-receipt = json.load(open(sys.argv[1], encoding="utf-8"))
-assert receipt["outcome"] == "provider_unavailable"
-assert receipt["cleanup"] == {
-    "attempted": False,
-    "complete": False,
-    "detail": "transport failed before remote process cleanup could be observed",
-}
-assert receipt["fallback"]["offered"] is False
-PY
+"${native[@]}" check execution-provider "$TMP/artifacts-portable-transport/portable-execution.json"
 
 validation_request="$TMP/portable-nessus-validation-request.json"
-python3 - "$portable_request" "$validation_request" <<'PY'
-import hashlib
-import json
-import sys
-payload = json.load(open(sys.argv[1], encoding="utf-8"))
-payload["command_profile"]["argv"] = ["false"]
-payload["command_profile_digest"] = hashlib.sha256(
-    json.dumps(payload["command_profile"], separators=(",", ":")).encode()
-).hexdigest()
-json.dump(payload, open(sys.argv[2], "w", encoding="utf-8"), separators=(",", ":"))
-PY
+"${native[@]}" variant validation "$portable_request" "$validation_request"
 if PATH="$fake_bin:$PATH" bash "$SCRIPT" \
   --portable-request "$validation_request" --portable-runner "$portable_runner" \
   --executor local --remote-root "$TMP/portable-validation-root" \
@@ -536,28 +448,10 @@ if PATH="$fake_bin:$PATH" bash "$SCRIPT" \
   echo "expected portable validation failure" >&2
   exit 1
 fi
-python3 - "$TMP/artifacts-portable-validation/portable-execution.json" <<'PY'
-import json
-import sys
-receipt = json.load(open(sys.argv[1], encoding="utf-8"))
-assert receipt["outcome"] == "failed"
-assert receipt["cleanup"]["complete"] is True
-assert receipt["fallback"]["offered"] is False
-PY
+"${native[@]}" check execution-failed "$TMP/artifacts-portable-validation/portable-execution.json"
 
 timeout_request="$TMP/portable-nessus-timeout-request.json"
-python3 - "$portable_request" "$timeout_request" <<'PY'
-import hashlib
-import json
-import sys
-payload = json.load(open(sys.argv[1], encoding="utf-8"))
-payload["command_profile"]["argv"] = ["sleep", "5"]
-payload["command_profile_digest"] = hashlib.sha256(
-    json.dumps(payload["command_profile"], separators=(",", ":")).encode()
-).hexdigest()
-payload["resource_budget"]["timeout_seconds"] = 1
-json.dump(payload, open(sys.argv[2], "w", encoding="utf-8"), separators=(",", ":"))
-PY
+"${native[@]}" variant timeout "$portable_request" "$timeout_request"
 if PATH="$fake_bin:$PATH" bash "$SCRIPT" \
   --portable-request "$timeout_request" --portable-runner "$portable_runner" \
   --executor local --remote-root "$TMP/portable-timeout-root" \
@@ -567,28 +461,10 @@ if PATH="$fake_bin:$PATH" bash "$SCRIPT" \
   echo "expected portable Nessus total-run timeout" >&2
   exit 1
 fi
-python3 - "$TMP/artifacts-portable-timeout/portable-execution.json" <<'PY'
-import json
-import sys
-receipt = json.load(open(sys.argv[1], encoding="utf-8"))
-assert receipt["outcome"] == "timed_out"
-assert receipt["cleanup"]["complete"] is True
-assert receipt["fallback"]["offered"] is False
-PY
+"${native[@]}" check execution-timeout "$TMP/artifacts-portable-timeout/portable-execution.json"
 
 cancel_after_start_request="$TMP/portable-nessus-cancel-after-start.json"
-python3 - "$portable_request" "$cancel_after_start_request" <<'PY'
-import hashlib
-import json
-import sys
-payload = json.load(open(sys.argv[1], encoding="utf-8"))
-payload["command_profile"]["argv"] = ["sleep", "5"]
-payload["command_profile_digest"] = hashlib.sha256(
-    json.dumps(payload["command_profile"], separators=(",", ":")).encode()
-).hexdigest()
-payload["cancellation_file"] = "wp5823-nessus-cancel-after-start.signal"
-json.dump(payload, open(sys.argv[2], "w", encoding="utf-8"), separators=(",", ":"))
-PY
+"${native[@]}" variant cancel-after-start "$portable_request" "$cancel_after_start_request"
 rm -f "$ROOT/wp5823-nessus-cancel-after-start.signal"
 set +e
 PATH="$fake_bin:$PATH" bash "$SCRIPT" \
@@ -617,15 +493,7 @@ if [[ "$cancel_rc" -eq 0 ]]; then
   echo "expected cancellation arriving after Nessus start to fail closed" >&2
   exit 1
 fi
-python3 - "$TMP/artifacts-portable-cancel/portable-execution.json" <<'PY'
-import json
-import sys
-receipt = json.load(open(sys.argv[1], encoding="utf-8"))
-assert receipt["outcome"] == "cancelled"
-assert receipt["cleanup"]["attempted"] is True
-assert receipt["cleanup"]["complete"] is True
-assert receipt["fallback"]["offered"] is False
-PY
+"${native[@]}" check execution-cancel "$TMP/artifacts-portable-cancel/portable-execution.json"
 
 rm -f "$ROOT/wp5823-nessus-cancel-after-start.signal" "$TMP/docker-container.pid" "$TMP/docker-rm.log"
 set +e
@@ -659,25 +527,11 @@ if [[ "$builder_cancel_rc" -eq 0 ]]; then
   echo "expected containerized cancellation to fail closed" >&2
   exit 1
 fi
-python3 - "$TMP/artifacts-portable-builder-cancel/portable-execution.json" <<'PY'
-import json
-import sys
-receipt = json.load(open(sys.argv[1], encoding="utf-8"))
-assert receipt["outcome"] == "cancelled"
-assert receipt["cleanup"]["attempted"] is True
-assert receipt["cleanup"]["complete"] is True
-assert receipt["fallback"]["offered"] is False
-PY
+"${native[@]}" check execution-cancel "$TMP/artifacts-portable-builder-cancel/portable-execution.json"
 grep -F "rm adl-nessus-portable-builder-cancel-after-start" "$TMP/docker-rm.log" >/dev/null
 
 cancel_request="$TMP/portable-nessus-cancel-request.json"
-python3 - "$portable_request" "$cancel_request" <<'PY'
-import json
-import sys
-payload = json.load(open(sys.argv[1], encoding="utf-8"))
-payload["cancellation_file"] = "wp5823-nessus-cancel.signal"
-json.dump(payload, open(sys.argv[2], "w", encoding="utf-8"), separators=(",", ":"))
-PY
+"${native[@]}" variant cancel-before-start "$portable_request" "$cancel_request"
 touch "$ROOT/wp5823-nessus-cancel.signal"
 if PATH="$fake_bin:$PATH" bash "$SCRIPT" --portable-request "$cancel_request" --portable-runner "$portable_runner" --executor local >"$TMP/portable-cancel.out" 2>"$TMP/portable-cancel.err"; then
   echo "expected portable cancellation file to stop Nessus execution" >&2
