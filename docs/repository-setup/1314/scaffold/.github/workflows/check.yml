@@ -16,5 +16,11 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@631a55b12751854ce901bb631d5902ceb48146f7 # 1.92.0
+        with:
+          toolchain: 1.92.0
       - name: Check tracked repository text
-        run: python3 tools/check_repository.py
+        run: |
+          rustc --edition=2021 tools/check_repository.rs -o "$RUNNER_TEMP/check-repository"
+          "$RUNNER_TEMP/check-repository" --repo-root "$GITHUB_WORKSPACE"

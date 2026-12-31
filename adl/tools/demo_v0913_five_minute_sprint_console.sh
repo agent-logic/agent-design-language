@@ -22,4 +22,4 @@ fi
 
 echo "Serving sprint console demo on http://127.0.0.1:${PORT}/demos/v0.91.3/five_minute_sprint_console_demo.html"
 cd "${ROOT}"
-python3 -m http.server "${PORT}"
+exec cargo run --locked --quiet --manifest-path "$ROOT/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- demo-static-server --root "$ROOT" --port "$PORT" --entry "/demos/v0.91.3/five_minute_sprint_console_demo.html"

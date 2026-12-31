@@ -9,7 +9,7 @@ product meaning, features, or a programming language from its name.
   cards belong to typed editors, never manual patches or retired wrappers.
 - Preserve existing work and repository privacy. Do not change shared tooling,
   organization permissions, deployment settings, or cloud resources implicitly.
-- Run `python3 tools/check_repository.py` and `git diff --check`, plus focused
+- Run `rustc --edition=2021 tools/check_repository.rs -o .git/check-repository && .git/check-repository` and `git diff --check`, plus focused
   checks for changed behavior. Record exactly what ran and what remains untested.
 - Obtain independent review before PR publication and fix actionable findings.
 - Treat local proof, CI, review, merge, native finish, cleanup, and release as

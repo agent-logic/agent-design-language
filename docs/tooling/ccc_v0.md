@@ -85,7 +85,7 @@ Termination penalty:
 Generate the tracked-style report:
 
 ```bash
-python3 adl/tools/compute_ccc_v0.py
+cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- ccc-v0
 ```
 
 Run the validation proof:
@@ -94,9 +94,11 @@ Run the validation proof:
 bash adl/tools/test_ccc_v0_instrumentation.sh
 ```
 
-The test generates the report twice and compares bytes, checks expected totals,
-verifies missing-counter rejection, scans generated artifacts for host-local
-paths, and checks that the report avoids forbidden overclaims.
+Native tests compare fixture report data and Markdown against the retained report,
+verify deterministic bytes and expected totals, reject missing counters and
+host-local paths, and check forbidden overclaims. Identity fields require strings;
+counters require JSON integers from 0 through 1,000,000,000,000. Boolean counters
+and larger values are explicitly refused so half-unit arithmetic remains exact.
 
 ## Report Outputs
 

@@ -1,0 +1,266 @@
+{
+  "schema": "adl.language_cleanup.current_retirements.v1",
+  "issue": 1352,
+  "status": "candidate_retirements_not_full_issue_acceptance",
+  "source_revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+  "retired_sources": [
+    {
+      "path": "tools/check_v0932_closeout.py",
+      "mode": "100644",
+      "blob": "2a4595d6de74bc49a45488061d0bc41f9e6f20db",
+      "bytes": 7157,
+      "sha256": "ba030f83f3d3bdb4f3e75b12f01242ecc2caa774a08d6177015545906b165edd",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_closeout.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/check_v0932_external_deferral.py",
+      "mode": "100644",
+      "blob": "29c131ff876c7e2a80daf364fdc91cfb93d8836d",
+      "bytes": 4822,
+      "sha256": "78044fb19429f484e16f76b853ebbff7dcbca35636c0fd2ed103eee91246ae2d",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_external_deferral.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/check_v0932_findings.py",
+      "mode": "100644",
+      "blob": "1eb55e091ebfa34f1b4f88aa61a217ebd8a67390",
+      "bytes": 9764,
+      "sha256": "ef3dcf338c6ae12118b48168de6ad8d9f1ce1061e5ec5ac883e9893c5935e69e",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_findings.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/check_v0932_handoff.py",
+      "mode": "100644",
+      "blob": "cf0f1d723bd10d4f5b14a862eae2576e9c3c3831",
+      "bytes": 5250,
+      "sha256": "41e35c9ae9a7cbafafad8713acf16951aa2a1f2e3af74446bf422adda24a75fb",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_handoff.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/check_v0932_internal_review.py",
+      "mode": "100644",
+      "blob": "bac40b8bd3d5ed4cac18115947bda709028ba11d",
+      "bytes": 5159,
+      "sha256": "b60e92ab5dd7b317292f4308bd625b5c31e6430ab29529eb9059f46ea5aba50a",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_internal_review.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/check_v0932_planning_proposal.py",
+      "mode": "100644",
+      "blob": "7c2ab0a5a5bc81f26cfa3fe6864e14c84a4e8b9a",
+      "bytes": 5549,
+      "sha256": "44da0b659c640237cd4feaa37b5ebaa2274c4c58064cffb88940e41d00f580f4",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_planning_proposal.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/check_v0932_planning_review.py",
+      "mode": "100644",
+      "blob": "06d73449ec2edd57cc6bed7ce6f996c507dc8845",
+      "bytes": 6097,
+      "sha256": "f5493ed3f27f61ad4f0a8605002bdf51edc0c5009571edaa65b6d2ba6918abaa",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_planning_review.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/check_v0932_publication.py",
+      "mode": "100644",
+      "blob": "52be7838b593fe68b1dae0b5a9751100f6377f5b",
+      "bytes": 5826,
+      "sha256": "bc605e15c631af0a7df2fa51a246298c51f36ac1eb09ad133c93188157876324",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_publication.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/check_v0932_release_record.py",
+      "mode": "100644",
+      "blob": "7624000c53b9092ada2b991387d396f8740d09fc",
+      "bytes": 11888,
+      "sha256": "a83230074f0a18270612545fe771041b9d3ddff6e88c073cb7c6cced5e94dece",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/check_v0932_release_record.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Closed v0.93.2 one-time gate; only historical records and original accepted snapshot self-tests reference it."
+    },
+    {
+      "path": "tools/csm_contracts/validate_visibility.py",
+      "mode": "100644",
+      "blob": "5b8102485e1e3f27e918570f32a9485f0b390005",
+      "bytes": 1298,
+      "sha256": "3db4b6597c7b723c35588af062ca12238e1c35fc29707d3464af418633e83cb5",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "tools/csm_contracts/validate_visibility.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Orphan public adapter delegates an Infrastructure-owned historical fixture validator; no current public executable caller was found.",
+      "owner": {
+        "repository": "agent-logic/agent-logic-infrastructure",
+        "revision": "025850d265cbd1a55b28a8e9b238b2fe0bfcaf1d",
+        "path": "adl/tools/validate_csm_visibility_packet.py",
+        "sha256": "dc96475f3d505d840e0126f6c2d9d83025f2fd862525f490d3d6a041ba6c40ad",
+        "mode": "100755"
+      }
+    },
+    {
+      "path": "adl/tools/run_v0914_multi_agent_workcell_proof.sh",
+      "mode": "100755",
+      "blob": "7b890b50578126726cb4ddadc3c13c81bea406d2",
+      "bytes": 31022,
+      "sha256": "232c568bd69a97fa6f6510cf2c59fcc75391d29930c9f4bb32bf9d43c820fd21",
+      "preservation": {
+        "revision": "1078230c615cdd066881eb3fa5633a219724dc1e",
+        "path": "adl/tools/run_v0914_multi_agent_workcell_proof.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Historical model-backed v0.91.4 rehearsal with externally selected C-SDLC Python resources; no current public CI/build/install/selector caller found. Retain original manifest, state, timings and worker/reviewer artifacts unchanged. No new workcell execution or provider-active dry-run is qualified."
+    },
+    {
+      "path": "tools/sprint_contracts/run_owner_correspondence.py",
+      "mode": "100644",
+      "blob": "411da1d6e4eb77f088120a68b6d5100ffe5409af",
+      "bytes": 3671,
+      "sha256": "40f5c1c2e41fb6b45d60fc5711357d9ed0680183b532614a3f989e99b07d0e90",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "tools/sprint_contracts/run_owner_correspondence.py"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/install_adl_operational_skills.sh",
+      "mode": "100644",
+      "blob": "8a27be44d46928838422b93a4b01de1544cb7ee8",
+      "bytes": 2517,
+      "sha256": "957079f44e4d2d1b1330e314bd1e336a1e823955c588736333e065f4792c85ac",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/install_adl_operational_skills.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_install_adl_operational_skills.sh",
+      "mode": "100644",
+      "blob": "fc2eb7c149abc474e4a58486bba31ac4c882042b",
+      "bytes": 13941,
+      "sha256": "aeb74722fef3495a2ebfa1c72be426be19719bb359d0e1630e9ff00cf6b24466",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_install_adl_operational_skills.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/demo_v087_operational_skills.sh",
+      "mode": "100755",
+      "blob": "19d70fcb01fc9b4e8a68b57c14f51b3a7e58f59b",
+      "bytes": 1057,
+      "sha256": "a8647b3469a6adad9dae6d813631de7fb4a78aaafe8e9d20eccc4138ecf48177",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/demo_v087_operational_skills.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_multi_agent_repo_review_skill_suite_contracts.sh",
+      "mode": "100755",
+      "blob": "a48686041b69d20d50cf735395e67ad34264fc02",
+      "bytes": 3544,
+      "sha256": "d446f6dde3b96ab554d9d15ac69d9fe4e6686a4976f22db8c4ae590e9f09bb72",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_multi_agent_repo_review_skill_suite_contracts.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_documentation_specialist_skill_contracts.sh",
+      "mode": "100755",
+      "blob": "19bab6269e36048734778621916251f3a050edd1",
+      "bytes": 3433,
+      "sha256": "9fe1e7e844715bd29dc481067aeac42b09a6ff157e9c73b76a12578caa5db24b",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_documentation_specialist_skill_contracts.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_records_hygiene_skill_contracts.sh",
+      "mode": "100644",
+      "blob": "aca4fe4e6f48ee30618761d7c62b0c297e935e93",
+      "bytes": 3165,
+      "sha256": "2e07e4b20c8af54e55f0b20b1edd376f0b4db9debe5e193005e3e2a0af4aef08",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_records_hygiene_skill_contracts.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    },
+    {
+      "path": "adl/tools/test_use_case_writer_skill_contracts.sh",
+      "mode": "100755",
+      "blob": "b161edb8b271000d37e2d4b66c06572687918bf4",
+      "bytes": 5270,
+      "sha256": "60bfa27c1a9afae2993f152966283cb1310103236df6352e1ff064ff6f00fdec",
+      "preservation": {
+        "revision": "72f4f96ee429459fe0b0d8d9114fcc71278147c2",
+        "path": "adl/tools/test_use_case_writer_skill_contracts.sh"
+      },
+      "disposition": "retired_current_executable_surface",
+      "reason": "Owner-approved retirement of historical Sprint installer/conductor aggregate and dependent ADL callers; no replacement, parity, interpreter-free delivery or installed qualification claimed."
+    }
+  ],
+  "preserved": "All original milestone JSON, proof, ADR, release and review records remain unchanged. Historical sources remain retrievable from exact Git identities; no original gate was rerun or relabeled.",
+  "consumer_review": "Original eleven retirements retain their prior review. The owner subsequently approved retirement of the eight historical Sprint aggregate/installer sources and dependent ADL callers. Exact Git identities remain here; owner_inputs.json remains unchanged as historical evidence. Current validation registration is removed; unknown removed paths must still escalate. This is not whole-tree interpreter-free acceptance.",
+  "qualification_or_launch_claimed": false,
+  "source_revision_role": "accepted_default_branch_before_retirement"
+}

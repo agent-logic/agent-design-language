@@ -4,7 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
-python3 -B tools/public_adl/test_schema_distribution.py
+cargo test --locked --manifest-path tools/language_inventory/Cargo.toml --test schema_distribution
 
 manifests=(adl-schema/Cargo.toml adl-uts/Cargo.toml adl-v2/crates/adl-language/Cargo.toml adl-v2/crates/adl-compiler/Cargo.toml adl-legacy-contracts/Cargo.toml)
 packages=(

@@ -639,8 +639,8 @@ assert profile["escalation"]["reasons"] == []
 assert profile["diagnostics"] == []
 PY
 
-# Owner component resources are selected explicitly; removed local helpers are
-# historical inputs. The unchanged installer invokes mapped proof once.
+# Retired aggregate paths no longer select an executable installer lane.
+# They remain unknown and require escalation, even when mixed with docs.
 sprint_conductor="$TMP/sprint-conductor.txt"
 cat >"$sprint_conductor" <<'EOF'
 M	tools/sprint_contracts/run_owner_correspondence.py
@@ -652,11 +652,11 @@ python3 - <<'PYASSERT' "$TMP/sprint-conductor.json"
 import json, sys
 profile = json.load(open(sys.argv[1]))
 assert profile["schema_version"] == "adl.validation_profile.v1"
-assert profile["status"] == "ready_to_run"
-assert profile["pr_publication_sufficient"] is True
-assert [item["lane_id"] for item in profile["run"]] == ["sprint_conductor_contracts"]
-assert profile["diagnostics"] == []
-assert profile["escalation"]["required"] is False
+assert profile["status"] != "ready_to_run"
+assert profile["pr_publication_sufficient"] is False
+assert "sprint_conductor_contracts" not in {item["lane_id"] for item in profile["run"]}
+assert profile["diagnostics"]
+assert profile["escalation"]["required"] is True
 PYASSERT
 
 sprint_conductor_mixed="$TMP/sprint-conductor-mixed.txt"
@@ -666,11 +666,11 @@ bash "$SCRIPT" --changed-files "$sprint_conductor_mixed" --json >"$TMP/sprint-co
 python3 - <<'PYASSERT' "$TMP/sprint-conductor-mixed.json"
 import json, sys
 profile = json.load(open(sys.argv[1]))
-assert profile["status"] == "ready_to_run"
-assert profile["pr_publication_sufficient"] is True
-assert {item["lane_id"] for item in profile["run"]} == {"sprint_conductor_contracts", "public_docs"}
-assert profile["diagnostics"] == []
-assert profile["escalation"]["required"] is False
+assert profile["status"] != "ready_to_run"
+assert profile["pr_publication_sufficient"] is False
+assert {item["lane_id"] for item in profile["run"]} == {"public_docs"}
+assert profile["diagnostics"]
+assert profile["escalation"]["required"] is True
 PYASSERT
 
 # Unknown retired owner paths must still escalate instead of borrowing this lane.

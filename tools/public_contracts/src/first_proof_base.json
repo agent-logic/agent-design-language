@@ -1,0 +1,29 @@
+{
+  "schema_version": "v0.91.3.first_proof_metrics.v1",
+  "demo_name": "ct_demo_001_first_proof",
+  "demo_command": "python3 adl/tools/demo_v0913_first_proof_demo.py --timeline docs/milestones/v0.91.3/review/first_proof_demo/ct_demo_001_timeline_snapshot.json --out docs/milestones/v0.91.3/review/first_proof_demo",
+  "governance_metrics": {
+    "validation_gaps": [],
+    "stale_card_detections": [],
+    "closeout_truth_corrections": [
+      "WP-08 sprint-state and SOR truth required post-merge normalization before WP-09 execution."
+    ],
+    "local_only_durable_record_detections": []
+  },
+  "evidence_quality": {
+    "trace_signed_ready_status": "signed_trace_ready_not_proven",
+    "artifact_path_portability": "repo_relative",
+    "review_synthesis_completeness": "complete"
+  },
+  "memory_metrics": {
+    "srp_findings_ingested_shape": "tracked_packet_present",
+    "sor_outcome_truth_ingested_shape": "tracked_packet_present",
+    "trace_evidence_refs_ingested_shape": "tracked_packet_present",
+    "future_agent_recovery_usefulness": "high"
+  },
+  "non_claims": [
+    "This packet does not claim literal five-minute execution success unless the measured elapsed time is five minutes or less.",
+    "This packet does not claim live ObsMem ingestion or signed-trace verification.",
+    "This packet does not claim unrestricted autonomous engineering or bypass of human review."
+  ]
+}

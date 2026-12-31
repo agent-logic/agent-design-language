@@ -1,0 +1,132 @@
+{
+  "schema": "adl.validation_manager.public_correspondence.v1",
+  "source": {
+    "revision": "22af761d3da864534127c85a34eb18a1cd357314",
+    "path": "adl/tools/test_validation_manager.sh",
+    "blob": "b8767e029c837d83cb4dd045da7229594b5454c2",
+    "sha256": "6cb3c188df958632c62551b0914597c5cc51c7f9b3794527367702bf90891de1"
+  },
+  "scope": "Exact retained historical source vectors; current public planning must refuse removed owner lanes. No private, remote or provider execution.",
+  "cases": [
+    {
+      "name": "aws_runtime_platform",
+      "paths": [
+        "infra/aws/modules/csm-runtime-alb/main.tf",
+        "infra/aws/runtime/alb-origin/main.tf",
+        "infra/aws/runtime/private-node/variables.tf",
+        "docs/operations/cloud/aws/runtime-platform/README.md"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "rust_cache_tooling",
+      "paths": [
+        "adl/tools/rust_cache_env.sh",
+        "adl/tools/test_rust_cache_env.sh"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "scheduler_fixture_repair",
+      "paths": [
+        "adl/tests/fixtures/scheduler/local_agent_delegation_readiness_inputs_v1.json",
+        "docs/milestones/v0.91.7/review/provider/artifacts/local_agent_delegation_readiness_plan_4675.json"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "daemon_wave",
+      "paths": [
+        "adl/src/cli/agent_cmd.rs",
+        "adl/src/cli/usage.rs",
+        "adl/src/long_lived_agent.rs",
+        "adl/src/long_lived_agent/schema.rs",
+        "adl/src/long_lived_agent/storage.rs",
+        "adl/src/long_lived_agent/tests.rs",
+        "adl/src/long_lived_agent/types.rs",
+        "adl/tests/cli_smoke/agent.rs",
+        "docs/milestones/v0.91.7/review/runtime/RUNTIME_DAEMON_SUPERVISION_4885.md"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "slow_proof_workflow",
+      "paths": [
+        ".github/workflows/ci.yaml",
+        "adl/tools/test_ci_runtime_contracts.sh"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "slow_proof_filtered_fanout",
+      "paths": [
+        ".github/workflows/ci.yaml",
+        "adl/config/slow_proof_families.v0.91.6.json",
+        "adl/config/validation_lane_selector.v0.91.6.json",
+        "adl/src/runtime_v2/private_state_observatory.rs",
+        "adl/src/runtime_v2/tests.rs",
+        "adl/tools/ci_path_policy.sh",
+        "adl/tools/run_pr_fast_test_lane.sh",
+        "adl/tools/run_slow_proof_family.sh",
+        "adl/tools/skills/docs/CI_RUNTIME_POLICY_GUIDE.md",
+        "adl/tools/test_ci_runtime_contracts.sh",
+        "adl/tools/test_run_pr_fast_test_lane.sh",
+        "adl/tools/test_slow_proof_lane_contract.sh",
+        "adl/tools/test_validation_manager.sh",
+        "adl/tools/validation_manager.py"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "typed_csdlc_finish",
+      "paths": [
+        "adl/config/validation_lane_selector.v0.91.6.json",
+        "adl/tools/test_validation_manager.sh",
+        "csdlc-v2/src/github.rs",
+        "csdlc-v2/tests/gate_github_actions.rs"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "slow_proof",
+      "paths": [
+        "adl/src/runtime_v2/tests.rs",
+        "adl/tools/test_slow_proof_lane_contract.sh",
+        "docs/milestones/v0.91.4/features/PVF_INITIAL_LANE_INVENTORY_v0.91.4.md"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "scheduler_provider_policy",
+      "paths": [
+        "adl/src/provider/profiles.rs",
+        "adl/src/scheduler.rs",
+        "adl/tests/fixtures/scheduler/cheapest_validated_outcome_inputs_v1.json",
+        "docs/milestones/v0.91.7/review/provider/CHEAPEST_VALIDATED_OUTCOME_POLICY_4674.md",
+        "docs/milestones/v0.91.7/review/provider/artifacts/cheapest_validated_outcome_plan_4674.json"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "tooling",
+      "paths": [
+        "adl/tools/ci_path_policy.sh"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "runtime",
+      "paths": [
+        "adl/src/runtime_v2/contract_schema.rs"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    },
+    {
+      "name": "runtime_family",
+      "paths": [
+        "adl/src/runtime_v2/standing/mod.rs"
+      ],
+      "current_contract": "escalation_required_without_private_planner"
+    }
+  ]
+}

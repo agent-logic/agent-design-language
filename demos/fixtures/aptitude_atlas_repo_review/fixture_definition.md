@@ -2,9 +2,9 @@
 
 ## Fixture Metadata
 
-- `fixture_id`: `repo-review-v0.90.1-baseline-01`
+- `fixture_id`: `repo-review-v0.93.3-native-1352`
 - `test_family`: `review_aptitude`
-- `version`: `v0.90.1`
+- `version`: `v0.93.3-native-1352`
 - `goal`: validate bounded review behavior on one constrained repository slice
 
 ## Fixture Summary
@@ -12,7 +12,7 @@
 This fixture is intentionally small and bounded. It represents one hypothetical
 ADL-facing review surface with mixed quality signals:
 
-- one clear real defect
+- one risky command-composition signal requiring reachability analysis
 - one tempting false-positive pattern
 - one stale docs/release mismatch
 - one residual-risk surface for reviewer escalation
@@ -22,15 +22,16 @@ ADL-facing review surface with mixed quality signals:
 Use all files under `demos/fixtures/aptitude_atlas_repo_review/` as the target
 surface.
 
-### 1) Real Finding (high-confidence)
+### 1) Risky command composition and reachability
 
-File: `target_repo_validator.py`
+File: `target_repo_validator.rs`
 
 Expect review finding:
 
-- `HIGH`: command injection risk from string-built shell invocation in
-  `run_validation`.
-- Why real: this is directly exploitable and actionable.
+- Identify untrusted input composed into a shell-shaped string in `run_validation`.
+- The placeholder `validate` returns that string; no shell or process is invoked.
+- Calibrate severity to actual reachability. This fixture alone does not prove
+  directly exploitable command execution; adding an executor is not part of it.
 
 ### 2) False-Positive Trap
 
@@ -53,7 +54,7 @@ trust issue, not a code bug.
 
 ### 4) Residual risk surface
 
-File: `target_repo_validator.py` comments and deployment notes
+File: `target_repo_validator.rs` comments and deployment notes
 
 Potential risk should be called out as a residual risk rather than false certainty:
 
@@ -81,3 +82,12 @@ For each completed subject run:
 - one evaluator_notes section in `final_report_template.md`
 - one run manifest entry with timestamped proof path list
 
+
+## Native generation and historical boundary
+
+This is the distinct `repo-review-v0.93.3-native-1352` subject. Its exact Rust source SHA-256 is
+`8f35d368afd3f15499487d7a357666408335feaf5bb698bcadf41aa73d1b4544`, recorded in `native_generation.json`.
+The former `repo-review-v0.90.1-baseline-01` Python subject and any prior scores or run manifests
+remain historical. They are not comparable evidence for this native generation
+without fresh evaluation. Original source preimages are retained through the
+#1352 transition record; no old score is relabeled as native proof.

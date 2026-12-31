@@ -1,0 +1,30 @@
+{
+  "slow_proof_patterns": [
+    "adl/Cargo.toml",
+    "adl/config/slow_proof_families.v0.91.6.json",
+    "adl/tools/run_slow_proof_family.sh",
+    "adl/tools/test_slow_proof_lane_contract.sh",
+    "adl/src/runtime_v2/tests/**",
+    ".github/workflows/ci.yaml"
+  ],
+  "release_gate_extra_patterns": [
+    "adl/tools/run_slow_proof_family.sh",
+    "adl/tools/test_slow_proof_lane_contract.sh"
+  ],
+  "coverage_only_patterns": [
+    ".github/workflows/nightly-coverage-ratchet.yaml",
+    "tools/ci_contracts/src/coverage.rs",
+    "tools/ci_contracts/tests/coverage.rs"
+  ],
+  "public_package_roots": [
+    "adl",
+    "adl-schema",
+    "adl-uts",
+    "adl-v2/crates/adl-language",
+    "adl-v2/crates/adl-compiler",
+    "adl-legacy-contracts"
+  ],
+  "test_attribute": "#\\[\\s*(?:tokio::test|test|rstest|quickcheck|proptest)\\b",
+  "doc_fence": "^\\s*(?:(?://[/!])|(?:/\\*\\*)|(?:\\*))?.*```(?:rust|ignore|no_run|should_panic|compile_fail|edition\\d{4})\\b",
+  "runtime_module": "^mod\\s+([A-Za-z0-9_]+);$"
+}

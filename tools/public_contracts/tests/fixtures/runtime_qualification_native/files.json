@@ -1,0 +1,87 @@
+[
+  {
+    "path": ".csdlc/evidence/902/retained/qual-runtime-852-execution.tar.gz",
+    "input": "input-000.tar.gz",
+    "sha256": "47c242a2bb78db53a0a06a8216c50e171e4079ee65c2f93699b78df13684d6da"
+  },
+  {
+    "path": "evidence/852.json",
+    "input": "input-001.json",
+    "sha256": "3fb74bda616c5b7076d5f82995ef8e682985b8c41cefe55f347bc8e5c7481ca3"
+  },
+  {
+    "path": "evidence/899.json",
+    "input": "input-002.json",
+    "sha256": "859e0d4d6adb8de4bc9c9d27f07dea01f62f68fcbebef8b5a93cc52456764167"
+  },
+  {
+    "path": "evidence/900.json",
+    "input": "input-003.json",
+    "sha256": "2f59974e3caa391d91ac170a12c33ccf824d6ea0a97c36429fd147c8ed62c801"
+  },
+  {
+    "path": "evidence/901.json",
+    "input": "input-004.json",
+    "sha256": "f5137acf63b0a08dcec13a0a65fbe48bcb8b0b9b731e6342c73403eed7353b58"
+  },
+  {
+    "path": "inventory/baseline.tar.gz",
+    "input": "input-005.tar.gz",
+    "sha256": "86df654de70e25126957cb5bf51a26c5ddade141fd477a640e8ffd4046061d87"
+  },
+  {
+    "path": "inventory/candidate.tar.gz",
+    "input": "input-006.tar.gz",
+    "sha256": "3c71ad151f43050d0a5f493aa9fef1f1835d010263d5c9216364490084f78734"
+  },
+  {
+    "path": "protected/evidence/852/retained/independent-review.md",
+    "input": "input-007.txt",
+    "sha256": "dca7548be8969b1161ab95c0216f46060e079a0e9c0fd57cf96d4808756efa8d"
+  },
+  {
+    "path": "protected/evidence/852/retained/typed-review-receipt.json",
+    "input": "input-008.json",
+    "sha256": "3d22cbbbb77b416f377e6a3678402e7c3ba17ed5ed773db7cba0cf13f914241b"
+  },
+  {
+    "path": "protected/evidence/899/retained/independent-review.md",
+    "input": "input-009.txt",
+    "sha256": "285ad181f3eb1fef6e23d8746a246173996f9078494ea9c5d019d5dd4fd2e47e"
+  },
+  {
+    "path": "protected/evidence/899/retained/typed-review-receipt.json",
+    "input": "input-010.json",
+    "sha256": "1dbdee8b6f446c479187be675c273bf90906e95c6f0c42a71bcc9cc20cd60060"
+  },
+  {
+    "path": "protected/evidence/900/retained/independent-review.md",
+    "input": "input-011.txt",
+    "sha256": "26e2ac0d4f450955ebd84b5110856d1b2e5ce547befa8ef87a49ed78b9a0375b"
+  },
+  {
+    "path": "protected/evidence/900/retained/qualification-authority.tar.gz",
+    "input": "input-012.tar.gz",
+    "sha256": "fe864e44b20a98258a6e69faad99324f6a5b1965b5de0d657e1214a11ec35a08"
+  },
+  {
+    "path": "protected/evidence/900/retained/typed-review-receipt.json",
+    "input": "input-013.json",
+    "sha256": "6ce83496d2abd81b895906b071c8667622f7a29d93dce32b3f67ddeb37b14a9c"
+  },
+  {
+    "path": "protected/evidence/901/retained/independent-review.md",
+    "input": "input-014.txt",
+    "sha256": "452659cac832d5fe328e1fe2a14684f91c2a1d8f68ab7d0c73a974f70110f36b"
+  },
+  {
+    "path": "protected/evidence/901/retained/qualification-authority.tar.gz",
+    "input": "input-015.tar.gz",
+    "sha256": "2210eb5d5a1dce0ad45724c3d780b281bc28e07e93d7c3795a19871f8c751b9c"
+  },
+  {
+    "path": "protected/evidence/901/retained/typed-review-receipt.json",
+    "input": "input-016.json",
+    "sha256": "107b972e6c14c8d7b6a8175313a27729dd9faf945373e80b9cbdcaf79a7815bf"
+  }
+]

@@ -11,7 +11,7 @@ Repository creation does not establish C-SDLC admission. If tooling cannot bind
 this repository, record the exact limitation and resolve it before lifecycle
 mutations. The bootstrap is tracked by ADL #1314.
 
-Make small changes and run `python3 tools/check_repository.py` and
+Make small changes and run `rustc --edition=2021 tools/check_repository.rs -o .git/check-repository && .git/check-repository` and
 `git diff --check` from the repository root. The hygiene check examines tracked
 text files; stage new intended files before running it. Add focused behavioral
 checks when implementing code. This bootstrap does not prescribe an application

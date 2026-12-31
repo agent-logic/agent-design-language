@@ -1,12 +1,65 @@
 //! PVF local_contract: public validation CLI contracts, bounded Git/filesystem fixtures.
-//! Production selector/manager/inventory are #1351 subjects, temporarily Python;
-//! this native test contains no Python program or source-language wrapper logic.
+//! Real native selector/manager/inventory behind their production shell adapters.
+//! Fixture dispatch replaces Cargo's launch step, not validator implementation.
 use serde_json::{json, Value};
 use std::{
     fs,
     path::{Path, PathBuf},
     process::{Command, Output},
+    sync::OnceLock,
 };
+fn native_binary() -> &'static Path {
+    static BINARY: OnceLock<Result<PathBuf, String>> = OnceLock::new();
+    BINARY
+        .get_or_init(|| {
+            let source = Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../..")
+                .canonicalize()
+                .map_err(|e| e.to_string())?;
+            let mut target = source.join("target/ci-interface-native");
+            let current = std::env::current_exe().map_err(|e| e.to_string())?;
+            while current.starts_with(&target) {
+                target = target.with_file_name(format!(
+                    "{}-child",
+                    target.file_name().unwrap().to_string_lossy()
+                ));
+            }
+            fs::create_dir_all(&target).map_err(|e| e.to_string())?;
+            let output = Command::new("cargo")
+                .args(["build", "--locked", "--manifest-path"])
+                .arg(source.join("tools/public_contracts/Cargo.toml"))
+                .arg("--target-dir")
+                .arg(&target)
+                .args(["--bin", "adl-public-contracts", "--message-format=json"])
+                .current_dir(&source)
+                .output()
+                .map_err(|e| e.to_string())?;
+            if !output.status.success() {
+                return Err(String::from_utf8_lossy(&output.stderr).into_owned());
+            }
+            let expected = source.join("tools/public_contracts/src/main.rs");
+            let binary = String::from_utf8_lossy(&output.stdout)
+                .lines()
+                .filter_map(|line| serde_json::from_str::<Value>(line).ok())
+                .find(|v| {
+                    v["reason"] == "compiler-artifact"
+                        && v["target"]["name"] == "adl-public-contracts"
+                        && v["target"]["src_path"]
+                            .as_str()
+                            .is_some_and(|p| Path::new(p) == expected)
+                })
+                .and_then(|v| v["executable"].as_str().map(PathBuf::from))
+                .ok_or_else(|| "native backend compiler artifact missing".to_owned())?;
+            let binary = binary.canonicalize().map_err(|e| e.to_string())?;
+            if !binary.starts_with(target.canonicalize().map_err(|e| e.to_string())?) {
+                return Err("native backend escaped its build target".into());
+            }
+            Ok(binary)
+        })
+        .as_ref()
+        .unwrap_or_else(|e| panic!("native fixture backend build failed: {e}"))
+        .as_path()
+}
 struct Fixture {
     _temp: tempfile::TempDir,
     root: PathBuf,
@@ -24,10 +77,18 @@ impl Fixture {
             "validation_manager",
             "validation_inventory",
         ] {
-            for suffix in ["py", "sh"] {
-                let p = format!("adl/tools/{name}.{suffix}");
-                f.write(&p, &fs::read_to_string(source.join(&p)).unwrap());
-            }
+            let p = format!("adl/tools/{name}.sh");
+            f.write(&p, &fs::read_to_string(source.join(&p)).unwrap());
+        }
+        f.write("fixture-bin/cargo", "#!/bin/sh\nmanifest=\nbinary=\nwhile [ \"$#\" -gt 0 ]; do\n case \"$1\" in\n  --manifest-path) manifest=\"$2\"; shift 2;;\n  --bin) binary=\"$2\"; shift 2;;\n  --) shift; [ \"$manifest\" = \"$EXPECTED_VALIDATION_MANIFEST\" ] || exit 98; [ \"$binary\" = adl-public-contracts ] || exit 97; exec \"$NATIVE_VALIDATION_BINARY\" \"$@\";;\n  *) shift;;\n esac\ndone\nexit 99\n");
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(
+                f.root.join("fixture-bin/cargo"),
+                fs::Permissions::from_mode(0o755),
+            )
+            .unwrap();
         }
         for name in [
             "validation_lane_selector.public.v1.json",
@@ -92,7 +153,19 @@ impl Fixture {
             .arg(self.root.join(format!("adl/tools/{name}.sh")))
             .args(args)
             .current_dir(&self.root)
-            .env("PYTHONDONTWRITEBYTECODE", "1")
+            .env(
+                "PATH",
+                format!(
+                    "{}:{}",
+                    self.root.join("fixture-bin").display(),
+                    std::env::var("PATH").unwrap()
+                ),
+            )
+            .env("NATIVE_VALIDATION_BINARY", native_binary())
+            .env(
+                "EXPECTED_VALIDATION_MANIFEST",
+                self.root.join("tools/public_contracts/Cargo.toml"),
+            )
             .output()
             .unwrap()
     }

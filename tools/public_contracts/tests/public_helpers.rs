@@ -30,7 +30,17 @@ fn package_commands_and_failures() {
             .collect();
         if fail.is_empty() {
             assert!(output.status.success());
-            let mut expected = vec![];
+            let mut expected = vec![vec![
+                "test",
+                "--locked",
+                "--manifest-path",
+                "tools/language_inventory/Cargo.toml",
+                "--test",
+                "schema_distribution",
+            ]
+            .into_iter()
+            .map(str::to_owned)
+            .collect()];
             for (path, name) in [
                 ("adl-schema", "adl-schema"),
                 ("adl-uts", "adl-uts"),
@@ -69,8 +79,8 @@ fn package_commands_and_failures() {
                 calls.len(),
                 match fail {
                     "test" => 1,
-                    "fmt" => 2,
-                    _ => 3,
+                    "fmt" => 3,
+                    _ => 4,
                 }
             );
             assert_eq!(calls.last().unwrap()[0], fail);

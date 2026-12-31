@@ -49,7 +49,7 @@ checks_json+="$(run_check evidence_bundle_packet bash "$ROOT_DIR/adl/tools/valid
 checks_json+="$(run_check merge_readiness_packet bash "$ROOT_DIR/adl/tools/validate_merge_readiness_packet.sh" "$ROOT_DIR/docs/milestones/v0.91.3/review/merge_readiness"),"
 checks_json+="$(run_check obsmem_handoff_packet bash "$ROOT_DIR/adl/tools/validate_obsmem_handoff_packet.sh" "$ROOT_DIR/docs/milestones/v0.91.3/review/obsmem_handoff"),"
 checks_json+="$(run_check first_proof_readiness_packet bash "$ROOT_DIR/adl/tools/validate_first_proof_readiness_packet.sh" "$ROOT_DIR/docs/milestones/v0.91.3/review/first_proof_readiness"),"
-checks_json+="$(run_check first_proof_demo_packet python3 "$ROOT_DIR/adl/tools/validate_first_proof_demo_packet.py" "$ROOT_DIR/docs/milestones/v0.91.3/review/first_proof_demo"),"
+checks_json+="$(run_check first_proof_demo_packet bash "$ROOT_DIR/adl/tools/validate_first_proof_demo_packet.sh" "$ROOT_DIR/docs/milestones/v0.91.3/review/first_proof_demo"),"
 checks_json+="$(run_check quality_gate_doc_surface bash "$ROOT_DIR/adl/tools/validate_v0913_quality_gate_review_surfaces.sh" "$ROOT_DIR" quality_gate_doc),"
 checks_json+="$(run_check quality_gate_packet_surface bash "$ROOT_DIR/adl/tools/validate_v0913_quality_gate_review_surfaces.sh" "$ROOT_DIR" quality_gate_packet),"
 checks_json+="$(run_check demo_coverage_surface bash "$ROOT_DIR/adl/tools/validate_v0913_quality_gate_review_surfaces.sh" "$ROOT_DIR" demo_coverage),"
@@ -88,17 +88,4 @@ Important boundaries:
 - later Sprint 4 docs review, internal review, remediation, next-milestone planning, and release work still gate final milestone closeout
 EOF
 
-python3 - "$MANIFEST" "$INSPECT_ONLY" <<'PY'
-import json
-import sys
-
-manifest_path, inspect_only = sys.argv[1], sys.argv[2]
-manifest = json.load(open(manifest_path, encoding="utf-8"))
-checks = manifest.get("checks", {})
-failed = sorted(key for key, value in checks.items() if value.get("status") == "FAIL")
-if failed:
-    print("quality gate failed checks: " + ", ".join(failed), file=sys.stderr)
-    print(f"quality gate manifest preserved at {manifest_path}", file=sys.stderr)
-    if inspect_only != "1":
-        raise SystemExit(1)
-PY
+cargo run --locked --quiet --manifest-path "$ROOT_DIR/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- quality-gate-status "$MANIFEST" "$INSPECT_ONLY"

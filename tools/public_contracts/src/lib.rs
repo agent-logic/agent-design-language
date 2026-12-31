@@ -1,29 +1,46 @@
 pub mod adapter_evidence;
 pub mod archive;
+pub mod bridge_proof;
+pub mod ccc;
 pub mod codefriend;
+pub mod command_scan;
 pub mod compatibility;
+pub mod demo_coverage;
 pub mod distribution;
 pub mod document_packets;
+pub mod durable_history;
+pub mod first_proof;
+pub mod gcp_diagram;
 pub mod ghb_contract;
 pub mod ghb_distribution;
+pub mod ghb_spec;
 pub mod install;
 pub mod install_validator;
 pub mod merge_packet;
 pub mod packet_truth;
 pub mod planning_template;
 pub mod portable;
+pub mod pr_stack;
 pub mod prompt_schemas;
 pub mod public_docs;
 pub mod pvf_manifest;
 pub mod pvf_runner;
 pub mod quality_surfaces;
+pub mod records_hygiene;
 pub mod release_version;
+pub mod repo_quality;
+pub mod repo_review_fixture;
 pub mod retained_packets;
+pub mod revision_inventory;
 pub mod runtime_owner;
+pub mod runtime_qualification;
 pub mod session;
+pub mod signed_remote_steps;
 pub mod tool_registry;
 pub mod transpiler;
 pub mod uts_install;
+pub mod validation_inventory;
+pub mod validation_selector;
 pub mod warm_cache;
 // Native public consumer contracts. Synthetic owner fixtures never imply qualification.
 use anyhow::{bail, Context, Result};
@@ -37,6 +54,28 @@ use std::{
 pub mod dispatch;
 pub fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
+}
+/// Public validator source context; this does not admit lifecycle authority.
+/// The prefix is parsed before local options so option values remain data.
+pub(crate) fn repository_context(args: &[String]) -> Result<(PathBuf, &[String])> {
+    let (path, remaining) = if args.first().is_some_and(|a| a == "--repo-root") {
+        let value = args.get(1).context("--repo-root requires a directory")?;
+        anyhow::ensure!(
+            !value.is_empty() && !value.starts_with("--"),
+            "--repo-root requires a directory"
+        );
+        (PathBuf::from(value), &args[2..])
+    } else if let Some(value) = args.first().and_then(|a| a.strip_prefix("--repo-root=")) {
+        anyhow::ensure!(!value.is_empty(), "--repo-root requires a directory");
+        (PathBuf::from(value), &args[1..])
+    } else {
+        (root(), args)
+    };
+    let path = path
+        .canonicalize()
+        .context("repository context unavailable")?;
+    anyhow::ensure!(path.is_dir(), "repository context must be a directory");
+    Ok((path, remaining))
 }
 pub fn env() -> BTreeMap<String, String> {
     std::env::vars()
@@ -141,3 +180,65 @@ impl RuntimeFixture {
         e
     }
 }
+
+pub mod validation_manager;
+
+pub mod module_sizes;
+
+pub mod arxiv_workflow;
+
+pub mod polis_status;
+
+pub mod merge_gate_data;
+
+pub mod module_navigability;
+
+pub mod quality_gate_status;
+
+pub mod demo_server;
+pub mod nessus_bootstrap;
+pub mod nessus_lane_data;
+pub mod nessus_portable_data;
+pub mod nessus_summary;
+pub mod worktree_issue_states;
+
+#[cfg(test)]
+mod repository_context_tests {
+    use super::*;
+    #[test]
+    fn explicit_context_preserves_option_values_and_refuses_missing_directories() {
+        let dir = tempfile::tempdir().unwrap();
+        let selected = dir.path().join("source with space=field");
+        fs::create_dir(&selected).unwrap();
+        let args = vec![
+            "--repo-root".into(),
+            selected.to_string_lossy().into_owned(),
+            "--changed-files".into(),
+            "--repo-root".into(),
+            "--json".into(),
+        ];
+        let (root, remaining) = repository_context(&args).unwrap();
+        assert_eq!(root, selected.canonicalize().unwrap());
+        assert_eq!(remaining, &args[2..]);
+        let attached = vec![
+            format!("--repo-root={}", selected.display()),
+            "--json".into(),
+        ];
+        assert_eq!(repository_context(&attached).unwrap().1, &attached[1..]);
+        for bad in [
+            vec!["--repo-root".into()],
+            vec!["--repo-root".into(), "--run".into()],
+            vec!["--repo-root=".into()],
+        ] {
+            assert!(repository_context(&bad).is_err());
+        }
+        let file = dir.path().join("file");
+        fs::write(&file, []).unwrap();
+        assert!(
+            repository_context(&["--repo-root".into(), file.to_string_lossy().into_owned()])
+                .is_err()
+        );
+    }
+}
+
+pub mod nessus_fixture;

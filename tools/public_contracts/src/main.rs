@@ -2,6 +2,24 @@ use anyhow::{bail, Result};
 use std::path::PathBuf;
 fn main() {
     if let Err(e) = run() {
+        if e.downcast_ref::<adl_public_contracts::pr_stack::Usage>()
+            .is_some()
+        {
+            eprintln!("{e}");
+            std::process::exit(2);
+        }
+        if e.downcast_ref::<adl_public_contracts::records_hygiene::Usage>()
+            .is_some()
+        {
+            eprintln!("{e}");
+            std::process::exit(2);
+        }
+        if e.downcast_ref::<adl_public_contracts::repo_quality::Usage>()
+            .is_some()
+        {
+            eprintln!("{e}");
+            std::process::exit(2);
+        }
         if std::env::args().nth(1).as_deref() == Some("compatibility") {
             eprintln!("adl_event component=compatibility_lockset outcome=refused reason={e}");
             std::process::exit(2);
@@ -13,6 +31,84 @@ fn main() {
 fn run() -> Result<()> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let action = a.first().map(String::as_str).unwrap_or("");
+    if action == "nessus-bootstrap" {
+        if let Err(error) = adl_public_contracts::nessus_bootstrap::cli(&a[1..]) {
+            eprintln!("nessus-bootstrap: {error:#}");
+            std::process::exit(2);
+        }
+        return Ok(());
+    }
+    if action == "signed-remote-steps" {
+        if a.len() != 2 {
+            bail!("usage: signed-remote-steps STEPS.json");
+        }
+        return adl_public_contracts::signed_remote_steps::verify(std::path::Path::new(&a[1]));
+    }
+    if action == "worktree-issue-states" {
+        return adl_public_contracts::worktree_issue_states::cli(&a[1..]);
+    }
+    if action == "nessus-lane-data" {
+        if let Err(error) = adl_public_contracts::nessus_lane_data::cli(&a[1..]) {
+            eprintln!("run_validation_manager_nessus_lane: {error:#}");
+            std::process::exit(2);
+        }
+        return Ok(());
+    }
+    if action == "validation-inventory" {
+        if let Err(error) = adl_public_contracts::validation_inventory::cli(&a[1..]) {
+            eprintln!("validation_inventory: {error:#}");
+            std::process::exit(2);
+        }
+        return Ok(());
+    }
+    if action == "revision-inventory" {
+        match adl_public_contracts::revision_inventory::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("revision_validation_inventory: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "runtime-qualification" {
+        std::process::exit(adl_public_contracts::runtime_qualification::cli(&a[1..])?);
+    }
+    if action == "first-proof-generate" || action == "first-proof-validate" {
+        return adl_public_contracts::first_proof::cli(&a[1..], action == "first-proof-validate");
+    }
+    if action == "demo-proof-coverage" {
+        return adl_public_contracts::demo_coverage::cli(&a[1..]);
+    }
+    if action == "command-scan" {
+        match adl_public_contracts::command_scan::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("command-scan: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "ccc-v0" {
+        if let Err(error) = adl_public_contracts::ccc::cli(&a[1..]) {
+            eprintln!("ERROR: {error:#}");
+            std::process::exit(2);
+        }
+        return Ok(());
+    }
+    if action == "gcp-diagram" {
+        return adl_public_contracts::gcp_diagram::cli(&a[1..]);
+    }
+    if action == "csm-gateway-proof" {
+        if a.len() != 2 {
+            bail!("usage: csm-gateway-proof SUMMARY.json");
+        }
+        adl_public_contracts::bridge_proof::audit(std::path::Path::new(&a[1]))?;
+        println!("PASS validate_v0917_csm_api_gateway_bridge_proof");
+        return Ok(());
+    }
+    if action == "durable-history-parent" {
+        std::process::exit(adl_public_contracts::durable_history::cli(&a[1..]));
+    }
     if matches!(
         action,
         "evidence-bundle" | "transition-dag" | "csdlc-demo-proof-contract"
@@ -25,6 +121,112 @@ fn run() -> Result<()> {
     ) {
         std::process::exit(adl_public_contracts::packet_truth::cli(action, &a[1..]));
     }
+    if action == "nessus-fixture" {
+        return adl_public_contracts::nessus_fixture::cli(&a[1..]);
+    }
+    if action == "final-merge-gate-data" {
+        match adl_public_contracts::merge_gate_data::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("final_merge_gate_data: {error:#}");
+                std::process::exit(1);
+            }
+        }
+    }
+    if action == "polis-status-env" {
+        match adl_public_contracts::polis_status::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("polis_status: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "arxiv-workflow" {
+        match adl_public_contracts::arxiv_workflow::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("arxiv_manuscript_workflow: {error:#}");
+                std::process::exit(1);
+            }
+        }
+    }
+    if action == "report-module-navigability" {
+        match adl_public_contracts::module_navigability::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("report_module_navigability: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "report-large-rust-modules" {
+        match adl_public_contracts::module_sizes::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("report_large_rust_modules: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "validation-manager" {
+        match adl_public_contracts::validation_manager::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("validation_manager: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "validation-selector" {
+        match adl_public_contracts::validation_selector::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("select_validation_lanes: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "repo-review-fixture" {
+        if a.len() > 2 {
+            bail!("usage: repo-review-fixture [FIXTURE_ROOT]");
+        }
+        let root = a.get(1).map(PathBuf::from).unwrap_or_else(|| {
+            adl_public_contracts::root().join("demos/fixtures/aptitude_atlas_repo_review")
+        });
+        if !adl_public_contracts::repo_review_fixture::check(&root)? {
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
+    if action == "pr-stack" {
+        if !adl_public_contracts::pr_stack::cli(&a[1..])? {
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
+    if action == "records-hygiene" {
+        if !adl_public_contracts::records_hygiene::cli(&a[1..])? {
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
+    if action == "repo-quality-staleness" {
+        if !adl_public_contracts::repo_quality::cli(&a[1..])? {
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
+    if action == "ghb-spec" {
+        if a.len() != 1 {
+            bail!("usage: ghb-spec");
+        }
+        adl_public_contracts::ghb_spec::check(&adl_public_contracts::root())?;
+        println!(
+            "PASS: GHB1414 proposed specification/profile/links; no runtime conformance claimed"
+        );
+        return Ok(());
+    }
     if action == "merge-readiness" {
         if a.len() != 2 {
             bail!("usage: merge-readiness <packet-root>");
@@ -35,6 +237,24 @@ fn run() -> Result<()> {
         )?;
         println!("merge_readiness_packet: PASS root={}", a[1]);
         return Ok(());
+    }
+    if action == "demo-static-server" {
+        match adl_public_contracts::demo_server::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("demo_static_server: {error:#}");
+                std::process::exit(2);
+            }
+        }
+    }
+    if action == "quality-gate-status" {
+        match adl_public_contracts::quality_gate_status::cli(&a[1..]) {
+            Ok(code) => std::process::exit(code),
+            Err(error) => {
+                eprintln!("quality_gate_status: {error:#}");
+                std::process::exit(1);
+            }
+        }
     }
     if action == "quality-review-surfaces" {
         if a.len() != 3 {

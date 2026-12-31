@@ -17,6 +17,10 @@ regex = "1"
 tar = "0.4"
 flate2 = { version = "1", default-features = false, features = ["zlib"] }
 toml = "0.8"
+time = { version = "0.3", features = ["parsing"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
 [[bin]]
 name = "adl-public-contracts"

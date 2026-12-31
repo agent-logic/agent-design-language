@@ -1,0 +1,86 @@
+{
+  "schema": "adl.interpreter-free-local-platform-proof.v1",
+  "issue": 1352,
+  "status": "macos_component_proof_not_full_issue_acceptance",
+  "source_revision": "7bfcf7c466c65999d0ecc33a43b0102be736adbf",
+  "platform": {
+    "uname": "Darwin arm64",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131",
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)\nbinary: rustc\ncommit-hash: ded5c06cf21d2b93bffd5d884aa6e96934ee4234\ncommit-date: 2025-12-08\nhost: aarch64-apple-darwin\nrelease: 1.92.0\nLLVM version: 21.1.3",
+    "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)"
+  },
+  "public_cli": {
+    "exit_code": 0,
+    "tests_passed": 160,
+    "test_groups": 9,
+    "script_sha256": "d683e4bafb5d5da99f411bff047925f80f5cbebb2a1719e83e91048ba23a6b3d",
+    "interpreter_denial_policy_sha256": "ee0cfb60b213ef1a4c322fb2ef52edffd15ef331619584db3ee042d003ebeba8",
+    "stdout_sha256": "4635ab0def865db6a795ba503e774d71ee8fb60c981cbe7bb4b79305845deb8b",
+    "stderr_sha256": "16a000b738d5798da91925b25634f07835b9ce19c1a69f8bff83b7d5bf141c92",
+    "binary_sha256": "b9c657424551d62de9f92c35f362d210bfc54340aaadb1917a7e4f01cd30922d",
+    "native_helper_sha256": "8eaa5064182426a4f8cb3fba66ef684794f2df31faa17ff12b86a2801b558050"
+  },
+  "public_packages": {
+    "exit_code": 0,
+    "packages": [
+      "adl-schema",
+      "adl-uts",
+      "adl-language",
+      "adl-compiler",
+      "adl-legacy-contracts"
+    ],
+    "checks": [
+      "schema distribution",
+      "tests",
+      "format",
+      "clippy -D warnings"
+    ],
+    "tests_passed": 200,
+    "test_groups": 21,
+    "script_sha256": "354a90c31bfefc9c06d7af49115aa37496324e51404a229be4e515acf44cb2e3",
+    "stdout_sha256": "c0875768a8f93db7bd5c9f6f25cb095b82c30407c665f2773fe807e23ba062aa",
+    "stderr_sha256": "edab3f4230350a4ba05e0dbb06b7777ba29bc82e9336f40148a513e441dfcc81"
+  },
+  "installed_consumer": {
+    "status": "passed",
+    "source_revision": "7bfcf7c466c65999d0ecc33a43b0102be736adbf",
+    "report_sha256": "aac17f207148259012cf5a03fca98dd4b5657261102585b4b07bb79103f9f0c6",
+    "artifact_hashes": {
+      "adl-compiler": "0514a7fe46c01b3710af1ba58d61832e1543b2b42eb9da62f24690b85827529c",
+      "adl-language": "29edbc93d990c859b958b4940dedf91baea292d0c918f170156f8cf68ff1ec9f",
+      "adl-legacy-contracts": "2fd6da2c7f7335ae258f0f595b29ebee51fd47a11b86f7b2d82b38d592c3a544",
+      "adl-schema": "441bae809cf353a6c66f99635e945a92b2d885f0e4f3986fabc342c41b19002c",
+      "adl-uts": "6c5ac3bea5eabc24ef46a8a6218e36a273060d18f7c04d6f7bf0c2b7bc252401"
+    },
+    "consumer_cases_executed": 8,
+    "negative_cases_executed": 5,
+    "public_packages_consumed": 5,
+    "uts_fixtures_executed": 21,
+    "uts_canonical_fixtures_executed": 23,
+    "interpreter_denial_probes": [
+      {
+        "case": "python3",
+        "exit_code": 71,
+        "status": "rejected"
+      },
+      {
+        "case": "ruby",
+        "exit_code": 71,
+        "status": "rejected"
+      }
+    ],
+    "sandbox": "macOS sandbox-exec: network, home and producer source denied; toolchain/public registry allowed",
+    "toolchain_versions": {
+      "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)",
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)"
+    }
+  },
+  "limitations": [
+    "macOS arm64 local evidence only; supported-platform/CI matrix remains incomplete",
+    "whole-tree recurrence audit still refuses unresolved execution candidates; Python exception budget remains zero",
+    "two pinned owner-transfer Python interfaces and historical/remote pre-toolchain callers remain unresolved",
+    "synthetic owner selection is not installed product qualification; setuid4755 fixture cannot retain requested filesystem bits",
+    "earlier public CLI attempt at543ded failed from shared fixture target; retained separately, fixed by isolated targets before this clean-head run",
+    "no native lifecycle finish, merge, release or publication acceptance"
+  ]
+}

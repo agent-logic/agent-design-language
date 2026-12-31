@@ -32,7 +32,7 @@ Keep behavioral and milestone narrative in canonical docs, not here.
   validation.
 - Issue execution uses the selected native C-SDLC owner and bound FastWork worktrees.
 - `batched_checks.sh`, `preflight_review.sh`: quality/preflight checks, including the repo-code-review skill contract guard.
-- `check_repo_quality_staleness.py`: focused reviewer-facing docs and tracked-junk audit for the current milestone package and root repo status surfaces.
+- `check_repo_quality_staleness.sh`: focused reviewer-facing docs and tracked-junk audit for the current milestone package and root repo status surfaces.
 - Public coverage uses the Rust producer in `tools/ci_contracts`; see the
   [current CI invocation](../../.github/workflows/ci.yaml). For a manual full
   measurement, set `COVERAGE_OUTPUT` to a fresh directory outside the checkout,
@@ -59,14 +59,8 @@ establish complete owner coverage.
 From repo root:
 
 ```bash
-# Historical full-layout compatibility installer: requires explicit complete reviewed ADL_OPERATIONAL_SKILLS_SOURCE_ROOT; not the partial ADL tree
-bash adl/tools/install_adl_operational_skills.sh
-
-# Same explicit complete root, symlink mode; not the partial ADL source tree
-ADL_OPERATIONAL_SKILLS_INSTALL_MODE=symlink bash adl/tools/install_adl_operational_skills.sh
-
-# Original full-layout contract only: select authentic complete ADL_OPERATIONAL_SKILLS_SOURCE_ROOT first; not a current whole-owner acceptance claim
-bash adl/tools/test_install_adl_operational_skills.sh
+# The historical Sprint/operational-skills installer aggregate is retired.
+# See docs/language-cleanup/current-retirements.json for exact Git custody.
 
 # verify the multi-agent repo-review specialist skill contracts
 bash adl/tools/test_multi_agent_repo_review_specialist_skill_contracts.sh
@@ -124,7 +118,7 @@ diff -qr "$CSDLC_SKILL_CONTRACT_ROOT/test-generator" "$CODEX_HOME/skills/test-ge
 # Current public CLI checks: bash tools/public_adl/run_cli_ci.sh
 
 # audit root + milestone reviewer-facing docs for current-milestone staleness
-python3 ./adl/tools/check_repo_quality_staleness.py --milestone v0.93.2
+bash ./adl/tools/check_repo_quality_staleness.sh --milestone v0.93.2
 
 # inspect the public coverage contract and exact-commit proof requirements
 # docs/tooling/COVERAGE_AUTHORITY_AND_RELEASE_PROOF.md

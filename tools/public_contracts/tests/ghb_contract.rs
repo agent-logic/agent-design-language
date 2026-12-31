@@ -82,13 +82,14 @@ fn graph_digest_and_budget_refusals() {
     assert!(c::validate(&s, &q, &e).is_err());
 }
 fn git(path: &std::path::Path, args: &[&str]) {
-    assert!(Command::new("git")
+    let git_status = Command::new("git")
         .args(args)
         .current_dir(path)
         .output()
         .unwrap()
         .status
-        .success());
+        .success();
+    assert!(git_status);
 }
 #[test]
 fn export_exact_committed_data_and_install_refusals() {

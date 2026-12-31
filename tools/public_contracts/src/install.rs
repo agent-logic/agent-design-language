@@ -43,6 +43,7 @@ pub fn sandbox_profile(
 ) -> String {
     let quote = |p: &Path| serde_json::to_string(&p.to_string_lossy()).expect("path serialization");
     let mut p = "(version 1)\n(allow default)\n(deny network*)\n".to_owned();
+    p += "(deny process-exec (regex #\"(^|/)(python([0-9]+([.][0-9]+)*)?|ruby|jruby|pypy[23]?)([.]exe)?$\"))\n";
     for denied in [
         home,
         Path::new("/Volumes/FastWork"),
@@ -243,6 +244,13 @@ pub fn run(output: &Path) -> Result<Value> {
         Ok(json!({"case":name,"status":"rejected","exit_code":o.status.code().unwrap_or(-1)}))
     };
     let permission = ["operation not permitted", "permission denied"];
+    let mut interpreter_probes = Vec::new();
+    for name in ["python3", "ruby"] {
+        let alias = work.join(name);
+        fs::copy("/usr/bin/true", &alias)?;
+        interpreter_probes.push(denied(name, &[path(&alias)?], &permission)?);
+    }
+
     isolated(&["/bin/cat", path(&consumer.join("fixture.yaml"))?], true)?;
     let mut probes = vec![
         denied(
@@ -358,7 +366,7 @@ pub fn run(output: &Path) -> Result<Value> {
         ],
         &["failed to select a version"],
     )?);
-    let report = json!({"schema":"adl.public.install-proof.v1","source_revision":head,"packages":artifacts,"consumer":consumer_report,"uts_resources":uts,"dependency_lock":{"path":"consumer.Cargo.lock","sha256":archive::digest(&output.join("consumer.Cargo.lock"))?},"toolchain_versions":toolchain_versions,"sandbox":"macOS sandbox-exec: network, home and producer source denied; toolchain/public registry allowed","negative_cases":probes,"negative_expected":5,"negative_executed":5,"public_packages_consumed":5,"execution_authority_claimed":false,"registry_publication_claimed":false});
+    let report = json!({"schema":"adl.public.install-proof.v1","source_revision":head,"packages":artifacts,"consumer":consumer_report,"uts_resources":uts,"dependency_lock":{"path":"consumer.Cargo.lock","sha256":archive::digest(&output.join("consumer.Cargo.lock"))?},"toolchain_versions":toolchain_versions,"sandbox":"macOS sandbox-exec: network, home and producer source denied; toolchain/public registry allowed","negative_cases":probes,"interpreter_denial_probes":interpreter_probes,"negative_expected":5,"negative_executed":5,"public_packages_consumed":5,"execution_authority_claimed":false,"registry_publication_claimed":false});
     fs::write(
         output.join("report.json"),
         format!("{}\n", serde_json::to_string_pretty(&report)?),

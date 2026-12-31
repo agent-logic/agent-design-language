@@ -1,0 +1,41 @@
+{
+  "schema_version": "adl.v0891.arxiv_manuscript_workflow_demo.v1",
+  "demo_id": "D9",
+  "title": "ArXiv manuscript workflow packet",
+  "disposition": "proving_packet_only",
+  "command": "bash adl/tools/demo_v0891_arxiv_manuscript_workflow.sh",
+  "dependency_truth": {
+    "wp_08_issue": "#1929",
+    "writer_skill_status": "wp08_contract_defined_packet_only",
+    "wp_13_issue": "#1934"
+  },
+  "proof_surfaces": {
+    "writer_skill_packet": "writer_skill_packet/writer_skill_status.json",
+    "workflow_contract": "writer_skill_packet/workflow_contract.md",
+    "source_packet_manifest": "source_packets/source_packet_manifest.json",
+    "three_paper_status": "manuscript_status/three_paper_status.json",
+    "review_gates": "review/review_gates.json",
+    "claim_boundaries": "review/claim_boundaries.md",
+    "reviewer_brief": "review/reviewer_brief.md"
+  },
+  "papers": [
+    {
+      "paper_id": "what_is_adl",
+      "title": "What Is ADL?"
+    },
+    {
+      "paper_id": "godel_agents_and_adl",
+      "title": "Gödel Agents and ADL"
+    },
+    {
+      "paper_id": "cognitive_spacetime_manifold",
+      "title": "Cognitive Spacetime Manifold"
+    }
+  ],
+  "security_privacy": {
+    "requires_private_credentials": false,
+    "requires_hidden_chat_state": false,
+    "publishes_local_control_plane_paths": false,
+    "submits_to_arxiv": false
+  }
+}

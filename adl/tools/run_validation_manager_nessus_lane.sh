@@ -12,6 +12,7 @@ REMOTE_COMMAND=""
 REMOTE_ARTIFACT_DIR=""
 REMOTE_GIT_REF=""
 REPORT_OUT=""
+BUILD_ACTION_LOG_DIR=""
 RUN=false
 JSON=false
 
@@ -29,6 +30,7 @@ Options:
   --remote-artifact-dir <dir>  Local directory for fetched Nessus summary and log bundle.
   --remote-git-ref <ref>       Git ref checked out by the Nessus runner.
   --report-out <path>          Write validation-manager JSON report.
+  --build-action-log-dir <dir> Write manager action logs to the selected directory.
   --run                        Execute the selected Nessus lane.
   --json                       Print JSON instead of text.
   -h, --help                   Show this help.
@@ -67,6 +69,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --report-out)
       REPORT_OUT="${2:-}"
+      shift 2
+      ;;
+    --build-action-log-dir)
+      BUILD_ACTION_LOG_DIR="${2:-}"
       shift 2
       ;;
     --run)
@@ -113,54 +119,12 @@ fi
 if [[ -z "$REMOTE_COMMAND" ]]; then
   profile_path="$tmpdir/profile.json"
   "$MANAGER" "${selector_args[@]}" --json >"$profile_path"
-  REMOTE_COMMAND="$(python3 - "$profile_path" <<'PY'
-import json
-import sys
-
-profile = json.load(open(sys.argv[1], encoding="utf-8"))
-run = profile.get("run", [])
-if len(run) != 1:
-    raise SystemExit(
-        f"run_validation_manager_nessus_lane: expected exactly one selected local lane, observed {len(run)}"
-    )
-command = run[0].get("command", "")
-if not command:
-    raise SystemExit("run_validation_manager_nessus_lane: selected local lane has no command")
-print(command)
-PY
+  REMOTE_COMMAND="$(cargo run --locked --quiet --manifest-path "$ROOT/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- nessus-lane-data selected "$profile_path"
 )"
   # The exact public batch runs the complete public source scope and consumes
   # no changed-file input. Keep the original rewrite/refusal for filtered lanes.
   if [[ -n "$CHANGED_FILES" && "$REMOTE_COMMAND" != "bash adl/tools/batched_checks.sh" ]]; then
-    REMOTE_COMMAND="$(python3 - "$REMOTE_COMMAND" "$CHANGED_FILES" <<'PY'
-import base64
-import shlex
-import sys
-from pathlib import Path
-
-command = sys.argv[1]
-changed_files = Path(sys.argv[2]).resolve()
-remote_path = ".adl/tmp/validation-manager-nessus-changed-files.txt"
-
-local_tokens = [str(changed_files), shlex.quote(str(changed_files))]
-remote_token = shlex.quote(remote_path)
-rewritten = None
-for token in local_tokens:
-    if token in command:
-        rewritten = command.replace(token, remote_token)
-        break
-if rewritten is None:
-    raise SystemExit(
-        "run_validation_manager_nessus_lane: selected command did not include the changed-files path"
-    )
-
-payload = base64.b64encode(changed_files.read_bytes()).decode("ascii")
-print(
-    "mkdir -p .adl/tmp && "
-    f"printf %s {shlex.quote(payload)} | base64 -d > {remote_token} && "
-    f"{rewritten}"
-)
-PY
+    REMOTE_COMMAND="$(cargo run --locked --quiet --manifest-path "$ROOT/tools/public_contracts/Cargo.toml" --bin adl-public-contracts -- nessus-lane-data rewrite "$REMOTE_COMMAND" "$CHANGED_FILES"
 )"
   fi
 fi
@@ -171,6 +135,9 @@ if [[ -n "$REMOTE_ARTIFACT_DIR" ]]; then
 fi
 if [[ -n "$REPORT_OUT" ]]; then
   manager_args+=(--report-out "$REPORT_OUT")
+fi
+if [[ -n "$BUILD_ACTION_LOG_DIR" ]]; then
+  manager_args+=(--build-action-log-dir "$BUILD_ACTION_LOG_DIR")
 fi
 if [[ "$RUN" == true ]]; then
   manager_args+=(--run)

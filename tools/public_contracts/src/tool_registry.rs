@@ -32,9 +32,26 @@ const HISTORICAL_TOOL_SCRIPTS: &[(&str, &str)] = &[
     ("run_pr_fast_test_lane.sh", "Historical Runtime source-tree route retired by #1223; invocation fails before execution. Original assertions are preserved in Git and retirement custody, not qualified as passing."),
     ("test_validation_inventory.sh", "Historical Runtime source-tree route retired by #1223; invocation fails before execution. Original assertions are preserved in Git and retirement custody, not qualified as passing."),
     ("validate_v092_runtime_guardian_lifecycle.sh", "Historical Runtime source-tree route retired by #1223; invocation fails before execution. Original assertions are preserved in Git and retirement custody, not qualified as passing."),
-    ("run_v0914_multi_agent_workcell_proof.sh", "Historical model-backed v0.91.4 workcell rehearsal; retained manifest and review artifacts do not qualify a new execution, including its provider-active dry-run path."),
     ("demo_d11_signed_remote.sh", "Historical signed-remote contract; current public ADL does not supply its Runtime binary or test interfaces."),
     ("demo_v087_operational_skills.sh", "Historical bundle-install and inventory contract; original recursive acceptance remains separate from owner resource proof."),
+];
+const NATIVE_TOOL_SCRIPTS: &[(&str, &str, &str)] = &[
+    ("validation_inventory.sh", "native helper", "Read-only public declaration and validation-surface inventory; not executed-case or owner qualification."),
+    ("validation_manager.sh", "native helper", "Public validation profile, fail-closed routing advice and local private action logs."),
+    ("select_validation_lanes.sh", "internal helper", "Native manifest planning and explicit lane execution; a selected plan is not proof."),
+    ("demo_v0913_first_proof_demo.sh", "internal helper", "Native reproduction of retained WP-09 metrics/report; no new lifecycle or five-minute acceptance."),
+    ("generate_active_command_reference_scan.sh", "internal helper", "Native legacy-reference classification and check-only gate; historical strings are not executed."),
+    ("revision_validation_inventory.sh", "internal helper", "Native immutable-revision Cargo/libtest measurement and transcript audit; no behavioral qualification."),
+    ("test_revision_validation_inventory.sh", "internal helper", "Native revision/feature/transcript/claim and snapshot-safety regressions."),
+    ("test_validate_v0922_runtime_qualification.sh", "internal helper", "Native synthetic five-row admission contract regressions; no Runtime execution."),
+    ("validate_first_proof_demo_packet.sh", "historical audit", "Supporting truth and deterministic retained WP-09 packet reproduction."),
+    ("validate_v0922_runtime_qualification.sh", "historical audit", "Offline retained five-row evidence admission with fixed producer/review/archive pins and no release authority."),
+    ("validate_v092_demo_proof_coverage.sh", "historical audit", "Native retained #308 metadata/reference checks; missing retained evidence refuses."),
+];
+const NATIVE_TOOL_COMMANDS: &[(&str, &str, &str)] = &[
+    ("cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- ccc-v0", "internal helper", "Deterministic fixture CCC report generation; no pricing or capability ranking."),
+    ("cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- csm-gateway-proof SUMMARY.json", "historical audit", "Offline retained Gateway summary, policy, route and redaction checks; no AWS or Runtime execution."),
+    ("cargo run --locked --manifest-path tools/public_contracts/Cargo.toml --bin adl-public-contracts -- durable-history-parent", "historical audit", "Retained terminal-cache ancestry and historical fixture markers only; no current Runtime or lifecycle acceptance."),
 ];
 const HISTORICAL_EVIDENCE: &[(&str, &str)] = &[
     (
@@ -68,6 +85,12 @@ fn lookup<'a>(items: &'a [(&str, &str)], key: &str) -> Option<&'a str> {
     items.iter().find(|(k, _)| *k == key).map(|(_, v)| *v)
 }
 fn tool(name: &str) -> (&str, &str) {
+    if let Some((_, class, notes)) = NATIVE_TOOL_SCRIPTS
+        .iter()
+        .find(|(script, _, _)| *script == name)
+    {
+        return (class, notes);
+    }
     if let Some(notes) = lookup(HISTORICAL_TOOL_SCRIPTS, name) {
         return ("historical evidence", notes);
     }
@@ -198,6 +221,13 @@ pub fn build(root: &Path) -> Result<String> {
             notes,
         ));
     }
+    if root.join("tools/public_contracts/src/main.rs").is_file() {
+        tool_rows.extend(
+            NATIVE_TOOL_COMMANDS
+                .iter()
+                .map(|(surface, class, notes)| row(surface, "tool surface", class, notes)),
+        );
+    }
     let mut skill_rows = Vec::new();
     if skills.is_dir() {
         for path in children(&skills)? {
@@ -237,6 +267,8 @@ pub fn build(root: &Path) -> Result<String> {
         "supported shim",
         "internal helper",
         "historical evidence",
+        "historical audit",
+        "native helper",
         "archive candidate",
         "remove candidate",
     ] {

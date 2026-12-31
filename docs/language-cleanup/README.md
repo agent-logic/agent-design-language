@@ -1,5 +1,18 @@
 # Ruby and Python cleanup inventory
 
+## Current retirement supplement (#1352)
+
+[Current retirement custody](current-retirements.json) records the exact Git
+mode, blob, byte count and SHA-256 for nine closed v0.93.2 one-time gates, the
+orphan public CSM owner adapter and the historical v0.91.4 model-backed workcell
+launcher. They have no current public build, CI, install
+or selector caller. Their executable copies are removed, while all historical
+milestone JSON, proof, ADR, release and review records remain unchanged. Sources
+remain retrievable from the pinned Git revisions; historical command references
+are not current entrypoints. No native port is justified solely to rerun obsolete
+closeout mechanics. This does not close #1352 or retire the still-supported
+Sprint aggregate, whose disposition remains separate.
+
 Issue [#1345](https://github.com/agent-logic/agent-design-language/issues/1345)
 is the inventory and preservation gate for the v0.93.2 cleanup. The
 [inventory](inventory.json) pins commit
@@ -49,7 +62,8 @@ encoded payload detection.
 | #1349 | Python packaging, installation, compatibility, public CLI contracts and their Rust wrappers | #1345, #1346 |
 | #1350 | Python source-retirement, archive, cleanup and migration integrity guards | #1345, #1348, #1349 |
 | #1351 | Remaining utilities, owner adapters, scaffolds, demos, fixtures and embedded interpreter calls | #1345, #1348, #1349 |
-| #1352 | Native recurrence guard, final denominator reconciliation and supported interpreter-free delivery | All predecessors |
+| #1352 | Completed native conversions and approved retirements; no guard or interpreter-free delivery claim | Evidence-grounded predecessor outcomes |
+| #1455 | Whole-tree guard/enforcement, remaining caller/classification work and final interpreter-free platform/install qualification | Carried unmet criteria from #1352 |
 
 `delivery_issue` assigns one accountable cleanup issue to each row. Ownership is
 ADL's responsibility for resolving its public tree; it is not a claim that ADL
@@ -134,6 +148,25 @@ added. `git diff --check` and independent source-grounded review complement the
 native tests. CI integration and later interpreter-free platform qualification
 remain separate evidence.
 
+## #1352 continuation and proof boundaries
+
+#1345–#1351 checkpoint closure does not establish final interpreter-free delivery.
+In particular, #1351's [merged checkpoint](https://github.com/agent-logic/agent-design-language/pull/1363)
+explicitly transfers unfinished Python and embedded callers to #1352. The
+[native analysis contracts](NATIVE_ANALYSIS_CONTRACTS.md) record subsequent ports;
+the [guard source custody](1455-guard-custody.json) preserves the undelivered
+guard and unresolved classifications transferred to #1455.
+
+The [macOS arm64 component packet](proof/macos-arm64-7bfcf7.json) pins source
+`7bfcf7c466c65999d0ecc33a43b0102be736adbf`, its five package hashes and actual
+interpreter-denial checks. It establishes local CLI/package/installed-consumer
+results for that revision only. It does not qualify later heads, the entire
+source tree, external owner interfaces or the remaining supported CI/platform
+matrix. The Python exception budget remains zero; unresolved ownership,
+execution classification and platform evidence remain acceptance blockers. The
+full-tree guard is now required in public CI and the normal CLI/package scripts;
+its unresolved findings block those current entrypoints before downstream work.
+
 ## Workflow boundary
 
 The operator authorized Git/`gh` fallback when native tooling blocks this wave.
@@ -143,3 +176,7 @@ failure evidence; they are not asserted to be reconciled authority for the moved
 checkout. Cognitive-SDLC #330 records that tooling gap and is not implemented by
 this cleanup. All subsequent worktrees must select the FastWork destination
 explicitly. Review, focused validation and actual GitHub delivery remain required.
+
+The whole-tree guard and its enforcement are transferred to ADL #1455 and are
+not delivered by #1352. See [the approved scope](1352-scope-and-carryover.md)
+and [exact guard source custody](1455-guard-custody.json).
